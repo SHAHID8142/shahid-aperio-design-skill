@@ -1,0 +1,53 @@
+---
+name: form-inputs
+description: Build text inputs people can actually use — visible label, 44px height, 16px text, real focus ring, 3:1 border, errors after blur, correct type and autocomplete. Use when building or reviewing forms, search fields, checkout, or settings inputs.
+---
+
+# Form inputs
+
+The component users touch most is often the one that looks cheapest. Six numbers fix it.
+
+For the explained do / don't version — how to design it and how not to,
+with reasons and examples — read
+[references/do-and-dont.md](references/do-and-dont.md) alongside this skill.
+
+## When to use
+
+- Any form: signup, checkout, settings, search.
+- Reviewing inputs with placeholder-only labels or faint borders.
+- Mobile forms where focus zooms the page.
+
+## Rules
+
+1. **Label outside the field, always visible.** A placeholder disappears the moment typing starts, so it is not a label.
+2. **44px tall, 16px text.** Below 16px, Safari on iPhone zooms the whole page on focus; 44px is a comfortable tap target.
+3. **Real focus ring.** About 2px in the accent colour with an offset. A border that only changes shade is easy to miss, especially by keyboard.
+4. **Border at 3:1 at rest.** A field users cannot see will not get clicked (see `color-system`).
+5. **Errors after blur, under the field, with an icon.** The border turns red only after the user leaves the field, never while typing. Error text says how to fix it and is linked for assistive technology.
+6. **Right type and autocomplete.** `type=email`, `autocomplete=one-time-code`, and friends: the keyboard and autofill do half the work.
+7. **Help text before errors.** Format hints (for example date order) sit under the field before anything goes wrong, close to the field they describe (see `whitespace-proximity`).
+
+## Checklist
+
+- [ ] Visible label outside every field
+- [ ] Height at least 44px, text at least 16px
+- [ ] Focus ring ~2px accent with offset, visible by keyboard
+- [ ] Resting border contrast at least 3:1
+- [ ] Errors after blur, under field, with icon and fix text
+- [ ] Correct type, inputmode, and autocomplete attributes
+
+## Anti-patterns
+
+- Placeholder doing the label's job.
+- 14px input text triggering iOS zoom on every tap.
+- Focus shown only by a slightly darker border.
+- Red border and error while the user is still typing.
+- Email field with a plain text keyboard and no autofill.
+
+## Verify
+
+Tab through the form: every field shows a clear focus ring. Tap each field on a phone: no page zoom, correct keyboard. Submit invalid data: errors appear after blur, under fields, readable by screen reader.
+
+## Source
+
+Design Motion reel, posted 2026-11-18, extracted 2026-12-19 and rewritten in our own words; see `SOURCES.md` in the repo root. Error-text, assistive-linking, and help-text guidance added as enhancements under the owner's standing enhanced-version rule.

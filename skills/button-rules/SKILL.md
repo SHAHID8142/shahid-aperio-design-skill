@@ -1,0 +1,53 @@
+---
+name: button-rules
+description: Design buttons that behave — 44px target, action labels, one primary per screen, loading without layout shift or double-submit, visible focus, disabled states that explain why. Use when building or reviewing buttons, CTAs, dialogs, or form actions.
+---
+
+# Button rules
+
+Six rules, most buttons break all six. Target, label, hierarchy, loading, focus, disabled — in that order.
+
+For the explained do / don't version — how to design it and how not to,
+with reasons and examples — read
+[references/do-and-dont.md](references/do-and-dont.md) alongside this skill.
+
+## When to use
+
+- Primary and secondary actions on any screen.
+- Dialogs, forms, checkout, destructive actions.
+- Reviewing screens where every button shouts equally.
+
+## Rules
+
+1. **Tap target at least 44px tall,** even if the visible button looks smaller. Padding counts; the finger does not aim at pixels.
+2. **Label says the action.** Create workspace, not Submit. The label is the promise; vague labels make users hesitate.
+3. **One primary button per screen.** Cancel and secondary actions go ghost or quiet so the eye knows where to land.
+4. **Loading keeps the width.** Swap the label for a spinner in place, ignore the second click, and prevent double-submit. Layout must not jump (see `perceived-performance`).
+5. **Focus ring stays visible** for keyboard users. Never ship `outline: none` without a replacement ring.
+6. **Disabled says why.** Name your workspace first — a disabled button with an explanation nearby, or better, keep it enabled and explain on tap when the reason is not obvious.
+7. **Destructive actions look destructive** and sit apart from the primary path, with confirmation naming the consequence (see `share-dialog-safety`).
+
+## Checklist
+
+- [ ] Target at least 44px tall
+- [ ] Label names the specific action
+- [ ] Exactly one primary per screen; secondaries quiet
+- [ ] Loading state same width, double-click ignored
+- [ ] Visible keyboard focus ring
+- [ ] Disabled state explained, or enabled with explanation on tap
+
+## Anti-patterns
+
+- Submit, OK, Yes as labels for consequential actions.
+- Three primary-coloured buttons competing.
+- Button shrinking to spinner width and shifting the layout.
+- Double-submit creating duplicates.
+- Grey disabled button with no hint what unlocks it.
+
+## Verify
+
+Tab to every button and confirm the focus ring. Double-click the primary during a slow request: one submission only. Read labels alone: each must say what happens.
+
+## Source
+
+Design Motion reel, posted 2026-11-08, extracted 2026-12-19 and rewritten in our own words; see `SOURCES.md` in the repo root. Destructive-action and enabled-with-explanation guidance added as enhancements under the owner's standing enhanced-version rule.

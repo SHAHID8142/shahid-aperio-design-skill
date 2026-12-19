@@ -1,0 +1,54 @@
+---
+name: perceived-performance
+description: Make waiting feel instant — optimistic updates for safe actions, pending marks, quiet retries with rollback, and skeletons that match real content without layout jump. Use when building or reviewing loading states, likes, toggles, lists, or any action with network latency.
+---
+
+# Perceived performance
+
+An 800ms API should not feel like 800ms. Update on tap where safe, preview shape where not, and never make users stare at a spinner.
+
+For the explained do / don't version — how to design it and how not to,
+with reasons and examples — read
+[references/do-and-dont.md](references/do-and-dont.md) alongside this skill.
+
+## When to use
+
+- Likes, checks, toggles, reorders, and other frequent taps.
+- List, feed, and dashboard loading states.
+- Reviewing spinners, layout jumps, or silent failures.
+
+## Rules
+
+1. **Update on tap, then send.** Change the screen in the same frame as the tap; send the request after. The like appears instantly, not after a round trip.
+2. **Only for actions that almost never fail.** Likes, checks, reorders: optimistic. Payments and irreversible deletes: real pending state, never optimistic.
+3. **Mark new items pending.** About 60% opacity until the server confirms — subtle enough to ignore, clear enough to notice if it sticks.
+4. **Retry quietly, queue offline.** Background retries and an offline queue; a tap should never show a spinner for a routine action.
+5. **Roll back visibly.** When retries run out, undo the change with a short shake and a toast saying what failed — never silently (see `toast-feedback`).
+6. **Skeletons preview shape.** Match real content: circle for avatar, short bar for name, long lines for text. Shimmer moves left to right, the reading direction.
+7. **No layout jump.** When data lands, every block fills its exact slot; skeleton dimensions equal final dimensions.
+8. **Respect reduced motion.** Shimmer and shake become static or fade under reduced-motion settings; pending state remains visible without animation.
+
+## Checklist
+
+- [ ] Safe actions update on tap; payments/deletes show real pending
+- [ ] Pending items visibly marked until confirmed
+- [ ] Retries and offline queue behind the scenes
+- [ ] Failure rolls back with explanation, never silently
+- [ ] Skeletons match final layout dimensions exactly
+- [ ] Reduced-motion users get non-animated equivalents
+
+## Anti-patterns
+
+- Spinner after every tap, however routine.
+- Optimistic payment or delete that later un-happens.
+- Silent rollback: the like vanishes with no explanation.
+- Skeleton blocks a different size from the content, causing jump.
+- Shimmer running right to left, feeling broken.
+
+## Verify
+
+Throttle the network and tap: the UI must respond in one frame, pending marks show, and forced failure rolls back with a toast. Load a list slowly and compare skeleton slots with final layout for jump.
+
+## Source
+
+Two Design Motion reels merged as one skill under the owner's standing merge rule, extracted 2026-12-19 and rewritten in our own words; see `SOURCES.md` in the repo root. Optimistic UI (posted 2026-11-22) and skeleton loading (posted 2026-11-06). Reduced-motion guidance added as an enhancement.

@@ -1,0 +1,79 @@
+# Reference: Design tokens — what to do, what not to do
+
+How to design this well, and how not to. Read this with `../SKILL.md`: the skill says when and what, this reference explains how and why.
+
+## 1. Colour roles named by job, not hue.
+
+**Do:** Background, surface, text, muted, primary. Swap the roles and dark mode comes almost free.
+
+**Don't:** Blue-500 used directly in components; theming by find-and-replace.
+
+**Why:** Five tokens turn a grey wireframe into a real screen. Every value from a token, never typed by hand. This rule is one of the decisions that separates a screen that feels considered from one that feels generated; applied consistently it becomes invisible, and skipped it becomes the thing users complain about without naming.
+
+## 2. Spacing in multiples of four.
+
+**Do:** 4, 8, 16, 24, 32, 48 as tokens (see `whitespace-proximity`); no hand-typed gaps.
+
+**Don't:** Hand-typed 13px gaps and 17px font sizes.
+
+**Why:** Five tokens turn a grey wireframe into a real screen. Every value from a token, never typed by hand. This rule is one of the decisions that separates a screen that feels considered from one that feels generated; applied consistently it becomes invisible, and skipped it becomes the thing users complain about without naming.
+
+## 3. Type from one scale.
+
+**Do:** Four or five sizes from one ratio, nothing in between (see `typography-scale`).
+
+**Don't:** Nested cards with identical radius, corners pinching.
+
+**Why:** Five tokens turn a grey wireframe into a real screen. Every value from a token, never typed by hand. This rule is one of the decisions that separates a screen that feels considered from one that feels generated; applied consistently it becomes invisible, and skipped it becomes the thing users complain about without naming.
+
+## 4. Nested radius rule.
+
+**Do:** Outer radius equals inner radius plus padding, so nested corners stay concentric instead of pinching.
+
+**Don't:** One black 25% shadow on every card.
+
+**Why:** Five tokens turn a grey wireframe into a real screen. Every value from a token, never typed by hand. This rule is one of the decisions that separates a screen that feels considered from one that feels generated; applied consistently it becomes invisible, and skipped it becomes the thing users complain about without naming.
+
+## 5. Elevation is a scale, not a guess.
+
+**Do:** Card, dropdown, modal each get one shadow token; no component invents a custom value.
+
+**Don't:** Custom shadow values per component.
+
+**Why:** Five tokens turn a grey wireframe into a real screen. Every value from a token, never typed by hand. This rule is one of the decisions that separates a screen that feels considered from one that feels generated; applied consistently it becomes invisible, and skipped it becomes the thing users complain about without naming.
+
+## 6. Two shadow layers.
+
+**Do:** A tight contact layer (about 1px down, 2px blur) plus a wide lift layer (about 8px down, 24px blur). One layer of pure black at 25% is what makes cards look dirty.
+
+**Don't:** Skip this rule when it is inconvenient; inconsistency is what users notice.
+
+**Why:** Five tokens turn a grey wireframe into a real screen. Every value from a token, never typed by hand. This rule is one of the decisions that separates a screen that feels considered from one that feels generated; applied consistently it becomes invisible, and skipped it becomes the thing users complain about without naming.
+
+## 7. Tint shadows with the background hue
+
+**Do:** at low opacity (around 8%) instead of pure black; mud disappears.
+
+**Don't:** Skip this rule when it is inconvenient; inconsistency is what users notice.
+
+**Why:** Five tokens turn a grey wireframe into a real screen. Every value from a token, never typed by hand. This rule is one of the decisions that separates a screen that feels considered from one that feels generated; applied consistently it becomes invisible, and skipped it becomes the thing users complain about without naming.
+
+## 8. One light source.
+
+**Do:** Positive Y offset, zero X offset on every shadow in the app, so nothing looks lit by two suns.
+
+**Don't:** Skip this rule when it is inconvenient; inconsistency is what users notice.
+
+**Why:** Five tokens turn a grey wireframe into a real screen. Every value from a token, never typed by hand. This rule is one of the decisions that separates a screen that feels considered from one that feels generated; applied consistently it becomes invisible, and skipped it becomes the thing users complain about without naming.
+
+## 9. Dark mode raises with surface, not shadow.
+
+**Do:** Shadows vanish on dark; elevation comes from a lighter surface and a 1px top border.
+
+**Don't:** Skip this rule when it is inconvenient; inconsistency is what users notice.
+
+**Why:** Five tokens turn a grey wireframe into a real screen. Every value from a token, never typed by hand. This rule is one of the decisions that separates a screen that feels considered from one that feels generated; applied consistently it becomes invisible, and skipped it becomes the thing users complain about without naming.
+
+## Quick test
+
+Search the codebase for raw colour, spacing, and shadow values outside the token file: near zero is the pass. Toggle dark mode and confirm elevation still reads. Zoom into a nested card corner and check concentric radii.

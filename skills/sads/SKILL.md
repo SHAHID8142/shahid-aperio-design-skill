@@ -20,6 +20,15 @@ also carries its own `references/do-and-dont.md` — read it with the skill.
   this collection is installed.
 - A task matches any sub-skill below, even if the user did not name it.
 
+- `status-badges` — status columns, badges, dashboard tables. Four meanings, tinted fill, icon per status, state not verb.
+- `perceived-performance` — loading states, likes, toggles, lists. Optimistic updates for safe actions, skeletons matching content, visible rollback.
+- `color-system` — palette proportions, greys, contrast. 60-30-10, accent counted, tinted greys, WCAG ratios checked.
+- `form-inputs` — forms, search fields, checkout inputs. Visible label, 44px/16px, focus ring, 3:1 border, errors after blur.
+- `button-rules` — buttons, CTAs, dialogs. 44px target, action labels, one primary, loading without jump, disabled explains why.
+- `design-tokens` — design systems, theming, dark mode. Colour roles by job, spacing/type scales, nested radius, shadow elevation scale.
+- `toolbar-choices` — toolbars, editor chrome, crowded menus. Hick's law: 3–5 daily tools, one accent, labels under icons, rare behind More.
+- `money-screens` — banking, payments, wallets, transfer confirmation. Balance largest, signed transactions, confirmation repeats facts, explicit status.
+
 ## Rules
 
 1. **Route first, then apply.** Identify which sub-skills match the task,

@@ -71,3 +71,11 @@ in `skills/<name>/SKILL.md` and contain no agent-specific tooling.
   reference explains how to design and how not to. `SKILL.md` links to it.
 - Run `python3 scripts/check-skills.py` before committing. It must pass.
 - Keep skill names kebab-case and identical to their folder names.
+- `status-badges` — use when building or reviewing status columns, badges, dashboard tables. Four meanings, tinted fill, icon per status, state not verb.
+- `perceived-performance` — use when building or reviewing loading states, likes, toggles, lists. Optimistic updates for safe actions, skeletons matching content, visible rollback.
+- `color-system` — use when building or reviewing palette proportions, greys, contrast. 60-30-10, accent counted, tinted greys, WCAG ratios checked.
+- `form-inputs` — use when building or reviewing forms, search fields, checkout inputs. Visible label, 44px/16px, focus ring, 3:1 border, errors after blur.
+- `button-rules` — use when building or reviewing buttons, CTAs, dialogs. 44px target, action labels, one primary, loading without jump, disabled explains why.
+- `design-tokens` — use when building or reviewing design systems, theming, dark mode. Colour roles by job, spacing/type scales, nested radius, shadow elevation scale.
+- `toolbar-choices` — use when building or reviewing toolbars, editor chrome, crowded menus. Hick's law: 3–5 daily tools, one accent, labels under icons, rare behind More.
+- `money-screens` — use when building or reviewing banking, payments, wallets, transfer confirmation. Balance largest, signed transactions, confirmation repeats facts, explicit status.

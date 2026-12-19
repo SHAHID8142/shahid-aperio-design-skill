@@ -39,3 +39,16 @@ engines, or check contrast only at the dark end.
 
 **Why:** Unsupported syntax drops the whole background. And readability
 is decided by the worst point under the words, not the best.
+
+## 4. Grain and lightness behind text
+
+**Do:** Add a faint noise/grain layer on large dark gradients, and keep
+gradient stops close in lightness wherever text sits on top.
+
+**Don't:** Ship a smooth dark gradient that bands into stripes, or run
+text across a gradient that travels from near-black to near-white.
+
+**Why:** 8-bit colour steps show as visible bands on big smooth areas;
+grain dithers them away. Text contrast is decided by the worst point
+under the words, so lightness travel behind text guarantees some words
+fail.

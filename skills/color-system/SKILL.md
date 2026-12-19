@@ -1,0 +1,53 @@
+---
+name: color-system
+description: Build a colour system that stays calm and readable — 60-30-10 ratio, accent counted, tinted greys, blur test, and WCAG contrast ratios for text, large text, icons, borders, and placeholders. Use when choosing palette proportions, greys, or checking contrast in any UI.
+---
+
+# Color system
+
+Two colours that match turn cheap when a third arrives at the same size. Ratio first, then contrast numbers — the eye test is not the checker.
+
+For the explained do / don't version — how to design it and how not to,
+with reasons and examples — read
+[references/do-and-dont.md](references/do-and-dont.md) alongside this skill.
+
+## When to use
+
+- Choosing palette proportions for a screen or product.
+- Grey text, placeholders, icons, and input borders.
+- Reviewing screens that feel cheap, confetti-like, or unreadable in sunlight.
+
+## Rules
+
+1. **60-30-10.** About 60% neutral background, 30% secondary for cards and sidebar, 10% accent — and the accent is for the one action on the screen.
+2. **Shrink or drop the third colour.** Colours at equal weight compete; the accent earns attention by being rare.
+3. **Count your accent.** If the primary colour sits on more than about three elements per screen, nothing stands out anymore.
+4. **Tint your greys.** Mix roughly 4% of the accent hue into neutrals so the screen feels warm or cool on purpose, not by accident.
+5. **Blur test.** Blur the screen: three flat zones in 60-30-10 proportion, not confetti.
+6. **Contrast ratios, checked not eyeballed.** Body text 4.5:1; large text (24px, or 19px bold) 3:1; icons and input borders 3:1; placeholders 4.5:1 because they are still text. Light grey on white near 2:1 fails on a phone in sun.
+7. **Solid greys per theme.** Not black at 50% opacity — transparency changes with every background it crosses.
+8. **Text on images needs a scrim,** checked at the brightest spot behind the words. Disabled controls and logos are the recognised exemptions; everything else passes.
+
+## Checklist
+
+- [ ] Screen proportions near 60-30-10; accent on ~3 elements max
+- [ ] Greys tinted with the accent hue, solid per theme
+- [ ] Blur test shows three zones, not confetti
+- [ ] Body 4.5:1, large text/icons/borders 3:1, placeholders 4.5:1
+- [ ] Text on images scrimmed and checked at brightest spot
+
+## Anti-patterns
+
+- Three colours at equal weight on one screen.
+- Accent on every button, link, badge, and icon.
+- Light grey body text that passes the eye and fails the checker.
+- Black-at-50% text whose contrast depends on what is behind it.
+- Placeholder text too faint to read.
+
+## Verify
+
+Run a contrast checker on body, placeholder, icon, and border colours against their actual backgrounds. Blur a screenshot and confirm three zones. Count accent elements per screen.
+
+## Source
+
+Two Design Motion reels merged as one skill under the owner's standing merge rule, extracted 2026-12-19 and rewritten in our own words; see `SOURCES.md` in the repo root. Colour ratio (posted 2026-11-20) and contrast ratios (posted 2026-11-14); WCAG thresholds checked correct.

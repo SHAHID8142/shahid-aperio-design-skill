@@ -86,6 +86,14 @@ and open the linked `SKILL.md` when a task matches.
 | [gradient-color](skills/gradient-color/SKILL.md) | Gradients that keep their colour: interpolate in OKLCH, choose the hue path, fall back to sRGB, check contrast throughout. | Design Motion reel, 2026-12-03 |
 | [typography-scale](skills/typography-scale/SKILL.md) | One ratio type scale, few sizes, 45–75 character lines, line height shrinking as size grows, left-aligned body. | Design Motion reels, 2026-11-25 + 2026-11-28 |
 | [honest-promotions](skills/honest-promotions/SKILL.md) | Discounts without dark patterns: real reference prices, countdowns that end, stock counts that move. | Design Motion reel, 2026-11-27 |
+| [status-badges](skills/status-badges/SKILL.md) | Four status meanings, tinted badges, icon per status, state not verb, quieter than the row name. | Design Motion reel, 2026-11-23 |
+| [perceived-performance](skills/perceived-performance/SKILL.md) | Optimistic updates for safe actions, pending marks, quiet retry with visible rollback, skeletons matching real content. | Design Motion reels, 2026-11-22 + 2026-11-06 |
+| [color-system](skills/color-system/SKILL.md) | 60-30-10 proportions, accent counted, tinted greys, blur test, WCAG contrast ratios for text, icons, borders, placeholders. | Design Motion reels, 2026-11-20 + 2026-11-14 |
+| [form-inputs](skills/form-inputs/SKILL.md) | Visible label, 44px height, 16px text, real focus ring, 3:1 border, errors after blur, right keyboard. | Design Motion reel, 2026-11-18 |
+| [button-rules](skills/button-rules/SKILL.md) | 44px target, action labels, one primary per screen, loading without jump, visible focus, disabled explains why. | Design Motion reel, 2026-11-08 |
+| [design-tokens](skills/design-tokens/SKILL.md) | Colour roles by job, spacing and type scales, nested radius rule, two-layer tinted shadow elevation, dark-mode surfaces. | Design Motion reels, 2026-11-11 + 2026-11-16 |
+| [toolbar-choices](skills/toolbar-choices/SKILL.md) | Hick's law toolbars: 3–5 daily tools, one accent, word under every icon, rare tools behind More, expert shortcuts. | Design Motion reel, 2026-11-13 |
+| [money-screens](skills/money-screens/SKILL.md) | Balance largest, signed transactions, confirmation repeats recipient/amount/arrival, pending-to-complete status, freeze on card screen. | Design Motion reel, 2026-11-09 |
 
 ## How a new skill is added
 

@@ -1,0 +1,71 @@
+# Reference: Perceived performance — what to do, what not to do
+
+How to design this well, and how not to. Read this with `../SKILL.md`: the skill says when and what, this reference explains how and why.
+
+## 1. Update on tap, then send.
+
+**Do:** Change the screen in the same frame as the tap; send the request after. The like appears instantly, not after a round trip.
+
+**Don't:** Spinner after every tap, however routine.
+
+**Why:** An 800ms API should not feel like 800ms. Update on tap where safe, preview shape where not, and never make users stare at a spinner. This rule is one of the decisions that separates a screen that feels considered from one that feels generated; applied consistently it becomes invisible, and skipped it becomes the thing users complain about without naming.
+
+## 2. Only for actions that almost never fail.
+
+**Do:** Likes, checks, reorders: optimistic. Payments and irreversible deletes: real pending state, never optimistic.
+
+**Don't:** Optimistic payment or delete that later un-happens.
+
+**Why:** An 800ms API should not feel like 800ms. Update on tap where safe, preview shape where not, and never make users stare at a spinner. This rule is one of the decisions that separates a screen that feels considered from one that feels generated; applied consistently it becomes invisible, and skipped it becomes the thing users complain about without naming.
+
+## 3. Mark new items pending.
+
+**Do:** About 60% opacity until the server confirms — subtle enough to ignore, clear enough to notice if it sticks.
+
+**Don't:** Silent rollback: the like vanishes with no explanation.
+
+**Why:** An 800ms API should not feel like 800ms. Update on tap where safe, preview shape where not, and never make users stare at a spinner. This rule is one of the decisions that separates a screen that feels considered from one that feels generated; applied consistently it becomes invisible, and skipped it becomes the thing users complain about without naming.
+
+## 4. Retry quietly, queue offline.
+
+**Do:** Background retries and an offline queue; a tap should never show a spinner for a routine action.
+
+**Don't:** Skeleton blocks a different size from the content, causing jump.
+
+**Why:** An 800ms API should not feel like 800ms. Update on tap where safe, preview shape where not, and never make users stare at a spinner. This rule is one of the decisions that separates a screen that feels considered from one that feels generated; applied consistently it becomes invisible, and skipped it becomes the thing users complain about without naming.
+
+## 5. Roll back visibly.
+
+**Do:** When retries run out, undo the change with a short shake and a toast saying what failed — never silently (see `toast-feedback`).
+
+**Don't:** Shimmer running right to left, feeling broken.
+
+**Why:** An 800ms API should not feel like 800ms. Update on tap where safe, preview shape where not, and never make users stare at a spinner. This rule is one of the decisions that separates a screen that feels considered from one that feels generated; applied consistently it becomes invisible, and skipped it becomes the thing users complain about without naming.
+
+## 6. Skeletons preview shape.
+
+**Do:** Match real content: circle for avatar, short bar for name, long lines for text. Shimmer moves left to right, the reading direction.
+
+**Don't:** Skip this rule when it is inconvenient; inconsistency is what users notice.
+
+**Why:** An 800ms API should not feel like 800ms. Update on tap where safe, preview shape where not, and never make users stare at a spinner. This rule is one of the decisions that separates a screen that feels considered from one that feels generated; applied consistently it becomes invisible, and skipped it becomes the thing users complain about without naming.
+
+## 7. No layout jump.
+
+**Do:** When data lands, every block fills its exact slot; skeleton dimensions equal final dimensions.
+
+**Don't:** Skip this rule when it is inconvenient; inconsistency is what users notice.
+
+**Why:** An 800ms API should not feel like 800ms. Update on tap where safe, preview shape where not, and never make users stare at a spinner. This rule is one of the decisions that separates a screen that feels considered from one that feels generated; applied consistently it becomes invisible, and skipped it becomes the thing users complain about without naming.
+
+## 8. Respect reduced motion.
+
+**Do:** Shimmer and shake become static or fade under reduced-motion settings; pending state remains visible without animation.
+
+**Don't:** Skip this rule when it is inconvenient; inconsistency is what users notice.
+
+**Why:** An 800ms API should not feel like 800ms. Update on tap where safe, preview shape where not, and never make users stare at a spinner. This rule is one of the decisions that separates a screen that feels considered from one that feels generated; applied consistently it becomes invisible, and skipped it becomes the thing users complain about without naming.
+
+## Quick test
+
+Throttle the network and tap: the UI must respond in one frame, pending marks show, and forced failure rolls back with a toast. Load a list slowly and compare skeleton slots with final layout for jump.

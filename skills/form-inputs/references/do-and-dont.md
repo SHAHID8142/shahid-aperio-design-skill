@@ -1,0 +1,63 @@
+# Reference: Form inputs — what to do, what not to do
+
+How to design this well, and how not to. Read this with `../SKILL.md`: the skill says when and what, this reference explains how and why.
+
+## 1. Label outside the field, always visible.
+
+**Do:** A placeholder disappears the moment typing starts, so it is not a label.
+
+**Don't:** Placeholder doing the label's job.
+
+**Why:** The component users touch most is often the one that looks cheapest. Six numbers fix it. This rule is one of the decisions that separates a screen that feels considered from one that feels generated; applied consistently it becomes invisible, and skipped it becomes the thing users complain about without naming.
+
+## 2. 44px tall, 16px text.
+
+**Do:** Below 16px, Safari on iPhone zooms the whole page on focus; 44px is a comfortable tap target.
+
+**Don't:** 14px input text triggering iOS zoom on every tap.
+
+**Why:** The component users touch most is often the one that looks cheapest. Six numbers fix it. This rule is one of the decisions that separates a screen that feels considered from one that feels generated; applied consistently it becomes invisible, and skipped it becomes the thing users complain about without naming.
+
+## 3. Real focus ring.
+
+**Do:** About 2px in the accent colour with an offset. A border that only changes shade is easy to miss, especially by keyboard.
+
+**Don't:** Focus shown only by a slightly darker border.
+
+**Why:** The component users touch most is often the one that looks cheapest. Six numbers fix it. This rule is one of the decisions that separates a screen that feels considered from one that feels generated; applied consistently it becomes invisible, and skipped it becomes the thing users complain about without naming.
+
+## 4. Border at 3:1 at rest.
+
+**Do:** A field users cannot see will not get clicked (see `color-system`).
+
+**Don't:** Red border and error while the user is still typing.
+
+**Why:** The component users touch most is often the one that looks cheapest. Six numbers fix it. This rule is one of the decisions that separates a screen that feels considered from one that feels generated; applied consistently it becomes invisible, and skipped it becomes the thing users complain about without naming.
+
+## 5. Errors after blur, under the field, with an icon.
+
+**Do:** The border turns red only after the user leaves the field, never while typing. Error text says how to fix it and is linked for assistive technology.
+
+**Don't:** Email field with a plain text keyboard and no autofill.
+
+**Why:** The component users touch most is often the one that looks cheapest. Six numbers fix it. This rule is one of the decisions that separates a screen that feels considered from one that feels generated; applied consistently it becomes invisible, and skipped it becomes the thing users complain about without naming.
+
+## 6. Right type and autocomplete.
+
+**Do:** `type=email`, `autocomplete=one-time-code`, and friends: the keyboard and autofill do half the work.
+
+**Don't:** Skip this rule when it is inconvenient; inconsistency is what users notice.
+
+**Why:** The component users touch most is often the one that looks cheapest. Six numbers fix it. This rule is one of the decisions that separates a screen that feels considered from one that feels generated; applied consistently it becomes invisible, and skipped it becomes the thing users complain about without naming.
+
+## 7. Help text before errors.
+
+**Do:** Format hints (for example date order) sit under the field before anything goes wrong, close to the field they describe (see `whitespace-proximity`).
+
+**Don't:** Skip this rule when it is inconvenient; inconsistency is what users notice.
+
+**Why:** The component users touch most is often the one that looks cheapest. Six numbers fix it. This rule is one of the decisions that separates a screen that feels considered from one that feels generated; applied consistently it becomes invisible, and skipped it becomes the thing users complain about without naming.
+
+## Quick test
+
+Tab through the form: every field shows a clear focus ring. Tap each field on a phone: no page zoom, correct keyboard. Submit invalid data: errors appear after blur, under fields, readable by screen reader.

@@ -37,6 +37,12 @@ with reasons and examples — read
    cleanly either way; OKLCH matters most across complementary or
    distant hues. Do not churn working gradients without a visible gain.
 
+6. **Add grain on big dark gradients.** A faint noise layer hides colour
+   banding where smooth steps would show as stripes.
+7. **Behind text, keep stops close in lightness.** Every word must stay
+   readable across the whole span; wide lightness travel behind text
+   makes some words vanish.
+
 ## Checklist
 
 - [ ] Distant-hue gradients interpolate in OKLCH
@@ -44,6 +50,8 @@ with reasons and examples — read
 - [ ] sRGB fallback declared before the OKLCH version
 - [ ] Text contrast checked at the lightest point under text
 - [ ] Middle of the gradient inspected, not just the endpoints
+- [ ] Grain layer on large dark gradients to hide banding
+- [ ] Stops behind text close in lightness
 
 ## Anti-patterns
 
@@ -66,3 +74,5 @@ in our own words; see `SOURCES.md` in the repo root. Browser versions
 stated in the source must be re-verified against the current support
 matrix. Hue-path, fallback, and contrast guidance added as enhancements
 under the owner's standing enhanced-version rule.
+
+Vivid-gradient rules merged from a second Design Motion reel (posted 2026-11-12) under the owner's standing merge rule: middle stop, grain against banding, lightness discipline behind text.
