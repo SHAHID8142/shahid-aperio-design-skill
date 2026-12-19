@@ -33,6 +33,19 @@ also carries its own `references/do-and-dont.md` — read it with the skill.
 - `booking-calendar` — booking and scheduling pickers. Taken days unpickable, times per day, selection stated in words, timezone explicit.
 - `data-grid-focus` — editable grids and row popups. Escape restores the same cell, arrows keep working, destructive dialogs default to Cancel.
 
+- `font-choice` — choosing UI typefaces. Font from the product's world, actually loaded, one family two weights, tabular numbers.
+- `dashboard-overview` — project/deployment overviews. Status dot plus word, last shipped, one primary, card actions in overflow.
+- `billing-page` — subscription billing. Next charge first, card warnings, prorated changes, plain cancel.
+- `blank-page` — editors and empty states. Focus in title, chrome on hover, one hint, starting points fold away.
+- `first-run-onboarding` — signup and activation. One question, few steps, end at the core action, no tours.
+- `mobile-layout` — responsive and phone layouts. Tables to cards under 640px, no iOS zoom, thumb targets, safe areas, 375px test.
+- `permission-prompts` — system permission asks. After the relevant action, pre-prompt context, one real shot.
+- `honest-charts` — dashboards and analytics charts. Bars from zero, labelled axes, annotated events.
+- `tree-navigation` — file trees and hierarchies. 16px indent, guide lines, keyboard support, deep-link reveal.
+- `ai-composer` — AI chat inputs. Focus ring, send wakes with content, grows with text, attachments in place, send becomes stop.
+- `voice-recording` — voice notes and hold-to-act. Hold records, slide cancels, loud state, accessible alternative.
+- `command-palette` — Cmd+K palettes and launchers. Cached results first, progress hairline, action bar, second palette.
+
 ## Rules
 
 1. **Route first, then apply.** Identify which sub-skills match the task,

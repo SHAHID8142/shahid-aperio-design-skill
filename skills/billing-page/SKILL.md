@@ -1,0 +1,49 @@
+---
+name: billing-page
+description: Design billing pages in the order users need — next charge first, card warnings, invoices with download, prorated plan changes, plain cancel link with honest confirmation. Use when building or reviewing subscription billing, plan management, or invoice screens.
+---
+
+# Billing page
+
+Users open billing for one number. Put it first, and arrange the rest in the order of their anxiety.
+
+For the explained do / don't version — how to design it and how not to,
+with reasons and examples — read
+[references/do-and-dont.md](references/do-and-dont.md) alongside this skill.
+
+## When to use
+
+- Subscription billing and plan settings.
+- Invoice lists and payment-method management.
+- Reviewing cancel flows for dark patterns.
+
+## Rules
+
+1. **Charge first.** Next charge amount and date at the top, above the plan — not lost mid-page.
+2. **Card warnings before failure.** Expiry warning with Update card action ahead of the charge it would break; billing contact and receipt details live here.
+3. **Invoices: date, amount, status, ID last,** with download. Show count (5 of 14), upcoming invoice, export, and billed-to details.
+4. **Plan changes show prorated due today** before confirming, plus the new recurring amount and start date, per-seat maths visible.
+5. **Cancel is a plain link at the bottom,** not an alarm or a maze. Confirmation states when access ends, that invoices remain downloadable, and that resuming is possible (see `honest-promotions`).
+
+## Checklist
+
+- [ ] Next charge amount/date first on the page
+- [ ] Card expiry warned before it breaks a charge
+- [ ] Invoices downloadable, date-first ordering
+- [ ] Prorated amount due today shown pre-confirm
+- [ ] Cancel plain, confirmation honest about end date
+
+## Anti-patterns
+
+- Charge buried under plan marketing.
+- Expired card discovered by failed payment.
+- Plan change confirmed before price maths shown.
+- Cancel hidden in menus with guilt copy.
+
+## Verify
+
+Open billing as a user asking 'what will I pay and when': answer in the first screenful. Walk plan change and cancel: every amount and date stated before commitment.
+
+## Source
+
+Design Motion reel, posted 2026-10-28, extracted 2026-12-19/20 from on-screen text in the browser (no transcript exists); see `SOURCES.md`. Example amounts are the source's illustrations.

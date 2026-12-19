@@ -43,6 +43,10 @@ with reasons and examples — read
    Pressing Escape clears the query first; pressing it again closes the
    results. Do not close everything on the first Escape and lose the query.
 
+- **Search opens as a dedicated sheet on mobile.** Full-screen, one task,
+  instead of an inline form competing with promos and tabs. (Source
+  partially extracted from on-screen text; see SOURCES.md.)
+
 ## Checklist
 
 - [ ] Magnifier icon inside the field, leading edge, always visible
@@ -78,3 +82,5 @@ where the shortcut hint may need to hide rather than crowd the input.
 Distilled from a Design Motion reel posted 2026-12-19:
 https://facebook.com/reel/1481098980892516/
 Rewritten in our own words; see SOURCES.md in the repo root.
+
+Full-screen search sheet merged from a Design Motion reel (posted 2026-10-25), extracted from on-screen text in the browser; source was partial, remaining decisions not readable and not invented.

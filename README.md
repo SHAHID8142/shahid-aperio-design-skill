@@ -97,6 +97,18 @@ and open the linked `SKILL.md` when a task matches.
 | [table-row-actions](skills/table-row-actions/SKILL.md) | Three icon actions visible per row, rest in overflow menu, tooltip and accessible name on every icon. | ReUI reel, 2026-12-19 |
 | [booking-calendar](skills/booking-calendar/SKILL.md) | Taken days unpickable, times listed per day, selection stated in words, timezone explicit, light and dark. | ReUI reel, 2026-12-18 |
 | [data-grid-focus](skills/data-grid-focus/SKILL.md) | Escape closes popups and restores the same cell, arrow keys keep working, destructive dialogs default to Cancel. | ReUI reel, 2026-12-14 |
+| [font-choice](skills/font-choice/SKILL.md) | Choosing UI typefaces. Font from the product's world, actually loaded, one family two weights, tabular numbers. | Design Motion reel(s), Oct–Nov 2026 |
+| [dashboard-overview](skills/dashboard-overview/SKILL.md) | Project/deployment overviews. Status dot plus word, last shipped, one primary, card actions in overflow. | Design Motion reel(s), Oct–Nov 2026 |
+| [billing-page](skills/billing-page/SKILL.md) | Subscription billing. Next charge first, card warnings, prorated changes, plain cancel. | Design Motion reel(s), Oct–Nov 2026 |
+| [blank-page](skills/blank-page/SKILL.md) | Editors and empty states. Focus in title, chrome on hover, one hint, starting points fold away. | Design Motion reel(s), Oct–Nov 2026 |
+| [first-run-onboarding](skills/first-run-onboarding/SKILL.md) | Signup and activation. One question, few steps, end at the core action, no tours. | Design Motion reel(s), Oct–Nov 2026 |
+| [mobile-layout](skills/mobile-layout/SKILL.md) | Responsive and phone layouts. Tables to cards under 640px, no iOS zoom, thumb targets, safe areas, 375px test. | Design Motion reel(s), Oct–Nov 2026 |
+| [permission-prompts](skills/permission-prompts/SKILL.md) | System permission asks. After the relevant action, pre-prompt context, one real shot. | Design Motion reel(s), Oct–Nov 2026 |
+| [honest-charts](skills/honest-charts/SKILL.md) | Dashboards and analytics charts. Bars from zero, labelled axes, annotated events. | Design Motion reel(s), Oct–Nov 2026 |
+| [tree-navigation](skills/tree-navigation/SKILL.md) | File trees and hierarchies. 16px indent, guide lines, keyboard support, deep-link reveal. | Design Motion reel(s), Oct–Nov 2026 |
+| [ai-composer](skills/ai-composer/SKILL.md) | AI chat inputs. Focus ring, send wakes with content, grows with text, attachments in place, send becomes stop. | Design Motion reel(s), Oct–Nov 2026 |
+| [voice-recording](skills/voice-recording/SKILL.md) | Voice notes and hold-to-act. Hold records, slide cancels, loud state, accessible alternative. | Design Motion reel(s), Oct–Nov 2026 |
+| [command-palette](skills/command-palette/SKILL.md) | Cmd+K palettes and launchers. Cached results first, progress hairline, action bar, second palette. | Design Motion reel(s), Oct–Nov 2026 |
 
 ## How a new skill is added
 

@@ -27,6 +27,11 @@ with reasons and examples — read
 6. **Amounts are unambiguous.** Currency shown with the amount, fees stated before confirmation, and the total the user will actually pay or receive — no surprise arithmetic after the tap (see `honest-promotions`).
 7. **Irreversible actions get real pending states,** never optimistic completion (see `perceived-performance`).
 
+8. **The pay button carries the total.** "Pay $148", with the total
+   visible throughout checkout, so the amount is never a surprise at
+   the moment of commitment. (Source partially extracted; see
+   SOURCES.md.)
+
 ## Checklist
 
 - [ ] Balance largest; transactions smaller and signed (+/-)
@@ -51,3 +56,5 @@ Walk the send flow and list every point where the user could wonder where money 
 ## Source
 
 Design Motion reel, posted 2026-11-09, extracted 2026-12-19 and rewritten in our own words; see `SOURCES.md` in the repo root. The source used one banking app as its example; rules are generalised here and make no claim about any specific product. Fee/total clarity added as an enhancement.
+
+Pay-button-total rule merged from a Design Motion reel (posted 2026-10-14), extracted from on-screen text in the browser; source partial.

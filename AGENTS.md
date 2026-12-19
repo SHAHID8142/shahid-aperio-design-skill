@@ -82,3 +82,15 @@ in `skills/<name>/SKILL.md` and contain no agent-specific tooling.
 - `table-row-actions` — use when building or reviewing table row actions and data grids. Three icons visible, rest in overflow, tooltips on every icon.
 - `booking-calendar` — use when building or reviewing booking and scheduling pickers. Taken days unpickable, times per day, selection stated in words, timezone explicit.
 - `data-grid-focus` — use when building or reviewing editable grids and row popups. Escape restores the same cell, arrows keep working, destructive dialogs default to Cancel.
+- `font-choice` — use when building or reviewing choosing UI typefaces. Font from the product's world, actually loaded, one family two weights, tabular numbers.
+- `dashboard-overview` — use when building or reviewing project/deployment overviews. Status dot plus word, last shipped, one primary, card actions in overflow.
+- `billing-page` — use when building or reviewing subscription billing. Next charge first, card warnings, prorated changes, plain cancel.
+- `blank-page` — use when building or reviewing editors and empty states. Focus in title, chrome on hover, one hint, starting points fold away.
+- `first-run-onboarding` — use when building or reviewing signup and activation. One question, few steps, end at the core action, no tours.
+- `mobile-layout` — use when building or reviewing responsive and phone layouts. Tables to cards under 640px, no iOS zoom, thumb targets, safe areas, 375px test.
+- `permission-prompts` — use when building or reviewing system permission asks. After the relevant action, pre-prompt context, one real shot.
+- `honest-charts` — use when building or reviewing dashboards and analytics charts. Bars from zero, labelled axes, annotated events.
+- `tree-navigation` — use when building or reviewing file trees and hierarchies. 16px indent, guide lines, keyboard support, deep-link reveal.
+- `ai-composer` — use when building or reviewing AI chat inputs. Focus ring, send wakes with content, grows with text, attachments in place, send becomes stop.
+- `voice-recording` — use when building or reviewing voice notes and hold-to-act. Hold records, slide cancels, loud state, accessible alternative.
+- `command-palette` — use when building or reviewing Cmd+K palettes and launchers. Cached results first, progress hairline, action bar, second palette.

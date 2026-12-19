@@ -1,0 +1,47 @@
+---
+name: honest-charts
+description: Draw charts that do not lie — bars start at zero, labelled axes, annotated events, no truncated exaggeration. Use when building or reviewing dashboards, analytics, or any data visualisation.
+---
+
+# Honest charts
+
+Five fixes, zero new data. Most chart lies are axis choices, not data choices.
+
+For the explained do / don't version — how to design it and how not to,
+with reasons and examples — read
+[references/do-and-dont.md](references/do-and-dont.md) alongside this skill.
+
+## When to use
+
+- Dashboard and analytics charts.
+- Reports where trends drive decisions.
+- Reviewing visualisations for exaggeration.
+
+## Rules
+
+1. **Bar charts start at zero.** A truncated bar axis exaggerates small differences into drama (the source example: a 1.08x difference stretched by an 85–100 axis).
+2. **Line charts may skip zero only with a clearly labelled axis,** so readers know the scale they are judging.
+3. **Annotate spikes and events** on the chart itself (launch, outage, campaign), so anomalies explain themselves instead of looking like trends.
+4. **Label units and time range** on the chart, not in surrounding prose users may not read.
+5. **Same scale for compared series** unless dual axes are explicitly labelled; colour distinguishes series consistently with status meanings (see `status-badges`). (Source partial; rules beyond zero-baseline and annotation are enhancements.)
+
+## Checklist
+
+- [ ] Bars from zero; line truncation labelled
+- [ ] Events annotated on the chart
+- [ ] Units and range on the chart
+- [ ] Compared series share a scale
+
+## Anti-patterns
+
+- Truncated bar chart manufacturing growth.
+- Unlabelled axis hiding the real range.
+- Spike with no annotation, read as trend.
+
+## Verify
+
+Read the axis before the shape: baseline, units, range. Check the visual ratio matches the numeric ratio for bars.
+
+## Source
+
+Design Motion reel, posted 2026-10-17, extracted 2026-12-19/20 from on-screen text in the browser (no transcript exists); see `SOURCES.md`. Source partial: fixes 1 and 5 read cleanly; enhancements labelled.

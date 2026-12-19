@@ -1,0 +1,55 @@
+# Reference: Dashboard overview — what to do, what not to do
+
+How to design this well, and how not to. Read this with `../SKILL.md`: the skill says when and what, this reference explains how and why.
+
+## 1. Status is a dot plus one word.
+
+**Do:** Ready, Building, Error — not fully coloured cards that read as many alarms (see `status-badges`).
+
+**Don't:** Every card tinted by status, grid screaming.
+
+**Why:** Expensive-feeling dashboards are quiet: status whispers, one action leads, and cards carry no icon walls. Applied consistently this becomes invisible; skipped, it becomes the friction users feel without naming.
+
+## 2. Show last shipped, not created.
+
+**Do:** Commit, branch, and relative time answer the question users actually bring.
+
+**Don't:** Created dates nobody needs, shipped info missing.
+
+**Why:** Expensive-feeling dashboards are quiet: status whispers, one action leads, and cards carry no icon walls. Applied consistently this becomes invisible; skipped, it becomes the friction users feel without naming.
+
+## 3. One primary action.
+
+**Do:** Add New leads; search, sort, and view controls stay quiet. Four competing primaries means none.
+
+**Don't:** New/Import/Deploy/Upgrade all primary.
+
+**Why:** Expensive-feeling dashboards are quiet: status whispers, one action leads, and cards carry no icon walls. Applied consistently this becomes invisible; skipped, it becomes the friction users feel without naming.
+
+## 4. Mono for copyable values,
+
+**Do:** sans for prose (see `font-choice`).
+
+**Don't:** Icon wall on every card.
+
+**Why:** Expensive-feeling dashboards are quiet: status whispers, one action leads, and cards carry no icon walls. Applied consistently this becomes invisible; skipped, it becomes the friction users feel without naming.
+
+## 5. Per-card actions in overflow.
+
+**Do:** Visit, logs, settings behind "..."; a grid of cards with zero visible icons stays scannable (see `table-row-actions`).
+
+**Don't:** Skip this rule when inconvenient; inconsistency is what users notice.
+
+**Why:** Expensive-feeling dashboards are quiet: status whispers, one action leads, and cards carry no icon walls. Applied consistently this becomes invisible; skipped, it becomes the friction users feel without naming.
+
+## 6. Decide overview screens before code.
+
+**Do:** The overview is the product's front door; its hierarchy is a design decision, not an emergent accident.
+
+**Don't:** Skip this rule when inconvenient; inconsistency is what users notice.
+
+**Why:** Expensive-feeling dashboards are quiet: status whispers, one action leads, and cards carry no icon walls. Applied consistently this becomes invisible; skipped, it becomes the friction users feel without naming.
+
+## Quick test
+
+Blur the overview: one primary should stand out, status readable as dots. Count visible icons per card: near zero. Check each card answers what shipped last and when.
