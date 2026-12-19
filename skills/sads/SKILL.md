@@ -49,6 +49,12 @@ also carries its own `references/do-and-dont.md` — read it with the skill.
 - `whitespace-proximity` — forms, headings, label/value rows, captions,
   grouping. Labels tight to their field, headings closer to their section,
   captions closer to their image; space groups before boxes do.
+- `alignment-edges` — layouts, forms, card lists, tables that look messy.
+  One main edge, exact alignment or clear offset, edges on the spacing
+  grid, numbers right and text left.
+- `toast-feedback` — toasts, snackbars, transient feedback, delete/undo.
+  Readable timers, one position, stack of three, Undo in the toast,
+  blocking errors inline.
 
 When new sub-skills are added to this repo, add them to this list in the
 same commit, with their trigger in one line.

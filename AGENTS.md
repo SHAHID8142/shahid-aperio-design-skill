@@ -19,6 +19,12 @@ in `skills/<name>/SKILL.md` and contain no agent-specific tooling.
 - `whitespace-proximity` — use when building or reviewing forms, headings,
   label/value rows, captions, or grouping. Related elements closer than
   unrelated ones; labels tight to fields, headings to their section.
+- `alignment-edges` — use when building or reviewing layouts, forms, card
+  lists, or tables. One main edge, exact or clearly offset, edges on the
+  spacing grid, numbers right and text left.
+- `toast-feedback` — use when building or reviewing toasts, snackbars,
+  transient feedback, or delete/undo flows. Readable timers, one position,
+  small stacks, Undo in the toast, blocking errors inline.
 
 ## Rules for agents working in this repo
 
