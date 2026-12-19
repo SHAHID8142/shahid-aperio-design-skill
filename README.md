@@ -1,5 +1,7 @@
 # shahid-aperio-design-skill
 
+[![Validate skills](https://github.com/SHAHID8142/shahid-aperio-design-skill/actions/workflows/validate-skills.yml/badge.svg)](https://github.com/SHAHID8142/shahid-aperio-design-skill/actions/workflows/validate-skills.yml)
+
 Shahid Aperio Design Skill — agent skills distilled from reels and shorts,
 for vibe-coded projects.
 
