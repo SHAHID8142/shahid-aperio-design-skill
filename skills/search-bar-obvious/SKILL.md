@@ -53,6 +53,8 @@ with reasons and examples — read
 
 - [Enhancement] Search input carries an accessible name (`aria-label` or associated label); results container uses `role="listbox"`/`aria-live` so result counts are announced.
 
+- [Enhancement] Faceted filtering and result paging follow `filtering-and-pagination`.
+
 ## Checklist
 
 - [ ] Magnifier icon inside the field, leading edge, always visible

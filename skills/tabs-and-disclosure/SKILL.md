@@ -1,0 +1,60 @@
+---
+name: tabs-and-disclosure
+description: Design tabs, segmented controls, accordions, and disclosures within one screen — links vs ARIA tabs, URL-reflected active tab, APG keyboard mechanics, focused tab bars, native disclosure semantics. Use when building or reviewing in-page panel switching or collapsible sections.
+---
+
+# Tabs and disclosure
+
+Links navigate, tabs switch panels: choosing the right pattern is most of the accessibility work.
+
+For the explained do / don't version — how to design it and how not to,
+with reasons and examples — read
+[references/do-and-dont.md](references/do-and-dont.md) alongside this skill.
+
+## When to use
+
+**Use when:**
+
+- In-page tabs and segmented controls.
+- Accordions and collapsible sections.
+- Reviewing panel-switching keyboard behaviour.
+
+**Do NOT use when:** primary app/site navigation (use `app-shell-navigation`), nested file trees (use `tree-navigation`), or action dropdowns (use `menus-and-popovers`).
+
+## Rules
+
+1. **Links navigate, tabs switch.** Real `<a href>` for routes/full pages; ARIA tabs (`tablist/tab/tabpanel`, `aria-selected`, `aria-controls`) only for panels within the same screen context.
+2. **Active tab in URL** (`?tab=security`) whenever reload/bookmark/share of a specific tab is plausible.
+3. **APG keyboard mechanics.** Tab moves from active tab into its panel; ArrowLeft/Right (Up/Down if vertical) + Home/End move between tabs.
+4. **Focused tab bars.** 2–6 short labels (1–2 words), never nested tabs, never wrapped rows; under 640px horizontal scroll with fade/scroll cue or adapt to select/accordion (see `mobile-layout`).
+5. **Segmented controls for modes only.** 2–4 mutually exclusive view/mode switches (Monthly/Yearly, List/Grid), equal prominence, never unrelated commands (see `button-rules`).
+6. **Accordion semantics.** Native `<details>/<summary>` or `<button aria-expanded aria-controls>` inside a heading, full header row ≥44px, clear state chevron.
+7. **Multiple panels may stay open.** No auto-collapse on opening another; sudden height collapse causes disorienting scroll jumps.
+8. [Enhancement] Tab activation mode (automatic vs manual) chosen deliberately: automatic only when panels render instantly.
+
+## Checklist
+
+- [ ] Links for routes, ARIA tabs only in-page
+- [ ] Active tab reflected in URL where shareable
+- [ ] APG keys: Tab to panel, arrows/Home/End between tabs
+- [ ] 2–6 short labels, no nesting/wrapping; mobile scroll cue
+- [ ] Segmented = 2–4 modes; accordion semantics + 44px headers
+- [ ] Multiple accordion panels can stay open
+
+## Anti-patterns
+
+- Clickable divs as tabs; keyboard users locked out.
+- Tabs that are really page navigation with no URLs.
+- Accordion auto-collapsing, page jumping under the reader.
+- Eight wrapped tab rows on mobile.
+
+## Verify
+
+1. Keyboard only: Tab into tablist, arrows move, Tab enters panel, Home/End jump
+2. Reload with ?tab=security: correct tab active; share link lands on it
+3. Accordion: headers are buttons/details, aria-expanded correct, two panels open together
+4. 375px: tab bar scrolls with cue or adapts; headers ≥44px
+
+## Source
+
+Owner-curated (Web Standards: WAI-ARIA APG, WCAG 2.2 AA, Production UI), added 2026-12-20. Not sourced from a reel or short; no creator credit applies. Rules grounded in the WAI-ARIA Authoring Practices Guide patterns, WCAG 2.2 AA criteria, and production frontend practice; additions beyond those standards are marked `[Enhancement]`.

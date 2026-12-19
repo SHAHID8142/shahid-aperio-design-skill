@@ -51,6 +51,8 @@ with reasons and examples — read
 
 - [Enhancement] Density presets are tokens (`--row-h`, `--cell-pad`, `--cell-font`); components never hard-code density values.
 
+- [Enhancement] Filtering, sorting, and pagination state follow `filtering-and-pagination`.
+
 ## Checklist
 
 - [ ] Each preset couples row height + padding + font size as tokens

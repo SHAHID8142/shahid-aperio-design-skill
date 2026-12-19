@@ -113,6 +113,9 @@ and open the linked `SKILL.md` when a task matches.
 | [layout-grid-system](skills/layout-grid-system/SKILL.md) | Page layout 768px to ultrawide. Container max-widths, breakpoint scale, grid tracks, no body overflow-x. | Owner-curated (Web Standards), 2026-12-20 |
 | [modals-and-drawers](skills/modals-and-drawers/SKILL.md) | Dialogs, confirmations, drawers, bottom sheets. Focus trap/restore, Escape, unsaved warnings, destructive defaults. | Owner-curated (Web Standards), 2026-12-20 |
 | [menus-and-popovers](skills/menus-and-popovers/SKILL.md) | Dropdown/overflow/context menus, popovers, tooltips. Pattern separation, collision positioning, APG keys, WCAG 1.4.13. | Owner-curated (Web Standards), 2026-12-20 |
+| [filtering-and-pagination](skills/filtering-and-pagination/SKILL.md) | Faceted filters, sorting, chips, pagination/load-more, URL state sync. | Owner-curated (Web Standards), 2026-12-20 |
+| [form-flows-and-validation](skills/form-flows-and-validation/SKILL.md) | Whole-form layout, grouping, wizards, error summaries, dirty-state save/discard. | Owner-curated (Web Standards), 2026-12-20 |
+| [tabs-and-disclosure](skills/tabs-and-disclosure/SKILL.md) | In-page tabs, segmented controls, accordions, disclosures. APG keys, URL tab state. | Owner-curated (Web Standards), 2026-12-20 |
 
 ## How a new skill is added
 

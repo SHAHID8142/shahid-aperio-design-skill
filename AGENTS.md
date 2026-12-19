@@ -73,6 +73,10 @@ in `skills/<name>/SKILL.md` and contain no agent-specific tooling.
 - `modals-and-drawers` — use when building or reviewing dialogs, confirmations, drawers, bottom sheets. Focus trap/restore, Escape, unsaved warnings, destructive defaults.
 - `menus-and-popovers` — use when building or reviewing dropdown/overflow/context menus, popovers, tooltips. Pattern separation, collision positioning, APG keys, WCAG 1.4.13.
 
+- `filtering-and-pagination` — use when building or reviewing faceted filters, sorting, chips, pagination/load-more, URL state sync.
+- `form-flows-and-validation` — use when building or reviewing whole-form layout, grouping, wizards, error summaries, dirty-state save/discard.
+- `tabs-and-disclosure` — use when building or reviewing in-page tabs, segmented controls, accordions, disclosures. APG keys, URL tab state.
+
 ## Rules for agents working in this repo
 
 - One video lesson becomes one skill. Do not merge unrelated lessons.

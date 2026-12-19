@@ -33,6 +33,8 @@ with reasons and examples — read
 
 - [Enhancement] Inputs use `aria-invalid` only after blur/submit, matching the visual error timing.
 
+- [Enhancement] Whole-form layout, wizards, and submit summaries follow `form-flows-and-validation`.
+
 ## Checklist
 
 - [ ] Visible label outside every field
