@@ -82,6 +82,7 @@ and open the linked `SKILL.md` when a task matches.
 | [toast-feedback](skills/toast-feedback/SKILL.md) | Toasts people actually read: readable timers, one position, stack of three, Undo in the toast, blocking errors inline. | Design Motion reel, 2026-12-15 |
 | [share-dialog-safety](skills/share-dialog-safety/SKILL.md) | Share dialogs as security screens: people and link access separated, role per person, owner locked, public access warned. | Design Motion reel, 2026-12-08 |
 | [table-density](skills/table-density/SKILL.md) | Density presets that work: row height, padding, and font size coupled, three presets, tables never forms, saved per user and per view. | Design Motion reel, 2026-12-06 |
+| [icon-system](skills/icon-system/SKILL.md) | One icon set per product, chosen for character, stroke matched to font weight, style means state, sizes on a grid. | Design Motion reel, 2026-12-04 |
 
 ## How a new skill is added
 

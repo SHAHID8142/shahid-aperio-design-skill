@@ -47,6 +47,27 @@ with reasons and examples — read
    usually better symmetric. Thirds help when two or more elements share
    the frame and one must lead.
 
+### Visual balance
+
+8. **Balance weights, not element counts.** Visual weight grows with
+   size, darkness, saturation, and distance from the centre (Arnheim,
+   1954). One heavy block can outweigh five light ones.
+9. **Accent as counterweight.** A small bright accent balances a grey
+   block roughly three to four times its size. Use saturation instead of
+   adding more mass.
+10. **Lever rule.** Weight farther from the centre counts more: an
+    element twice as far from centre needs about half the weight to
+    balance the other side.
+11. **Fold test.** Fold the screen in half mentally: neither half should
+    carry more than about 60% of the dark mass. Put more mass in the
+    lower half so the layout looks grounded, not top-heavy. Faces and
+    text blocks carry extra weight beyond their area — count them heavy.
+12. **Imbalance only on purpose.** Deliberate imbalance creates tension
+    for editorial or campaign layouts; in product UI it reads as a bug.
+    On mobile, recheck balance after stacking — a balanced desktop frame
+    can tip when it becomes one column. In dark mode, bright areas gain
+    weight and dark mass recedes; recheck there too.
+
 ## Checklist
 
 - [ ] Main subject on one chosen intersection, not dead center
@@ -56,6 +77,9 @@ with reasons and examples — read
 - [ ] Portrait eye line near the upper third
 - [ ] Mobile stacked version re-checked, subject first, crop intentional
 - [ ] Any centered element is centered on purpose (symmetry is the point)
+- [ ] Fold test: neither half carries more than ~60% of the dark mass
+- [ ] More mass in the lower half; accent used as counterweight
+- [ ] Balance rechecked after mobile stacking and in dark mode
 
 ## Anti-patterns
 
@@ -65,6 +89,8 @@ with reasons and examples — read
 - Two subjects on opposite intersections competing as equals.
 - Forcing thirds onto a symmetric logo, form, or data table.
 - Desktop crop reused on mobile with the subject cut or centered by luck.
+- Everything heavy on one side; screen visually tips over.
+- Balancing element counts while one dark block outweighs the rest.
 
 ## Verify
 
@@ -84,3 +110,7 @@ because the source itself treats thirds as a convention, not a law.
 Responsive stacking, portrait eye line, single primary intersection, text
 in the larger two thirds, and grid-overlay verification were added as
 owner-approved enhancements.
+
+Visual-balance rules merged from a second Design Motion reel (posted
+2026-12-05) under the owner's standing merge rule, with face/text weight,
+intentional-imbalance, mobile-stacking, and dark-mode guidance added.

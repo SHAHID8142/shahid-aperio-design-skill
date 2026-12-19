@@ -31,6 +31,9 @@ in `skills/<name>/SKILL.md` and contain no agent-specific tooling.
 - `table-density` — use when building or reviewing data tables, lists,
   inboxes, or density settings. Coupled row/padding/font tokens, three
   presets, tables never forms, choice saved per user and per view.
+- `icon-system` — use when choosing or reviewing UI icons or an icon
+  library. One set per product, stroke matched to font weight, style
+  means state, sizes on a grid, licence checked.
 
 ## Rules for agents working in this repo
 

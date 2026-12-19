@@ -83,6 +83,25 @@ multi-element layouts just because centering is easy.
 not a law. Centering is a strong statement of balance and formality;
 spend it where balance is the message, not as a default.
 
+## 7. Balance the weights
+
+**Do:** Judge a layout by visual weight — size, darkness, saturation,
+and distance from the centre (Arnheim, 1954). Use a small bright accent
+as counterweight to a grey block three or four times its size, remember
+the lever rule (twice as far from centre needs half the weight), and
+keep more mass in the lower half so the screen looks grounded.
+
+**Don't:** Balance by counting elements, or pile everything heavy on one
+side until the screen tips over.
+
+**Why:** The eye feels weight, not inventory. One dark block can
+outweigh five light ones, and a bright accent outweighs its area.
+Faces and text carry extra weight too. Fold the screen in half: if one
+half holds more than about 60% of the dark mass, it will feel lopsided
+no matter how tidy the grid is. Deliberate imbalance is an editorial
+device; in product UI it reads as a mistake. Recheck after mobile
+stacking and in dark mode, where bright areas gain weight.
+
 ## Quick test
 
 Screenshot the section, overlay a 3×3 grid, and ask three questions:

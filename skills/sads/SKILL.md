@@ -61,6 +61,9 @@ also carries its own `references/do-and-dont.md` — read it with the skill.
 - `table-density` — data tables, lists, inboxes, density settings.
   Row height, padding, and font size move together; three presets;
   density for tables, never forms.
+- `icon-system` — icon libraries, navigation, toolbars, icon-only
+  controls. One set per product, stroke matched to font weight, one
+  style per state, accessible names.
 
 When new sub-skills are added to this repo, add them to this list in the
 same commit, with their trigger in one line.

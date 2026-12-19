@@ -1,0 +1,88 @@
+---
+name: icon-system
+description: Choose and apply one icon set per product — match stroke to font weight, one style family, sizes on a grid, labelled for accessibility, licence checked. Use when building or reviewing UI icons, icon libraries, navigation, toolbars, or empty states.
+---
+
+# Icon system
+
+Icons are the fastest tell of a generic app. The default set, used at
+default settings, makes a product look like every other product built
+the same week.
+
+For the explained do / don't version — how to design it and how not to,
+with reasons and examples — read
+[references/do-and-dont.md](references/do-and-dont.md) alongside this skill.
+
+## When to use
+
+- Choosing an icon library for a new product or redesign.
+- Navigation, toolbars, buttons, list rows, empty states.
+- Reviewing a UI whose icons feel mixed, generic, or off-brand.
+
+## Rules
+
+1. **One set per product.** Pick a single icon family and use it
+   everywhere. Mixing sets mixes stroke widths, corner radii, and
+   drawing logic, and the seams show.
+2. **Choose for character, not habit.** Know what each family is good
+   at: a large default set (Lucide, ~1,500 icons, 2px stroke) is safe
+   but recognisable; a multi-weight set (Phosphor, six weights thin to
+   duotone) lets one family serve app and marketing; a small clean set
+   (Heroicons, ~300, outline/solid/mini) suits focused products; a huge
+   set (Tabler, 5,000+) covers obscure objects; a light editorial line
+   (Iconoir) suits calm interfaces. Counts change — verify current size
+   and licence before committing.
+3. **Match stroke to font weight.** Set icon stroke so icons and labels
+   look drawn by the same hand: light text with heavy icons (or the
+   reverse) reads as two designers. This one adjustment makes a stock
+   set look custom.
+4. **One style per context.** Outline for default, solid/filled for
+   active or selected states where the set provides them — never random
+   mixing within one screen. Duotone and decorative weights belong to
+   marketing surfaces, not dense product UI.
+5. **Sizes on a grid.** Use a small set of icon sizes (for example 16,
+   20, 24) aligned to the spacing grid, optically centred in their
+   targets. Do not scale icons to arbitrary sizes per instance.
+6. **Icons support labels; they rarely replace them.** Icon-only
+   controls need an accessible name and, for anything uncommon, a
+   tooltip or visible label. Decorative icons are hidden from assistive
+   technology.
+7. **Customise deliberately.** Adjusting stroke, corner radius, or a
+   few brand-critical glyphs makes a set feel owned. Keep the licence
+   terms with the project and credit where the licence requires it.
+
+## Checklist
+
+- [ ] Exactly one icon family across the product
+- [ ] Set chosen for character and coverage; size and licence verified
+- [ ] Stroke weight matched to UI font weight
+- [ ] Outline/solid used by state rule, not by whim
+- [ ] Icon sizes from a small grid set, optically centred
+- [ ] Icon-only controls have accessible names; decorative icons hidden
+- [ ] Licence recorded with the project
+
+## Anti-patterns
+
+- Two or three icon sets mixed on one screen.
+- Default set at default stroke beside a distinctive brand font.
+- Filled and outline icons alternating without a state meaning.
+- Icons scaled to 17px, 19px, 23px wherever they happen to fit.
+- Icon-only buttons with no accessible name.
+- Shipping a set whose licence was never checked.
+
+## Verify
+
+Screenshot three screens and list every icon's family, stroke, and size:
+one family, one stroke logic, sizes from the grid set. Check active
+states use the filled variant consistently, tab through icon-only
+controls confirming accessible names, and confirm the licence file or
+credit is present in the repo.
+
+## Source
+
+Design Motion reel, posted 2026-12-04, extracted 2026-12-19 and rewritten
+in our own words; see `SOURCES.md` in the repo root. Library counts are
+approximate as stated in the source and must be re-verified before use.
+Size-grid, accessibility, state-style, and licence-recording guidance
+were added as enhancements under the owner's standing enhanced-version
+rule.
