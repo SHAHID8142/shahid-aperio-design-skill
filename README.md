@@ -75,7 +75,7 @@ and open the linked `SKILL.md` when a task matches.
 
 ## Skills
 
-1 umbrella router + 52 sub-skills.
+1 umbrella router + 55 sub-skills.
 
 > **`sads` — the umbrella command.** Say `SADS` or `/SADS` and the agent
 > routes to the matching sub-skills below and applies them together.
@@ -147,6 +147,9 @@ and open the linked `SKILL.md` when a task matches.
 | [landing-hero-and-conversion](skills/landing-hero-and-conversion/SKILL.md) | Marketing hero: above-fold message, real proof, one primary CTA, fast LCP. | Owner-curated (Web Standards), 2026-12-20 |
 | [auth-and-login-screens](skills/auth-and-login-screens/SKILL.md) | Sign-in/up, reset, OTP/2FA, passkey/OAuth; password-manager friendly, enumeration-safe. | Owner-curated (Web Standards), 2026-12-20 |
 | [notifications-and-activity-feeds](skills/notifications-and-activity-feeds/SKILL.md) | Bell popover, inbox, unread triage, deep-linked items, activity feeds. | Owner-curated (Web Standards), 2026-12-20 |
+| [product-cards-and-pdp](skills/product-cards-and-pdp/SKILL.md) | Product cards/PDP: uniform ratios, labelled variants, keyboard gallery, sticky add-to-cart. | Owner-curated (Web Standards), 2026-12-20 |
+| [cart-and-checkout-flow](skills/cart-and-checkout-flow/SKILL.md) | Cart + guest checkout, early costs, promo disclosure, Pay-total button, confirmation. | Owner-curated (Web Standards), 2026-12-20 |
+| [print-and-invoice-views](skills/print-and-invoice-views/SKILL.md) | Printable invoices/receipts: @page A4/Letter, chrome stripped, break control. | Owner-curated (Web Standards), 2026-12-20 |
 
 ## How a new skill is added
 

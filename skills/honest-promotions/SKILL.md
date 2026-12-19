@@ -48,6 +48,8 @@ with reasons and examples — read
 
 - [Enhancement] Pricing-page toggle math and Save-% honesty follow `pricing-tables`.
 
+- [Enhancement] Product-card compare-at pricing and checkout promo honesty follow `product-cards-and-pdp` and `cart-and-checkout-flow`.
+
 ## Checklist
 
 - [ ] Reference price is a price actually charged (EU: lowest in 30 days)

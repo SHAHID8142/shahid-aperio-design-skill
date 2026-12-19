@@ -87,6 +87,9 @@ Conflict resolution hierarchy, highest first:
 | `landing-hero-and-conversion` | skills/landing-hero-and-conversion/SKILL.md | Marketing hero, above-fold message, proof, primary CTA | Signed-in dashboards (`dashboard-overview`) |
 | `auth-and-login-screens` | skills/auth-and-login-screens/SKILL.md | Login, signup credentials, reset, OTP/2FA, passkey/OAuth | Post-signup activation (`first-run-onboarding`) |
 | `notifications-and-activity-feeds` | skills/notifications-and-activity-feeds/SKILL.md | Persistent inbox, unread triage, activity log | Ephemeral toasts (`toast-feedback`) |
+| `product-cards-and-pdp` | skills/product-cards-and-pdp/SKILL.md | Product cards, variants, PDP gallery, sticky add-to-cart | SaaS tiers (`pricing-tables`) |
+| `cart-and-checkout-flow` | skills/cart-and-checkout-flow/SKILL.md | Cart, guest checkout, cost transparency, confirmation | SaaS billing (`billing-page`) |
+| `print-and-invoice-views` | skills/print-and-invoice-views/SKILL.md | @media print invoices/receipts A4/Letter | On-screen tables (`table-density`) |
 
 ## Rules for agents working in this repo
 

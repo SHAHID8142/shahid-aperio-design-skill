@@ -32,6 +32,8 @@ with reasons and examples — read
 7. **Loading priorities deliberate.** Below-fold `loading="lazy"`; hero/LCP eager with `fetchpriority="high"`; purposeful alt (`alt=""` decorative, concise description informative).
 8. [Enhancement] Upload progress and completion announced politely (`aria-live`) without stealing focus.
 
+- [Enhancement] Product gallery/card image ratios follow `product-cards-and-pdp`.
+
 ## Checklist
 
 - [ ] Dropzone + keyboard picker; no drag flicker

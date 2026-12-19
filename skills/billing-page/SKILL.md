@@ -33,6 +33,8 @@ with reasons and examples — read
 
 - [Enhancement] Pre-signup public pricing comparison follows `pricing-tables`.
 
+- [Enhancement] E-commerce cart/checkout follows `cart-and-checkout-flow`; printable invoices follow `print-and-invoice-views`.
+
 ## Checklist
 
 - [ ] Next charge amount/date first on the page

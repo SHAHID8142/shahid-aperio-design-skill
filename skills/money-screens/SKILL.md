@@ -38,6 +38,8 @@ with reasons and examples — read
 
 - [Enhancement] Amounts use tabular figures and explicit currency; status changes announce via `aria-live`.
 
+- [Enhancement] Store checkout follows `cart-and-checkout-flow`, not wallet patterns.
+
 ## Checklist
 
 - [ ] Balance largest; transactions smaller and signed (+/-)

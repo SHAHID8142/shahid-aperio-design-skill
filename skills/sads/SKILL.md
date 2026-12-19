@@ -5,7 +5,7 @@ description: Umbrella design-system router for Shahid Aperio Design Skill (SADS)
 
 # SADS — Shahid Aperio Design Skill Router
 
-When invoked with `SADS` or `/SADS`, act as a disciplined UI/UX router across the 52 sub-skills in `skills/`. Do **not** load every skill into context. Select only the skills directly needed for the current task, apply them together, and verify the result.
+When invoked with `SADS` or `/SADS`, act as a disciplined UI/UX router across the 55 sub-skills in `skills/`. Do **not** load every skill into context. Select only the skills directly needed for the current task, apply them together, and verify the result.
 
 ## When to use
 
@@ -42,6 +42,9 @@ Use these starter combinations for common requests, then adjust based on the exa
 | **Marketing / Public Website** | `landing-hero-and-conversion`, `pricing-tables`, `footer-and-site-chrome`, `layout-grid-system`, `mobile-layout` |
 | **Auth / Login / 2FA Screen** | `auth-and-login-screens`, `form-inputs`, `button-rules`, `error-and-recovery-states` |
 | **Notifications & Activity Feed** | `notifications-and-activity-feeds`, `menus-and-popovers`, `tabs-and-disclosure`, `mobile-layout` |
+| **E-Commerce Catalog & Product Page** | `product-cards-and-pdp`, `filtering-and-pagination`, `honest-promotions`, `media-and-file-upload`, `mobile-layout` |
+| **Cart & Checkout Flow** | `cart-and-checkout-flow`, `form-flows-and-validation`, `form-inputs`, `modals-and-drawers`, `error-and-recovery-states` |
+| **Printable Invoice / Receipt / Document** | `print-and-invoice-views`, `alignment-edges`, `font-choice`, `whitespace-proximity` |
 | **Design Tokens & Visual System** | `design-tokens`, `color-system`, `typography-scale`, `font-choice`, `icon-system` |
 
 ## 3. Do-Not-Confuse Boundaries (Disambiguation)
@@ -63,6 +66,9 @@ Use these starter combinations for common requests, then adjust based on the exa
 - **`auth-and-login-screens` vs. `first-run-onboarding`:** Use `auth-and-login-screens` for login, signup credentials, reset, and 2FA. Use `first-run-onboarding` for post-signup setup/activation steps.
 - **`bulk-actions-and-selection` vs. `table-row-actions`:** Use `bulk-actions-and-selection` for multi-row checkboxes, cross-page select, and the batch bar. Use `table-row-actions` for single-row inline icons + overflow.
 - **`notifications-and-activity-feeds` vs. `toast-feedback`:** Use `notifications-and-activity-feeds` for persistent inbox, unread state, and activity log. Use `toast-feedback` for ephemeral auto-dismissing action confirmations.
+- **`cart-and-checkout-flow` vs. `billing-page` vs. `money-screens`:** E-commerce cart/shipping/guest checkout vs SaaS subscriptions/proration vs fintech wallets/transfers.
+- **`product-cards-and-pdp` vs. `pricing-tables`:** Store product cards/variants/PDP vs SaaS tier plans.
+- **`print-and-invoice-views` vs. `table-density`:** `@media print` A4/Letter invoices/receipts vs interactive on-screen tables.
 - **`modals-and-drawers` vs. `share-dialog-safety`:** Use `modals-and-drawers` for general dialogs, slide-overs, and focus traps. Always add `share-dialog-safety` when the overlay controls people access, roles, or public links.
 
 ## 4. Conflict resolution hierarchy
@@ -78,7 +84,7 @@ When two active skills pull in opposite directions, resolve the clash using this
 
 ---
 
-## 5. Complete 52-Skill Routing Map
+## 5. Complete 55-Skill Routing Map
 
 ### Tier 1: Foundations (16 Skills)
 Global visual language, layout geometry, navigation frame, and motion physics.
@@ -129,7 +135,7 @@ Reusable UI controls, overlays, data widgets, and direct manipulation mechanics.
 | `pricing-tables` | Pre-signup pricing cards, billing toggle, comparison matrix, pricing FAQ | Post-signup billing (`billing-page`) |
 | `bulk-actions-and-selection` | Multi-row checkboxes, tri-state select-all, cross-page banner, bulk bar | Single-row actions (`table-row-actions`) |
 
-### Tier 3: Screens, States & Flows (15 Skills)
+### Tier 3: Screens, States & Flows (18 Skills)
 End-to-end user journeys, system states, and high-stakes domain screens.
 
 | Skill | Use when (Triggers) | Do NOT use when (Skip) |
@@ -149,6 +155,9 @@ End-to-end user journeys, system states, and high-stakes domain screens.
 | `landing-hero-and-conversion` | Marketing hero, above-fold message, proof, primary CTA, fast LCP | Signed-in dashboards (`dashboard-overview`) |
 | `auth-and-login-screens` | Sign-in/up, reset, OTP/2FA, passkey/OAuth, re-auth | Post-signup activation (`first-run-onboarding`) |
 | `notifications-and-activity-feeds` | Bell popover, inbox, unread triage, activity feed | Ephemeral confirmations (`toast-feedback`) |
+| `product-cards-and-pdp` | Product cards, PDP gallery/variants, sticky add-to-cart | SaaS tier plans (`pricing-tables`) |
+| `cart-and-checkout-flow` | Cart drawer/page, guest checkout, cost transparency, confirmation | SaaS billing (`billing-page`) |
+| `print-and-invoice-views` | @media print invoices/receipts, A4/Letter, break control | On-screen tables (`table-density`) |
 
 ---
 
