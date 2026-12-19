@@ -3,20 +3,21 @@
 [![Validate skills](https://github.com/SHAHID8142/shahid-aperio-design-skill/actions/workflows/validate-skills.yml/badge.svg)](https://github.com/SHAHID8142/shahid-aperio-design-skill/actions/workflows/validate-skills.yml)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](./LICENSE)
 
-Shahid Aperio Design Skill — agent skills distilled from reels and shorts,
-for vibe-coded projects.
+Shahid Aperio Design Skill — 58 UI/UX agent sub-skills plus the `sads`
+umbrella router, for vibe-coded projects.
 
 **The command is `SADS`.** In any agent or harness where these skills are
 installed, say `SADS` (or `/SADS`) and the agent applies the sub-skills in
 this collection that match your task, together, naming which ones it used.
 That routing lives in [skills/sads/SKILL.md](skills/sads/SKILL.md).
 
-Each skill here started as a short-form video — a Facebook reel, a YouTube
-Short, or similar — that taught one concrete design, UX, or build lesson.
-The instruction in that video is extracted, rewritten in our own words as a
-reusable rule with a checklist and verification steps, and credited to its
-source in [SOURCES.md](SOURCES.md). No transcripts are copied verbatim, and
-no creator endorsement is claimed.
+Skills come from two sources. Some distill concrete UI/UX lessons from
+short-form reels and shorts: the instruction is extracted, rewritten in our
+own words as a reusable rule with a checklist and verification steps, and
+credited in [SOURCES.md](SOURCES.md) — no verbatim transcripts, no creator
+endorsement claimed. The rest are owner-curated design-system skills
+grounded in web standards (WAI-ARIA APG, WCAG 2.2 AA, Core Web Vitals, and
+production UI), logged in SOURCES.md as Owner-curated (Web Standards).
 
 Skills use the open Agent Skills format (`skills/<name>/SKILL.md` with
 `name` + `description` frontmatter), so they work in any agent or harness
@@ -156,22 +157,30 @@ and open the linked `SKILL.md` when a task matches.
 
 ## How a new skill is added
 
-1. A reel/short link is provided.
-2. Its caption, transcript, and on-screen text are extracted through the
-   connected account where possible; what could not be read is stated plainly.
-3. The lesson is checked before it is trusted. If the video contains a
-   mistake, a wrong or outdated claim, or incomplete information, that is
-   flagged to the owner with proposals for what can be improved, enhanced,
-   or added — and the owner decides before the skill is finalised. Nothing
-   wrong or incomplete is copied into a skill silently.
-4. The lesson is rewritten as one skill: when to use it, the rules, a
-   checklist, anti-patterns, and how to verify the result in a real build.
-   Inside the skill, `references/do-and-dont.md` carries the explained
-   reference version: what to do, what not to do, why, and good-vs-bad
-   examples — how to design it and how not to.
-5. The source is logged in [SOURCES.md](SOURCES.md) with author, date, and
-   link. Claims stay limited to what the source actually showed.
-6. `python3 scripts/check-skills.py` must pass before the skill is committed.
+**From a reel/short:**
+
+1. The link is queued in [PENDING.md](PENDING.md) and triaged
+   (NEW / MERGE / SKIP) before any skill file is created.
+2. Caption, transcript, and on-screen text are extracted where possible;
+   what could not be read is stated plainly, never invented.
+3. Claims are fact-checked before trusting. Mistakes or incomplete
+   information are flagged to the owner with enhancement proposals;
+   nothing wrong is copied silently. Similar lessons merge into the
+   existing skill as an enhanced version.
+4. The lesson is rewritten as `SKILL.md` + `references/do-and-dont.md`
+   and logged in [SOURCES.md](SOURCES.md) with creator, date, and link.
+
+**Owner-curated (web standards):**
+
+1. Scoped around a real UI/UX gap in the collection.
+2. Grounded in WAI-ARIA APG, WCAG 2.2 AA, Core Web Vitals, and production
+   standards; no fabricated video links or creator credits.
+3. Written in the same `SKILL.md` + `references/do-and-dont.md` format and
+   logged in [SOURCES.md](SOURCES.md) as `Owner-curated (Web Standards)`.
+
+Either way, the final gate is the same: `python3 scripts/check-skills.py`
+must pass before committing. Reels that could not yet be extracted are
+tracked in [PENDING.md](PENDING.md).
 
 ## License
 
@@ -189,4 +198,3 @@ or partnership with any credited creator is claimed.
 If you are a credited creator and want an attribution updated or a
 reference removed, open a GitHub issue and it will be acted on promptly.
 
-Reels that could not yet be extracted are tracked in [PENDING.md](PENDING.md).
