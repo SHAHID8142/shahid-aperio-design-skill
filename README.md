@@ -1,8 +1,7 @@
 # shahid-aperio-design-skill
 
 Shahid Aperio Design Skill — agent skills distilled from reels and shorts,
-for vibe-coded projects. This is a private repository; installing from it
-requires being signed in to GitHub with access to it.
+for vibe-coded projects.
 
 **The command is `SADS`.** In any agent or harness where these skills are
 installed, say `SADS` (or `/SADS`) and the agent applies the sub-skills in
