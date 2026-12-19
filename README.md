@@ -75,53 +75,70 @@ and open the linked `SKILL.md` when a task matches.
 
 ## Skills
 
+1 umbrella router + 44 sub-skills.
+
+> **`sads` — the umbrella command.** Say `SADS` or `/SADS` and the agent
+> routes to the matching sub-skills below and applies them together.
+> Router: [skills/sads/SKILL.md](skills/sads/SKILL.md).
+
+### Tier 1: Foundations
+
 | Skill | What it does | Source |
 | --- | --- | --- |
-| [sads](skills/sads/SKILL.md) | Umbrella command: say `SADS` and the agent routes to the matching sub-skills below and applies them together. | Owner-defined |
-| [search-bar-obvious](skills/search-bar-obvious/SKILL.md) | Make a search field instantly recognisable as search: magnifier, scoped placeholder, visible shortcut, live results, clear + Escape order. | Design Motion reel, 2026-12-19 |
-| [rule-of-thirds-layout](skills/rule-of-thirds-layout/SKILL.md) | Compose with thirds instead of dead-center halves: subject on an intersection, 1/3 + 2/3 splits, look room, centered only when symmetry is the point. | Design Motion reel, 2026-12-18 |
+| [design-tokens](skills/design-tokens/SKILL.md) | Colour roles by job, spacing and type scales, nested radius rule, two-layer tinted shadow elevation, dark-mode surfaces. | Design Motion reels, 2026-11-11 + 2026-11-16 |
+| [color-system](skills/color-system/SKILL.md) | 60-30-10 proportions, accent counted, tinted greys, blur test, WCAG contrast ratios for text, icons, borders, placeholders. | Design Motion reels, 2026-11-20 + 2026-11-14 |
+| [gradient-color](skills/gradient-color/SKILL.md) | Gradients that keep their colour: interpolate in OKLCH, choose the hue path, fall back to sRGB, check contrast throughout. | Design Motion reel, 2026-12-03 |
+| [font-choice](skills/font-choice/SKILL.md) | Choosing UI typefaces. Font from the product's world, actually loaded, one family two weights, tabular numbers. | Design Motion reels, 2026-11-02 + 2026-10-30 |
+| [typography-scale](skills/typography-scale/SKILL.md) | One ratio type scale, few sizes, 45–75 character lines, line height shrinking as size grows, left-aligned body. | Design Motion reels, 2026-11-25 + 2026-11-28 |
+| [icon-system](skills/icon-system/SKILL.md) | One icon set per product, chosen for character, stroke matched to font weight, style means state, sizes on a grid. | Design Motion reel, 2026-12-04 |
 | [whitespace-proximity](skills/whitespace-proximity/SKILL.md) | Place white space so grouping is obvious: labels tight to fields, headings to their section, captions to their image, space before boxes. | Design Motion reel, 2026-12-18 |
 | [alignment-edges](skills/alignment-edges/SKILL.md) | Align edges so screens look deliberate: one main edge, exact or clearly offset, spacing-grid edges, numbers right and text left. | Design Motion reel, 2026-12-16 |
-| [toast-feedback](skills/toast-feedback/SKILL.md) | Toasts people actually read: readable timers, one position, stack of three, Undo in the toast, blocking errors inline. | Design Motion reel, 2026-12-15 |
-| [share-dialog-safety](skills/share-dialog-safety/SKILL.md) | Share dialogs as security screens: people and link access separated, role per person, owner locked, public access warned. | Design Motion reel, 2026-12-08 |
-| [table-density](skills/table-density/SKILL.md) | Density presets that work: row height, padding, and font size coupled, three presets, tables never forms, saved per user and per view. | Design Motion reel, 2026-12-06 |
-| [icon-system](skills/icon-system/SKILL.md) | One icon set per product, chosen for character, stroke matched to font weight, style means state, sizes on a grid. | Design Motion reel, 2026-12-04 |
-| [gradient-color](skills/gradient-color/SKILL.md) | Gradients that keep their colour: interpolate in OKLCH, choose the hue path, fall back to sRGB, check contrast throughout. | Design Motion reel, 2026-12-03 |
-| [typography-scale](skills/typography-scale/SKILL.md) | One ratio type scale, few sizes, 45–75 character lines, line height shrinking as size grows, left-aligned body. | Design Motion reels, 2026-11-25 + 2026-11-28 |
-| [honest-promotions](skills/honest-promotions/SKILL.md) | Discounts without dark patterns: real reference prices, countdowns that end, stock counts that move. | Design Motion reel, 2026-11-27 |
-| [status-badges](skills/status-badges/SKILL.md) | Four status meanings, tinted badges, icon per status, state not verb, quieter than the row name. | Design Motion reel, 2026-11-23 |
-| [perceived-performance](skills/perceived-performance/SKILL.md) | Optimistic updates for safe actions, pending marks, quiet retry with visible rollback, skeletons matching real content. | Design Motion reels, 2026-11-22 + 2026-11-06 |
-| [color-system](skills/color-system/SKILL.md) | 60-30-10 proportions, accent counted, tinted greys, blur test, WCAG contrast ratios for text, icons, borders, placeholders. | Design Motion reels, 2026-11-20 + 2026-11-14 |
-| [form-inputs](skills/form-inputs/SKILL.md) | Visible label, 44px height, 16px text, real focus ring, 3:1 border, errors after blur, right keyboard. | Design Motion reel, 2026-11-18 |
-| [button-rules](skills/button-rules/SKILL.md) | 44px target, action labels, one primary per screen, loading without jump, visible focus, disabled explains why. | Design Motion reel, 2026-11-08 |
-| [design-tokens](skills/design-tokens/SKILL.md) | Colour roles by job, spacing and type scales, nested radius rule, two-layer tinted shadow elevation, dark-mode surfaces. | Design Motion reels, 2026-11-11 + 2026-11-16 |
-| [toolbar-choices](skills/toolbar-choices/SKILL.md) | Hick's law toolbars: 3–5 daily tools, one accent, word under every icon, rare tools behind More, expert shortcuts. | Design Motion reel, 2026-11-13 |
-| [money-screens](skills/money-screens/SKILL.md) | Balance largest, signed transactions, confirmation repeats recipient/amount/arrival, pending-to-complete status, freeze on card screen. | Design Motion reel, 2026-11-09 |
-| [table-row-actions](skills/table-row-actions/SKILL.md) | Three icon actions visible per row, rest in overflow menu, tooltip and accessible name on every icon. | ReUI reel, 2026-12-19 |
-| [booking-calendar](skills/booking-calendar/SKILL.md) | Taken days unpickable, times listed per day, selection stated in words, timezone explicit, light and dark. | ReUI reel, 2026-12-18 |
-| [data-grid-focus](skills/data-grid-focus/SKILL.md) | Escape closes popups and restores the same cell, arrow keys keep working, destructive dialogs default to Cancel. | ReUI reel, 2026-12-14 |
-| [font-choice](skills/font-choice/SKILL.md) | Choosing UI typefaces. Font from the product's world, actually loaded, one family two weights, tabular numbers. | Design Motion reels, 2026-11-02 + 2026-10-30 |
-| [dashboard-overview](skills/dashboard-overview/SKILL.md) | Project/deployment overviews. Status dot plus word, last shipped, one primary, card actions in overflow. | Design Motion reel, 2026-11-01 |
-| [billing-page](skills/billing-page/SKILL.md) | Subscription billing. Next charge first, card warnings, prorated changes, plain cancel. | Design Motion reel, 2026-10-28 |
-| [blank-page](skills/blank-page/SKILL.md) | Editors and empty states. Focus in title, chrome on hover, one hint, starting points fold away. | Design Motion reel, 2026-10-26 |
-| [first-run-onboarding](skills/first-run-onboarding/SKILL.md) | Signup and activation. One question, few steps, end at the core action, no tours. | Design Motion reel, 2026-10-24 |
-| [mobile-layout](skills/mobile-layout/SKILL.md) | Responsive and phone layouts. Tables to cards under 640px, no iOS zoom, thumb targets, safe areas, 375px test. | Design Motion reels, 2026-10-22 + 2026-10-19 |
-| [permission-prompts](skills/permission-prompts/SKILL.md) | System permission asks. After the relevant action, pre-prompt context, one real shot. | Design Motion reel, 2026-10-21 |
-| [honest-charts](skills/honest-charts/SKILL.md) | Dashboards and analytics charts. Bars from zero, labelled axes, annotated events. | Design Motion reel, 2026-10-17 |
-| [tree-navigation](skills/tree-navigation/SKILL.md) | File trees and hierarchies. 16px indent, guide lines, keyboard support, deep-link reveal. | Design Motion reel, 2026-10-16 |
-| [ai-composer](skills/ai-composer/SKILL.md) | AI chat inputs. Focus ring, send wakes with content, grows with text, attachments in place, send becomes stop. | Design Motion reel, 2026-10-16 |
-| [voice-recording](skills/voice-recording/SKILL.md) | Voice notes and hold-to-act. Hold records, slide cancels, loud state, accessible alternative. | Design Motion reel, 2026-10-14 |
-| [command-palette](skills/command-palette/SKILL.md) | Cmd+K palettes and launchers. Cached results first, progress hairline, action bar, second palette. | Design Motion reel, 2026-10-14 |
-| [app-shell-navigation](skills/app-shell-navigation/SKILL.md) | App shells, sidebars, top navbars, breadcrumbs. Landmarks, skip link, aria-current, flat nav, mobile drawer/bottom tabs. | Owner-curated (Web Standards), 2026-12-20 |
+| [rule-of-thirds-layout](skills/rule-of-thirds-layout/SKILL.md) | Compose with thirds instead of dead-center halves: subject on an intersection, 1/3 + 2/3 splits, look room, centered only when symmetry is the point. | Design Motion reel, 2026-12-18 |
 | [layout-grid-system](skills/layout-grid-system/SKILL.md) | Page layout 768px to ultrawide. Container max-widths, breakpoint scale, grid tracks, no body overflow-x. | Owner-curated (Web Standards), 2026-12-20 |
+| [mobile-layout](skills/mobile-layout/SKILL.md) | Responsive and phone layouts. Tables to cards under 640px, no iOS zoom, thumb targets, safe areas, 375px test. | Design Motion reels, 2026-10-22 + 2026-10-19 |
+| [app-shell-navigation](skills/app-shell-navigation/SKILL.md) | App shells, sidebars, top navbars, breadcrumbs. Landmarks, skip link, aria-current, flat nav, mobile drawer/bottom tabs. | Owner-curated (Web Standards), 2026-12-20 |
+| [motion-and-microinteractions](skills/motion-and-microinteractions/SKILL.md) | UI transitions and micro-feedback. Duration/easing tokens, compositor properties, reduced motion. | Owner-curated (Web Standards), 2026-12-20 |
+
+### Tier 2: Components & Interactions
+
+| Skill | What it does | Source |
+| --- | --- | --- |
+| [button-rules](skills/button-rules/SKILL.md) | 44px target, action labels, one primary per screen, loading without jump, visible focus, disabled explains why. | Design Motion reel, 2026-11-08 |
+| [form-inputs](skills/form-inputs/SKILL.md) | Visible label, 44px height, 16px text, real focus ring, 3:1 border, errors after blur, right keyboard. | Design Motion reel, 2026-11-18 |
+| [search-bar-obvious](skills/search-bar-obvious/SKILL.md) | Make a search field instantly recognisable as search: magnifier, scoped placeholder, visible shortcut, live results, clear + Escape order. | Design Motion reel, 2026-12-19 |
+| [command-palette](skills/command-palette/SKILL.md) | Cmd+K palettes and launchers. Cached results first, progress hairline, action bar, second palette. | Design Motion reel, 2026-10-14 |
+| [toolbar-choices](skills/toolbar-choices/SKILL.md) | Hick's law toolbars: 3–5 daily tools, one accent, word under every icon, rare tools behind More, expert shortcuts. | Design Motion reel, 2026-11-13 |
+| [tree-navigation](skills/tree-navigation/SKILL.md) | File trees and hierarchies. 16px indent, guide lines, keyboard support, deep-link reveal. | Design Motion reel, 2026-10-16 |
+| [tabs-and-disclosure](skills/tabs-and-disclosure/SKILL.md) | In-page tabs, segmented controls, accordions, disclosures. APG keys, URL tab state. | Owner-curated (Web Standards), 2026-12-20 |
 | [modals-and-drawers](skills/modals-and-drawers/SKILL.md) | Dialogs, confirmations, drawers, bottom sheets. Focus trap/restore, Escape, unsaved warnings, destructive defaults. | Owner-curated (Web Standards), 2026-12-20 |
 | [menus-and-popovers](skills/menus-and-popovers/SKILL.md) | Dropdown/overflow/context menus, popovers, tooltips. Pattern separation, collision positioning, APG keys, WCAG 1.4.13. | Owner-curated (Web Standards), 2026-12-20 |
+| [toast-feedback](skills/toast-feedback/SKILL.md) | Toasts people actually read: readable timers, one position, stack of three, Undo in the toast, blocking errors inline. | Design Motion reel, 2026-12-15 |
+| [status-badges](skills/status-badges/SKILL.md) | Four status meanings, tinted badges, icon per status, state not verb, quieter than the row name. | Design Motion reel, 2026-11-23 |
+| [table-density](skills/table-density/SKILL.md) | Density presets that work: row height, padding, and font size coupled, three presets, tables never forms, saved per user and per view. | Design Motion reel, 2026-12-06 |
+| [table-row-actions](skills/table-row-actions/SKILL.md) | Three icon actions visible per row, rest in overflow menu, tooltip and accessible name on every icon. | ReUI reel, 2026-12-19 |
+| [data-grid-focus](skills/data-grid-focus/SKILL.md) | Escape closes popups and restores the same cell, arrow keys keep working, destructive dialogs default to Cancel. | ReUI reel, 2026-12-14 |
+| [honest-charts](skills/honest-charts/SKILL.md) | Dashboards and analytics charts. Bars from zero, labelled axes, annotated events. | Design Motion reel, 2026-10-17 |
+| [booking-calendar](skills/booking-calendar/SKILL.md) | Taken days unpickable, times listed per day, selection stated in words, timezone explicit, light and dark. | ReUI reel, 2026-12-18 |
+| [ai-composer](skills/ai-composer/SKILL.md) | AI chat inputs. Focus ring, send wakes with content, grows with text, attachments in place, send becomes stop. | Design Motion reel, 2026-10-16 |
+| [voice-recording](skills/voice-recording/SKILL.md) | Voice notes and hold-to-act. Hold records, slide cancels, loud state, accessible alternative. | Design Motion reel, 2026-10-14 |
+| [media-and-file-upload](skills/media-and-file-upload/SKILL.md) | Uploads and media rendering. Dropzone+picker, queue progress, CLS-proof images, alt/loading priorities. | Owner-curated (Web Standards), 2026-12-20 |
+
+### Tier 3: Screens, States & Flows
+
+| Skill | What it does | Source |
+| --- | --- | --- |
+| [perceived-performance](skills/perceived-performance/SKILL.md) | Optimistic updates for safe actions, pending marks, quiet retry with visible rollback, skeletons matching real content. | Design Motion reels, 2026-11-22 + 2026-11-06 |
+| [error-and-recovery-states](skills/error-and-recovery-states/SKILL.md) | 404/403/500, error boundaries, offline, timeouts, session expiry. Isolated failures, three-part copy, recovery actions. | Owner-curated (Web Standards), 2026-12-20 |
+| [blank-page](skills/blank-page/SKILL.md) | Editors and empty states. Focus in title, chrome on hover, one hint, starting points fold away. | Design Motion reel, 2026-10-26 |
 | [filtering-and-pagination](skills/filtering-and-pagination/SKILL.md) | Faceted filters, sorting, chips, pagination/load-more, URL state sync. | Owner-curated (Web Standards), 2026-12-20 |
 | [form-flows-and-validation](skills/form-flows-and-validation/SKILL.md) | Whole-form layout, grouping, wizards, error summaries, dirty-state save/discard. | Owner-curated (Web Standards), 2026-12-20 |
-| [tabs-and-disclosure](skills/tabs-and-disclosure/SKILL.md) | In-page tabs, segmented controls, accordions, disclosures. APG keys, URL tab state. | Owner-curated (Web Standards), 2026-12-20 |
-| [error-and-recovery-states](skills/error-and-recovery-states/SKILL.md) | 404/403/500, error boundaries, offline, timeouts, session expiry. Isolated failures, three-part copy, recovery actions. | Owner-curated (Web Standards), 2026-12-20 |
-| [media-and-file-upload](skills/media-and-file-upload/SKILL.md) | Uploads and media rendering. Dropzone+picker, queue progress, CLS-proof images, alt/loading priorities. | Owner-curated (Web Standards), 2026-12-20 |
-| [motion-and-microinteractions](skills/motion-and-microinteractions/SKILL.md) | UI transitions and micro-feedback. Duration/easing tokens, compositor properties, reduced motion. | Owner-curated (Web Standards), 2026-12-20 |
+| [dashboard-overview](skills/dashboard-overview/SKILL.md) | Project/deployment overviews. Status dot plus word, last shipped, one primary, card actions in overflow. | Design Motion reel, 2026-11-01 |
+| [billing-page](skills/billing-page/SKILL.md) | Subscription billing. Next charge first, card warnings, prorated changes, plain cancel. | Design Motion reel, 2026-10-28 |
+| [money-screens](skills/money-screens/SKILL.md) | Balance largest, signed transactions, confirmation repeats recipient/amount/arrival, pending-to-complete status, freeze on card screen. | Design Motion reel, 2026-11-09 |
+| [share-dialog-safety](skills/share-dialog-safety/SKILL.md) | Share dialogs as security screens: people and link access separated, role per person, owner locked, public access warned. | Design Motion reel, 2026-12-08 |
+| [first-run-onboarding](skills/first-run-onboarding/SKILL.md) | Signup and activation. One question, few steps, end at the core action, no tours. | Design Motion reel, 2026-10-24 |
+| [permission-prompts](skills/permission-prompts/SKILL.md) | System permission asks. After the relevant action, pre-prompt context, one real shot. | Design Motion reel, 2026-10-21 |
+| [honest-promotions](skills/honest-promotions/SKILL.md) | Discounts without dark patterns: real reference prices, countdowns that end, stock counts that move. | Design Motion reel, 2026-11-27 |
 
 ## How a new skill is added
 
