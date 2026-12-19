@@ -9,6 +9,10 @@ description: Shahid Aperio Design Skill (SADS) — the umbrella command for this
 says **SADS** (or `/SADS`), do not treat it as a single rule. Treat it as:
 "apply the Shahid Aperio design skills that fit this task, together."
 
+For the explained do / don't version of applying this collection, read
+[references/do-and-dont.md](references/do-and-dont.md). Every sub-skill
+also carries its own `references/do-and-dont.md` — read it with the skill.
+
 ## When to use
 
 - The user says `SADS`, `/SADS`, or "use SADS" in any agent or harness.

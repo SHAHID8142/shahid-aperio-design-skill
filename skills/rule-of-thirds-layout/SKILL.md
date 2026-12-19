@@ -9,6 +9,10 @@ A frame split evenly in half gives the eye no hierarchy: both sides claim
 equal importance and the subject sits where nothing moves. Unequal thirds
 fix that by deciding which side matters.
 
+For the explained do / don't version — how to design it and how not to,
+with reasons and examples — read
+[references/do-and-dont.md](references/do-and-dont.md) alongside this skill.
+
 ## When to use
 
 - Hero sections, banners, cards, and image-led sections.

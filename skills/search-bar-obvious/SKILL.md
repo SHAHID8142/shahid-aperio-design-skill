@@ -8,6 +8,10 @@ description: Make a search field instantly recognisable as search instead of a g
 A search field that looks like an email or name field will be missed.
 Users should recognise search by its shape before reading a single word.
 
+For the explained do / don't version — how to design it and how not to,
+with reasons and examples — read
+[references/do-and-dont.md](references/do-and-dont.md) alongside this skill.
+
 ## When to use
 
 - Building a search bar, command palette, filter input, or list search.

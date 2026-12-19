@@ -7,6 +7,7 @@ Checks, per skill folder:
 - name is kebab-case and matches the folder name
 - body has When to use / Rules / Checklist / Verify sections
 - the skill is listed in SOURCES.md and README.md
+- references/do-and-dont.md exists with Do / Don't / Why guidance
 """
 
 from pathlib import Path
@@ -56,6 +57,16 @@ def main() -> int:
         for section in REQUIRED_SECTIONS:
             if section not in text:
                 errors.append(f"{folder.name}: missing section {section!r}")
+        reference = folder / "references" / "do-and-dont.md"
+        if not reference.exists():
+            errors.append(f"{folder.name}: references/do-and-dont.md missing")
+        else:
+            ref_text = reference.read_text(encoding="utf-8")
+            for marker in ("**Do:**", "**Don't:**", "**Why:**"):
+                if marker not in ref_text:
+                    errors.append(f"{folder.name}: reference missing {marker}")
+        if "references/do-and-dont.md" not in text:
+            errors.append(f"{folder.name}: SKILL.md does not link its reference")
         if folder.name not in sources:
             errors.append(f"{folder.name}: not listed in SOURCES.md")
         if folder.name not in readme:

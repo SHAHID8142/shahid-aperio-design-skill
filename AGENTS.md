@@ -32,5 +32,9 @@ in `skills/<name>/SKILL.md` and contain no agent-specific tooling.
   `SOURCES.md` alongside the source.
 - Every skill needs: when to use it, the rules, a checklist, anti-patterns,
   and verification steps that can be checked in a real build.
+- Every skill also carries `references/do-and-dont.md`: the explained
+  reference version of the lesson — what to do, what not to do, why, and a
+  good-vs-bad example where one fits. The skill says when and what; the
+  reference explains how to design and how not to. `SKILL.md` links to it.
 - Run `python3 scripts/check-skills.py` before committing. It must pass.
 - Keep skill names kebab-case and identical to their folder names.

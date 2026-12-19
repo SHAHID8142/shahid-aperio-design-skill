@@ -90,6 +90,9 @@ and open the linked `SKILL.md` when a task matches.
    wrong or incomplete is copied into a skill silently.
 4. The lesson is rewritten as one skill: when to use it, the rules, a
    checklist, anti-patterns, and how to verify the result in a real build.
+   Inside the skill, `references/do-and-dont.md` carries the explained
+   reference version: what to do, what not to do, why, and good-vs-bad
+   examples — how to design it and how not to.
 5. The source is logged in [SOURCES.md](SOURCES.md) with author, date, and
    link. Claims stay limited to what the source actually showed.
 6. `python3 scripts/check-skills.py` must pass before the skill is committed.
