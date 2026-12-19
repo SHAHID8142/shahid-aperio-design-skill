@@ -1,6 +1,6 @@
 ---
 name: search-bar-obvious
-description: Make a search field instantly recognisable as search instead of a generic text input. Use when building or reviewing any search bar, command palette, filter box, or in-list search in a web or app UI.
+description: Make a search field instantly recognisable as search instead of a generic text input. Use when building or reviewing any search bar, filter box, or in-list search in a web or app UI.
 ---
 
 # Search Bar Obvious
@@ -14,9 +14,13 @@ with reasons and examples — read
 
 ## When to use
 
-- Building a search bar, command palette, filter input, or list search.
+**Use when:**
+
+- Building a search bar, filter input, or list search.
 - Reviewing a UI where search exists but users do not find or use it.
 - Auditing form-heavy screens where search blends into other inputs.
+
+**Do NOT use when:** a Cmd+K launcher or action palette (use `command-palette`), or a generic form field (use `form-inputs`).
 
 ## Rules
 
@@ -47,6 +51,8 @@ with reasons and examples — read
   instead of an inline form competing with promos and tabs. (Source
   partially extracted from on-screen text; see SOURCES.md.)
 
+- [Enhancement] Search input carries an accessible name (`aria-label` or associated label); results container uses `role="listbox"`/`aria-live` so result counts are announced.
+
 ## Checklist
 
 - [ ] Magnifier icon inside the field, leading edge, always visible
@@ -70,12 +76,10 @@ with reasons and examples — read
 
 ## Verify
 
-In the running build, without reading any label: can you point at the
-search field in under a second? Then check each behaviour by hand —
-type and watch debounce + highlighting, press the shortcut from another
-part of the page, clear with the button, and press Escape twice to confirm
-clear-then-close. Test with keyboard only and at a narrow mobile width,
-where the shortcut hint may need to hide rather than crowd the input.
+1. Screenshot: magnifier visible inside field in empty, focused, and filled states
+2. Type a query: results appear after 150–200ms debounce with matches highlighted; clear button present
+3. Press the shown shortcut from outside the field: focus lands in search; shortcut does not fire while typing in another input
+4. Escape once clears query, Escape again closes results; 375px viewport shows no overflow and shortcut hint hidden
 
 ## Source
 

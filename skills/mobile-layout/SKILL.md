@@ -13,9 +13,13 @@ with reasons and examples — read
 
 ## When to use
 
+**Use when:**
+
 - Responsive dashboards and data-heavy screens.
 - Mobile web forms and bottom navigation.
 - Reviewing layouts at phone widths.
+
+**Do NOT use when:** desktop-first composition (use `rule-of-thirds-layout`) or density presets on desktop (use `table-density`).
 
 ## Rules
 
@@ -24,6 +28,8 @@ with reasons and examples — read
 3. **Buttons grow for thumbs.** Targets at least 44px, primary actions in thumb reach (see `button-rules`).
 4. **Bottom bar clears the home indicator.** Safe-area padding so navigation never collides with system gestures.
 5. **Test at 375px, the unforgiving width.** Design and screenshot at 375px before shipping; breakages found there are the ones users live with. (Source partial; see SOURCES.md.)
+
+- [Enhancement] Use `env(safe-area-inset-bottom)` padding and test with `prefers-reduced-motion` for layout transitions.
 
 ## Checklist
 
@@ -42,7 +48,9 @@ with reasons and examples — read
 
 ## Verify
 
-Open at 375px: no horizontal scroll, tables readable as cards, tap every input (no zoom), bottom bar clear of the indicator.
+1. 375px viewport: no horizontal scroll; tables as cards or key columns under 640px
+2. Tap every input: no iOS zoom (≥16px text); targets ≥44px; bottom bar clears home indicator (safe-area)
+3. Landscape and 200% zoom: primary action still reachable
 
 ## Source
 

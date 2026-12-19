@@ -52,3 +52,19 @@ text across a gradient that travels from near-black to near-white.
 grain dithers them away. Text contrast is decided by the worst point
 under the words, so lightness travel behind text guarantees some words
 fail.
+
+## Bad vs Good
+
+**Bad:**
+
+```html
+background: linear-gradient(#2563EB, #FACC15);
+```
+
+**Good:**
+
+```html
+background: linear-gradient(#2563EB, #FACC15); background: linear-gradient(in oklch, #2563EB, #FACC15);
+```
+
+**Why the bad pattern fails:** sRGB mixing of complementary hues passes through grey, killing the middle.

@@ -63,3 +63,21 @@ After a SADS pass, the owner should be able to answer three questions
 from your reply alone: Which skills were applied? What changed because
 of them? What was verified, and how? If any answer is missing, the pass
 is not finished.
+
+## Bad vs Good
+
+**Bad:**
+
+```text
+SADS applied: all 34 skills loaded; conflicts resolved silently.
+```
+
+**Good:**
+
+```text
+SADS applied: table-density, table-row-actions, mobile-layout, status-badges.
+Skipped nearby: honest-charts (no chart), toolbar-choices (no toolbar).
+Clash: dense rows vs 44px targets -> 44px wins on coarse pointers (hierarchy level 2 over 4).
+```
+
+**Why the bad pattern fails:** Loading everything dilutes every rule and hides which lessons shaped the work.

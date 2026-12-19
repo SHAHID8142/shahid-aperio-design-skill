@@ -13,9 +13,13 @@ with reasons and examples — read
 
 ## When to use
 
+**Use when:**
+
 - Starting or auditing a design system.
 - Restyling, theming, or adding dark mode.
 - Reviewing components with one-off colours, gaps, and shadows.
+
+**Do NOT use when:** individual colour/type decisions (use `color-system`/`typography-scale`) — this skill is the token architecture.
 
 ## Rules
 
@@ -28,6 +32,8 @@ with reasons and examples — read
 7. **Tint shadows with the background hue** at low opacity (around 8%) instead of pure black; mud disappears.
 8. **One light source.** Positive Y offset, zero X offset on every shadow in the app, so nothing looks lit by two suns.
 9. **Dark mode raises with surface, not shadow.** Shadows vanish on dark; elevation comes from a lighter surface and a 1px top border.
+
+- [Enhancement] Tokens ship as CSS custom properties (or platform equivalents) with semantic role names; primitives stay private.
 
 ## Checklist
 
@@ -48,7 +54,9 @@ with reasons and examples — read
 
 ## Verify
 
-Search the codebase for raw colour, spacing, and shadow values outside the token file: near zero is the pass. Toggle dark mode and confirm elevation still reads. Zoom into a nested card corner and check concentric radii.
+1. Grep components for raw hex/px/shadow values outside token files: near zero
+2. Toggle dark mode: roles swap, elevation reads via lighter surface + 1px top border
+3. Nested card corner: outer radius = inner radius + padding (concentric)
 
 ## Source
 

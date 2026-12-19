@@ -13,9 +13,13 @@ with reasons and examples — read
 
 ## When to use
 
+**Use when:**
+
 - Project/deployment/app overview grids.
 - Admin home screens with many cards.
 - Reviewing overviews that read as alarms.
+
+**Do NOT use when:** analytics chart design (use `honest-charts`) or table status columns (use `status-badges`).
 
 ## Rules
 
@@ -25,6 +29,8 @@ with reasons and examples — read
 4. **Mono for copyable values,** sans for prose (see `font-choice`).
 5. **Per-card actions in overflow.** Visit, logs, settings behind "..."; a grid of cards with zero visible icons stays scannable (see `table-row-actions`).
 6. **Decide overview screens before code.** The overview is the product's front door; its hierarchy is a design decision, not an emergent accident.
+
+- [Enhancement] Status dot is decorative (`aria-hidden`); the word carries meaning for screen readers.
 
 ## Checklist
 
@@ -43,7 +49,9 @@ with reasons and examples — read
 
 ## Verify
 
-Blur the overview: one primary should stand out, status readable as dots. Count visible icons per card: near zero. Check each card answers what shipped last and when.
+1. One primary action; search/sort/view controls visually quiet; status = dot + word
+2. Each card shows last-shipped commit/branch/relative time; per-card actions in overflow, ~0 visible icons
+3. Empty and loading states designed; 375px cards stack without overflow; keyboard reaches every card action
 
 ## Source
 

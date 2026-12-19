@@ -45,3 +45,19 @@ How to design this well, and how not to. Read this with `../SKILL.md`: the skill
 ## Quick test
 
 Open the palette on a slow connection: previous results instantly, hairline progress, rows update in place, Enter runs, Escape returns focus.
+
+## Bad vs Good
+
+**Bad:**
+
+```html
+<div class="palette"><div class="spinner"></div></div>
+```
+
+**Good:**
+
+```html
+<div role="dialog" aria-label="Command palette"><ul role="listbox">…cached rows…</ul><div class="progress-hairline"></div></div>
+```
+
+**Why the bad pattern fails:** A spinner over an empty list makes every open feel slow and breaks keyboard flow.

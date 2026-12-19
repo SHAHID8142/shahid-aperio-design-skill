@@ -13,17 +13,23 @@ with reasons and examples — read
 
 ## When to use
 
+**Use when:**
+
 - Document/note editors and page creation.
 - Empty states for content tools.
 - Reviewing creation flows with dead blank screens.
+
+**Do NOT use when:** empty list/search results (state design within the owning component skill) or onboarding (use `first-run-onboarding`).
 
 ## Rules
 
 1. **Focus starts in the title.** The title is the first field; no separate Create step before writing.
 2. **Chrome hidden until hover.** Icon, cover, and comment actions appear on hover; zero chrome at rest.
 3. **One grey hint line teaches the command** (for example press '/' for blocks). One hint, not a tutorial overlay.
-4. **Placeholder pale, gone on first keystroke.** Too bright and it looks already filled; it must read as invitation, not content — while still meeting contrast needs for its role (see `color-system`).
+4. **Placeholder pale, gone on first keystroke.** Too bright and it looks already filled; it must read as invitation, not content — but never below 4.5:1 contrast — accessibility (hierarchy level 1) beats paleness (level 4); see `color-system`.
 5. **Starting points fold away.** Table/board/list/template choices offered up front, disappearing on first keystroke into a clean page.
+
+- [Enhancement] Hover-only chrome must also appear on `:focus-within` so keyboard users can reach it.
 
 ## Checklist
 
@@ -42,7 +48,9 @@ with reasons and examples — read
 
 ## Verify
 
-Open a new page: type immediately without clicking. Hover: chrome appears. First keystroke: placeholder and starting points gone.
+1. New page: cursor in title without clicking; chrome invisible at rest, appears on hover AND keyboard focus
+2. First keystroke: placeholder and starting points gone; placeholder contrast ≥4.5:1 despite pale styling
+3. 375px: hint line and starting points fit; reduced-motion removes fold-away animation
 
 ## Source
 

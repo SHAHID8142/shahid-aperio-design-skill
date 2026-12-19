@@ -13,9 +13,13 @@ with reasons and examples — read
 
 ## When to use
 
+**Use when:**
+
 - Editor, dashboard, and app toolbars.
 - Navigation with too many equal items.
 - Reviewing screens where users hunt for common actions.
+
+**Do NOT use when:** per-row table actions (use `table-row-actions`) or navigation hierarchy (use `tree-navigation`).
 
 ## Rules
 
@@ -26,6 +30,8 @@ with reasons and examples — read
 5. **Group what is left by job.** Edit, then Adjust: two short groups read faster than one long row.
 6. **Experts get shortcuts.** Keyboard shortcuts skip the menu entirely; show them in tooltips so they are discoverable.
 7. **Order by frequency, stable over time.** Do not reshuffle tools by context so often that muscle memory never forms; personalisation must be predictable.
+
+- [Enhancement] Toolbar uses `role="toolbar"` with arrow-key navigation between tools.
 
 ## Checklist
 
@@ -46,7 +52,9 @@ with reasons and examples — read
 
 ## Verify
 
-Time a new user finding the three most common tools: seconds, not hunting. Count visible equal choices; above five needs justification. Check tooltips teach the shortcuts.
+1. Count visible equal choices: 3–5 daily tools, one accent, word under every icon
+2. Rare tools behind More (grouped); shortcuts shown in tooltips and working
+3. Keyboard: roving tabindex or tab order reaches every tool; 375px toolbar does not overflow
 
 ## Source
 

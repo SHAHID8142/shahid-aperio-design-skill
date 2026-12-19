@@ -76,3 +76,19 @@ one Escape press punishes the exact behaviour search should encourage.
 Cover every label on the screen. If you can point at the search field in
 under a second, the design works. If you have to read to find it, it
 doesn't — no matter how correct the code underneath is.
+
+## Bad vs Good
+
+**Bad:**
+
+```html
+<input placeholder="Search">
+```
+
+**Good:**
+
+```html
+<label class="sr-only" for="q">Search invoices</label><input id="q" type="search" placeholder="Search invoices, people, files">
+```
+
+**Why the bad pattern fails:** A bare placeholder field reads as a name/email input, so users never find search.

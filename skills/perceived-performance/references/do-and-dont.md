@@ -80,3 +80,19 @@ real row, and verify on a throttled connection that nothing below moves.
 **Why:** The jump when data lands moves buttons out from under the
 user's finger or cursor. Zero-pixel movement is the test, not "looks
 close".
+
+## Bad vs Good
+
+**Bad:**
+
+```html
+<div class="spinner"></div>
+```
+
+**Good:**
+
+```html
+<div class="skeleton-row" aria-hidden="true"></div> ×5 <!-- = real rows -->
+```
+
+**Why the bad pattern fails:** A lone spinner says only 'wait' and a short skeleton makes buttons jump under the finger.

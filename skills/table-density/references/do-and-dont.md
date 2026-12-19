@@ -85,3 +85,19 @@ scan.
 Count rows per screen in each preset: the steps should be obvious, text
 readable at every step, and the row you were reading still on screen
 after switching. Then open a form — it should look exactly as before.
+
+## Bad vs Good
+
+**Bad:**
+
+```html
+<tr style="height:28px"><td><button style="height:20px">Edit</button></td></tr>
+```
+
+**Good:**
+
+```html
+<tr class="density-dense"><td><button class="target-44">Edit</button></td></tr>
+```
+
+**Why the bad pattern fails:** Dense rows with tiny targets trade a settings feature for mis-taps.

@@ -205,3 +205,19 @@ Shrink a screenshot to a quarter of its size, or blur it. If the groups
 still read correctly with no words legible, the spacing is doing its
 job. If everything melts into one even texture, the gaps are equal where
 they should be unequal.
+
+## Bad vs Good
+
+**Bad:**
+
+```html
+<label style="margin-bottom:24px">Email</label><input>
+```
+
+**Good:**
+
+```html
+<label style="margin-bottom:8px">Email</label><input style="margin-bottom:24px">
+```
+
+**Why the bad pattern fails:** Equal gaps erase grouping, so users must read every word to find structure.

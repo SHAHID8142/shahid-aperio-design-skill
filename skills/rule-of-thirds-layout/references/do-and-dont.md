@@ -108,3 +108,19 @@ Screenshot the section, overlay a 3×3 grid, and ask three questions:
 Is the subject on an intersection? Is the split visibly unequal? Does
 the open space agree with the subject's direction? Three yeses means the
 composition is working; any no is a specific, fixable decision.
+
+## Bad vs Good
+
+**Bad:**
+
+```html
+<div style="display:grid;grid-template-columns:1fr 1fr">…</div>
+```
+
+**Good:**
+
+```html
+<div style="display:grid;grid-template-columns:1fr 2fr">…</div>
+```
+
+**Why the bad pattern fails:** A dead-centre 50/50 split is static; the eye finds no entry point.

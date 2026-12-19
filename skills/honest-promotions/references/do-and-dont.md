@@ -59,3 +59,19 @@ relationship.
 Reload the page, come back tomorrow, and check the price history. If
 the offer still looks honest after all three, ship it. If any check
 exposes it, the urgency was fake and the design is the problem.
+
+## Bad vs Good
+
+**Bad:**
+
+```html
+<s>$99</s> $59 — Only 3 left! <span id="timer">10:00</span> <!-- resets -->
+```
+
+**Good:**
+
+```html
+<s>$79</s> $59 until Mon 30 Nov, 23:59. 30-day guarantee.
+```
+
+**Why the bad pattern fails:** Fake urgency is caught by one reload and poisons every future real offer.

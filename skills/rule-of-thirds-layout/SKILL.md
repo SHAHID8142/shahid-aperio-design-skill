@@ -15,10 +15,14 @@ with reasons and examples — read
 
 ## When to use
 
+**Use when:**
+
 - Hero sections, banners, cards, and image-led sections.
 - Splitting a section into text and media columns.
 - Placing a face, product, horizon, image edge, or divider in a frame.
 - Reviewing a layout that feels static, flat, or "cut in half".
+
+**Do NOT use when:** dense data UI or forms where alignment grids govern (use `alignment-edges`/`whitespace-proximity`).
 
 ## Rules
 
@@ -68,6 +72,8 @@ with reasons and examples — read
     can tip when it becomes one column. In dark mode, bright areas gain
     weight and dark mass recedes; recheck there too.
 
+- [Enhancement] Decorative imagery gets empty `alt=""`; informative imagery gets alt text naming the subject, so composition never carries meaning alone.
+
 ## Checklist
 
 - [ ] Main subject on one chosen intersection, not dead center
@@ -94,12 +100,9 @@ with reasons and examples — read
 
 ## Verify
 
-Screenshot the finished section at desktop and mobile widths. Overlay a
-3×3 grid on each screenshot and confirm: the subject sits on or near the
-chosen intersection, splits measure roughly 1/3 + 2/3, horizontal lines
-fall near a third, and look room opens in the facing direction. If an
-element is centered instead, confirm symmetry was the deliberate choice
-and say so in the delivery note.
+1. Overlay a 3×3 grid on desktop and 375px screenshots: subject on/near chosen intersection, splits ≈1/3+2/3
+2. Fold test: neither half carries >~60% of dark mass; more mass in lower half
+3. Check dark mode separately: bright areas gain weight, balance still holds
 
 ## Source
 

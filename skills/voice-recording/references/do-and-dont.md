@@ -45,3 +45,19 @@ How to design this well, and how not to. Read this with `../SKILL.md`: the skill
 ## Quick test
 
 Record, slide-cancel, record-and-send, accidental tap: each outcome matches intention, state visible throughout.
+
+## Bad vs Good
+
+**Bad:**
+
+```html
+<button onmousedown="record()" onmouseup="send()">🎤</button>
+```
+
+**Good:**
+
+```html
+<button aria-label="Hold to record voice message">🎤</button> <!-- + toggle alternative -->
+```
+
+**Why the bad pattern fails:** Hold-only recording with no cancel path sends pocket recordings.

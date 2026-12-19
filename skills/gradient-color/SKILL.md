@@ -14,9 +14,13 @@ with reasons and examples — read
 
 ## When to use
 
+**Use when:**
+
 - CSS gradients between distant or complementary hues.
 - Brand ramps, hero backgrounds, chart colour scales, heatmaps.
 - Reviewing a gradient whose middle looks muddy or grey.
+
+**Do NOT use when:** flat colour systems or palette proportions (use `color-system`).
 
 ## Rules
 
@@ -43,6 +47,8 @@ with reasons and examples — read
    readable across the whole span; wide lightness travel behind text
    makes some words vanish.
 
+- [Enhancement] Animated gradients respect `prefers-reduced-motion` (static end state).
+
 ## Checklist
 
 - [ ] Distant-hue gradients interpolate in OKLCH
@@ -62,10 +68,9 @@ with reasons and examples — read
 
 ## Verify
 
-Render the gradient at full size and sample the midpoint colour: it
-should be a deliberate hue, not grey-brown mud. Check text contrast at
-several points along the gradient, and confirm the fallback renders
-acceptably where OKLCH is unsupported.
+1. Sample gradient midpoint: deliberate hue, not grey-brown mud; complementary pairs interpolate in OKLCH
+2. Text over gradient: contrast ≥4.5:1 at the lightest point under text, light and dark themes
+3. Fallback: sRGB declaration precedes OKLCH; large dark gradient shows grain, no banding stripes
 
 ## Source
 

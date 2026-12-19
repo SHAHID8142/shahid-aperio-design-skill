@@ -61,3 +61,19 @@ How to design this well, and how not to. Read this with `../SKILL.md`: the skill
 ## Quick test
 
 Tab through the form: every field shows a clear focus ring. Tap each field on a phone: no page zoom, correct keyboard. Submit invalid data: errors appear after blur, under fields, readable by screen reader.
+
+## Bad vs Good
+
+**Bad:**
+
+```html
+<input placeholder="Email">
+```
+
+**Good:**
+
+```html
+<label for="email">Email</label><input id="email" type="email" autocomplete="email">
+```
+
+**Why the bad pattern fails:** A placeholder label disappears on typing, leaving users guessing what they filled.

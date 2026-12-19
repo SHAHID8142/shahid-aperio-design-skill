@@ -13,9 +13,13 @@ with reasons and examples — read
 
 ## When to use
 
+**Use when:**
+
 - Subscription billing and plan settings.
 - Invoice lists and payment-method management.
 - Reviewing cancel flows for dark patterns.
+
+**Do NOT use when:** one-off checkout/payment (use `money-screens`) or discount marketing (use `honest-promotions`).
 
 ## Rules
 
@@ -24,6 +28,8 @@ with reasons and examples — read
 3. **Invoices: date, amount, status, ID last,** with download. Show count (5 of 14), upcoming invoice, export, and billed-to details.
 4. **Plan changes show prorated due today** before confirming, plus the new recurring amount and start date, per-seat maths visible.
 5. **Cancel is a plain link at the bottom,** not an alarm or a maze. Confirmation states when access ends, that invoices remain downloadable, and that resuming is possible (see `honest-promotions`).
+
+- [Enhancement] Invoice table follows `table-density`/`alignment-edges`; amounts tabular, download actions labelled per invoice.
 
 ## Checklist
 
@@ -42,7 +48,9 @@ with reasons and examples — read
 
 ## Verify
 
-Open billing as a user asking 'what will I pay and when': answer in the first screenful. Walk plan change and cancel: every amount and date stated before commitment.
+1. First screenful answers: next charge amount + date; card-expiry warning precedes the charge it breaks
+2. Plan change shows prorated due-today + new recurring amount/date before confirm
+3. Cancel is a plain link; confirmation states access end date and invoice availability; failed-payment state designed
 
 ## Source
 

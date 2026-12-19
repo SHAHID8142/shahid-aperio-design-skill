@@ -45,3 +45,19 @@ How to design this well, and how not to. Read this with `../SKILL.md`: the skill
 ## Quick test
 
 Open at 375px: no horizontal scroll, tables readable as cards, tap every input (no zoom), bottom bar clear of the indicator.
+
+## Bad vs Good
+
+**Bad:**
+
+```html
+<table style="min-width:900px">…</table>
+```
+
+**Good:**
+
+```html
+@media (max-width:639px){ .table{display:none} .cards{display:block} }
+```
+
+**Why the bad pattern fails:** A squeezed desktop table forces horizontal hunting on every phone.

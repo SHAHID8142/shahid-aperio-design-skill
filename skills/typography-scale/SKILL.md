@@ -14,9 +14,13 @@ with reasons and examples — read
 
 ## When to use
 
+**Use when:**
+
 - Design-system type tokens, landing pages, articles, documentation.
 - Reviewing screens with many similar font sizes or unreadable lines.
 - Setting body text measure, line height, and weight hierarchy.
+
+**Do NOT use when:** choosing the typeface itself (use `font-choice`) or token architecture (use `design-tokens`).
 
 ## Rules
 
@@ -45,6 +49,8 @@ with reasons and examples — read
    side so lines never touch the screen edge; the screen width then sets
    a naturally readable line.
 
+- [Enhancement] Sizes in `rem`, measure in `ch`, so user font preferences and zoom compose.
+
 ## Checklist
 
 - [ ] Sizes from one ratio; four or five per screen at most
@@ -65,10 +71,9 @@ with reasons and examples — read
 
 ## Verify
 
-List every font size on the screen and check each belongs to the ratio
-scale. Count characters on a full body line at desktop and mobile
-widths. Check heading line height visually for falling apart, and zoom
-to 200% confirming text scales without clipping.
+1. List font sizes on screen: all from one ratio, ≤5 sizes, body ≥16px
+2. Count characters per body line at desktop and 375px: 45–75, target ~65ch
+3. 200% zoom: text scales without clipping; heading line-height ≈1.2, body ≈1.5
 
 ## Source
 

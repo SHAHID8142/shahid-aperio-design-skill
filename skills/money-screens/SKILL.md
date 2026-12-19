@@ -13,9 +13,13 @@ with reasons and examples — read
 
 ## When to use
 
+**Use when:**
+
 - Balances, transaction lists, send/pay flows.
 - Card controls and account safety actions.
 - Reviewing checkout or transfer confirmation screens.
+
+**Do NOT use when:** subscription billing management (use `billing-page`) or discount presentation (use `honest-promotions`).
 
 ## Rules
 
@@ -31,6 +35,8 @@ with reasons and examples — read
    visible throughout checkout, so the amount is never a surprise at
    the moment of commitment. (Source partially extracted; see
    SOURCES.md.)
+
+- [Enhancement] Amounts use tabular figures and explicit currency; status changes announce via `aria-live`.
 
 ## Checklist
 
@@ -51,7 +57,9 @@ with reasons and examples — read
 
 ## Verify
 
-Walk the send flow and list every point where the user could wonder where money is: each must have an on-screen answer. Check a refund and a payment side by side for sign clarity. Time finding the freeze control from the card screen: one tap.
+1. Balance is largest text; transactions signed (+/−), refund distinguishable from payment
+2. Confirmation repeats recipient, amount, arrival; pay button carries total; fees stated pre-confirm
+3. After send: pending→complete status always visible; freeze reachable in one tap from card screen; 375px amounts never truncate
 
 ## Source
 

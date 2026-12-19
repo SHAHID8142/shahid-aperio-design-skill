@@ -15,6 +15,8 @@ with reasons and examples — read
 
 ## When to use
 
+**Use when:**
+
 - Forms: labels, fields, help text, error text, submit buttons.
 - Section headings and the content under them.
 - Label/value rows, settings lists, spec tables, receipts.
@@ -22,6 +24,8 @@ with reasons and examples — read
 - Any layout where a reader might ask "which one does this belong to?"
 - Screens that feel crowded, filled edge to edge, or with nowhere for the
   eye to start; text columns stretched to full width.
+
+**Do NOT use when:** choosing the spacing scale itself (use `design-tokens`) or aligning edges (use `alignment-edges`).
 
 ## Rules
 
@@ -115,6 +119,8 @@ with reasons and examples — read
     gap should land on the scale. Off-scale values are fixed by snapping
     to the nearest token, not by eye.
 
+- [Enhancement] Error/help text sits within 8px of its field and is linked with `aria-describedby`, so proximity and programmatic association agree.
+
 ## Checklist
 
 - [ ] Every label is visibly closer to its field than to the group above
@@ -154,14 +160,9 @@ with reasons and examples — read
 
 ## Verify
 
-The squint test: screenshot the screen, shrink it to a quarter size or
-blur it, and check that groups still read correctly from spacing alone.
-Then measure three gaps — label-to-field vs label-to-previous-group,
-heading above vs below, caption-to-image vs caption-to-next — and confirm
-each ratio is at least 2:1 in the right direction. Estimate the empty
-share of the screen and the character count of a body-text line. Repeat
-at mobile width, where stacked label/value pairs must stay tight and the
-main element keeps its breathing room.
+1. Measure: label-to-field gap < field-to-next-group gap (target 8px vs 24px+); heading space above ≥2× below
+2. Blur/shrink screenshot to 25%: groups still read from spacing alone
+3. 375px: no group collapses into its neighbour; captions stay closer to their image than to following text
 
 ## Source
 

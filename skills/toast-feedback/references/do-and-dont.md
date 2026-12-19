@@ -107,3 +107,19 @@ message that mattered.
 Fire a toast, look away for two seconds, then read it. If you cannot
 finish reading before it leaves, neither can your users. Then switch
 tabs mid-toast and come back: it should still be there, waiting.
+
+## Bad vs Good
+
+**Bad:**
+
+```html
+<div class="toast" onclick="dismiss()">Saved</div>
+```
+
+**Good:**
+
+```html
+<div role="status" class="toast">Saved <button>Undo</button></div>
+```
+
+**Why the bad pattern fails:** An unlabelled, unpausable toast vanishes before slow readers or keyboard users can act.

@@ -13,9 +13,13 @@ with reasons and examples — read
 
 ## When to use
 
+**Use when:**
+
 - Editable data grids and keyboard-navigable tables.
 - Row popups: delete, edit, context menus.
 - Reviewing focus loss after dialogs close.
+
+**Do NOT use when:** general dialog focus (share dialogs: `share-dialog-safety`) or palette focus (use `command-palette`).
 
 ## Rules
 
@@ -24,6 +28,8 @@ with reasons and examples — read
 3. **Destructive dialogs default to Cancel.** If the user hits Enter too fast, nothing is deleted. The safe choice is the preselected choice.
 4. **Focus is visible.** The selected cell shows a clear outline so keyboard users always know where they are (see `button-rules` focus rules).
 5. **Test with the keyboard only.** Open a popup from a cell, press Escape, press Down, verify selection moved exactly one row. Automate or script this check; it regresses silently.
+
+- [Enhancement] Grid uses roving tabindex (one tab stop) with `aria-activedescendant` or cell focus per ARIA grid pattern.
 
 ## Checklist
 
@@ -42,7 +48,9 @@ with reasons and examples — read
 
 ## Verify
 
-Keyboard-only walkthrough from mid-list: open delete popup, Escape, Down — selection one row lower, nothing deleted. Repeat confirming with Enter on the default: Cancel wins.
+1. Keyboard only from mid-list: open delete popup, Escape, Down — selection exactly one row lower
+2. Enter on destructive dialog default: Cancel wins, nothing deleted
+3. Selected cell outline visible at all times; focus never dumped to page top
 
 ## Source
 

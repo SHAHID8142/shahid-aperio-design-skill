@@ -44,6 +44,30 @@ in `skills/<name>/SKILL.md` and contain no agent-specific tooling.
   countdowns, stock badges, or promo codes. Real reference prices,
   timers that end, stock counts that move.
 
+- `status-badges` — use when building or reviewing status columns, badges, dashboard tables. Four meanings, tinted fill, icon per status, state not verb.
+- `perceived-performance` — use when building or reviewing loading states, likes, toggles, lists. Optimistic updates for safe actions, skeletons matching content, visible rollback.
+- `color-system` — use when building or reviewing palette proportions, greys, contrast. 60-30-10, accent counted, tinted greys, WCAG ratios checked.
+- `form-inputs` — use when building or reviewing forms, search fields, checkout inputs. Visible label, 44px/16px, focus ring, 3:1 border, errors after blur.
+- `button-rules` — use when building or reviewing buttons, CTAs, dialogs. 44px target, action labels, one primary, loading without jump, disabled explains why.
+- `design-tokens` — use when building or reviewing design systems, theming, dark mode. Colour roles by job, spacing/type scales, nested radius, shadow elevation scale.
+- `toolbar-choices` — use when building or reviewing toolbars, editor chrome, crowded menus. Hick's law: 3–5 daily tools, one accent, labels under icons, rare behind More.
+- `money-screens` — use when building or reviewing banking, payments, wallets, transfer confirmation. Balance largest, signed transactions, confirmation repeats facts, explicit status.
+- `table-row-actions` — use when building or reviewing table row actions and data grids. Three icons visible, rest in overflow, tooltips on every icon.
+- `booking-calendar` — use when building or reviewing booking and scheduling pickers. Taken days unpickable, times per day, selection stated in words, timezone explicit.
+- `data-grid-focus` — use when building or reviewing editable grids and row popups. Escape restores the same cell, arrows keep working, destructive dialogs default to Cancel.
+- `font-choice` — use when building or reviewing choosing UI typefaces. Font from the product's world, actually loaded, one family two weights, tabular numbers.
+- `dashboard-overview` — use when building or reviewing project/deployment overviews. Status dot plus word, last shipped, one primary, card actions in overflow.
+- `billing-page` — use when building or reviewing subscription billing. Next charge first, card warnings, prorated changes, plain cancel.
+- `blank-page` — use when building or reviewing editors and empty states. Focus in title, chrome on hover, one hint, starting points fold away.
+- `first-run-onboarding` — use when building or reviewing signup and activation. One question, few steps, end at the core action, no tours.
+- `mobile-layout` — use when building or reviewing responsive and phone layouts. Tables to cards under 640px, no iOS zoom, thumb targets, safe areas, 375px test.
+- `permission-prompts` — use when building or reviewing system permission asks. After the relevant action, pre-prompt context, one real shot.
+- `honest-charts` — use when building or reviewing dashboards and analytics charts. Bars from zero, labelled axes, annotated events.
+- `tree-navigation` — use when building or reviewing file trees and hierarchies. 16px indent, guide lines, keyboard support, deep-link reveal.
+- `ai-composer` — use when building or reviewing AI chat inputs. Focus ring, send wakes with content, grows with text, attachments in place, send becomes stop.
+- `voice-recording` — use when building or reviewing voice notes and hold-to-act. Hold records, slide cancels, loud state, accessible alternative.
+- `command-palette` — use when building or reviewing Cmd+K palettes and launchers. Cached results first, progress hairline, action bar, second palette.
+
 ## Rules for agents working in this repo
 
 - One video lesson becomes one skill. Do not merge unrelated lessons.
@@ -69,28 +93,12 @@ in `skills/<name>/SKILL.md` and contain no agent-specific tooling.
   reference version of the lesson — what to do, what not to do, why, and a
   good-vs-bad example where one fits. The skill says when and what; the
   reference explains how to design and how not to. `SKILL.md` links to it.
+- Standards-based additions beyond a source lesson (WCAG, ARIA, browser
+  behaviour, responsive edge cases) are marked `[Enhancement]` in the
+  skill body, distinct from the original lesson. Never silently alter or
+  fabricate claims attributed to source creators in `SOURCES.md`.
+- Router discipline lives in `skills/sads/SKILL.md`: tiered catalog,
+  3–6 skill context budget (max 8), conflict hierarchy, and reporting of
+  applied/skipped skills and clash resolutions.
 - Run `python3 scripts/check-skills.py` before committing. It must pass.
 - Keep skill names kebab-case and identical to their folder names.
-- `status-badges` — use when building or reviewing status columns, badges, dashboard tables. Four meanings, tinted fill, icon per status, state not verb.
-- `perceived-performance` — use when building or reviewing loading states, likes, toggles, lists. Optimistic updates for safe actions, skeletons matching content, visible rollback.
-- `color-system` — use when building or reviewing palette proportions, greys, contrast. 60-30-10, accent counted, tinted greys, WCAG ratios checked.
-- `form-inputs` — use when building or reviewing forms, search fields, checkout inputs. Visible label, 44px/16px, focus ring, 3:1 border, errors after blur.
-- `button-rules` — use when building or reviewing buttons, CTAs, dialogs. 44px target, action labels, one primary, loading without jump, disabled explains why.
-- `design-tokens` — use when building or reviewing design systems, theming, dark mode. Colour roles by job, spacing/type scales, nested radius, shadow elevation scale.
-- `toolbar-choices` — use when building or reviewing toolbars, editor chrome, crowded menus. Hick's law: 3–5 daily tools, one accent, labels under icons, rare behind More.
-- `money-screens` — use when building or reviewing banking, payments, wallets, transfer confirmation. Balance largest, signed transactions, confirmation repeats facts, explicit status.
-- `table-row-actions` — use when building or reviewing table row actions and data grids. Three icons visible, rest in overflow, tooltips on every icon.
-- `booking-calendar` — use when building or reviewing booking and scheduling pickers. Taken days unpickable, times per day, selection stated in words, timezone explicit.
-- `data-grid-focus` — use when building or reviewing editable grids and row popups. Escape restores the same cell, arrows keep working, destructive dialogs default to Cancel.
-- `font-choice` — use when building or reviewing choosing UI typefaces. Font from the product's world, actually loaded, one family two weights, tabular numbers.
-- `dashboard-overview` — use when building or reviewing project/deployment overviews. Status dot plus word, last shipped, one primary, card actions in overflow.
-- `billing-page` — use when building or reviewing subscription billing. Next charge first, card warnings, prorated changes, plain cancel.
-- `blank-page` — use when building or reviewing editors and empty states. Focus in title, chrome on hover, one hint, starting points fold away.
-- `first-run-onboarding` — use when building or reviewing signup and activation. One question, few steps, end at the core action, no tours.
-- `mobile-layout` — use when building or reviewing responsive and phone layouts. Tables to cards under 640px, no iOS zoom, thumb targets, safe areas, 375px test.
-- `permission-prompts` — use when building or reviewing system permission asks. After the relevant action, pre-prompt context, one real shot.
-- `honest-charts` — use when building or reviewing dashboards and analytics charts. Bars from zero, labelled axes, annotated events.
-- `tree-navigation` — use when building or reviewing file trees and hierarchies. 16px indent, guide lines, keyboard support, deep-link reveal.
-- `ai-composer` — use when building or reviewing AI chat inputs. Focus ring, send wakes with content, grows with text, attachments in place, send becomes stop.
-- `voice-recording` — use when building or reviewing voice notes and hold-to-act. Hold records, slide cancels, loud state, accessible alternative.
-- `command-palette` — use when building or reviewing Cmd+K palettes and launchers. Cached results first, progress hairline, action bar, second palette.

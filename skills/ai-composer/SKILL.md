@@ -13,9 +13,13 @@ with reasons and examples — read
 
 ## When to use
 
+**Use when:**
+
 - Chat/prompt composers for AI products.
 - Message inputs with attachments and generation.
 - Reviewing composer state handling.
+
+**Do NOT use when:** standard form fields (use `form-inputs`) or search (use `search-bar-obvious`).
 
 ## Rules
 
@@ -24,6 +28,8 @@ with reasons and examples — read
 3. **Grows with multiline text, toolbar stays put.** The composer expands upward; actions remain anchored.
 4. **Attachments upload in place** inside the composer with progress — no modal detour.
 5. **While generating, send becomes stop.** Same position, clear stop affordance; partial output remains readable and copyable.
+
+- [Enhancement] Generation status via `aria-live`; Stop button labelled; streaming respects reduced-motion.
 
 ## Checklist
 
@@ -42,7 +48,9 @@ with reasons and examples — read
 
 ## Verify
 
-Type, paste multiline, attach a file, generate, stop: each state transitions in place without layout jump or modal.
+1. Focus ring without layout shift; send inactive when empty, active with content
+2. Multiline paste: composer grows, toolbar anchored; attachment uploads in place with progress
+3. Enter sends, Shift+Enter newline (stated in hint); while generating send becomes Stop; error state preserves draft
 
 ## Source
 

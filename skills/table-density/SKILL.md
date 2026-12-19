@@ -15,9 +15,13 @@ with reasons and examples — read
 
 ## When to use
 
+**Use when:**
+
 - Data tables, list views, inboxes, admin grids, invoice/order lists.
 - Adding a density setting (comfortable / compact / dense).
 - Reviewing a table that shows too few rows or feels cramped.
+
+**Do NOT use when:** forms (never density-controlled) or phone layouts under 640px (use `mobile-layout` card collapse).
 
 ## Rules
 
@@ -37,13 +41,15 @@ with reasons and examples — read
    and per view, not as one global setting.
 5. **Default from the pointer.** Touch screens start comfortable, mouse
    starts compact — a finger needs a taller row than a cursor. Even the
-   densest preset keeps interactive row actions at a usable target size
+   densest preset keeps interactive row actions at ≥44px on coarse pointers (hierarchy level 2 over density, level 4)
    and text at a readable minimum; density never overrides zoom or
    text-scaling settings.
 6. **Density changes spacing, not structure.** Columns, alignment,
    sticky headers, and row actions stay put across presets; only the
    coupled tokens move. Switching density must not lose scroll position,
    selection, or the row being read.
+
+- [Enhancement] Density presets are tokens (`--row-h`, `--cell-pad`, `--cell-font`); components never hard-code density values.
 
 ## Checklist
 
@@ -65,11 +71,9 @@ with reasons and examples — read
 
 ## Verify
 
-Switch through all three presets in the running app: rows per screen
-should change clearly at each step, text stays readable, row actions
-stay tappable, and scroll/selection survive the switch. Reload and
-confirm the choice persisted for that view only. Check a form screen is
-unchanged, and test at 200% zoom in the densest preset.
+1. Switch comfortable/compact/dense: row height, padding, font size change together; scroll position and selection survive
+2. Coarse-pointer check: interactive row targets remain ≥44px in every preset, including dense
+3. 200% zoom in dense: no clipped text; reload: choice persists per user and per view
 
 ## Source
 

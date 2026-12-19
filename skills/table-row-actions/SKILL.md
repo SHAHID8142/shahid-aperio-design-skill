@@ -13,9 +13,13 @@ with reasons and examples — read
 
 ## When to use
 
+**Use when:**
+
 - Data tables and admin lists with per-row actions.
 - Reviewing rows crowded with text buttons.
 - Deciding which actions stay visible.
+
+**Do NOT use when:** toolbar composition (use `toolbar-choices`) or density presets (use `table-density`).
 
 ## Rules
 
@@ -25,6 +29,8 @@ with reasons and examples — read
 4. **Pin the action column** when the table scrolls horizontally, so actions never scroll out of reach.
 5. **Verify by hovering.** Screenshot or inspect every tooltip; an icon whose tooltip is missing or wrong is a guessing game.
 6. **Destructive action separated** inside the overflow menu, styled as destructive, with confirmation (see `button-rules`).
+
+- [Enhancement] Overflow menu follows menu keyboard pattern (arrows, Escape returns focus to the … button).
 
 ## Checklist
 
@@ -43,7 +49,9 @@ with reasons and examples — read
 
 ## Verify
 
-Count visible actions per row and check data columns still fit without horizontal scroll at target width. Hover or focus every icon and confirm its name appears.
+1. ≤3 icon actions visible per row; rest in labelled overflow; data columns fit at target width
+2. Hover AND keyboard-focus every icon: tooltip + accessible name present
+3. 375px / horizontal scroll: action column pinned and reachable; delete separated in overflow with confirmation
 
 ## Source
 

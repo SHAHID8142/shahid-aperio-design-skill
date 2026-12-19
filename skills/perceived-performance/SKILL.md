@@ -13,9 +13,13 @@ with reasons and examples — read
 
 ## When to use
 
+**Use when:**
+
 - Likes, checks, toggles, reorders, and other frequent taps.
 - List, feed, and dashboard loading states.
 - Reviewing spinners, layout jumps, or silent failures.
+
+**Do NOT use when:** irreversible actions such as payments/deletes (real pending state, use `money-screens`) or palette loading (use `command-palette`).
 
 ## Rules
 
@@ -33,6 +37,8 @@ with reasons and examples — read
    real rows makes everything below jump when data lands (231px in the
    source example) — and users click the wrong thing. Test on a slow
    connection: content below must move 0px.
+
+- [Enhancement] Loading regions use `aria-busy="true"` and skeletons are `aria-hidden`, so screen readers hear one loading state, not fake content.
 
 ## Checklist
 
@@ -54,7 +60,9 @@ with reasons and examples — read
 
 ## Verify
 
-Throttle the network and tap: the UI must respond in one frame, pending marks show, and forced failure rolls back with a toast. Load a list slowly and compare skeleton slots with final layout for jump.
+1. Throttle network: tap responds in one frame; pending mark (~60% opacity) until confirm
+2. Force failure: rollback with explanatory toast, never silent; offline taps queue
+3. Skeleton rows equal real rows in count and height: content below moves 0px on load; reduced-motion disables shimmer/shake
 
 ## Source
 

@@ -53,3 +53,19 @@ How to design this well, and how not to. Read this with `../SKILL.md`: the skill
 ## Quick test
 
 Count visible actions per row and check data columns still fit without horizontal scroll at target width. Hover or focus every icon and confirm its name appears.
+
+## Bad vs Good
+
+**Bad:**
+
+```html
+<td><button>View</button><button>Edit</button><button>Delete</button>…×8</td>
+```
+
+**Good:**
+
+```html
+<td class="pinned"><button aria-label="View">👁</button>…<button aria-label="More actions">…</button></td>
+```
+
+**Why the bad pattern fails:** Eight labelled buttons per row push the actual data out of view.

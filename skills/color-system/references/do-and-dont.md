@@ -69,3 +69,19 @@ How to design this well, and how not to. Read this with `../SKILL.md`: the skill
 ## Quick test
 
 Run a contrast checker on body, placeholder, icon, and border colours against their actual backgrounds. Blur a screenshot and confirm three zones. Count accent elements per screen.
+
+## Bad vs Good
+
+**Bad:**
+
+```html
+color: rgba(0,0,0,.5); /* on white ≈ 3.9:1, varies by bg */
+```
+
+**Good:**
+
+```html
+color: #595959; /* solid grey, 7:1 on white */
+```
+
+**Why the bad pattern fails:** Transparent text changes contrast with every background it crosses.

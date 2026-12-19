@@ -13,9 +13,13 @@ with reasons and examples — read
 
 ## When to use
 
+**Use when:**
+
 - Push notification, camera, mic, location, contacts asks.
 - Onboarding permission sequences.
 - Reviewing low opt-in rates.
+
+**Do NOT use when:** in-app access/roles (use `share-dialog-safety`) or onboarding questions (use `first-run-onboarding`).
 
 ## Rules
 
@@ -23,6 +27,8 @@ with reasons and examples — read
 2. **Pre-prompt with context.** Explain in your own UI what the permission enables, then trigger the system prompt only on agreement — a declined pre-prompt preserves the one real shot.
 3. **One permission at a time,** each tied to its feature moment; never a gauntlet on first run (see `first-run-onboarding`).
 4. **Decline is survivable.** The feature degrades gracefully, with a quiet path to enable later in settings — no nagging loops. (Source partial; rules beyond timing are enhancements.)
+
+- [Enhancement] Pre-prompt is a real dialog with focus management and Escape = decline.
 
 ## Checklist
 
@@ -39,7 +45,9 @@ with reasons and examples — read
 
 ## Verify
 
-Fresh install: no permission prompts until a feature needs one. Decline each: app remains usable, path back exists.
+1. Fresh install: zero system prompts before a relevant user action
+2. Pre-prompt explains value; declining it does not trigger the system prompt (one shot preserved)
+3. After decline: feature degrades gracefully, settings path to enable exists, no nag loop
 
 ## Source
 

@@ -132,3 +132,19 @@ sticking out past the icons below.
 **Why:** The eye follows the vertical edge formed by icons and titles.
 Two competing edges a few pixels apart read as a mistake — the classic
 near-miss this skill exists to prevent.
+
+## Bad vs Good
+
+**Bad:**
+
+```html
+<h3 style="margin-left:18px">Group</h3><!-- icons at 16px -->
+```
+
+**Good:**
+
+```html
+<h3 style="margin-left:16px">Group</h3><!-- icons at 16px -->
+```
+
+**Why the bad pattern fails:** A 2px near-miss reads as a rendering bug, not a design choice.

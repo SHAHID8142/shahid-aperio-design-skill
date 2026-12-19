@@ -13,9 +13,13 @@ with reasons and examples — read
 
 ## When to use
 
+**Use when:**
+
 - Cmd+K palettes, app launchers, global search.
 - Keyboard-first tools.
 - Reviewing search latency perception.
+
+**Do NOT use when:** a plain in-page search field (use `search-bar-obvious`) or a toolbar of visible actions (use `toolbar-choices`).
 
 ## Rules
 
@@ -24,6 +28,9 @@ with reasons and examples — read
 3. **Action bar names the current action** with the same keys in the same spot every time (Enter to run, Cmd+K for actions), so no tutorial is needed.
 4. **Second palette for item actions:** Cmd+K on a selected item opens its action panel, keeping primary list clean (see `toolbar-choices`).
 5. **Keyboard complete:** arrows, Enter, Escape restoring context (see `data-grid-focus`); mouse optional.
+
+- [Enhancement] Palette is `role="dialog"` with `aria-modal`, input uses `aria-activedescendant`, options use `role="option"` with `aria-selected`.
+- [Enhancement] `prefers-reduced-motion`: progress hairline and row refresh become instant, no shimmer.
 
 ## Checklist
 
@@ -41,7 +48,9 @@ with reasons and examples — read
 
 ## Verify
 
-Open the palette on a slow connection: previous results instantly, hairline progress, rows update in place, Enter runs, Escape returns focus.
+1. Open palette on throttled network: cached rows visible immediately, hairline progress, no spinner, no empty flash
+2. Keyboard only: arrows move, Enter runs, Cmd+K opens item actions, Escape closes and focus returns to the invoking element
+3. 375px viewport: palette fits without horizontal scroll; action bar keys remain visible
 
 ## Source
 

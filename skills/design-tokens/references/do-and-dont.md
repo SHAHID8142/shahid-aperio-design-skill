@@ -77,3 +77,19 @@ How to design this well, and how not to. Read this with `../SKILL.md`: the skill
 ## Quick test
 
 Search the codebase for raw colour, spacing, and shadow values outside the token file: near zero is the pass. Toggle dark mode and confirm elevation still reads. Zoom into a nested card corner and check concentric radii.
+
+## Bad vs Good
+
+**Bad:**
+
+```html
+.card { background:#fff; padding:13px; box-shadow:0 2px 8px rgba(0,0,0,.25); }
+```
+
+**Good:**
+
+```html
+.card { background:var(--surface); padding:var(--space-4); box-shadow:var(--shadow-card); }
+```
+
+**Why the bad pattern fails:** Hand-typed values make theming a find-and-replace across the codebase.

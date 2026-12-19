@@ -45,3 +45,19 @@ How to design this well, and how not to. Read this with `../SKILL.md`: the skill
 ## Quick test
 
 Navigate four levels deep by keyboard alone, then open a deep link: ancestors expanded, item visible and highlighted.
+
+## Bad vs Good
+
+**Bad:**
+
+```html
+<ul><li>Folder<ul><li>File</li></ul></li></ul> <!-- no indent/guides -->
+```
+
+**Good:**
+
+```html
+<ul role="tree"><li role="treeitem" aria-expanded="true" style="--depth:2">…</li></ul>
+```
+
+**Why the bad pattern fails:** Without indent and guides, depth is guesswork and users get lost.

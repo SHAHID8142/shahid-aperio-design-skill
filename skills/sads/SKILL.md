@@ -15,105 +15,119 @@ also carries its own `references/do-and-dont.md` — read it with the skill.
 
 ## When to use
 
-- The user says `SADS`, `/SADS`, or "use SADS" in any agent or harness.
-- The user asks for a design, UI, or UX pass on a vibe-coded project and
-  this collection is installed.
-- A task matches any sub-skill below, even if the user did not name it.
+**Use when:** the user says `SADS`, `/SADS`, or "use SADS"; asks for a
+design, UI, or UX pass on a vibe-coded project with this collection
+installed; or a task matches a sub-skill below even if unnamed.
 
-- `status-badges` — status columns, badges, dashboard tables. Four meanings, tinted fill, icon per status, state not verb.
-- `perceived-performance` — loading states, likes, toggles, lists. Optimistic updates for safe actions, skeletons matching content, visible rollback.
-- `color-system` — palette proportions, greys, contrast. 60-30-10, accent counted, tinted greys, WCAG ratios checked.
-- `form-inputs` — forms, search fields, checkout inputs. Visible label, 44px/16px, focus ring, 3:1 border, errors after blur.
-- `button-rules` — buttons, CTAs, dialogs. 44px target, action labels, one primary, loading without jump, disabled explains why.
-- `design-tokens` — design systems, theming, dark mode. Colour roles by job, spacing/type scales, nested radius, shadow elevation scale.
-- `toolbar-choices` — toolbars, editor chrome, crowded menus. Hick's law: 3–5 daily tools, one accent, labels under icons, rare behind More.
-- `money-screens` — banking, payments, wallets, transfer confirmation. Balance largest, signed transactions, confirmation repeats facts, explicit status.
+**Do NOT use when:** the task has no UI/design surface (pure backend,
+data, or copy-editing work), or the user names a different design system
+that overrides this collection.
 
-- `table-row-actions` — table row actions and data grids. Three icons visible, rest in overflow, tooltips on every icon.
-- `booking-calendar` — booking and scheduling pickers. Taken days unpickable, times per day, selection stated in words, timezone explicit.
-- `data-grid-focus` — editable grids and row popups. Escape restores the same cell, arrows keep working, destructive dialogs default to Cancel.
+## Context budget
 
-- `font-choice` — choosing UI typefaces. Font from the product's world, actually loaded, one family two weights, tabular numbers.
-- `dashboard-overview` — project/deployment overviews. Status dot plus word, last shipped, one primary, card actions in overflow.
-- `billing-page` — subscription billing. Next charge first, card warnings, prorated changes, plain cancel.
-- `blank-page` — editors and empty states. Focus in title, chrome on hover, one hint, starting points fold away.
-- `first-run-onboarding` — signup and activation. One question, few steps, end at the core action, no tours.
-- `mobile-layout` — responsive and phone layouts. Tables to cards under 640px, no iOS zoom, thumb targets, safe areas, 375px test.
-- `permission-prompts` — system permission asks. After the relevant action, pre-prompt context, one real shot.
-- `honest-charts` — dashboards and analytics charts. Bars from zero, labelled axes, annotated events.
-- `tree-navigation` — file trees and hierarchies. 16px indent, guide lines, keyboard support, deep-link reveal.
-- `ai-composer` — AI chat inputs. Focus ring, send wakes with content, grows with text, attachments in place, send becomes stop.
-- `voice-recording` — voice notes and hold-to-act. Hold records, slide cancels, loud state, accessible alternative.
-- `command-palette` — Cmd+K palettes and launchers. Cached results first, progress hairline, action bar, second palette.
+Load only directly matching sub-skills: **target 3 to 6 per task, max 8**.
+Route by tier: foundations first for system-wide work, components for
+widget work, screens/flows for page work — then pull in only the
+neighbouring skills the task actually touches. Loading all 34 dilutes
+every rule; a sharp subset applied fully beats the whole catalog skimmed.
 
 ## Rules
 
-1. **Route first, then apply.** Identify which sub-skills match the task,
-   read each matching sub-skill in full, and apply their rules together.
-   Never apply a sub-skill whose trigger does not match the task.
-2. **Name what you applied.** In your reply, list the sub-skills you used
-   by name, so the owner can see which lessons shaped the work.
-3. **Conflicts:** a specific sub-skill rule beats a general one. If two
-   sub-skills genuinely conflict, stop and ask the owner; do not silently
-   pick one.
-4. **No invention.** Sub-skills contain only lessons extracted from sources
-   logged in `SOURCES.md`, rewritten in our own words. Do not add rules
-   that are not in a sub-skill and present them as SADS rules.
-5. **Verify, do not claim.** Every sub-skill has verification steps. Run
-   them against the real build and report what you actually checked.
+1. **Route first, then apply.** Identify matching sub-skills within the
+   context budget, read each in full (with its reference), apply together.
+   Never apply a sub-skill whose trigger does not match.
+2. **Report routing.** State (a) which skills you applied, (b) which
+   nearby skills you skipped and why, and (c) how you resolved any rule
+   clash, naming the hierarchy level that decided it.
+3. **No invention.** Sub-skills contain source lessons logged in
+   `SOURCES.md`, rewritten in our own words, plus additions explicitly
+   marked `[Enhancement]`. Do not present unmarked additions as SADS
+   rules, and never alter claims attributed to source creators.
+4. **Verify, do not claim.** Run each applied skill's verification steps
+   against the real build and report what you actually checked; if a
+   step could not be run, say so plainly.
+
+## Conflict resolution hierarchy
+
+When rules clash, the higher level wins; do not silently pick:
+
+1. **Accessibility, security & data safety** — WCAG contrast, keyboard
+   focus and restoration, ARIA names, `share-dialog-safety` access rules,
+   Cancel-default on destructive actions.
+2. **Mobile & input usability** — 44px targets on coarse pointers, 16px
+   input text against iOS zoom, no 375px overflow, safe areas.
+3. **Interaction clarity & honest UX** — `honest-charts`,
+   `honest-promotions`, clear states, no fake urgency or silent failure.
+4. **Visual polish & compact density** — `table-density`,
+   `rule-of-thirds-layout`, spacing and composition preferences.
+
+Worked examples: dense table rows yield to 44px touch targets on coarse
+pointers (level 2 over 4); a pale editor placeholder still meets 4.5:1
+(level 1 over 4); a specific sub-skill rule beats a general one only
+within the same level. Genuine same-level conflicts go to the owner.
 
 ## Sub-skills in this collection
 
-- `search-bar-obvious` — search fields, command palettes, filter boxes,
-  and in-list search. Magnifier inside the field, placeholder naming the
-  searchable objects, visible working shortcut, live results with
-  highlighted matches, clear button, Escape clears before it closes.
-- `rule-of-thirds-layout` — hero sections, image placement, column splits,
-  faces/products/horizons/dividers in a frame. Subject on an intersection,
-  1/3 + 2/3 splits instead of 50/50, look room in the facing direction,
-  centered only when symmetry is the point.
-- `whitespace-proximity` — forms, headings, label/value rows, captions,
-  grouping. Labels tight to their field, headings closer to their section,
-  captions closer to their image; space groups before boxes do.
-- `alignment-edges` — layouts, forms, card lists, tables that look messy.
-  One main edge, exact alignment or clear offset, edges on the spacing
-  grid, numbers right and text left.
-- `toast-feedback` — toasts, snackbars, transient feedback, delete/undo.
-  Readable timers, one position, stack of three, Undo in the toast,
-  blocking errors inline.
-- `share-dialog-safety` — share dialogs, invites, permissions, access
-  settings. People and link access separated, role per person, owner
-  locked, Copy link primary, public access warned in place.
-- `table-density` — data tables, lists, inboxes, density settings.
-  Row height, padding, and font size move together; three presets;
-  density for tables, never forms.
-- `icon-system` — icon libraries, navigation, toolbars, icon-only
-  controls. One set per product, stroke matched to font weight, one
-  style per state, accessible names.
-- `gradient-color` — gradients and colour ramps. Interpolate in OKLCH so
-  complementary colours do not pass through grey; check the middle.
-- `typography-scale` — type tokens, articles, landing pages. One ratio,
-  few sizes, 45–75 character lines, max-width in ch on the text.
-- `honest-promotions` — pricing, discounts, countdowns, stock badges.
-  Real reference prices, timers that end, no fake urgency.
+### Tier 1: Foundations
 
-When new sub-skills are added to this repo, add them to this list in the
-same commit, with their trigger in one line.
+- `design-tokens` — use when building or reviewing design systems, theming, dark mode. Colour roles by job, spacing/type scales, nested radius, shadow elevation scale.
+- `color-system` — use when building or reviewing palette proportions, greys, contrast. 60-30-10, accent counted, tinted greys, WCAG ratios checked.
+- `gradient-color` — use when building or reviewing gradients or colour
+- `typography-scale` — use when setting type tokens, articles, or landing
+- `font-choice` — use when building or reviewing choosing UI typefaces. Font from the product's world, actually loaded, one family two weights, tabular numbers.
+- `icon-system` — use when choosing or reviewing UI icons or an icon
+- `whitespace-proximity` — use when building or reviewing forms, headings,
+- `alignment-edges` — use when building or reviewing layouts, forms, card
+- `rule-of-thirds-layout` — use when composing hero sections, placing a
+- `mobile-layout` — use when building or reviewing responsive and phone layouts. Tables to cards under 640px, no iOS zoom, thumb targets, safe areas, 375px test.
+
+### Tier 2: Components & Interactions
+
+- `button-rules` — use when building or reviewing buttons, CTAs, dialogs. 44px target, action labels, one primary, loading without jump, disabled explains why.
+- `form-inputs` — use when building or reviewing forms, search fields, checkout inputs. Visible label, 44px/16px, focus ring, 3:1 border, errors after blur.
+- `search-bar-obvious` — use when building or reviewing any search field,
+- `command-palette` — use when building or reviewing Cmd+K palettes and launchers. Cached results first, progress hairline, action bar, second palette.
+- `toolbar-choices` — use when building or reviewing toolbars, editor chrome, crowded menus. Hick's law: 3–5 daily tools, one accent, labels under icons, rare behind More.
+- `toast-feedback` — use when building or reviewing toasts, snackbars,
+- `status-badges` — use when building or reviewing status columns, badges, dashboard tables. Four meanings, tinted fill, icon per status, state not verb.
+- `table-density` — use when building or reviewing data tables, lists,
+- `table-row-actions` — use when building or reviewing table row actions and data grids. Three icons visible, rest in overflow, tooltips on every icon.
+- `data-grid-focus` — use when building or reviewing editable grids and row popups. Escape restores the same cell, arrows keep working, destructive dialogs default to Cancel.
+- `tree-navigation` — use when building or reviewing file trees and hierarchies. 16px indent, guide lines, keyboard support, deep-link reveal.
+- `honest-charts` — use when building or reviewing dashboards and analytics charts. Bars from zero, labelled axes, annotated events.
+- `booking-calendar` — use when building or reviewing booking and scheduling pickers. Taken days unpickable, times per day, selection stated in words, timezone explicit.
+- `ai-composer` — use when building or reviewing AI chat inputs. Focus ring, send wakes with content, grows with text, attachments in place, send becomes stop.
+- `voice-recording` — use when building or reviewing voice notes and hold-to-act. Hold records, slide cancels, loud state, accessible alternative.
+- `perceived-performance` — use when building or reviewing loading states, likes, toggles, lists. Optimistic updates for safe actions, skeletons matching content, visible rollback.
+
+### Tier 3: Screens & Flows
+
+- `dashboard-overview` — use when building or reviewing project/deployment overviews. Status dot plus word, last shipped, one primary, card actions in overflow.
+- `billing-page` — use when building or reviewing subscription billing. Next charge first, card warnings, prorated changes, plain cancel.
+- `money-screens` — use when building or reviewing banking, payments, wallets, transfer confirmation. Balance largest, signed transactions, confirmation repeats facts, explicit status.
+- `share-dialog-safety` — use when building or reviewing share dialogs,
+- `blank-page` — use when building or reviewing editors and empty states. Focus in title, chrome on hover, one hint, starting points fold away.
+- `first-run-onboarding` — use when building or reviewing signup and activation. One question, few steps, end at the core action, no tours.
+- `permission-prompts` — use when building or reviewing system permission asks. After the relevant action, pre-prompt context, one real shot.
+- `honest-promotions` — use when building or reviewing pricing, sales,
+
+When new sub-skills are added to this repo, add them to the correct tier
+in the same commit, with their trigger in one line.
 
 ## Checklist
 
-- [ ] Matching sub-skills identified and read in full
-- [ ] Non-matching sub-skills left out, not applied by habit
-- [ ] Applied sub-skills named in the reply
-- [ ] Conflicts surfaced to the owner instead of silently resolved
-- [ ] Each applied sub-skill's verification steps run on the real build
+- [ ] Matching sub-skills identified within the 3–6 (max 8) budget
+- [ ] Applied, skipped-nearby, and clash resolutions reported
+- [ ] Each applied skill's verification steps run on the real build
+- [ ] No unmarked rule presented as a source lesson
 
 ## Verify
 
-After a SADS pass, re-read the checklist above against the finished work.
-Confirm every claimed rule is visible in the build, every verification step
-was actually run, and the reply names the sub-skills used. If a step could
-not be run, say so plainly instead of claiming it passed.
+1. Count loaded sub-skills: 3–6, never more than 8, each trigger-matched.
+2. Reply names applied skills, skipped neighbours, and clash resolutions
+   with hierarchy levels.
+3. Every verification claim corresponds to a check actually run; unrun
+   steps are stated as unrun.
 
 ## Source
 

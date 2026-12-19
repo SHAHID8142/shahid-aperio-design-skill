@@ -15,10 +15,14 @@ with reasons and examples — read
 
 ## When to use
 
+**Use when:**
+
 - Any screen, section, form, card list, or dashboard layout.
 - Tables and numeric columns.
 - Reviewing a layout that feels messy, cheap, or "off" without an obvious
   cause.
+
+**Do NOT use when:** composition of imagery/heroes (use `rule-of-thirds-layout`) or spacing amounts (use `whitespace-proximity`).
 
 ## Rules
 
@@ -77,6 +81,8 @@ with reasons and examples — read
   (8px in the source example) and the menu looks broken. Measure title
   to icon: 0px offset.
 
+- [Enhancement] Optical alignment adjustments are documented per component, never ad-hoc pixel nudges in page CSS.
+
 ## Checklist
 
 - [ ] One main edge; two or three edges total at most
@@ -106,12 +112,9 @@ with reasons and examples — read
 
 ## Verify
 
-Screenshot the screen and draw vertical lines through every left edge:
-count them, and flag any pair 1–4px apart. Check table columns for
-right-aligned numbers and aligned decimals. Zoom into icon-and-text rows
-to confirm optical alignment. List the distinct sizes, greys, and gaps
-actually used and flag any pair within about 10% of each other. Repeat
-in an RTL locale if the product supports one.
+1. Draw verticals through left edges in a screenshot: ≤3 distinct edges; no pair 1–4px apart
+2. Numbers right-aligned with tabular figures; decimals align in tables
+3. RTL check: edges mirror without near-miss offsets; sidebar titles at icons' edge (0px)
 
 ## Source
 

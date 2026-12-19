@@ -13,9 +13,13 @@ with reasons and examples — read
 
 ## When to use
 
+**Use when:**
+
 - Primary and secondary actions on any screen.
 - Dialogs, forms, checkout, destructive actions.
 - Reviewing screens where every button shouts equally.
+
+**Do NOT use when:** row-level icon actions (use `table-row-actions`) or toolbar composition (use `toolbar-choices`).
 
 ## Rules
 
@@ -26,6 +30,8 @@ with reasons and examples — read
 5. **Focus ring stays visible** for keyboard users. Never ship `outline: none` without a replacement ring.
 6. **Disabled says why.** Name your workspace first — a disabled button with an explanation nearby, or better, keep it enabled and explain on tap when the reason is not obvious.
 7. **Destructive actions look destructive** and sit apart from the primary path, with confirmation naming the consequence (see `share-dialog-safety`).
+
+- [Enhancement] Loading buttons set `aria-busy="true"` and keep their accessible name stable.
 
 ## Checklist
 
@@ -46,7 +52,9 @@ with reasons and examples — read
 
 ## Verify
 
-Tab to every button and confirm the focus ring. Double-click the primary during a slow request: one submission only. Read labels alone: each must say what happens.
+1. Measure targets: ≥44px tall on coarse pointers; exactly one primary per screen
+2. Double-click primary on slow request: one submission, width unchanged while loading
+3. Keyboard: visible focus ring; disabled state explains why or stays enabled with explanation
 
 ## Source
 

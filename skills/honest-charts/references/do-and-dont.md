@@ -45,3 +45,19 @@ How to design this well, and how not to. Read this with `../SKILL.md`: the skill
 ## Quick test
 
 Read the axis before the shape: baseline, units, range. Check the visual ratio matches the numeric ratio for bars.
+
+## Bad vs Good
+
+**Bad:**
+
+```html
+<svg><!-- bars, y-axis 85–100 --></svg>
+```
+
+**Good:**
+
+```html
+<svg role="img" aria-label="Weekly signups, bars from zero"><!-- y-axis 0–100 --></svg>
+```
+
+**Why the bad pattern fails:** A truncated bar axis manufactures growth that the data does not contain.

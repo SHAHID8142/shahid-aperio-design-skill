@@ -13,9 +13,13 @@ with reasons and examples — read
 
 ## When to use
 
+**Use when:**
+
 - Signup and onboarding flows.
 - Activation improvement work.
 - Reviewing tours, tooltips, and setup wizards.
+
+**Do NOT use when:** permission asks (use `permission-prompts`) or feature tours/tooltips after activation.
 
 ## Rules
 
@@ -24,6 +28,8 @@ with reasons and examples — read
 3. **End at the core action.** Activation is completing the thing the product exists for; the first run is a runway to that action, not a feature slideshow.
 4. **Progress is honest.** Show step position; allow skipping non-essential steps and resuming later without restarting.
 5. **Measure activation, not completion.** A finished tour nobody remembers is worth less than one core action completed. (Source partially extracted; rules beyond the first are enhancements.)
+
+- [Enhancement] Steps are real form semantics with labelled fields and error recovery, not tour overlays.
 
 ## Checklist
 
@@ -41,7 +47,9 @@ with reasons and examples — read
 
 ## Verify
 
-Count questions and steps to first core action. Remove any step that does not move the user toward it. Check activation rate, not tour completion.
+1. Count questions/steps to core action: one question per step, ~3 steps, no survey questions
+2. Skip and resume work without restart; progress position shown
+3. 375px and keyboard-only completion possible; success metric is core-action activation
 
 ## Source
 

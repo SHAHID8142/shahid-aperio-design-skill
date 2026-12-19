@@ -13,18 +13,24 @@ with reasons and examples — read
 
 ## When to use
 
+**Use when:**
+
 - Choosing a typeface for a new product or redesign.
 - UI that looks like every other template.
 - Dense dashboards where numbers must align.
+
+**Do NOT use when:** type scale/measure rules (use `typography-scale`) or icon stroke matching alone (use `icon-system`).
 
 ## Rules
 
 1. **Pick from the product's world.** A bank, a fintech, and a workshop should not share a voice; the font is the fastest identity signal on screen.
 2. **Actually load the chosen font.** If the font file/link is missing, visitors get the system fallback while your machine shows the intended face — test on a clean profile.
-3. **One family, two weights.** Regular and bold (or the product's chosen pair) with a small scale beats three mixed families. See `typography-scale`.
+3. **One family, two weights.** Regular plus one emphasis weight — semibold or bold, chosen once per product (see `typography-scale`, which owns the weight rule) with a small scale beats three mixed families. See `typography-scale`.
 4. **Tabular numbers for data.** Figures keep a fixed edge instead of proportional digits wobbling in tables and balances — same font, one setting (`font-variant-numeric: tabular-nums`).
 5. **Know the candidates' character.** A ubiquitous default reads as already-seen; tighter tracking suits UI text with mono for IDs; larger x-height holds up dense; rounder faces pair with larger corner radius; geometric faces feel premium. Verify current licence terms (OFL, Fontshare, commercial) before shipping, including redistribution limits.
 6. **Mono for copyable values.** Domains, hashes, IDs in monospace; prose in sans. Neither everywhere.
+
+- [Enhancement] `font-display: swap` with metric-compatible fallback to limit layout shift (CLS).
 
 ## Checklist
 
@@ -43,7 +49,9 @@ with reasons and examples — read
 
 ## Verify
 
-Load the product in a clean browser profile and confirm the intended font renders. Check a numeric column for a fixed digit edge. Confirm the licence file/terms are recorded.
+1. Clean browser profile: intended font actually loads (Network panel shows font files, no fallback flash to system-ui)
+2. Numeric column: tabular figures keep a fixed digit edge
+3. Licence terms recorded, including redistribution limits; one family, two weights
 
 ## Source
 

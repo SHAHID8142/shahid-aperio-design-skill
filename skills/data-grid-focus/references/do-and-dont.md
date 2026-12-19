@@ -45,3 +45,19 @@ How to design this well, and how not to. Read this with `../SKILL.md`: the skill
 ## Quick test
 
 Keyboard-only walkthrough from mid-list: open delete popup, Escape, Down — selection one row lower, nothing deleted. Repeat confirming with Enter on the default: Cancel wins.
+
+## Bad vs Good
+
+**Bad:**
+
+```html
+popup.onclose = () => document.body.focus();
+```
+
+**Good:**
+
+```html
+popup.onclose = () => launchingCell.focus();
+```
+
+**Why the bad pattern fails:** Losing selection after Escape kills keyboard flow and forces mouse rescue.

@@ -45,3 +45,19 @@ How to design this well, and how not to. Read this with `../SKILL.md`: the skill
 ## Quick test
 
 Open billing as a user asking 'what will I pay and when': answer in the first screenful. Walk plan change and cancel: every amount and date stated before commitment.
+
+## Bad vs Good
+
+**Bad:**
+
+```html
+<section>Plan: Pro</section>…charge buried mid-page…
+```
+
+**Good:**
+
+```html
+<section>Next charge: $240 on Nov 14, 2026</section><section>Card…</section>
+```
+
+**Why the bad pattern fails:** Burying the charge makes users hunt for the one number they came for.

@@ -107,3 +107,19 @@ moment it can still be acted on.
 Open the dialog and answer in five seconds: Who can see this? Who can
 edit it? Is the link public? If any answer takes longer, the dialog is
 hiding its own security state.
+
+## Bad vs Good
+
+**Bad:**
+
+```html
+<select><option>Anyone with link can edit</option></select>
+```
+
+**Good:**
+
+```html
+<section>People</section><section>Link access: <strong>Restricted</strong> <button>Copy link</button></section>
+```
+
+**Why the bad pattern fails:** Mixing people and link access lets one dropdown silently publish a document.

@@ -13,9 +13,13 @@ with reasons and examples — read
 
 ## When to use
 
+**Use when:**
+
 - Dashboard and analytics charts.
 - Reports where trends drive decisions.
 - Reviewing visualisations for exaggeration.
+
+**Do NOT use when:** dashboard layout/status (use `dashboard-overview`) or KPI number formatting alone.
 
 ## Rules
 
@@ -24,6 +28,8 @@ with reasons and examples — read
 3. **Annotate spikes and events** on the chart itself (launch, outage, campaign), so anomalies explain themselves instead of looking like trends.
 4. **Label units and time range** on the chart, not in surrounding prose users may not read.
 5. **Same scale for compared series** unless dual axes are explicitly labelled; colour distinguishes series consistently with status meanings (see `status-badges`). (Source partial; rules beyond zero-baseline and annotation are enhancements.)
+
+- [Enhancement] Charts expose a text/table alternative (`role="img"` + description or visually-hidden table).
 
 ## Checklist
 
@@ -40,7 +46,9 @@ with reasons and examples — read
 
 ## Verify
 
-Read the axis before the shape: baseline, units, range. Check the visual ratio matches the numeric ratio for bars.
+1. Bar axis starts at zero; any line truncation labelled on-axis; visual ratio matches numeric ratio
+2. Units, time range, and event annotations on the chart itself
+3. Empty-data and loading states designed; dark-theme series colours pass contrast; data table alternative available
 
 ## Source
 

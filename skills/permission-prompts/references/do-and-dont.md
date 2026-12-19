@@ -37,3 +37,19 @@ How to design this well, and how not to. Read this with `../SKILL.md`: the skill
 ## Quick test
 
 Fresh install: no permission prompts until a feature needs one. Decline each: app remains usable, path back exists.
+
+## Bad vs Good
+
+**Bad:**
+
+```html
+onLaunch: requestNotifications(); requestLocation();
+```
+
+**Good:**
+
+```html
+onSetReminder: showContext(); if (agreed) requestNotifications();
+```
+
+**Why the bad pattern fails:** Asking up front spends the one system prompt before users know why.

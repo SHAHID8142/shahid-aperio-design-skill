@@ -53,3 +53,19 @@ How to design this well, and how not to. Read this with `../SKILL.md`: the skill
 ## Quick test
 
 Blur the overview: one primary should stand out, status readable as dots. Count visible icons per card: near zero. Check each card answers what shipped last and when.
+
+## Bad vs Good
+
+**Bad:**
+
+```html
+<div class="card error-bg">…4 primary buttons, icon wall…</div>
+```
+
+**Good:**
+
+```html
+<div class="card"><span class="dot dot-error"></span> Error · main · 1h ago <button aria-label="More actions">…</button></div>
+```
+
+**Why the bad pattern fails:** Alarm-coloured cards and competing primaries make the overview unreadable at a glance.

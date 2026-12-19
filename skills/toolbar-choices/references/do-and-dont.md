@@ -61,3 +61,19 @@ How to design this well, and how not to. Read this with `../SKILL.md`: the skill
 ## Quick test
 
 Time a new user finding the three most common tools: seconds, not hunting. Count visible equal choices; above five needs justification. Check tooltips teach the shortcuts.
+
+## Bad vs Good
+
+**Bad:**
+
+```html
+<div class="toolbar">12 unlabelled icons, all accent-coloured</div>
+```
+
+**Good:**
+
+```html
+<div role="toolbar" aria-label="Edit">4 labelled tools, 1 accent, More ▾</div>
+```
+
+**Why the bad pattern fails:** Twelve equal choices maximise decision time (Hick's law) before any tap.

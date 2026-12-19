@@ -53,3 +53,19 @@ How to design this well, and how not to. Read this with `../SKILL.md`: the skill
 ## Quick test
 
 Try to book a taken day: impossible. Pick a day and time: the summary line matches exactly. Switch theme and timezone context: states and times remain unambiguous.
+
+## Bad vs Good
+
+**Bad:**
+
+```html
+<button class="day taken">14</button> <!-- still clickable -->
+```
+
+**Good:**
+
+```html
+<button class="day" disabled aria-disabled="true">14</button>
+```
+
+**Why the bad pattern fails:** A selectable taken day fails only after submission, wasting the whole flow.

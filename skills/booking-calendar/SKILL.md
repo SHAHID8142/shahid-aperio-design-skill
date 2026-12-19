@@ -13,9 +13,13 @@ with reasons and examples — read
 
 ## When to use
 
+**Use when:**
+
 - Appointment, call, class, or rental booking flows.
 - Date-time pickers with availability.
 - Reviewing calendars that allow impossible bookings.
+
+**Do NOT use when:** general date entry in forms (use `form-inputs`) or event-calendar display without booking.
 
 ## Rules
 
@@ -25,6 +29,8 @@ with reasons and examples — read
 4. **Timezone explicit.** Show whose timezone the times are in, especially for remote calls; convert or label, never assume.
 5. **Light and dark both designed,** with disabled/selected/today states distinguishable in each (see `color-system`, `status-badges`).
 6. **Prefer a proven component to a from-scratch build** when one fits the stack; booking logic (blocking, listing, confirming) is where hand-rolled calendars fail. Verify licence and accessibility before adopting.
+
+- [Enhancement] Calendar grid uses `role="grid"`, arrow-key navigation, and `aria-selected` on the chosen day.
 
 ## Checklist
 
@@ -43,7 +49,9 @@ with reasons and examples — read
 
 ## Verify
 
-Try to book a taken day: impossible. Pick a day and time: the summary line matches exactly. Switch theme and timezone context: states and times remain unambiguous.
+1. Taken day cannot be selected by mouse, touch, or keyboard; disabled state visible in light and dark
+2. Pick day → times list → summary line states day/date/time/timezone before confirm
+3. No-times-left day shows explicit empty state; 375px calendar fits without horizontal scroll
 
 ## Source
 

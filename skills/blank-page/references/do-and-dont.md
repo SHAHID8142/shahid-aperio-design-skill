@@ -45,3 +45,19 @@ How to design this well, and how not to. Read this with `../SKILL.md`: the skill
 ## Quick test
 
 Open a new page: type immediately without clicking. Hover: chrome appears. First keystroke: placeholder and starting points gone.
+
+## Bad vs Good
+
+**Bad:**
+
+```html
+<div class="toolbar">…chrome over empty page…</div><h1 style="color:#ccc">Untitled</h1>
+```
+
+**Good:**
+
+```html
+<h1 contenteditable aria-label="Page title" data-placeholder="Untitled"></h1>
+```
+
+**Why the bad pattern fails:** Chrome over a blank page and a near-invisible placeholder read as broken, not inviting.

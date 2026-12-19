@@ -61,3 +61,19 @@ How to design this well, and how not to. Read this with `../SKILL.md`: the skill
 ## Quick test
 
 Tab to every button and confirm the focus ring. Double-click the primary during a slow request: one submission only. Read labels alone: each must say what happens.
+
+## Bad vs Good
+
+**Bad:**
+
+```html
+<button onclick="submit()">Submit</button>
+```
+
+**Good:**
+
+```html
+<button class="primary" aria-busy="false">Create workspace</button>
+```
+
+**Why the bad pattern fails:** 'Submit' promises nothing specific, so users hesitate or double-submit.

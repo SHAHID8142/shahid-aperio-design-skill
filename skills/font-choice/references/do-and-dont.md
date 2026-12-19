@@ -53,3 +53,19 @@ How to design this well, and how not to. Read this with `../SKILL.md`: the skill
 ## Quick test
 
 Load the product in a clean browser profile and confirm the intended font renders. Check a numeric column for a fixed digit edge. Confirm the licence file/terms are recorded.
+
+## Bad vs Good
+
+**Bad:**
+
+```html
+font-family: "Brand Sans", system-ui; /* never loaded */
+```
+
+**Good:**
+
+```html
+<link rel="preload" as="font" href="brand-sans.woff2" crossorigin> /* + @font-face */
+```
+
+**Why the bad pattern fails:** Specifying an unloaded font shows the designer one face and visitors another.

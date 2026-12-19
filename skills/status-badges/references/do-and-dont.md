@@ -53,3 +53,19 @@ How to design this well, and how not to. Read this with `../SKILL.md`: the skill
 ## Quick test
 
 Screenshot the table in greyscale: statuses must still be distinguishable by icon and label. Check badge text contrast on its tint, and confirm the same state looks identical on another screen.
+
+## Bad vs Good
+
+**Bad:**
+
+```html
+<span style="background:#dc2626;color:#fff">Retry</span>
+```
+
+**Good:**
+
+```html
+<span class="badge badge-danger">✕ Failed</span>
+```
+
+**Why the bad pattern fails:** A verb on a solid pill looks like a button and invites clicks that do nothing.

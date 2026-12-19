@@ -13,9 +13,13 @@ with reasons and examples — read
 
 ## When to use
 
+**Use when:**
+
 - Voice notes and audio messages.
 - Hold-to-act controls generally.
 - Reviewing recording gesture safety.
+
+**Do NOT use when:** general audio playback or hold-to-confirm destructive actions (use `button-rules` + confirmation).
 
 ## Rules
 
@@ -24,6 +28,8 @@ with reasons and examples — read
 3. **Recording state is loud:** elapsed time, waveform/level, and how to cancel or lock hands-free.
 4. **Release sends only when intended:** short accidental taps do not send empty clips; minimum duration and undo/send-delay protect mistakes (see `toast-feedback`).
 5. **Accessible alternative exists:** tap-to-toggle recording for users who cannot hold-and-slide. (Source partial; rules beyond the gesture model are enhancements.)
+
+- [Enhancement] Recording state announced (`aria-live`), elapsed time in text, haptics where available.
 
 ## Checklist
 
@@ -41,7 +47,9 @@ with reasons and examples — read
 
 ## Verify
 
-Record, slide-cancel, record-and-send, accidental tap: each outcome matches intention, state visible throughout.
+1. Hold: recording state loud (time, level, cancel hint) within 100ms; slide-to-cancel unmistakable
+2. Accidental tap (<300ms) sends nothing; release after slide-cancel discards
+3. Tap-to-toggle alternative works without hold/slide; permission denial state explained
 
 ## Source
 

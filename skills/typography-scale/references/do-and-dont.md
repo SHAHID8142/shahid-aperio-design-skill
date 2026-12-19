@@ -53,3 +53,19 @@ the reading stays narrow.
 Count the characters on one full line and list the font sizes on the
 screen. 45–75 characters and four or five ratio sizes: the typography
 is a system. Anything else is decoration by accident.
+
+## Bad vs Good
+
+**Bad:**
+
+```html
+<p style="font-size:14px;max-width:120ch">…</p>
+```
+
+**Good:**
+
+```html
+<p style="font-size:16px;line-height:1.5;max-width:65ch">…</p>
+```
+
+**Why the bad pattern fails:** Small text on very long lines makes readers lose the return path and quit.

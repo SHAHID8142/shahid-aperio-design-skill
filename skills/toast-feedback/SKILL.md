@@ -15,9 +15,13 @@ with reasons and examples — read
 
 ## When to use
 
+**Use when:**
+
 - Building or reviewing toasts, snackbars, or transient notifications.
 - Delete/undo flows, save confirmations, background-task completion.
 - Auditing an app where users miss feedback or drown in it.
+
+**Do NOT use when:** blocking errors needing correction (inline, per `form-inputs`) or permanent status (use `status-badges`).
 
 ## Rules
 
@@ -46,6 +50,8 @@ with reasons and examples — read
    alternatives honoured. Do not toast trivial confirmations the screen
    already shows; inline confirmation beats a toast for routine success.
 
+- [Enhancement] Non-urgent toasts use `role="status"` (polite); only destructive-action confirmations may use `role="alert"`.
+
 ## Checklist
 
 - [ ] Minimum 4s + ~1s per 10 words; timer pauses on hover, focus, hidden tab
@@ -69,12 +75,9 @@ with reasons and examples — read
 
 ## Verify
 
-Trigger each toast type in the running app: time it against its word
-count, hover and tab into it to confirm the timer pauses, switch tabs
-and return to confirm it survived, fire five events and confirm the
-stack caps at three with deduplication, delete something and use Undo
-with keyboard only, and run a screen reader or accessibility inspector
-to confirm the `role="status"` announcement.
+1. Trigger toast: visible ≥4s +1s per 10 words; hover and keyboard focus pause the timer
+2. Fire 5 events: stack caps at 3, duplicates dedupe with count; switch tab away/back: timer paused while hidden
+3. Undo inside toast works for 5–8s and is reachable by keyboard; reduced-motion removes slide animation
 
 ## Source
 

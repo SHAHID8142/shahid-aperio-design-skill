@@ -15,9 +15,13 @@ with reasons and examples — read
 
 ## When to use
 
+**Use when:**
+
 - Choosing an icon library for a new product or redesign.
 - Navigation, toolbars, buttons, list rows, empty states.
 - Reviewing a UI whose icons feel mixed, generic, or off-brand.
+
+**Do NOT use when:** choosing brand illustration/photography, or status meaning (use `status-badges`).
 
 ## Rules
 
@@ -51,6 +55,8 @@ with reasons and examples — read
    few brand-critical glyphs makes a set feel owned. Keep the licence
    terms with the project and credit where the licence requires it.
 
+- [Enhancement] Icon stroke token is tied to font-weight token so the match survives theme changes.
+
 ## Checklist
 
 - [ ] Exactly one icon family across the product
@@ -72,11 +78,9 @@ with reasons and examples — read
 
 ## Verify
 
-Screenshot three screens and list every icon's family, stroke, and size:
-one family, one stroke logic, sizes from the grid set. Check active
-states use the filled variant consistently, tab through icon-only
-controls confirming accessible names, and confirm the licence file or
-credit is present in the repo.
+1. Audit three screens: one icon family, one stroke logic, sizes only from the grid set (16/20/24)
+2. Tab through icon-only controls: every one announces an accessible name; decorative icons are `aria-hidden`
+3. Active states use filled variant consistently; licence/credit recorded in repo
 
 ## Source
 

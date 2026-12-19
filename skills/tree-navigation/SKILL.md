@@ -13,9 +13,13 @@ with reasons and examples — read
 
 ## When to use
 
+**Use when:**
+
 - File/folder trees, nested navigation, org charts.
 - Category and settings hierarchies.
 - Reviewing deep nesting usability.
+
+**Do NOT use when:** flat menus/toolbars (use `toolbar-choices`) or breadcrumb-only navigation.
 
 ## Rules
 
@@ -24,6 +28,8 @@ with reasons and examples — read
 3. **Keyboard navigable:** arrows move, right/left expand and collapse, type-ahead jumps — trees are keyboard territory (see `data-grid-focus`).
 4. **Deep links reveal context:** opening a deep item expands its ancestors and scrolls it into view, highlighted.
 5. **Cap visible depth with search:** beyond a few levels, offer filter/search rather than endless expanding. (Source partial; rules beyond indent/guides are enhancements.)
+
+- [Enhancement] Follow ARIA tree pattern: `role="tree/treeitem/group"`, roving tabindex.
 
 ## Checklist
 
@@ -40,7 +46,9 @@ with reasons and examples — read
 
 ## Verify
 
-Navigate four levels deep by keyboard alone, then open a deep link: ancestors expanded, item visible and highlighted.
+1. Indent 16px/level with guide lines; parentage traceable four levels deep
+2. Keyboard: arrows move, Right/Left expand/collapse, type-ahead works; aria-expanded correct
+3. Deep link expands ancestors and highlights item; empty folder state explicit; 375px indent does not crush labels
 
 ## Source
 

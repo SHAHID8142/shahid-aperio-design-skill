@@ -45,3 +45,19 @@ How to design this well, and how not to. Read this with `../SKILL.md`: the skill
 ## Quick test
 
 Type, paste multiline, attach a file, generate, stop: each state transitions in place without layout jump or modal.
+
+## Bad vs Good
+
+**Bad:**
+
+```html
+<textarea></textarea><button>Send</button> <!-- always active -->
+```
+
+**Good:**
+
+```html
+<textarea aria-label="Message"></textarea><button disabled>Send</button> <!-- wakes with content -->
+```
+
+**Why the bad pattern fails:** An always-active send and modal attachments break the writing flow.

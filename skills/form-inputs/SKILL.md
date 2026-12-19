@@ -13,9 +13,13 @@ with reasons and examples — read
 
 ## When to use
 
+**Use when:**
+
 - Any form: signup, checkout, settings, search.
 - Reviewing inputs with placeholder-only labels or faint borders.
 - Mobile forms where focus zooms the page.
+
+**Do NOT use when:** AI chat composers (use `ai-composer`) or search fields (use `search-bar-obvious`).
 
 ## Rules
 
@@ -26,6 +30,8 @@ with reasons and examples — read
 5. **Errors after blur, under the field, with an icon.** The border turns red only after the user leaves the field, never while typing. Error text says how to fix it and is linked for assistive technology.
 6. **Right type and autocomplete.** `type=email`, `autocomplete=one-time-code`, and friends: the keyboard and autofill do half the work.
 7. **Help text before errors.** Format hints (for example date order) sit under the field before anything goes wrong, close to the field they describe (see `whitespace-proximity`).
+
+- [Enhancement] Inputs use `aria-invalid` only after blur/submit, matching the visual error timing.
 
 ## Checklist
 
@@ -46,7 +52,9 @@ with reasons and examples — read
 
 ## Verify
 
-Tab through the form: every field shows a clear focus ring. Tap each field on a phone: no page zoom, correct keyboard. Submit invalid data: errors appear after blur, under fields, readable by screen reader.
+1. Tab through: 2px focus ring with offset on every field; labels visible outside fields
+2. Phone tap: no iOS zoom (text ≥16px), correct keyboard/autocomplete per field
+3. Submit invalid: errors after blur, under field, icon + fix text, linked via `aria-describedby`; 375px no overflow
 
 ## Source
 

@@ -61,3 +61,19 @@ How to design this well, and how not to. Read this with `../SKILL.md`: the skill
 ## Quick test
 
 Walk the send flow and list every point where the user could wonder where money is: each must have an on-screen answer. Check a refund and a payment side by side for sign clarity. Time finding the freeze control from the card screen: one tap.
+
+## Bad vs Good
+
+**Bad:**
+
+```html
+<button>Pay</button>
+```
+
+**Good:**
+
+```html
+<button>Pay $148.00</button> <!-- total visible throughout -->
+```
+
+**Why the bad pattern fails:** A pay button without the total makes the amount a surprise at commitment.

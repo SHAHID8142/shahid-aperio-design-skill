@@ -14,9 +14,13 @@ with reasons and examples — read
 
 ## When to use
 
+**Use when:**
+
 - Pricing pages, sale banners, discount badges, promo codes.
 - Countdown timers, stock indicators, limited-time offers.
 - Reviewing checkout or marketing UI for deceptive urgency.
+
+**Do NOT use when:** billing/subscription management (use `billing-page`) or checkout totals (use `money-screens`).
 
 ## Rules
 
@@ -40,6 +44,8 @@ with reasons and examples — read
    element, ask: if the customer reloads, returns tomorrow, or compares
    history, does this still look honest? If not, remove it.
 
+- [Enhancement] Countdowns are not announced repeatedly to screen readers (`aria-hidden` on ticking digits, deadline in text).
+
 ## Checklist
 
 - [ ] Reference price is a price actually charged (EU: lowest in 30 days)
@@ -59,10 +65,9 @@ with reasons and examples — read
 
 ## Verify
 
-Reload the page and confirm timers do not reset. Check price history
-against the reference price shown. Return after the stated expiry and
-confirm the offer actually ended. Confirm stock counts change with
-purchases or are not displayed.
+1. Reload during countdown: timer does not reset; return after stated expiry: offer actually ended
+2. Reference price matches lowest price in prior 30 days (EU rule) in price history
+3. Stock badge value changes with purchases or is absent; terms beside the offer, not behind hover
 
 ## Source
 

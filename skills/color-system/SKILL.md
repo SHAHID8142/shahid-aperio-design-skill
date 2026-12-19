@@ -13,9 +13,13 @@ with reasons and examples — read
 
 ## When to use
 
+**Use when:**
+
 - Choosing palette proportions for a screen or product.
 - Grey text, placeholders, icons, and input borders.
 - Reviewing screens that feel cheap, confetti-like, or unreadable in sunlight.
+
+**Do NOT use when:** gradient interpolation (use `gradient-color`) or token naming architecture (use `design-tokens`).
 
 ## Rules
 
@@ -27,6 +31,8 @@ with reasons and examples — read
 6. **Contrast ratios, checked not eyeballed.** Body text 4.5:1; large text (24px, or 19px bold) 3:1; icons and input borders 3:1; placeholders 4.5:1 because they are still text. Light grey on white near 2:1 fails on a phone in sun.
 7. **Solid greys per theme.** Not black at 50% opacity — transparency changes with every background it crosses.
 8. **Text on images needs a scrim,** checked at the brightest spot behind the words. Disabled controls and logos are the recognised exemptions; everything else passes.
+
+- [Enhancement] Contrast pairs are tokenised (`--text-on-surface`) and checked in CI/design review for both themes.
 
 ## Checklist
 
@@ -46,7 +52,9 @@ with reasons and examples — read
 
 ## Verify
 
-Run a contrast checker on body, placeholder, icon, and border colours against their actual backgrounds. Blur a screenshot and confirm three zones. Count accent elements per screen.
+1. Contrast checker: body/placeholder ≥4.5:1, large text/icons/borders ≥3:1, in light AND dark themes
+2. Blur screenshot: three zones ≈60-30-10; accent on ≤3 elements per screen
+3. Text on image checked at brightest point with scrim; greys solid, not black-at-opacity
 
 ## Source
 

@@ -87,3 +87,19 @@ Cover the labels on a toolbar screenshot. If the icons share one stroke,
 one style logic, and one size rhythm, the system is working. If three
 drawing styles compete, no single icon redesign will fix it — the set
 choice will.
+
+## Bad vs Good
+
+**Bad:**
+
+```html
+<button><svg>…</svg></button>
+```
+
+**Good:**
+
+```html
+<button aria-label="Delete row"><svg aria-hidden="true">…</svg></button>
+```
+
+**Why the bad pattern fails:** An unnamed icon button is announced as just 'button', unusable by screen reader.

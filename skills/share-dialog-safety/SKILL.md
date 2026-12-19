@@ -15,9 +15,13 @@ with reasons and examples — read
 
 ## When to use
 
+**Use when:**
+
 - Share dialogs, invite flows, permission editors, access settings.
 - Link sharing, public/private toggles, role management.
 - Reviewing any UI where a click changes who can see or edit something.
+
+**Do NOT use when:** general team/billing administration beyond access (use `billing-page` for seats/charges) or permission OS prompts (use `permission-prompts`).
 
 ## Rules
 
@@ -70,6 +74,9 @@ with reasons and examples — read
 15. **Last owner can never be demoted.** Disable the control with a
     tooltip explaining why, directing to ownership transfer first.
 
+- [Enhancement] Dialog uses `role="dialog" aria-modal="true"`, labelled by its heading; role changes announce via `aria-live`.
+- [Enhancement] Invite errors (invalid/external domain) are inline and linked with `aria-describedby`, never toast-only.
+
 ## Checklist
 
 - [ ] Invited people and link access in separate sections
@@ -96,13 +103,9 @@ with reasons and examples — read
 
 ## Verify
 
-Walk the dialog as a security review: widen access to public and confirm
-the warning and confirmation appear; try to remove the owner and confirm
-it is impossible; invite an external address and confirm the warning;
-copy the link and confirm feedback; check pending, member, and owner
-rows are visually distinct; revoke access and confirm the state updates
-immediately. Test keyboard-only and with a screen reader that roles and
-the public warning are announced.
+1. Widen link access to public: amber warning + explicit confirmation before it applies
+2. Try to demote/remove the last owner: control disabled with explanatory tooltip
+3. Keyboard only: dialog traps focus, Escape closes, focus returns to the Share button; 375px layout keeps Copy link reachable
 
 ## Source
 

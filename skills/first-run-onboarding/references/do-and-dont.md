@@ -45,3 +45,19 @@ How to design this well, and how not to. Read this with `../SKILL.md`: the skill
 ## Quick test
 
 Count questions and steps to first core action. Remove any step that does not move the user toward it. Check activation rate, not tour completion.
+
+## Bad vs Good
+
+**Bad:**
+
+```html
+<form>Company size? How did you hear about us? Role? Team size?</form>
+```
+
+**Good:**
+
+```html
+<form>What are you budgeting for? [one question]</form>
+```
+
+**Why the bad pattern fails:** Every extra signup question costs activations before value is felt.
