@@ -88,3 +88,11 @@ How to design this well, and how not to. Read this with `../SKILL.md`: the skill
 2. Wrong password and unknown-email reset give enumeration-safe copy
 3. Paste 6-digit OTP: fills completely; resend shows cooldown
 4. Keyboard: toggle reachable, aria-pressed flips; 375px column fits, escape link visible
+
+## Merged: combined sign-up form (Zander)
+
+**Do:** One email-first form for log-in and sign-up, social option, code step, legal microcopy under the button.
+
+**Don't:** Placeholder-only fields, confirm-password + username up front, separate log-in/sign-up forms with cross-links.
+
+**Why:** Every extra field and fork costs completion; one path serves both user kinds.

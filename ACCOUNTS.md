@@ -15,6 +15,7 @@ even when individual links work — that limit is noted per account.
 | Memorisely | Facebook | (via individual reel links) | UX/design lesson reels | Individual links only so far | 2026-12-20 |
 | Devpulseco | Facebook | (via individual reel links) | CSS motion/design reels | Individual links only so far | 2026-12-20 |
 | Ania Kubow | Facebook | (via individual reel links) | CSS/frontend lesson reels | Individual links only so far | 2026-12-20 |
+| Zander | Facebook | (via individual reel links) | UX/UI design reels | Individual links only so far | 2026-12-20 |
 
 ## Owner accounts (saved collections)
 

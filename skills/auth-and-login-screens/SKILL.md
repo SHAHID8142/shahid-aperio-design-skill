@@ -32,6 +32,8 @@ with reasons and examples — read
 7. **Focused screen.** Single column 400–440px, clear Sign in/Create account switch, visible escape link home (see `button-rules`).
 8. [Enhancement] Caps-lock warning on password fields; magic-link screens state expiry and offer resend with cooldown.
 
+- **One combined log-in-or-sign-up form, email-first.** Strip confirm-password/username fields; a single email field with a real visible label and example placeholder (clear control when filled), social button above an "or" divider, passwordless verification-code step with resend helper text, primary button named for the action ("Continue with email"), and terms/privacy microcopy directly under the button with linked policies. Same structure in light and dark (merged from Zander reel, date not visible, on-screen extracted; audio unread). [Enhancement] Passwordless codes need paste/autofill support, expiry messaging, and a fallback for users without inbox access.
+
 ## Checklist
 
 - [ ] Autocomplete exact; paste never blocked
