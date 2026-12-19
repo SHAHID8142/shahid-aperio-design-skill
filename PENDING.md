@@ -24,7 +24,6 @@ Fast inbox for design reels, shorts, and references waiting to be triaged into `
 
 | Date | Source URL | Reason |
 |---|---|---|
-| 2026-12-20 | https://facebook.com/reel/1440498064725043/ | Design Motion "Five form mistakes" (2026-10-14). Re-watched at desktop viewport: 5 mistakes extracted; mistake 5 visual + outro checklist pending Facebook device approval. Triage: MERGE into `form-inputs` + `form-flows-and-validation`, awaiting owner approval. |
 
 ---
 
@@ -34,4 +33,4 @@ Fast inbox for design reels, shorts, and references waiting to be triaged into `
 
 | Date | Outcome | Target Skill | Source URL | Notes |
 |---|---|---|---|---|
-| 2026-12-20 | `NEW` | `example-skill` | https://example.com/reel/000 | Sample row (delete after first real batch) |
+| 2026-12-20 | `MERGE` | `form-inputs` + `form-flows-and-validation` | https://facebook.com/reel/1440498064725043/ | Design Motion five form mistakes; extracted signed-in desktop watch; owner approved merge. |

@@ -35,6 +35,11 @@ with reasons and examples — read
 
 - [Enhancement] Whole-form layout, wizards, and submit summaries follow `form-flows-and-validation`.
 
+- **Floating labels are acceptable, disappearing ones are not.** A label above the field, or one that floats up on focus and stays visible, both work; a placeholder that vanishes on typing never does (merged from Design Motion form-mistakes reel, 2026-10-14).
+- **Scold late, praise early.** Validate on blur, never flag the first keystroke; once an error exists, re-check on every keystroke so it clears the moment it is fixed. Positive confirmation (check mark) appears promptly on valid completion.
+- **Style `:autofill` deliberately.** Chrome paints autofilled fields pale blue — a bright block on dark forms. Override with `input:autofill { box-shadow: inset 0 0 0 40px var(--surface); -webkit-text-fill-color: var(--text); }` so autofilled fields match the surface and stay readable.
+- **Codes are not numbers.** Verification and postal codes use `inputmode="numeric"` (plus `pattern="[0-9]*"`, `autocomplete="one-time-code"` where apt), never `type="number"`: no spinners, no letter E, no scroll-changing, leading zeros preserved as text.
+
 ## Checklist
 
 - [ ] Visible label outside every field

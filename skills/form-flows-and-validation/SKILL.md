@@ -32,6 +32,8 @@ with reasons and examples — read
 7. **Dirty-state protection.** Edit/settings forms show Save/Discard bar (sticky bottom on long pages) when changes exist; warn before discarding on navigation/close.
 8. [Enhancement] Wizard step changes update URL/history so Back moves a step, not out of the flow.
 
+- **Reserve error space; the submit button never moves.** Inline errors appearing under fields must not push the submit button down (a 90px jump in the source example). Reserve message space under fields, pair with the top error summary linking to each broken field (merged from Design Motion form-mistakes reel, 2026-10-14).
+
 ## Checklist
 
 - [ ] Single column 60–75ch; pairs only, stacked <640px

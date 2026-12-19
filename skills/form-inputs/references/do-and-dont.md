@@ -77,3 +77,11 @@ Tab through the form: every field shows a clear focus ring. Tap each field on a 
 ```
 
 **Why the bad pattern fails:** A placeholder label disappears on typing, leaving users guessing what they filled.
+
+## Merged: form mistakes (Design Motion, 2026-10-14)
+
+**Do:** Keep labels visible or floating; validate on blur and clear on keystroke; style `:autofill` to match the surface; use `inputmode="numeric"` for codes.
+
+**Don't:** Placeholder-only labels, first-keystroke errors, default pale-blue autofill blocks, `type="number"` for codes.
+
+**Why:** Each mistake punishes the user mid-task — forgotten fields, premature scolding, broken dark surfaces, and mangled codes with lost leading zeros.

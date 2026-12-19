@@ -88,3 +88,11 @@ How to design this well, and how not to. Read this with `../SKILL.md`: the skill
 2. Wizard: complete step, go back, values intact; refresh mid-flow preserves entries
 3. Double-submit on slow network: one submission, values preserved on forced error
 4. Edit settings, navigate away: unsaved warning; 375px pairs stack, Save/Discard reachable
+
+## Merged: fixed submit (Design Motion, 2026-10-14)
+
+**Do:** Reserve error-message space under fields and show a top summary linking to broken fields.
+
+**Don't:** Let three inline errors shove the submit button down the page.
+
+**Why:** Users aim at where the button was; a jumping submit makes them chase it and miss.
