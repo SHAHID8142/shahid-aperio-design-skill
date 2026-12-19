@@ -32,6 +32,8 @@ with reasons and examples — read
 7. **Under 640px, sidebar becomes drawer or bottom tabs.** Slide-over drawer (see `modals-and-drawers`) or max-5-item bottom tab bar, 44px targets, safe-area inset padding (see `mobile-layout`).
 8. [Enhancement] Nav remains fully keyboard-operable; drawer variant traps focus and Escape closes returning focus to the menu button.
 
+- [Enhancement] Public marketing header/footer follows `footer-and-site-chrome`.
+
 ## Checklist
 
 - [ ] Landmarks present; skip link first tab stop and visible on focus

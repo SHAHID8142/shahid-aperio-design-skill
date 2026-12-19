@@ -5,7 +5,7 @@ description: Umbrella design-system router for Shahid Aperio Design Skill (SADS)
 
 # SADS — Shahid Aperio Design Skill Router
 
-When invoked with `SADS` or `/SADS`, act as a disciplined UI/UX router across the 46 sub-skills in `skills/`. Do **not** load every skill into context. Select only the skills directly needed for the current task, apply them together, and verify the result.
+When invoked with `SADS` or `/SADS`, act as a disciplined UI/UX router across the 49 sub-skills in `skills/`. Do **not** load every skill into context. Select only the skills directly needed for the current task, apply them together, and verify the result.
 
 ## When to use
 
@@ -39,6 +39,7 @@ Use these starter combinations for common requests, then adjust based on the exa
 | **Wallet / Fintech / Transfer** | `money-screens`, `form-inputs`, `button-rules`, `status-badges`, `error-and-recovery-states` |
 | **AI Chat / Assistant Screen** | `ai-composer`, `blank-page`, `perceived-performance`, `error-and-recovery-states` (+ `voice-recording` if audio input exists) |
 | **Modal / Drawer / Overlay UI** | `modals-and-drawers`, `menus-and-popovers`, `button-rules`, `motion-and-microinteractions` (+ `share-dialog-safety` if permissions/links) |
+| **Marketing / Public Website** | `landing-hero-and-conversion`, `pricing-tables`, `footer-and-site-chrome`, `layout-grid-system`, `mobile-layout` |
 | **Design Tokens & Visual System** | `design-tokens`, `color-system`, `typography-scale`, `font-choice`, `icon-system` |
 
 ## 3. Do-Not-Confuse Boundaries (Disambiguation)
@@ -55,6 +56,8 @@ Use these starter combinations for common requests, then adjust based on the exa
   - First-run or fresh editor canvas -> `blank-page`
   - Broken request, 404/403/500, offline, or timeout -> `error-and-recovery-states`
   - Active filter/search returning zero matches -> `filtering-and-pagination`
+- **`pricing-tables` vs. `billing-page`:** Use `pricing-tables` for pre-signup public plan comparison. Use `billing-page` for post-signup subscription management, next charge, and cancellation.
+- **`footer-and-site-chrome` vs. `app-shell-navigation`:** Use `footer-and-site-chrome` for public marketing header/footer. Use `app-shell-navigation` for signed-in app sidebar, shell, and breadcrumbs.
 - **`modals-and-drawers` vs. `share-dialog-safety`:** Use `modals-and-drawers` for general dialogs, slide-overs, and focus traps. Always add `share-dialog-safety` when the overlay controls people access, roles, or public links.
 
 ## 4. Conflict resolution hierarchy
@@ -70,9 +73,9 @@ When two active skills pull in opposite directions, resolve the clash using this
 
 ---
 
-## 5. Complete 46-Skill Routing Map
+## 5. Complete 49-Skill Routing Map
 
-### Tier 1: Foundations (15 Skills)
+### Tier 1: Foundations (16 Skills)
 Global visual language, layout geometry, navigation frame, and motion physics.
 
 | Skill | Use when (Triggers) | Do NOT use when (Skip) |
@@ -92,8 +95,9 @@ Global visual language, layout geometry, navigation frame, and motion physics.
 | `motion-and-microinteractions` | Adding CSS/JS transitions, hover/press feedback, overlay enter/exit, or `prefers-reduced-motion` | Skeleton loaders or optimistic state (`perceived-performance`) |
 | `ux-laws` | Auditing usability fundamentals: Jakob, Hick, Miller, Gestalt grouping, Serial Position, Fitts | Single-component detailed specs (use that component's skill) |
 | `human-texture` | Brand/hero/poster surfaces that must read human-made: grain, hand marks, material references | Dense admin/data UI (keep clean) |
+| `footer-and-site-chrome` | Public marketing header/footer, link columns, newsletter, legal bar | Signed-in app shell (`app-shell-navigation`) |
 
-### Tier 2: Components & Interactions (19 Skills)
+### Tier 2: Components & Interactions (20 Skills)
 Reusable UI controls, overlays, data widgets, and direct manipulation mechanics.
 
 | Skill | Use when (Triggers) | Do NOT use when (Skip) |
@@ -117,8 +121,9 @@ Reusable UI controls, overlays, data widgets, and direct manipulation mechanics.
 | `ai-composer` | Building AI prompt/chat inputs (auto-grow, focus ring, send wakes on content, send-to-stop, attachments) | Standard contact or comment forms (`form-inputs`) |
 | `voice-recording` | Building hold-to-record voice notes (slide to cancel, active state, accessible alternative) | Static audio playback players |
 | `media-and-file-upload` | Building file dropzones, pickers, upload queues, progress/retry, or CLS-safe images and avatar fallbacks | Inline chat composer attachments (`ai-composer`) |
+| `pricing-tables` | Pre-signup pricing cards, billing toggle, comparison matrix, pricing FAQ | Post-signup billing (`billing-page`) |
 
-### Tier 3: Screens, States & Flows (12 Skills)
+### Tier 3: Screens, States & Flows (13 Skills)
 End-to-end user journeys, system states, and high-stakes domain screens.
 
 | Skill | Use when (Triggers) | Do NOT use when (Skip) |
@@ -135,6 +140,7 @@ End-to-end user journeys, system states, and high-stakes domain screens.
 | `first-run-onboarding` | Building signup/activation flows (one question at a time, few steps, end at core action, no tours) | Returning-user empty document (`blank-page`) |
 | `permission-prompts` | Requesting camera, mic, location, or notification permissions (in-context pre-prompt, one real shot) | App role/sharing settings (`share-dialog-safety`) |
 | `honest-promotions` | Designing pricing discounts, badges, timers, or stock counters without dark patterns | Internal admin pages with no commercial offers |
+| `landing-hero-and-conversion` | Marketing hero, above-fold message, proof, primary CTA, fast LCP | Signed-in dashboards (`dashboard-overview`) |
 
 ---
 

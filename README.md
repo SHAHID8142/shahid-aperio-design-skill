@@ -75,7 +75,7 @@ and open the linked `SKILL.md` when a task matches.
 
 ## Skills
 
-1 umbrella router + 46 sub-skills.
+1 umbrella router + 49 sub-skills.
 
 > **`sads` — the umbrella command.** Say `SADS` or `/SADS` and the agent
 > routes to the matching sub-skills below and applies them together.
@@ -100,6 +100,7 @@ and open the linked `SKILL.md` when a task matches.
 | [motion-and-microinteractions](skills/motion-and-microinteractions/SKILL.md) | UI transitions and micro-feedback. Duration/easing tokens, compositor properties, reduced motion. | Owner-curated (Web Standards), 2026-12-20 |
 | [ux-laws](skills/ux-laws/SKILL.md) | Classic UX laws as concrete rules: Jakob, Hick, Miller, Gestalt grouping, Serial Position, Fitts. | Strategy Fox reel, extracted 2026-12-20 |
 | [human-texture](skills/human-texture/SKILL.md) | Deliberate grain/hand-mark imperfection so work reads human-made, not AI-clean. | Denny Kurien reel, extracted 2026-12-20 |
+| [footer-and-site-chrome](skills/footer-and-site-chrome/SKILL.md) | Public header/footer, link columns, newsletter, legal bar, mobile collapse. | Owner-curated (Web Standards), 2026-12-20 |
 
 ### Tier 2: Components & Interactions
 
@@ -124,6 +125,7 @@ and open the linked `SKILL.md` when a task matches.
 | [ai-composer](skills/ai-composer/SKILL.md) | AI chat inputs. Focus ring, send wakes with content, grows with text, attachments in place, send becomes stop. | Design Motion reel, 2026-10-16 |
 | [voice-recording](skills/voice-recording/SKILL.md) | Voice notes and hold-to-act. Hold records, slide cancels, loud state, accessible alternative. | Design Motion reel, 2026-10-14 |
 | [media-and-file-upload](skills/media-and-file-upload/SKILL.md) | Uploads and media rendering. Dropzone+picker, queue progress, CLS-proof images, alt/loading priorities. | Owner-curated (Web Standards), 2026-12-20 |
+| [pricing-tables](skills/pricing-tables/SKILL.md) | Pre-signup pricing cards, truthful billing toggle, comparison matrix, FAQ. | Owner-curated (Web Standards), 2026-12-20 |
 
 ### Tier 3: Screens, States & Flows
 
@@ -141,6 +143,7 @@ and open the linked `SKILL.md` when a task matches.
 | [first-run-onboarding](skills/first-run-onboarding/SKILL.md) | Signup and activation. One question, few steps, end at the core action, no tours. | Design Motion reel, 2026-10-24 |
 | [permission-prompts](skills/permission-prompts/SKILL.md) | System permission asks. After the relevant action, pre-prompt context, one real shot. | Design Motion reel, 2026-10-21 |
 | [honest-promotions](skills/honest-promotions/SKILL.md) | Discounts without dark patterns: real reference prices, countdowns that end, stock counts that move. | Design Motion reel, 2026-11-27 |
+| [landing-hero-and-conversion](skills/landing-hero-and-conversion/SKILL.md) | Marketing hero: above-fold message, real proof, one primary CTA, fast LCP. | Owner-curated (Web Standards), 2026-12-20 |
 
 ## How a new skill is added
 

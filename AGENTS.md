@@ -40,6 +40,7 @@ Conflict resolution hierarchy, highest first:
 | `motion-and-microinteractions` | skills/motion-and-microinteractions/SKILL.md | Adding CSS/JS transitions, hover/press feedback, overlay enter/exit, or `prefers-reduced-motion` | Skeleton loaders or optimistic state (`perceived-performance`) |
 | `ux-laws` | skills/ux-laws/SKILL.md | Auditing usability fundamentals: Jakob, Hick, Miller, Gestalt, Fitts | Single-component specs (use that skill) |
 | `human-texture` | skills/human-texture/SKILL.md | Human-made brand/hero/poster surfaces, grain and material references | Dense admin UI (keep clean) |
+| `footer-and-site-chrome` | skills/footer-and-site-chrome/SKILL.md | Public marketing header/footer, link columns, newsletter, legal bar | Signed-in app shell (`app-shell-navigation`) |
 
 ### Tier 2: Components & Interactions
 
@@ -64,6 +65,7 @@ Conflict resolution hierarchy, highest first:
 | `ai-composer` | skills/ai-composer/SKILL.md | Building AI prompt/chat inputs (auto-grow, focus ring, send wakes on content, send-to-stop, attachments) | Standard contact or comment forms (`form-inputs`) |
 | `voice-recording` | skills/voice-recording/SKILL.md | Building hold-to-record voice notes (slide to cancel, active state, accessible alternative) | Static audio playback players |
 | `media-and-file-upload` | skills/media-and-file-upload/SKILL.md | Building file dropzones, pickers, upload queues, progress/retry, or CLS-safe images and avatar fallbacks | Inline chat composer attachments (`ai-composer`) |
+| `pricing-tables` | skills/pricing-tables/SKILL.md | Pre-signup pricing cards, billing toggle, comparison matrix | Post-signup billing (`billing-page`) |
 
 ### Tier 3: Screens, States & Flows
 
@@ -81,6 +83,7 @@ Conflict resolution hierarchy, highest first:
 | `first-run-onboarding` | skills/first-run-onboarding/SKILL.md | Building signup/activation flows (one question at a time, few steps, end at core action, no tours) | Returning-user empty document (`blank-page`) |
 | `permission-prompts` | skills/permission-prompts/SKILL.md | Requesting camera, mic, location, or notification permissions (in-context pre-prompt, one real shot) | App role/sharing settings (`share-dialog-safety`) |
 | `honest-promotions` | skills/honest-promotions/SKILL.md | Designing pricing discounts, badges, timers, or stock counters without dark patterns | Internal admin pages with no commercial offers |
+| `landing-hero-and-conversion` | skills/landing-hero-and-conversion/SKILL.md | Marketing hero, above-fold message, proof, primary CTA | Signed-in dashboards (`dashboard-overview`) |
 
 ## Rules for agents working in this repo
 

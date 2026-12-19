@@ -46,6 +46,8 @@ with reasons and examples — read
 
 - [Enhancement] Countdowns are not announced repeatedly to screen readers (`aria-hidden` on ticking digits, deadline in text).
 
+- [Enhancement] Pricing-page toggle math and Save-% honesty follow `pricing-tables`.
+
 ## Checklist
 
 - [ ] Reference price is a price actually charged (EU: lowest in 30 days)

@@ -31,6 +31,8 @@ with reasons and examples — read
 
 - [Enhancement] Invoice table follows `table-density`/`alignment-edges`; amounts tabular, download actions labelled per invoice.
 
+- [Enhancement] Pre-signup public pricing comparison follows `pricing-tables`.
+
 ## Checklist
 
 - [ ] Next charge amount/date first on the page
