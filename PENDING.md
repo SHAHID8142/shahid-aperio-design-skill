@@ -35,3 +35,6 @@ Fast inbox for design reels, shorts, and references waiting to be triaged into `
 | Date | Outcome | Target Skill | Source URL | Notes |
 |---|---|---|---|---|
 | 2026-12-20 | `MERGE` | `form-inputs` + `form-flows-and-validation` | https://facebook.com/reel/1440498064725043/ | Design Motion five form mistakes; extracted signed-in desktop watch; owner approved merge. |
+| 2026-12-20 | `NEW` | `ux-laws` | https://www.facebook.com/watch/?v=1807778290477289 | Strategy Fox UX laws; law 8 not captured. |
+| 2026-12-20 | `NEW` | `human-texture` | https://www.facebook.com/reel/28165385923100035/ | Denny Kurien aesthetics thesis. |
+| 2026-12-20 | `MERGE` | `color-system` | https://www.facebook.com/watch/?v=1718370492982533 | Strategy Fox 2+1 colour rule. |

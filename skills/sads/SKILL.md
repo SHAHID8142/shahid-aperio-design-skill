@@ -5,7 +5,7 @@ description: Umbrella design-system router for Shahid Aperio Design Skill (SADS)
 
 # SADS — Shahid Aperio Design Skill Router
 
-When invoked with `SADS` or `/SADS`, act as a disciplined UI/UX router across the 44 sub-skills in `skills/`. Do **not** load every skill into context. Select only the skills directly needed for the current task, apply them together, and verify the result.
+When invoked with `SADS` or `/SADS`, act as a disciplined UI/UX router across the 46 sub-skills in `skills/`. Do **not** load every skill into context. Select only the skills directly needed for the current task, apply them together, and verify the result.
 
 ## When to use
 
@@ -70,9 +70,9 @@ When two active skills pull in opposite directions, resolve the clash using this
 
 ---
 
-## 5. Complete 44-Skill Routing Map
+## 5. Complete 46-Skill Routing Map
 
-### Tier 1: Foundations (13 Skills)
+### Tier 1: Foundations (15 Skills)
 Global visual language, layout geometry, navigation frame, and motion physics.
 
 | Skill | Use when (Triggers) | Do NOT use when (Skip) |
@@ -90,6 +90,8 @@ Global visual language, layout geometry, navigation frame, and motion physics.
 | `mobile-layout` | Adapting screens under 640px: tables to cards, 375px overflow check, thumb targets, safe areas | Desktop-only internal tools explicitly locked to wide viewports |
 | `app-shell-navigation` | Building primary sidebar, top navbar, breadcrumbs, semantic landmarks, or skip links | Canvas toolbars (`toolbar-choices`) or file trees (`tree-navigation`) |
 | `motion-and-microinteractions` | Adding CSS/JS transitions, hover/press feedback, overlay enter/exit, or `prefers-reduced-motion` | Skeleton loaders or optimistic state (`perceived-performance`) |
+| `ux-laws` | Auditing usability fundamentals: Jakob, Hick, Miller, Gestalt grouping, Serial Position, Fitts | Single-component detailed specs (use that component's skill) |
+| `human-texture` | Brand/hero/poster surfaces that must read human-made: grain, hand marks, material references | Dense admin/data UI (keep clean) |
 
 ### Tier 2: Components & Interactions (19 Skills)
 Reusable UI controls, overlays, data widgets, and direct manipulation mechanics.

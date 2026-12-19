@@ -38,6 +38,8 @@ Conflict resolution hierarchy, highest first:
 | `mobile-layout` | skills/mobile-layout/SKILL.md | Adapting screens under 640px: tables to cards, 375px overflow check, thumb targets, safe areas | Desktop-only internal tools explicitly locked to wide viewports |
 | `app-shell-navigation` | skills/app-shell-navigation/SKILL.md | Building primary sidebar, top navbar, breadcrumbs, semantic landmarks, or skip links | Canvas toolbars (`toolbar-choices`) or file trees (`tree-navigation`) |
 | `motion-and-microinteractions` | skills/motion-and-microinteractions/SKILL.md | Adding CSS/JS transitions, hover/press feedback, overlay enter/exit, or `prefers-reduced-motion` | Skeleton loaders or optimistic state (`perceived-performance`) |
+| `ux-laws` | skills/ux-laws/SKILL.md | Auditing usability fundamentals: Jakob, Hick, Miller, Gestalt, Fitts | Single-component specs (use that skill) |
+| `human-texture` | skills/human-texture/SKILL.md | Human-made brand/hero/poster surfaces, grain and material references | Dense admin UI (keep clean) |
 
 ### Tier 2: Components & Interactions
 

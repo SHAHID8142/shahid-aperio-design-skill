@@ -85,3 +85,11 @@ color: #595959; /* solid grey, 7:1 on white */
 ```
 
 **Why the bad pattern fails:** Transparent text changes contrast with every background it crosses.
+
+## Merged: 2+1 colour rule (Strategy Fox, 2026-12-20)
+
+**Do:** Two workhorse colours plus one unexpected accent.
+
+**Don't:** Every colour playing it safe at equal weight.
+
+**Why:** Safe-everywhere palettes are invisible; one rule-breaking accent is what stops the scroll.

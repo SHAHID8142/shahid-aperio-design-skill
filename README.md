@@ -75,7 +75,7 @@ and open the linked `SKILL.md` when a task matches.
 
 ## Skills
 
-1 umbrella router + 44 sub-skills.
+1 umbrella router + 46 sub-skills.
 
 > **`sads` — the umbrella command.** Say `SADS` or `/SADS` and the agent
 > routes to the matching sub-skills below and applies them together.
@@ -98,6 +98,8 @@ and open the linked `SKILL.md` when a task matches.
 | [mobile-layout](skills/mobile-layout/SKILL.md) | Responsive and phone layouts. Tables to cards under 640px, no iOS zoom, thumb targets, safe areas, 375px test. | Design Motion reels, 2026-10-22 + 2026-10-19 |
 | [app-shell-navigation](skills/app-shell-navigation/SKILL.md) | App shells, sidebars, top navbars, breadcrumbs. Landmarks, skip link, aria-current, flat nav, mobile drawer/bottom tabs. | Owner-curated (Web Standards), 2026-12-20 |
 | [motion-and-microinteractions](skills/motion-and-microinteractions/SKILL.md) | UI transitions and micro-feedback. Duration/easing tokens, compositor properties, reduced motion. | Owner-curated (Web Standards), 2026-12-20 |
+| [ux-laws](skills/ux-laws/SKILL.md) | Classic UX laws as concrete rules: Jakob, Hick, Miller, Gestalt grouping, Serial Position, Fitts. | Strategy Fox reel, extracted 2026-12-20 |
+| [human-texture](skills/human-texture/SKILL.md) | Deliberate grain/hand-mark imperfection so work reads human-made, not AI-clean. | Denny Kurien reel, extracted 2026-12-20 |
 
 ### Tier 2: Components & Interactions
 
