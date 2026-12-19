@@ -1,0 +1,26 @@
+# Tracked Source Accounts
+
+Accounts the owner follows for design reels/shorts. When checking for the
+latest videos, work from this list; add new accounts here as the owner
+provides them. Individual reel links extract reliably; account profile /
+timeline listing may return 403 (Profile Not Accessible) via the connector
+even when individual links work — that limit is noted per account.
+
+| Account | Platform | Profile | What they post | Access notes | Added |
+|---|---|---|---|---|---|
+| Design Motion | Facebook | https://facebook.com/profile.php?id=61588326206046 | UI/UX lesson reels (main SADS source) | Profile/timeline 403 via connector; individual reel links extract fine | 2026-12-19 |
+| ReUI | Facebook | (via individual reel links) | Component/dashboard pattern reels | Individual links only so far | 2026-12-19 |
+| Charles Liu | Facebook | https://facebook.com/profile.php?id=61587620532182 | UI/UX + vibe-coding reels; also github.com/LemonFace0309/charles-skills | Profile/timeline 403 via connector; individual reel links extract fine | 2026-12-12 |
+
+## Owner accounts (saved collections)
+
+- Owner's second Facebook account holds saved reels/collections
+  (`web` collection is the design one). Enumerated 2026-12-20: 113 saved
+  items, 93 reels/videos. New saves there are a source for future batches.
+
+## How to check for latest
+
+1. Owner sends new reel links, or asks for a latest-check.
+2. Try profile/timeline listing; if 403, say so plainly and fall back to
+   individual links or the owner's saved collection.
+3. Dedupe against `SOURCES.md` and `PENDING.md` Processed before triage.
