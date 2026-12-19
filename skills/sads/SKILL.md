@@ -1,156 +1,164 @@
 ---
 name: sads
-description: Shahid Aperio Design Skill (SADS) — the umbrella command for this collection. Use whenever the user says SADS, /SADS, or asks to apply the Shahid Aperio design skills to a vibe-coded project, UI, or design review. Routes to the relevant sub-skills in this collection and applies their rules together.
+description: Umbrella design-system router for Shahid Aperio Design Skill (SADS). Trigger when the user says "SADS" or "/SADS" while designing, building, refactoring, or auditing any UI screen, component, or flow. Selects only the matching sub-skills from Foundation, Component, and Flow tiers, resolves rule conflicts, and reports which skills were applied.
 ---
 
-# SADS — Shahid Aperio Design Skill
+# SADS — Shahid Aperio Design Skill Router
 
-`SADS` is the owner's command for this whole collection. When the user
-says **SADS** (or `/SADS`), do not treat it as a single rule. Treat it as:
-"apply the Shahid Aperio design skills that fit this task, together."
-
-For the explained do / don't version of applying this collection, read
-[references/do-and-dont.md](references/do-and-dont.md). Every sub-skill
-also carries its own `references/do-and-dont.md` — read it with the skill.
+When invoked with `SADS` or `/SADS`, act as a disciplined UI/UX router across the 44 sub-skills in `skills/`. Do **not** load every skill into context. Select only the skills directly needed for the current task, apply them together, and verify the result.
 
 ## When to use
 
-**Use when:** the user says `SADS`, `/SADS`, or "use SADS"; asks for a
-design, UI, or UX pass on a vibe-coded project with this collection
-installed; or a task matches a sub-skill below even if unnamed.
+**Use when:** the user says `SADS` or `/SADS` while designing, building, refactoring, or auditing any UI screen, component, or flow.
 
-**Do NOT use when:** the task has no UI/design surface (pure backend,
-data, or copy-editing work), or the user names a different design system
-that overrides this collection.
-
-## Context budget
-
-Load only directly matching sub-skills: **target 3 to 6 per task, max 8**.
-Route by tier: foundations first for system-wide work, components for
-widget work, screens/flows for page work — then pull in only the
-neighbouring skills the task actually touches. Loading all 34 dilutes
-every rule; a sharp subset applied fully beats the whole catalog skimmed.
+**Do NOT use when:** the task is not UI design/build/audit work, or a single named sub-skill already covers it exactly.
 
 ## Rules
 
-1. **Route first, then apply.** Identify matching sub-skills within the
-   context budget, read each in full (with its reference), apply together.
-   Never apply a sub-skill whose trigger does not match.
-2. **Report routing.** State (a) which skills you applied, (b) which
-   nearby skills you skipped and why, and (c) how you resolved any rule
-   clash, naming the hierarchy level that decided it.
-3. **No invention.** Sub-skills contain source lessons logged in
-   `SOURCES.md`, rewritten in our own words, plus additions explicitly
-   marked `[Enhancement]`. Do not present unmarked additions as SADS
-   rules, and never alter claims attributed to source creators.
-4. **Verify, do not claim.** Run each applied skill's verification steps
-   against the real build and report what you actually checked; if a
-   step could not be run, say so plainly.
+## 1. Selection & Context budget rules
 
-## Conflict resolution hierarchy
+1. **Stay lean:** Target **3 to 6 sub-skills** per task (hard cap, max 8). Only exceed 6 on full-page builds that span shell, data controls, and responsive states.
+2. **Pick across tiers deliberately:**
+   - **1 to 2 Foundation skills** (visual tokens, grid/mobile layout, shell, or motion)
+   - **2 to 4 Component skills** (the exact UI widgets being built or edited)
+   - **1 to 2 Flow skills** (page-level state, data workflow, or trust-critical journey)
+3. **Read the chosen `SKILL.md` files before writing code.** Open `references/do-and-dont.md` whenever implementing a pattern for the first time or auditing an existing screen.
+4. **Skip non-matching neighbors.** If a component only resembles another skill superficially, leave it out (see Section 3).
 
-When rules clash, the higher level wins; do not silently pick:
+## 2. Quick-Route Task Bundles
 
-1. **Accessibility, security & data safety** — WCAG contrast, keyboard
-   focus and restoration, ARIA names, `share-dialog-safety` access rules,
-   Cancel-default on destructive actions.
-2. **Mobile & input usability** — 44px targets on coarse pointers, 16px
-   input text against iOS zoom, no 375px overflow, safe areas.
-3. **Interaction clarity & honest UX** — `honest-charts`,
-   `honest-promotions`, clear states, no fake urgency or silent failure.
-4. **Visual polish & compact density** — `table-density`,
-   `rule-of-thirds-layout`, spacing and composition preferences.
+Use these starter combinations for common requests, then adjust based on the exact prompt:
 
-Worked examples: dense table rows yield to 44px touch targets on coarse
-pointers (level 2 over 4); a pale editor placeholder still meets 4.5:1
-(level 1 over 4); a specific sub-skill rule beats a general one only
-within the same level. Genuine same-level conflicts go to the owner.
+| Common Task | Recommended Starter Bundle |
+|---|---|
+| **App Shell & Page Frame** | `app-shell-navigation`, `layout-grid-system`, `mobile-layout`, `design-tokens` |
+| **Data Table / Admin List** | `table-density`, `table-row-actions`, `filtering-and-pagination`, `status-badges`, `mobile-layout` (+ `data-grid-focus` if spreadsheet/cell-interactive) |
+| **Settings or Multi-Field Form** | `form-flows-and-validation`, `form-inputs`, `button-rules`, `whitespace-proximity`, `toast-feedback` |
+| **SaaS Dashboard / Analytics** | `dashboard-overview`, `layout-grid-system`, `honest-charts`, `status-badges`, `error-and-recovery-states` |
+| **Billing / Pricing / Checkout** | `billing-page`, `honest-promotions`, `button-rules`, `form-inputs`, `error-and-recovery-states` |
+| **Wallet / Fintech / Transfer** | `money-screens`, `form-inputs`, `button-rules`, `status-badges`, `error-and-recovery-states` |
+| **AI Chat / Assistant Screen** | `ai-composer`, `blank-page`, `perceived-performance`, `error-and-recovery-states` (+ `voice-recording` if audio input exists) |
+| **Modal / Drawer / Overlay UI** | `modals-and-drawers`, `menus-and-popovers`, `button-rules`, `motion-and-microinteractions` (+ `share-dialog-safety` if permissions/links) |
+| **Design Tokens & Visual System** | `design-tokens`, `color-system`, `typography-scale`, `font-choice`, `icon-system` |
 
-## Sub-skills in this collection
+## 3. Do-Not-Confuse Boundaries (Disambiguation)
 
-### Tier 1: Foundations
+- **`billing-page` vs. `money-screens`:** Use `billing-page` for SaaS subscriptions, plans, cards on file, and cancellations. Use `money-screens` for balances, transfers, signed ledgers, and card freeze flows.
+- **`search-bar-obvious` vs. `command-palette`:** Use `search-bar-obvious` for visible page/list search inputs. Use `command-palette` for `Cmd+K` / `Ctrl+K` global launchers and action pickers.
+- **`form-inputs` vs. `form-flows-and-validation`:** Use `form-inputs` for individual field anatomy (height, 16px text, borders, blur errors). Use `form-flows-and-validation` for multi-field layout, grouping, wizards, submit summaries, and unsaved-change protection.
+- **`app-shell-navigation` vs. `toolbar-choices` vs. `tree-navigation` vs. `tabs-and-disclosure`:**
+  - Global sidebar/navbar/breadcrumbs -> `app-shell-navigation`
+  - Editor or canvas tool strip -> `toolbar-choices`
+  - Nested file/folder hierarchy -> `tree-navigation`
+  - In-page view switcher or collapsible sections -> `tabs-and-disclosure`
+- **`blank-page` vs. `error-and-recovery-states` vs. `filtering-and-pagination`:**
+  - First-run or fresh editor canvas -> `blank-page`
+  - Broken request, 404/403/500, offline, or timeout -> `error-and-recovery-states`
+  - Active filter/search returning zero matches -> `filtering-and-pagination`
+- **`modals-and-drawers` vs. `share-dialog-safety`:** Use `modals-and-drawers` for general dialogs, slide-overs, and focus traps. Always add `share-dialog-safety` when the overlay controls people access, roles, or public links.
 
-- `design-tokens` — use when building or reviewing design systems, theming, dark mode. Colour roles by job, spacing/type scales, nested radius, shadow elevation scale.
-- `color-system` — use when building or reviewing palette proportions, greys, contrast. 60-30-10, accent counted, tinted greys, WCAG ratios checked.
-- `gradient-color` — use when building or reviewing gradients or colour
-- `typography-scale` — use when setting type tokens, articles, or landing
-- `font-choice` — use when building or reviewing choosing UI typefaces. Font from the product's world, actually loaded, one family two weights, tabular numbers.
-- `icon-system` — use when choosing or reviewing UI icons or an icon
-- `whitespace-proximity` — use when building or reviewing forms, headings,
-- `alignment-edges` — use when building or reviewing layouts, forms, card
-- `rule-of-thirds-layout` — use when composing hero sections, placing a
-- `mobile-layout` — use when building or reviewing responsive and phone layouts. Tables to cards under 640px, no iOS zoom, thumb targets, safe areas, 375px test.
+## 4. Conflict resolution hierarchy
 
-- `app-shell-navigation` — use when building or reviewing app shells, sidebars, top navbars, breadcrumbs. Landmarks, skip link, aria-current, flat nav, mobile drawer/bottom tabs.
+When two active skills pull in opposite directions, resolve the clash using this strict priority order:
 
-- `layout-grid-system` — use when building or reviewing page layout 768px to ultrawide. Container max-widths, breakpoint scale, grid tracks, no body overflow-x.
+1. **Accessibility, Security & Data Safety** — WCAG contrast, keyboard reachability, focus restoration, `prefers-reduced-motion`, Cancel-default on destructive confirms, and `share-dialog-safety` always win.
+2. **Mobile & Input Usability** — 44px touch targets on coarse pointers, 16px input text (no iOS zoom), safe areas, and zero horizontal page overflow at 375px override desktop compactness.
+3. **Interaction Clarity & Honest UX** — Real data baselines (`honest-charts`), real discounts (`honest-promotions`), explicit timezones (`booking-calendar`), and clear inline error recovery override purely decorative minimalism.
+4. **Visual Polish & Compact Density** — Compact `table-density`, `rule-of-thirds-layout`, and decorative transitions yield whenever higher tiers require space, clarity, or stability.
 
-- `motion-and-microinteractions` — use when building or reviewing UI transitions and micro-feedback. Duration/easing tokens, compositor properties, reduced motion.
+*Common clash example:* On touch devices (`<640px` or coarse pointer), `mobile-layout` and `button-rules` (44px targets) override compact row spacing in `table-density`.
 
-### Tier 2: Components & Interactions
+---
 
-- `button-rules` — use when building or reviewing buttons, CTAs, dialogs. 44px target, action labels, one primary, loading without jump, disabled explains why.
-- `form-inputs` — use when building or reviewing forms, search fields, checkout inputs. Visible label, 44px/16px, focus ring, 3:1 border, errors after blur.
-- `search-bar-obvious` — use when building or reviewing any search field,
-- `command-palette` — use when building or reviewing Cmd+K palettes and launchers. Cached results first, progress hairline, action bar, second palette.
-- `toolbar-choices` — use when building or reviewing toolbars, editor chrome, crowded menus. Hick's law: 3–5 daily tools, one accent, labels under icons, rare behind More.
-- `toast-feedback` — use when building or reviewing toasts, snackbars,
-- `status-badges` — use when building or reviewing status columns, badges, dashboard tables. Four meanings, tinted fill, icon per status, state not verb.
-- `table-density` — use when building or reviewing data tables, lists,
-- `table-row-actions` — use when building or reviewing table row actions and data grids. Three icons visible, rest in overflow, tooltips on every icon.
-- `data-grid-focus` — use when building or reviewing editable grids and row popups. Escape restores the same cell, arrows keep working, destructive dialogs default to Cancel.
-- `tree-navigation` — use when building or reviewing file trees and hierarchies. 16px indent, guide lines, keyboard support, deep-link reveal.
-- `honest-charts` — use when building or reviewing dashboards and analytics charts. Bars from zero, labelled axes, annotated events.
-- `booking-calendar` — use when building or reviewing booking and scheduling pickers. Taken days unpickable, times per day, selection stated in words, timezone explicit.
-- `ai-composer` — use when building or reviewing AI chat inputs. Focus ring, send wakes with content, grows with text, attachments in place, send becomes stop.
-- `voice-recording` — use when building or reviewing voice notes and hold-to-act. Hold records, slide cancels, loud state, accessible alternative.
-- `perceived-performance` — use when building or reviewing loading states, likes, toggles, lists. Optimistic updates for safe actions, skeletons matching content, visible rollback.
+## 5. Complete 44-Skill Routing Map
 
-- `modals-and-drawers` — use when building or reviewing dialogs, confirmations, drawers, bottom sheets. Focus trap/restore, Escape, unsaved warnings, destructive defaults.
+### Tier 1: Foundations (13 Skills)
+Global visual language, layout geometry, navigation frame, and motion physics.
 
-- `menus-and-popovers` — use when building or reviewing dropdown/overflow/context menus, popovers, tooltips. Pattern separation, collision positioning, APG keys, WCAG 1.4.13.
+| Skill | Use when (Triggers) | Do NOT use when (Skip) |
+|---|---|---|
+| `design-tokens` | Defining CSS variables, color roles, spacing/type scales, nested radius, shadows, or dark surfaces | One-off copy or behavior fixes with existing tokens |
+| `color-system` | Setting palette proportions (60-30-10), tinted greys, accents, or checking WCAG contrast | Purely structural wireframes without color work |
+| `gradient-color` | Designing or fixing CSS gradients (OKLCH interpolation, hue paths, contrast across stops) | Flat solid surfaces without gradients |
+| `font-choice` | Selecting, loading, or pairing UI typefaces and tabular numerals | Adjusting existing type sizes only (`typography-scale`) |
+| `typography-scale` | Setting heading/body hierarchy, ratio scale, line heights, or 45–75ch reading width | Choosing which font family to load (`font-choice`) |
+| `icon-system` | Picking an icon library, matching stroke to font weight, sizing on grid, or state styling | Complex illustrations or brand logos |
+| `whitespace-proximity` | Grouping labels, headings, captions, and cards using spacing before adding borders/boxes | High-level page grid tracks (`layout-grid-system`) |
+| `alignment-edges` | Snapping columns, form labels, cards, and tabular numbers (right) vs text (left) | Editorial hero composition (`rule-of-thirds-layout`) |
+| `rule-of-thirds-layout` | Composing marketing heroes, feature splits (1/3 + 2/3), media focal points, or editorial layouts | Dense admin tables or utility forms |
+| `layout-grid-system` | Building tablet/desktop/ultrawide containers, CSS Grid card tracks, breakpoints, and CLS-safe grids | Phone-only `<640px` adaptations (`mobile-layout`) |
+| `mobile-layout` | Adapting screens under 640px: tables to cards, 375px overflow check, thumb targets, safe areas | Desktop-only internal tools explicitly locked to wide viewports |
+| `app-shell-navigation` | Building primary sidebar, top navbar, breadcrumbs, semantic landmarks, or skip links | Canvas toolbars (`toolbar-choices`) or file trees (`tree-navigation`) |
+| `motion-and-microinteractions` | Adding CSS/JS transitions, hover/press feedback, overlay enter/exit, or `prefers-reduced-motion` | Skeleton loaders or optimistic state (`perceived-performance`) |
 
-- `filtering-and-pagination` — use when building or reviewing faceted filters, sorting, chips, pagination/load-more, URL state sync.
+### Tier 2: Components & Interactions (19 Skills)
+Reusable UI controls, overlays, data widgets, and direct manipulation mechanics.
 
-- `form-flows-and-validation` — use when building or reviewing whole-form layout, grouping, wizards, error summaries, dirty-state save/discard.
+| Skill | Use when (Triggers) | Do NOT use when (Skip) |
+|---|---|---|
+| `button-rules` | Designing buttons, CTAs, primary/secondary hierarchy, loading states, or disabled explanations | Plain inline text links |
+| `form-inputs` | Styling or building inputs, textareas, selects, labels, focus rings, borders, or blur validation | Multi-step wizard layout or submit summaries (`form-flows-and-validation`) |
+| `search-bar-obvious` | Building an in-page or header search box (magnifier, scoped placeholder, shortcut, clear/Escape) | Global `Cmd+K` launcher (`command-palette`) |
+| `command-palette` | Building a `Cmd+K` / `Ctrl+K` launcher, cached results, progress hairline, or nested action palette | Standard inline search field (`search-bar-obvious`) |
+| `toolbar-choices` | Designing editor, canvas, or workspace action strips (3–5 core tools, labels, More overflow) | Main app navigation (`app-shell-navigation`) |
+| `tree-navigation` | Building file explorers, folder trees, or nested hierarchies (16px indent, guides, keyboard nav) | Flat sidebars (`app-shell-navigation`) or tabs (`tabs-and-disclosure`) |
+| `tabs-and-disclosure` | Building ARIA tabs, segmented mode switches, accordions, or collapsible panels | Full route navigation (`app-shell-navigation`) |
+| `modals-and-drawers` | Building dialogs, confirmation modals, side slide-overs, mobile bottom sheets, and focus traps | Sharing/permission overlays without adding `share-dialog-safety` |
+| `menus-and-popovers` | Building dropdown action menus, `...` overflow menus, interactive popovers, or hover/focus tooltips | Full searchable launchers (`command-palette`) |
+| `toast-feedback` | Showing transient status notifications (timers, single anchor, stack of 3, Undo action) | Blocking validation or critical errors (render inline) |
+| `status-badges` | Designing semantic status pills (4 meanings, tint + icon, state nouns quieter than row title) | Interactive filter chips (`filtering-and-pagination`) |
+| `table-density` | Implementing table density presets (compact/default/comfortable) with coupled height/padding/font | Form layouts (never pack forms into dense tables) |
+| `table-row-actions` | Placing row-level actions (up to 3 visible icons + overflow menu, tooltips, accessible names) | Bulk table headers or standalone toolbars |
+| `data-grid-focus` | Building keyboard-driven data grids (Escape restores cell, arrow nav, Cancel-default deletes) | Simple static read-only tables |
+| `honest-charts` | Building bar/line/area analytics charts (zero baseline, clear axes, event annotations) | Pure KPI stat numbers without charts |
+| `booking-calendar` | Designing date/time slot pickers (disabled taken days, verbal selection, explicit timezone) | Simple birth-date text inputs |
+| `ai-composer` | Building AI prompt/chat inputs (auto-grow, focus ring, send wakes on content, send-to-stop, attachments) | Standard contact or comment forms (`form-inputs`) |
+| `voice-recording` | Building hold-to-record voice notes (slide to cancel, active state, accessible alternative) | Static audio playback players |
+| `media-and-file-upload` | Building file dropzones, pickers, upload queues, progress/retry, or CLS-safe images and avatar fallbacks | Inline chat composer attachments (`ai-composer`) |
 
-- `tabs-and-disclosure` — use when building or reviewing in-page tabs, segmented controls, accordions, disclosures. APG keys, URL tab state.
+### Tier 3: Screens, States & Flows (12 Skills)
+End-to-end user journeys, system states, and high-stakes domain screens.
 
-- `media-and-file-upload` — use when building or reviewing uploads and media rendering. Dropzone+picker, queue progress, CLS-proof images, alt/loading priorities.
+| Skill | Use when (Triggers) | Do NOT use when (Skip) |
+|---|---|---|
+| `perceived-performance` | Adding optimistic updates, pending indicators, quiet retry/rollback, or content-matched skeletons | Hard error screens or offline banners (`error-and-recovery-states`) |
+| `error-and-recovery-states` | Handling 404/403/500 pages, widget error boundaries, offline banners, timeouts, or 401 recovery | Fresh first-run empty canvases (`blank-page`) |
+| `blank-page` | Designing empty editors, fresh workspaces, or zero-data initial screens (title focus, hover chrome) | Zero results after applying filters (`filtering-and-pagination`) |
+| `filtering-and-pagination` | Building faceted filters, active chips, URL query sync, `aria-sort`, pagination/load-more, zero-match resets | Visual density styling (`table-density`) |
+| `form-flows-and-validation` | Structuring whole forms, field sections, multi-step wizards, submit error summaries, and dirty-state bars | Single input field styling (`form-inputs`) |
+| `dashboard-overview` | Building project/deployment overview grids (status dot+word, last shipped, one primary, card overflow) | Detailed analytics graphs alone (`honest-charts`) |
+| `billing-page` | Designing SaaS subscription/billing pages (next charge first, card warnings, proration, plain cancel) | Banking wallets or peer transfers (`money-screens`) |
+| `money-screens` | Designing balances, signed transactions, transfer confirmations, pending states, or card freeze screens | SaaS plan/seat billing (`billing-page`) |
+| `share-dialog-safety` | Designing access control dialogs (people vs link split, per-person roles, locked owner, public warnings) | Non-security generic dialogs (`modals-and-drawers`) |
+| `first-run-onboarding` | Building signup/activation flows (one question at a time, few steps, end at core action, no tours) | Returning-user empty document (`blank-page`) |
+| `permission-prompts` | Requesting camera, mic, location, or notification permissions (in-context pre-prompt, one real shot) | App role/sharing settings (`share-dialog-safety`) |
+| `honest-promotions` | Designing pricing discounts, badges, timers, or stock counters without dark patterns | Internal admin pages with no commercial offers |
 
-### Tier 3: Screens & Flows
+---
 
-- `dashboard-overview` — use when building or reviewing project/deployment overviews. Status dot plus word, last shipped, one primary, card actions in overflow.
-- `billing-page` — use when building or reviewing subscription billing. Next charge first, card warnings, prorated changes, plain cancel.
-- `money-screens` — use when building or reviewing banking, payments, wallets, transfer confirmation. Balance largest, signed transactions, confirmation repeats facts, explicit status.
-- `share-dialog-safety` — use when building or reviewing share dialogs,
-- `blank-page` — use when building or reviewing editors and empty states. Focus in title, chrome on hover, one hint, starting points fold away.
-- `first-run-onboarding` — use when building or reviewing signup and activation. One question, few steps, end at the core action, no tours.
-- `permission-prompts` — use when building or reviewing system permission asks. After the relevant action, pre-prompt context, one real shot.
-- `honest-promotions` — use when building or reviewing pricing, sales,
+## 6. Mandatory Output Report
 
-- `error-and-recovery-states` — use when building or reviewing 404/403/500, error boundaries, offline, timeouts, session expiry. Isolated failures, three-part copy, recovery actions.
+Whenever `SADS` runs, include a brief audit block at the end of your response:
 
-When new sub-skills are added to this repo, add them to the correct tier
-in the same commit, with their trigger in one line.
+- **Skills Applied:** `<comma-separated list of sub-skills used>`
+- **Nearby Skills Skipped:** `<1 to 3 close skills intentionally excluded and why>`
+- **Conflicts Resolved:** `<state any clash resolved via Section 4, or "None">`
+- **Verification Checked:** `<concrete checks passed: keyboard, contrast, 375px mobile, light/dark, or error states>`
 
 ## Checklist
 
-- [ ] Matching sub-skills identified within the 3–6 (max 8) budget
-- [ ] Applied, skipped-nearby, and clash resolutions reported
-- [ ] Each applied skill's verification steps run on the real build
-- [ ] No unmarked rule presented as a source lesson
+- [ ] 3–6 sub-skills selected (max 8), spanning tiers deliberately
+- [ ] Chosen `SKILL.md` files read before code; references opened for first-time patterns
+- [ ] Do-not-confuse boundaries checked; non-matching neighbours skipped
+- [ ] Conflicts resolved by the hierarchy in Section 4
+- [ ] Mandatory output report (Section 6) included
 
 ## Verify
 
-1. Count loaded sub-skills: 3–6, never more than 8, each trigger-matched.
-2. Reply names applied skills, skipped neighbours, and clash resolutions
-   with hierarchy levels.
-3. Every verification claim corresponds to a check actually run; unrun
-   steps are stated as unrun.
+1. Count selected sub-skills: within 3–6, never above max 8.
+2. Confirm every selected skill appears in the routing map with matching triggers.
+3. Confirm the output report names applied, skipped, conflicts, and verification.
 
 ## Source
 
-Owner-defined umbrella command for this repository
-(`shahid-aperio-design-skill`). No external source; sub-skill sources are
-logged in `SOURCES.md` in the repo root.
+Owner-curated router for this repository, updated 2026-12-20. Sub-skill sources are logged individually in `SOURCES.md`; reel-sourced lessons stay credited to their creators there.
