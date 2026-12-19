@@ -33,6 +33,8 @@ with reasons and examples — read
 
 - [Enhancement] Toolbar uses `role="toolbar"` with arrow-key navigation between tools.
 
+- [Enhancement] More-menu behaviour follows `menus-and-popovers`.
+
 ## Checklist
 
 - [ ] 3–5 primary tools visible, chosen by usage

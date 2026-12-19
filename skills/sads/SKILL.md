@@ -81,6 +81,10 @@ within the same level. Genuine same-level conflicts go to the owner.
 - `rule-of-thirds-layout` — use when composing hero sections, placing a
 - `mobile-layout` — use when building or reviewing responsive and phone layouts. Tables to cards under 640px, no iOS zoom, thumb targets, safe areas, 375px test.
 
+- `app-shell-navigation` — use when building or reviewing app shells, sidebars, top navbars, breadcrumbs. Landmarks, skip link, aria-current, flat nav, mobile drawer/bottom tabs.
+
+- `layout-grid-system` — use when building or reviewing page layout 768px to ultrawide. Container max-widths, breakpoint scale, grid tracks, no body overflow-x.
+
 ### Tier 2: Components & Interactions
 
 - `button-rules` — use when building or reviewing buttons, CTAs, dialogs. 44px target, action labels, one primary, loading without jump, disabled explains why.
@@ -99,6 +103,10 @@ within the same level. Genuine same-level conflicts go to the owner.
 - `ai-composer` — use when building or reviewing AI chat inputs. Focus ring, send wakes with content, grows with text, attachments in place, send becomes stop.
 - `voice-recording` — use when building or reviewing voice notes and hold-to-act. Hold records, slide cancels, loud state, accessible alternative.
 - `perceived-performance` — use when building or reviewing loading states, likes, toggles, lists. Optimistic updates for safe actions, skeletons matching content, visible rollback.
+
+- `modals-and-drawers` — use when building or reviewing dialogs, confirmations, drawers, bottom sheets. Focus trap/restore, Escape, unsaved warnings, destructive defaults.
+
+- `menus-and-popovers` — use when building or reviewing dropdown/overflow/context menus, popovers, tooltips. Pattern separation, collision positioning, APG keys, WCAG 1.4.13.
 
 ### Tier 3: Screens & Flows
 

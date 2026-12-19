@@ -32,6 +32,8 @@ with reasons and examples — read
 
 - [Enhancement] Status dot is decorative (`aria-hidden`); the word carries meaning for screen readers.
 
+- [Enhancement] Card overflow menus follow `menus-and-popovers`; page frame follows `app-shell-navigation`.
+
 ## Checklist
 
 - [ ] Status dot + word, no alarm-coloured cards

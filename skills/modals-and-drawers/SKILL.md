@@ -1,0 +1,59 @@
+---
+name: modals-and-drawers
+description: Design dialogs, confirmation modals, side drawers, and mobile bottom sheets — right container, native dialog semantics, focus trap and restoration, Escape, unsaved-edit warnings, scroll lock without jump, destructive defaults. Use when building or reviewing overlays that demand a decision or focused task.
+---
+
+# Modals and drawers
+
+The overlay contract: focus trapped, Escape honoured, focus restored, destruction never the default.
+
+For the explained do / don't version — how to design it and how not to,
+with reasons and examples — read
+[references/do-and-dont.md](references/do-and-dont.md) alongside this skill.
+
+## When to use
+
+**Use when:**
+
+- Confirmation dialogs, form modals, filter/detail drawers, bottom sheets.
+- Reviewing overlay focus, stacking, or scroll behaviour.
+- Choosing modal vs drawer vs page.
+
+**Do NOT use when:** access/sharing permissions content (use `share-dialog-safety`), returning focus to a specific grid cell (use `data-grid-focus`), action labels/targets (use `button-rules`), or non-modal menus/popovers (use `menus-and-popovers`).
+
+## Rules
+
+1. **Right container.** Centered modal max-width 420–640px for short decisions/confirmations; side drawer 360–560px for multi-field forms, filters, detail inspection; under 640px drawers become full-screen or bottom sheets.
+2. **Native semantics.** `<dialog>` or `role="dialog" aria-modal="true"`, `aria-labelledby` pointing at the visible title.
+3. **Focus contract.** Trap Tab/Shift+Tab inside; initial focus logical (safe default or first input); on close restore focus to the exact trigger.
+4. **Escape + visible close.** Escape closes; close button `aria-label="Close"`; unsaved edits warn before discard on backdrop click or Escape.
+5. **Scroll lock without jump.** Background scroll prevented; `scrollbar-gutter: stable` or padding compensation so layout does not shift.
+6. **Destructive confirms name the target.** Copy and button say "Delete invoice #1042"; initial focus on Cancel, never the destructive action.
+7. **No stacked modals.** Steps transition inside one dialog; complex workflows move to a dedicated page.
+8. [Enhancement] `prefers-reduced-motion`: overlay enter/exit becomes instant or fade-only.
+
+## Checklist
+
+- [ ] Container chosen by task size; mobile sheet behaviour
+- [ ] Dialog semantics + labelledby title
+- [ ] Focus trap, logical initial focus, trigger restoration
+- [ ] Escape/close present; unsaved-edit warning
+- [ ] Scroll lock without layout jump; no modal stacking
+
+## Anti-patterns
+
+- Div overlay with no role, focus escaping to background page.
+- Focus dumped to body on close; keyboard user lost.
+- Delete preselected; Enter destroys.
+- Modal on modal on modal.
+
+## Verify
+
+1. Keyboard only: open, Tab cycles inside only, Escape closes, focus back on trigger
+2. Destructive dialog: initial focus on Cancel, target named in button
+3. Unsaved form: backdrop click/Escape warns before discard
+4. 375px: drawer becomes sheet/full-screen, close reachable, background does not scroll or jump
+
+## Source
+
+Owner-curated (Web Standards: WAI-ARIA APG, WCAG 2.2 AA, Production UI), added 2026-12-20. Not sourced from a reel or short; no creator credit applies. Rules grounded in the WAI-ARIA Authoring Practices Guide patterns, WCAG 2.2 AA criteria, and production frontend practice; additions beyond those standards are marked `[Enhancement]`.

@@ -31,6 +31,8 @@ with reasons and examples — read
 
 - [Enhancement] Use `env(safe-area-inset-bottom)` padding and test with `prefers-reduced-motion` for layout transitions.
 
+- [Enhancement] Page grid above 640px follows `layout-grid-system`; navigation shell follows `app-shell-navigation`.
+
 ## Checklist
 
 - [ ] Tables as cards or key columns under 640px

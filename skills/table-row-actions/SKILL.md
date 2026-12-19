@@ -32,6 +32,8 @@ with reasons and examples — read
 
 - [Enhancement] Overflow menu follows menu keyboard pattern (arrows, Escape returns focus to the … button).
 
+- [Enhancement] Overflow menu behaviour follows `menus-and-popovers`.
+
 ## Checklist
 
 - [ ] At most three icon actions visible per row

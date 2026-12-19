@@ -109,6 +109,10 @@ and open the linked `SKILL.md` when a task matches.
 | [ai-composer](skills/ai-composer/SKILL.md) | AI chat inputs. Focus ring, send wakes with content, grows with text, attachments in place, send becomes stop. | Design Motion reel, 2026-10-16 |
 | [voice-recording](skills/voice-recording/SKILL.md) | Voice notes and hold-to-act. Hold records, slide cancels, loud state, accessible alternative. | Design Motion reel, 2026-10-14 |
 | [command-palette](skills/command-palette/SKILL.md) | Cmd+K palettes and launchers. Cached results first, progress hairline, action bar, second palette. | Design Motion reel, 2026-10-14 |
+| [app-shell-navigation](skills/app-shell-navigation/SKILL.md) | App shells, sidebars, top navbars, breadcrumbs. Landmarks, skip link, aria-current, flat nav, mobile drawer/bottom tabs. | Owner-curated (Web Standards), 2026-12-20 |
+| [layout-grid-system](skills/layout-grid-system/SKILL.md) | Page layout 768px to ultrawide. Container max-widths, breakpoint scale, grid tracks, no body overflow-x. | Owner-curated (Web Standards), 2026-12-20 |
+| [modals-and-drawers](skills/modals-and-drawers/SKILL.md) | Dialogs, confirmations, drawers, bottom sheets. Focus trap/restore, Escape, unsaved warnings, destructive defaults. | Owner-curated (Web Standards), 2026-12-20 |
+| [menus-and-popovers](skills/menus-and-popovers/SKILL.md) | Dropdown/overflow/context menus, popovers, tooltips. Pattern separation, collision positioning, APG keys, WCAG 1.4.13. | Owner-curated (Web Standards), 2026-12-20 |
 
 ## How a new skill is added
 
