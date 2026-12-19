@@ -28,6 +28,9 @@ in `skills/<name>/SKILL.md` and contain no agent-specific tooling.
 - `share-dialog-safety` — use when building or reviewing share dialogs,
   invites, permissions, or access settings. People and link access
   separated, role per person, owner locked, public access warned.
+- `table-density` — use when building or reviewing data tables, lists,
+  inboxes, or density settings. Coupled row/padding/font tokens, three
+  presets, tables never forms, choice saved per user and per view.
 
 ## Rules for agents working in this repo
 

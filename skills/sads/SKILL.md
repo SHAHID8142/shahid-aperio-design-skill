@@ -58,6 +58,9 @@ also carries its own `references/do-and-dont.md` — read it with the skill.
 - `share-dialog-safety` — share dialogs, invites, permissions, access
   settings. People and link access separated, role per person, owner
   locked, Copy link primary, public access warned in place.
+- `table-density` — data tables, lists, inboxes, density settings.
+  Row height, padding, and font size move together; three presets;
+  density for tables, never forms.
 
 When new sub-skills are added to this repo, add them to this list in the
 same commit, with their trigger in one line.
