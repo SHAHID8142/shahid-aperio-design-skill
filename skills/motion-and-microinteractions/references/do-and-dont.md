@@ -96,3 +96,11 @@ How to design this well, and how not to. Read this with `../SKILL.md`: the skill
 **Don't:** Looping keyframes for hover states, or transitions for infinite loaders.
 
 **Why:** The trigger defines the tool; mixing them creates motion that starts/stops at the wrong moments.
+
+## Merged: scroll-driven + view transitions (Html Css Js Developers, 2026-12-13)
+
+**Do:** Native scroll timelines and view transitions behind `@supports`, with usable fallbacks.
+
+**Don't:** Assume every browser, or gate content behind the animation.
+
+**Why:** The source claim 'every major browser' overstates support; progressive enhancement keeps the effect without breaking other engines.

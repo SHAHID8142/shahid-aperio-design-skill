@@ -34,6 +34,8 @@ with reasons and examples — read
 
 - **Transition vs animation: trigger decides.** A transition waits for hover/click/class change and goes A→B once and back; an animation starts on its own, loops, and moves through keyframe steps. Hover means transition; spinner/loader means animation (merged from Html Css Js Developers reel, 2026-12-09, caption-extracted).
 
+- **Scroll-driven animations and view transitions are CSS-native now.** Progress bars tied to scroll position and page-change transitions without JS libraries (merged from Html Css Js Developers CSS-2026 reel, 2026-12-13). [Enhancement] Support is uneven (scroll-driven animations and view transitions not yet in every engine): feature-detect with `@supports` and keep the no-animation fallback fully usable; reduced-motion rules still apply.
+
 ## Checklist
 
 - [ ] Only transform/opacity animated (clip/filter sparing)

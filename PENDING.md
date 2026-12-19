@@ -15,7 +15,6 @@ Fast inbox for design reels, shorts, and references waiting to be triaged into `
 -->
 
 - https://www.facebook.com/reel/2275696819965151/ | unknown, connector 404
-- https://www.facebook.com/reel/2395147697963436/ | Html Css Js Developers CSS 2026 features
 
 ---
 
@@ -41,3 +40,4 @@ Fast inbox for design reels, shorts, and references waiting to be triaged into `
 | 2026-12-20 | `SKIP` | — | https://www.facebook.com/reel/1849072786299975/ | Charles Liu UI libraries roundup; resource list, no transferable rule. |
 | 2026-12-20 | `MERGE` | `motion-and-microinteractions` | https://www.facebook.com/reel/2463033184504154/ | Html Css Js Developers transition vs animation; caption-extracted. |
 | 2026-12-20 | `MERGE` | `design-tokens` | https://www.facebook.com/reel/1101344396250012/ | Memorisely nested radius sum; caption-extracted. |
+| 2026-12-20 | `MERGE` | `layout-grid-system` + `motion-and-microinteractions` | https://www.facebook.com/reel/2395147697963436/ | CSS 2026 features; support claim corrected. |

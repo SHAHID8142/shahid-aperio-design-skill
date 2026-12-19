@@ -72,3 +72,11 @@ How to design this well, and how not to. Read this with `../SKILL.md`: the skill
 2. DevTools CLS check on load: < 0.1, media boxes reserved
 3. Ultrawide: workspace caps at container width, prose ≤75ch
 4. Cards at narrowest grid step remain ≥ readable min width
+
+## Merged: container queries + :has() (Html Css Js Developers, 2026-12-13)
+
+**Do:** Components adapt to container width; `:has()` styles parents by content.
+
+**Don't:** Viewport breakpoints for reusable cards, or JS class toggles for parent state.
+
+**Why:** The same card in sidebar and main column needs two layouts at one viewport width.

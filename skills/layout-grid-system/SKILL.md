@@ -30,6 +30,8 @@ with reasons and examples — read
 5. **Horizontal scroll only by design.** Wide tables/tab strips may scroll inside their container; the page body never does.
 6. [Enhancement] Prefer container queries for component-level adaptation so cards respond to their slot, not only the viewport.
 
+- **Container queries over viewport queries for components.** A card responds to its parent container, not the screen; pair with `:has()` parent selection (style a card only when it contains an image) and native nesting instead of a preprocessor (merged from Html Css Js Developers CSS-2026 reel, 2026-12-13, transcript-extracted). [Enhancement] Support check: `:has()`, container queries, and nesting are Baseline widely available; verify before relying on newer features.
+
 ## Checklist
 
 - [ ] Container max-widths set (workspace + prose)
