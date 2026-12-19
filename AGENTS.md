@@ -17,6 +17,11 @@ Conflict resolution hierarchy, highest first:
 3. Interaction Clarity & Honest UX
 4. Visual Polish & Compact Density
 
+Project-Type Pre-Filter: classify first — Marketing Site, SaaS App,
+E-Commerce, or Printable/Docs — then scan only that type's pool in
+`skills/sads/SKILL.md` Step 0 and skip non-matching domain skills unless
+explicitly asked. Hybrid screens: one primary type + 1–2 cross-type skills.
+
 ## Catalog
 
 - `sads` — umbrella router, skills/sads/SKILL.md. Say `SADS` or `/SADS` to route.

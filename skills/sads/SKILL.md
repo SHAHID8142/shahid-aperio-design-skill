@@ -25,6 +25,25 @@ When invoked with `SADS` or `/SADS`, act as a disciplined UI/UX router across th
 3. **Read the chosen `SKILL.md` files before writing code.** Open `references/do-and-dont.md` whenever implementing a pattern for the first time or auditing an existing screen.
 4. **Skip non-matching neighbors.** If a component only resembles another skill superficially, leave it out (see Section 3).
 
+## Step 0: Project-Type Pre-Filter
+
+Before scanning the tier tables, classify the request into **one primary
+Project Type**: **Marketing Site** (landing, public site, portfolio,
+pricing), **SaaS App** (authenticated dashboards, admin, forms, auth, AI,
+fintech, workspaces), **E-Commerce** (storefront, catalog, PDP, cart,
+checkout), or **Printable / Docs** (invoices, receipts, quotes, print/PDF).
+
+| Project Type | Priority Skill Pool (Scan First) | Default Skip List (Ignore Unless Explicitly Asked) |
+|---|---|---|
+| Marketing Site | `landing-hero-and-conversion`, `pricing-tables`, `footer-and-site-chrome`, `rule-of-thirds-layout`, `honest-promotions`, `layout-grid-system`, `mobile-layout`, `media-and-file-upload`, `motion-and-microinteractions`, `dark-mode-craft` | `app-shell-navigation`, `dashboard-overview`, `data-grid-focus`, `table-density`, `table-row-actions`, `bulk-actions-and-selection`, `tree-navigation`, `toolbar-choices`, `command-palette`, `billing-page`, `money-screens`, `share-dialog-safety`, `ai-composer`, `voice-recording`, `notifications-and-activity-feeds`, `product-cards-and-pdp`, `cart-and-checkout-flow`, `print-and-invoice-views` |
+| SaaS App | `app-shell-navigation`, `layout-grid-system`, `mobile-layout`, `dashboard-overview`, `table-density`, `table-row-actions`, `data-grid-focus`, `bulk-actions-and-selection`, `filtering-and-pagination`, `form-inputs`, `form-flows-and-validation`, `auth-and-login-screens`, `modals-and-drawers`, `menus-and-popovers`, `tabs-and-disclosure`, `search-bar-obvious`, `command-palette`, `toolbar-choices`, `tree-navigation`, `toast-feedback`, `status-badges`, `notifications-and-activity-feeds`, `perceived-performance`, `error-and-recovery-states`, `blank-page`, `first-run-onboarding`, `share-dialog-safety`, `billing-page`, `money-screens`, `honest-charts`, `booking-calendar`, `ai-composer`, `voice-recording`, `permission-prompts`, `media-and-file-upload`, `dark-mode-craft` | `landing-hero-and-conversion`, `footer-and-site-chrome`, `rule-of-thirds-layout`, `pricing-tables`, `product-cards-and-pdp`, `cart-and-checkout-flow`, `honest-promotions`, `print-and-invoice-views` |
+| E-Commerce | `product-cards-and-pdp`, `cart-and-checkout-flow`, `honest-promotions`, `filtering-and-pagination`, `search-bar-obvious`, `footer-and-site-chrome`, `landing-hero-and-conversion`, `media-and-file-upload`, `mobile-layout`, `layout-grid-system`, `form-inputs`, `form-flows-and-validation`, `modals-and-drawers`, `toast-feedback`, `error-and-recovery-states`, `auth-and-login-screens`, `print-and-invoice-views` | `app-shell-navigation`, `dashboard-overview`, `data-grid-focus`, `table-density`, `table-row-actions`, `bulk-actions-and-selection`, `tree-navigation`, `toolbar-choices`, `command-palette`, `ai-composer`, `voice-recording`, `share-dialog-safety`, `billing-page`, `money-screens`, `blank-page`, `honest-charts`, `pricing-tables` |
+| Printable / Docs | `print-and-invoice-views`, `alignment-edges`, `font-choice`, `typography-scale`, `whitespace-proximity`, `color-system`, `ux-microcopy-and-labels`, `layout-grid-system` | `dark-mode-craft`, `motion-and-microinteractions`, `mobile-layout`, `app-shell-navigation`, `footer-and-site-chrome`, `modals-and-drawers`, `menus-and-popovers`, `toast-feedback`, `command-palette`, `toolbar-choices`, `tree-navigation`, `ai-composer`, `voice-recording`, `perceived-performance`, `table-density`, `table-row-actions`, `data-grid-focus`, `bulk-actions-and-selection`, `notifications-and-activity-feeds` |
+
+- **Always-Eligible Foundations:** `design-tokens`, `color-system`, `gradient-color`, `font-choice`, `typography-scale`, `icon-system`, `whitespace-proximity`, `alignment-edges`, `button-rules`, `ux-microcopy-and-labels`, `keyboard-and-focus-system` may join any screen-based type when directly relevant (never automatically; 3–6 target, max 8).
+- **Hybrid Screens:** pick one primary Project Type, pull only the 1–2 specific cross-type skills needed (e.g. SaaS invoice + print mode). Never merge two full pools.
+- **Explicit User Override:** a named feature (pricing table inside an app, Cmd+K on a docs site) allows that skill even from the Default Skip list.
+
 ## 2. Quick-Route Task Bundles
 
 Use these starter combinations for common requests, then adjust based on the exact prompt:
@@ -172,6 +191,7 @@ End-to-end user journeys, system states, and high-stakes domain screens.
 
 Whenever `SADS` runs, include a brief audit block at the end of your response:
 
+- **Project Type:** <Marketing Site | SaaS App | E-Commerce | Printable/Docs | Hybrid (Primary + Secondary)>
 - **Skills Applied:** `<comma-separated list of sub-skills used>`
 - **Nearby Skills Skipped:** `<1 to 3 close skills intentionally excluded and why>`
 - **Conflicts Resolved:** `<state any clash resolved via Section 4, or "None">`
