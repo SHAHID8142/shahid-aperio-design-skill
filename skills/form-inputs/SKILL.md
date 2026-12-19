@@ -40,6 +40,8 @@ with reasons and examples — read
 - **Style `:autofill` deliberately.** Chrome paints autofilled fields pale blue — a bright block on dark forms. Override with `input:autofill { box-shadow: inset 0 0 0 40px var(--surface); -webkit-text-fill-color: var(--text); }` so autofilled fields match the surface and stay readable.
 - **Codes are not numbers.** Verification and postal codes use `inputmode="numeric"` (plus `pattern="[0-9]*"`, `autocomplete="one-time-code"` where apt), never `type="number"`: no spinners, no letter E, no scroll-changing, leading zeros preserved as text.
 
+- **Floating label + centre-grow underline (decorative variant).** Label sits inside, floats up and shrinks on `:focus-within` via transform; bottom accent pseudo-element scales X 0→1 from centre (origin left = wipe) (merged from Ania Kubow reel, 2026-11-17, transcript-extracted). [Enhancement] Keep the floated label readable at filled state, never placeholder-only labelling, and keep a visible border/focus indicator beyond the animated line.
+
 ## Checklist
 
 - [ ] Visible label outside every field

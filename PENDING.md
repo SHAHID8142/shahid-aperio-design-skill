@@ -14,10 +14,7 @@ Fast inbox for design reels, shorts, and references waiting to be triaged into `
 - https://youtube.com/shorts/abcdefghijk
 -->
 
-- https://www.facebook.com/reel/30164795043126473/ | Html Css Js Developers CSS one-liners
 - https://www.facebook.com/reel/2224659141450288/ | unknown, connector read failed
-- https://www.facebook.com/reel/2204863977079343/ | Ania Kubow floating-label input
-- https://www.facebook.com/reel/1445378334392310/ | Memorisely fewer colours
 
 ---
 
@@ -45,3 +42,6 @@ Fast inbox for design reels, shorts, and references waiting to be triaged into `
 | 2026-12-20 | `MERGE` | `design-tokens` | https://www.facebook.com/reel/1101344396250012/ | Memorisely nested radius sum; caption-extracted. |
 | 2026-12-20 | `MERGE` | `layout-grid-system` + `motion-and-microinteractions` | https://www.facebook.com/reel/2395147697963436/ | CSS 2026 features; support claim corrected. |
 | 2026-12-20 | `MERGE` | `motion-and-microinteractions` | https://www.facebook.com/reel/2275696819965151/ | Devpulseco five small motions; on-screen extracted, date not visible. |
+| 2026-12-20 | `MERGE` | `layout-grid-system` + `media-and-file-upload` + `motion-and-microinteractions` | https://www.facebook.com/reel/30164795043126473/ | CSS one-liners; cover-crop caution added. |
+| 2026-12-20 | `MERGE` | `form-inputs` | https://www.facebook.com/reel/2204863977079343/ | Ania Kubow floating label; label-persistence enhancement. |
+| 2026-12-20 | `MERGE` | `color-system` | https://www.facebook.com/reel/1445378334392310/ | Memorisely colour signal budget; transcript partial. |

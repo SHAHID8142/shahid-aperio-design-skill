@@ -93,3 +93,11 @@ color: #595959; /* solid grey, 7:1 on white */
 **Don't:** Every colour playing it safe at equal weight.
 
 **Why:** Safe-everywhere palettes are invisible; one rule-breaking accent is what stops the scroll.
+
+## Merged: colour signal budget (Memorisely, 2026-11-19)
+
+**Do:** Neutral chrome, two surface colours, accent reserved for the one signal that matters.
+
+**Don't:** Coloured avatar backgrounds, primary-coloured nav icons, rainbow sections.
+
+**Why:** Attention follows colour; competing signals cancel each other.

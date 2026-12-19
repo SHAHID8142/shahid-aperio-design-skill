@@ -85,3 +85,11 @@ Tab through the form: every field shows a clear focus ring. Tap each field on a 
 **Don't:** Placeholder-only labels, first-keystroke errors, default pale-blue autofill blocks, `type="number"` for codes.
 
 **Why:** Each mistake punishes the user mid-task — forgotten fields, premature scolding, broken dark surfaces, and mangled codes with lost leading zeros.
+
+## Merged: floating label input (Ania Kubow, 2026-11-17)
+
+**Do:** Float-and-shrink label on focus-within, centre-grow underline, persistent readable label when filled.
+
+**Don't:** Placeholder-as-label, label disappearing after typing, animation as the only focus cue.
+
+**Why:** The motion is delightful; losing the label costs memory and accessibility.

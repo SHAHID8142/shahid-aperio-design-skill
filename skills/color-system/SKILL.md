@@ -38,6 +38,8 @@ with reasons and examples — read
 
 - [Enhancement] Dark-mode accent desaturation follows `dark-mode-craft`.
 
+- **Colour is a signal budget.** Every colour says "look here"; seven colours send seven competing signals and nobody knows which to follow. Neutralise chrome (bars, nav icons, avatar backgrounds), keep one mode consistent top and bottom, slim sections to background + elevated surface, and spend colour only where attention must go (merged from Memorisely reel, 2026-11-19, transcript partial).
+
 ## Checklist
 
 - [ ] Screen proportions near 60-30-10; accent on ~3 elements max

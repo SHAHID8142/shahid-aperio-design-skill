@@ -34,6 +34,8 @@ with reasons and examples — read
 
 - [Enhancement] Product gallery/card image ratios follow `product-cards-and-pdp`.
 
+- **`object-fit: cover` stops image stretching.** Fill the box and crop cleanly; pair with `aspect-ratio` so space is reserved before load (merged from Html Css Js Developers reel, 2026-12-13). [Enhancement] Cover crops content — never use it where edges carry meaning (charts, documents, faces at frame edge); use contain there.
+
 ## Checklist
 
 - [ ] Dropzone + keyboard picker; no drag flicker

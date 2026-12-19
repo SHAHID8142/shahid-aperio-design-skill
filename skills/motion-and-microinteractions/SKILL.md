@@ -38,6 +38,8 @@ with reasons and examples — read
 
 - **Five small motions make a panel feel alive.** Hover fade on rows (background transition ~200ms), toggle knob slide (~250ms transform), slight overshoot easing for tactile controls (`cubic-bezier(0.34, 1.56, 0.64, 1)`), staggered entrance (fade-up ~400ms, ~80ms stagger), and a saving pulse (opacity ~0.6 at midpoint, 1s) so work-in-progress is visible. Animate transform/opacity only (merged from Devpulseco reel, date not visible, on-screen extracted).
 
+- **`scroll-behavior: smooth` for anchor glides — reduced-motion gated.** Anchor links glide instead of jumping, but only inside `@media (prefers-reduced-motion: no-preference)` (merged from Html Css Js Developers reel, 2026-12-13, which itself flagged reduced motion).
+
 ## Checklist
 
 - [ ] Only transform/opacity animated (clip/filter sparing)

@@ -80,3 +80,11 @@ How to design this well, and how not to. Read this with `../SKILL.md`: the skill
 **Don't:** Viewport breakpoints for reusable cards, or JS class toggles for parent state.
 
 **Why:** The same card in sidebar and main column needs two layouts at one viewport width.
+
+## Merged: CSS one-liners (Html Css Js Developers, 2026-12-13)
+
+**Do:** place-items centring, aspect-ratio boxes, inset:0 overlays.
+
+**Don't:** Padding hacks, four-property overlays, flex centring chains.
+
+**Why:** One declarative line states intent and removes layout-shift hacks.

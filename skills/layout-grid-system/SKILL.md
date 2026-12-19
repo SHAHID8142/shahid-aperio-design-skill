@@ -32,6 +32,8 @@ with reasons and examples — read
 
 - **Container queries over viewport queries for components.** A card responds to its parent container, not the screen; pair with `:has()` parent selection (style a card only when it contains an image) and native nesting instead of a preprocessor (merged from Html Css Js Developers CSS-2026 reel, 2026-12-13, transcript-extracted). [Enhancement] Support check: `:has()`, container queries, and nesting are Baseline widely available; verify before relying on newer features.
 
+- **CSS one-liners replace hacks.** `display:grid; place-items:center` centres both axes; `aspect-ratio: 16/9` reserves video boxes without the padding hack; `inset: 0` covers overlays in one declaration (merged from Html Css Js Developers reel, 2026-12-13, transcript-extracted).
+
 ## Checklist
 
 - [ ] Container max-widths set (workspace + prose)
