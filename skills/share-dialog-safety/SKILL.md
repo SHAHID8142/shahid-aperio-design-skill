@@ -48,6 +48,28 @@ with reasons and examples — read
    organisation or domain gets an inline warning before sending, naming
    the external domain.
 
+### Team members page
+
+9. **Pending invites get their own section** on the members page too,
+   with age and a Resend action. Mixed into the members table, they look
+   like people who already joined — and dead invites quietly cost seats.
+10. **Seat count next to Invite.** Show usage ("8 of 10 seats") beside
+    the Invite button, so people see the limit before they hit it, not
+    after. Warn before an invite would exceed seats or change billing.
+11. **One line per role.** Each role in the dropdown says what it can do
+    — who sees billing, who can delete the workspace. "Admin" and
+    "Member" mean nothing until defined.
+12. **Relative last active.** Show "3 months ago" on each member row. A
+    paid seat unused for months is money spent on someone who left.
+13. **Remove lives in the row menu,** never as a button on every row.
+    Confirm removal stating what happens to that person's projects, so
+    nobody loses work by surprise.
+14. **Invites expire.** Give every invite an expiry (7 days is common)
+    and show it on the row, so an old link never lets a stranger in
+    months later.
+15. **Last owner can never be demoted.** Disable the control with a
+    tooltip explaining why, directing to ownership transfer first.
+
 ## Checklist
 
 - [ ] Invited people and link access in separate sections
@@ -58,6 +80,10 @@ with reasons and examples — read
 - [ ] Public link state amber, plainly worded, confirmed before widening
 - [ ] Remove / restrict / regenerate link each one clear action
 - [ ] External-domain invites warned inline before sending
+- [ ] Members page: pending section with age/resend, seats beside Invite
+- [ ] Role descriptions one line each; relative last-active shown
+- [ ] Remove in row menu with consequence confirmation; invites expire
+- [ ] Last owner demotion disabled with explanatory tooltip
 
 ## Anti-patterns
 
@@ -85,3 +111,5 @@ in our own words; see `SOURCES.md` in the repo root. Least-privilege
 defaults, confirm-before-widening, revoke/regenerate, expiry options,
 and external-domain warnings were added as enhancements under the
 owner's standing enhanced-version rule.
+
+Team members-page rules merged from a second Design Motion reel (posted 2026-12-02) under the owner's standing merge rule.

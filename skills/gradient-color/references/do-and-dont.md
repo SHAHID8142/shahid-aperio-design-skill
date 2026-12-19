@@ -1,0 +1,41 @@
+# Reference: Gradient color — what to do, what not to do
+
+How to build gradients that keep their colour, and how not to. Read this
+with `../SKILL.md`: the skill says when and what, this reference explains
+how and why.
+
+## 1. Mix in OKLCH, not sRGB
+
+**Do:** Write `linear-gradient(in oklch, blue, yellow)` for distant hues.
+
+**Don't:** Accept the default sRGB mix between complementary colours.
+
+**Why:** sRGB mixing is a straight line through the RGB cube; blue to
+yellow that line runs through the grey centre, and halfway only a
+fraction of the colour remains. OKLCH interpolates perceptually, keeping
+chroma and curving around the grey through living intermediate hues.
+
+**Example:** Good — blue through teal to yellow, vivid throughout. Bad —
+blue, grey-brown mud, yellow.
+
+## 2. Choose the path, check the middle
+
+**Do:** Decide short-way vs long-way hue travel, add a midpoint stop
+when neither is right, and inspect the rendered middle before shipping.
+
+**Don't:** Approve a gradient from its two endpoint swatches.
+
+**Why:** The middle is where gradients fail and where text often sits.
+Endpoints are the designer's choice; the middle is the interpolation's
+choice unless you make it yours.
+
+## 3. Fall back and keep text readable
+
+**Do:** Declare an sRGB gradient first as fallback, then the OKLCH
+version, and check text contrast at the lightest point under the text.
+
+**Don't:** Ship OKLCH alone to a browser matrix that includes older
+engines, or check contrast only at the dark end.
+
+**Why:** Unsupported syntax drops the whole background. And readability
+is decided by the worst point under the words, not the best.

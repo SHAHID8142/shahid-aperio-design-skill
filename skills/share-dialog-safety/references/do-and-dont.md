@@ -84,6 +84,24 @@ Warn inline before inviting an external domain.
 **Why:** Safety depends on correction speed. If fixing a mistake is
 harder than making it, mistakes stay live longer than they should.
 
+## 8. The members page is a billing screen too
+
+**Do:** Give pending invites their own section with age and Resend, put
+the seat count beside the Invite button, describe each role in one line,
+show relative last-active time, keep Remove in the row menu with a
+confirmation naming what happens to that person's projects, expire
+invites (7 days is common) with the expiry on the row, and disable
+demoting the last owner with a tooltip explaining why.
+
+**Don't:** Mix pending invites into the members table, hide seat limits
+until they are hit, label roles without defining them, or put a Remove
+button on every row.
+
+**Why:** A members page quietly costs money: dead invites hold seats,
+unused paid seats bill monthly, and undefined roles grant billing or
+deletion rights by accident. Each rule surfaces a cost or a risk at the
+moment it can still be acted on.
+
 ## Quick test
 
 Open the dialog and answer in five seconds: Who can see this? Who can

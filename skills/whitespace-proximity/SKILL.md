@@ -100,6 +100,21 @@ with reasons and examples — read
     background — never the 6–8% divider treatment. In forced-colours /
     high-contrast modes, borders that carry meaning must remain visible.
 
+### One spacing scale
+
+19. **Every gap from one scale.** Pick gaps from a single scale (for
+    example 4, 8, 16, 24, 32, 48) as tokens. No invented 13px or 15px
+    values — random gaps read as cheap even when nobody can say why.
+20. **Three spacing values per screen are enough** for most layouts —
+    tight, default, and section (for example 8, 16, 32). Every additional
+    gap value looks like a mistake unless it marks a real level.
+21. **Padding follows the type.** A 16px label gets about 8–12px of
+    padding; a 48px title gets about 32px of air. Space scales with the
+    size of what it surrounds.
+22. **Check with a grid overlay.** Overlay the 8px grid: every edge and
+    gap should land on the scale. Off-scale values are fixed by snapping
+    to the nearest token, not by eye.
+
 ## Checklist
 
 - [ ] Every label is visibly closer to its field than to the group above
@@ -118,6 +133,8 @@ with reasons and examples — read
 - [ ] At most one divider per level; leftover dividers quiet and inset
 - [ ] No vertical table rules; borders reserved for focus/selection
 - [ ] Input borders present at ≥3:1 contrast
+- [ ] Every gap from one spacing scale; about three values per screen
+- [ ] Padding scaled to the type it surrounds; grid overlay check passed
 
 ## Anti-patterns
 
@@ -158,3 +175,5 @@ rules (posted 2026-12-11), merged into this skill by owner decision:
 mobile breathing room added. Borders-last rules (posted 2026-12-09)
 merged under the owner's standing merge rule, with forced-colours,
 sticky-header, and selection-not-colour-alone guidance added.
+
+Spacing-scale rules merged from a fourth Design Motion reel (posted 2026-12-03) under the owner's standing merge rule.

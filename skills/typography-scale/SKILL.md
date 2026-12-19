@@ -1,0 +1,79 @@
+---
+name: typography-scale
+description: Set type on one ratio scale with readable line length and line height — few sizes, clear jumps, 45-75 character lines, max-width in ch on the text, left-aligned body. Use when building or reviewing typography, articles, landing pages, or design-system type tokens.
+---
+
+# Typography scale
+
+Seven font sizes on one screen is not hierarchy; it is noise. One ratio,
+few sizes, and lines short enough to read carry the whole system.
+
+For the explained do / don't version — how to design it and how not to,
+with reasons and examples — read
+[references/do-and-dont.md](references/do-and-dont.md) alongside this skill.
+
+## When to use
+
+- Design-system type tokens, landing pages, articles, documentation.
+- Reviewing screens with many similar font sizes or unreadable lines.
+- Setting body text measure, line height, and weight hierarchy.
+
+## Rules
+
+1. **One ratio, multiplied.** Pick a ratio (1.25 is a sound default) and
+   generate the scale from body size: 16, 20, 25, 31, 39. Four or five
+   sizes per screen are enough; two sizes a pixel apart read as a
+   mistake, not hierarchy (see `alignment-edges` contrast rules).
+2. **Body starts at 16px on the web.** Smaller sizes are for labels and
+   captions, never paragraphs. Respect user text scaling; use relative
+   units so zoom and preferences work.
+3. **Line height shrinks as size grows.** About 1.5 for body text, about
+   1.2 for headings, or big titles fall apart into separate lines.
+   Longer lines need more line height: toward 75 characters, move from
+   1.4 toward 1.6 so the eye finds the next line.
+4. **Two weights carry hierarchy.** Regular for text, semibold for what
+   leads. Size and weight together are enough; more weights add noise
+   unless the design system deliberately uses them.
+5. **Lines of 45–75 characters, about 65 ideal.** Past 75 the eye loses
+   the return path to the next line. Set `max-width: 65ch` on the text
+   element itself, not the whole page — the layout stays wide, the
+   paragraph stays readable.
+6. **Align body text left.** Justified text on the web stretches word
+   spacing and opens rivers of white down the paragraph. Hyphenation
+   does not fully rescue it at narrow measures.
+7. **Mobile padding protects the measure.** Keep about 16px padding each
+   side so lines never touch the screen edge; the screen width then sets
+   a naturally readable line.
+
+## Checklist
+
+- [ ] Sizes from one ratio; four or five per screen at most
+- [ ] Body at least 16px, relative units, scaling respected
+- [ ] Line height ~1.5 body, ~1.2 headings, more for longer lines
+- [ ] Two weights doing the hierarchy work
+- [ ] Body measure 45–75ch via max-width on the text, ~65ch target
+- [ ] Body left-aligned, not justified
+- [ ] Mobile side padding keeps text off the edge
+
+## Anti-patterns
+
+- Font sizes picked per element: 15, 17, 19, 22, 26 on one screen.
+- Paragraphs at 13–14px because the layout was tight.
+- Headings with body line height, falling apart.
+- Full-width paragraphs on a wide monitor, 120+ characters per line.
+- Justified body text with rivers of white.
+
+## Verify
+
+List every font size on the screen and check each belongs to the ratio
+scale. Count characters on a full body line at desktop and mobile
+widths. Check heading line height visually for falling apart, and zoom
+to 200% confirming text scales without clipping.
+
+## Source
+
+Two Design Motion reels merged as one typography skill under the owner's
+standing merge rule, extracted 2026-12-19 and rewritten in our own words;
+see `SOURCES.md` in the repo root. Type scale (posted 2026-11-25) and
+line length (posted 2026-11-28). Relative units, zoom, and
+weight-hierarchy guidance added as enhancements.

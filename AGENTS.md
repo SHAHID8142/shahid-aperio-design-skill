@@ -34,6 +34,15 @@ in `skills/<name>/SKILL.md` and contain no agent-specific tooling.
 - `icon-system` — use when choosing or reviewing UI icons or an icon
   library. One set per product, stroke matched to font weight, style
   means state, sizes on a grid, licence checked.
+- `gradient-color` — use when building or reviewing gradients or colour
+  ramps. Interpolate in OKLCH, choose the hue path, fall back to sRGB,
+  check contrast across the whole gradient.
+- `typography-scale` — use when setting type tokens, articles, or landing
+  pages. One ratio scale, few sizes, 45–75 character lines, line height
+  shrinking as size grows.
+- `honest-promotions` — use when building or reviewing pricing, sales,
+  countdowns, stock badges, or promo codes. Real reference prices,
+  timers that end, stock counts that move.
 
 ## Rules for agents working in this repo
 

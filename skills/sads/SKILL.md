@@ -64,6 +64,12 @@ also carries its own `references/do-and-dont.md` — read it with the skill.
 - `icon-system` — icon libraries, navigation, toolbars, icon-only
   controls. One set per product, stroke matched to font weight, one
   style per state, accessible names.
+- `gradient-color` — gradients and colour ramps. Interpolate in OKLCH so
+  complementary colours do not pass through grey; check the middle.
+- `typography-scale` — type tokens, articles, landing pages. One ratio,
+  few sizes, 45–75 character lines, max-width in ch on the text.
+- `honest-promotions` — pricing, discounts, countdowns, stock badges.
+  Real reference prices, timers that end, no fake urgency.
 
 When new sub-skills are added to this repo, add them to this list in the
 same commit, with their trigger in one line.

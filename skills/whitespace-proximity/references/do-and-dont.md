@@ -184,6 +184,21 @@ only add noise. A border is a signal — it works when it is rare. An
 input without an edge reads as plain text, so its border is not
 decoration but the affordance itself.
 
+## 14. One scale, three values
+
+**Do:** Pick every gap from one spacing scale (4, 8, 16, 24, 32, 48) as
+tokens, use about three values per screen — tight, default, section —
+and scale padding with the type it surrounds: a 16px label gets 8–12px,
+a 48px title gets about 32px of air. Check with an 8px grid overlay.
+
+**Don't:** Invent gaps per element — 13px here, 15px there, 19px under
+the cards.
+
+**Why:** Random gaps are felt before they are seen. The eye detects the
+irregular rhythm and reads the layout as cheap or careless, even when
+every element is fine. A scale makes spacing a system: gaps repeat,
+groups form, and edges align on their own.
+
 ## Quick test
 
 Shrink a screenshot to a quarter of its size, or blur it. If the groups
