@@ -40,6 +40,8 @@ with reasons and examples — read
 
 - [Enhancement] Loading regions use `aria-busy="true"` and skeletons are `aria-hidden`, so screen readers hear one loading state, not fake content.
 
+- [Enhancement] Timeouts, offline, and failure recovery follow `error-and-recovery-states`; transition timing follows `motion-and-microinteractions`.
+
 ## Checklist
 
 - [ ] Safe actions update on tap; payments/deletes show real pending

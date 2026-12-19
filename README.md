@@ -116,6 +116,9 @@ and open the linked `SKILL.md` when a task matches.
 | [filtering-and-pagination](skills/filtering-and-pagination/SKILL.md) | Faceted filters, sorting, chips, pagination/load-more, URL state sync. | Owner-curated (Web Standards), 2026-12-20 |
 | [form-flows-and-validation](skills/form-flows-and-validation/SKILL.md) | Whole-form layout, grouping, wizards, error summaries, dirty-state save/discard. | Owner-curated (Web Standards), 2026-12-20 |
 | [tabs-and-disclosure](skills/tabs-and-disclosure/SKILL.md) | In-page tabs, segmented controls, accordions, disclosures. APG keys, URL tab state. | Owner-curated (Web Standards), 2026-12-20 |
+| [error-and-recovery-states](skills/error-and-recovery-states/SKILL.md) | 404/403/500, error boundaries, offline, timeouts, session expiry. Isolated failures, three-part copy, recovery actions. | Owner-curated (Web Standards), 2026-12-20 |
+| [media-and-file-upload](skills/media-and-file-upload/SKILL.md) | Uploads and media rendering. Dropzone+picker, queue progress, CLS-proof images, alt/loading priorities. | Owner-curated (Web Standards), 2026-12-20 |
+| [motion-and-microinteractions](skills/motion-and-microinteractions/SKILL.md) | UI transitions and micro-feedback. Duration/easing tokens, compositor properties, reduced motion. | Owner-curated (Web Standards), 2026-12-20 |
 
 ## How a new skill is added
 

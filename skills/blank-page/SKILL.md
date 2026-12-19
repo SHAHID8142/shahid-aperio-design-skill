@@ -31,6 +31,8 @@ with reasons and examples — read
 
 - [Enhancement] Hover-only chrome must also appear on `:focus-within` so keyboard users can reach it.
 
+- [Enhancement] Full-page and widget error states follow `error-and-recovery-states`.
+
 ## Checklist
 
 - [ ] Cursor in title on open, no create step

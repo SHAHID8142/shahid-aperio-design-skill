@@ -77,6 +77,10 @@ in `skills/<name>/SKILL.md` and contain no agent-specific tooling.
 - `form-flows-and-validation` — use when building or reviewing whole-form layout, grouping, wizards, error summaries, dirty-state save/discard.
 - `tabs-and-disclosure` — use when building or reviewing in-page tabs, segmented controls, accordions, disclosures. APG keys, URL tab state.
 
+- `error-and-recovery-states` — use when building or reviewing 404/403/500, error boundaries, offline, timeouts, session expiry. Isolated failures, three-part copy, recovery actions.
+- `media-and-file-upload` — use when building or reviewing uploads and media rendering. Dropzone+picker, queue progress, CLS-proof images, alt/loading priorities.
+- `motion-and-microinteractions` — use when building or reviewing UI transitions and micro-feedback. Duration/easing tokens, compositor properties, reduced motion.
+
 ## Rules for agents working in this repo
 
 - One video lesson becomes one skill. Do not merge unrelated lessons.

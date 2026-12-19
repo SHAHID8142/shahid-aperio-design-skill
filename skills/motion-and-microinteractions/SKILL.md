@@ -1,0 +1,60 @@
+---
+name: motion-and-microinteractions
+description: Design UI motion with duration/easing tokens, compositor-only properties, faster exits, interruptible transitions, press feedback, and unconditional reduced-motion support. Use when building or reviewing transitions, hover/press feedback, or overlay choreography.
+---
+
+# Motion and microinteractions
+
+Fast, functional, interruptible: motion confirms action, never delays it.
+
+For the explained do / don't version — how to design it and how not to,
+with reasons and examples — read
+[references/do-and-dont.md](references/do-and-dont.md) alongside this skill.
+
+## When to use
+
+**Use when:**
+
+- Transitions, hover/press/focus feedback, overlay enter/exit.
+- Motion tokens for a design system.
+- Reviewing jank, bounce, or reduced-motion gaps.
+
+**Do NOT use when:** skeleton/optimistic loading (use `perceived-performance`), button loading width (use `button-rules`), or toast timers (use `toast-feedback`).
+
+## Rules
+
+1. **Compositor properties only.** Animate `transform` and `opacity` (`clip-path`/`filter` sparingly); never layout properties (`width/height/top/left/margin/padding`) that force reflow.
+2. **Duration tokens.** 100–150ms micro state changes (hover, checkbox, switch, press); 150–200ms small overlays (tooltips, popovers, dropdowns); 200–300ms larger surfaces (modals, drawers, panels — see `modals-and-drawers`, `menus-and-popovers`); rarely exceed 400ms for routine UI. Tokens stored per `design-tokens`.
+3. **Easing matches intent.** `ease-out` entering/responding, `ease-in` exiting, `ease-in-out` repositioning; no exaggerated elastic bounce on utility/data interfaces.
+4. **Exits faster than enters.** Roughly 75–85% of enter duration, so dismissal feels immediate and never delays the next interaction.
+5. **Reduced motion unconditional.** `@media (prefers-reduced-motion: reduce)`: no sliding/zooming/parallax/looping; instant or ≤150ms opacity crossfade; essential loading/progress feedback stays visible.
+6. **Interruptible + tactile.** Hover-off or re-click mid-transition reverses cleanly, never snaps or locks input; subtle `:active` press feedback.
+7. **Never gate function behind entrance theatre.** No slow staggered page-load animations blocking reading/navigation on functional app screens.
+8. [Enhancement] Motion tokens named by purpose (`--motion-micro`, `--motion-overlay`, `--motion-surface`) with easing tokens paired.
+
+## Checklist
+
+- [ ] Only transform/opacity animated (clip/filter sparing)
+- [ ] Durations within token bands, ≤400ms routine UI
+- [ ] Easing by intent; exits 75–85% of enters
+- [ ] Reduced-motion: no slide/zoom/parallax/loop, ≤150ms fades
+- [ ] Interruptible transitions; :active feedback present
+- [ ] No staggered entrance gating app screens
+
+## Anti-patterns
+
+- Animating width/height/top, jank on every interaction.
+- 600ms elastic bounce on a settings toggle.
+- Exit slower than enter; UI feels sticky.
+- Parallax/looping motion ignoring reduced-motion.
+
+## Verify
+
+1. DevTools Performance: transitions show no layout thrash; frame rate holds during overlay enter/exit
+2. Measure durations: micro 100–150ms, overlay 150–200ms, surface 200–300ms, exits faster
+3. Enable reduced-motion: sliding/zoom/loop gone, fades ≤150ms, progress still visible
+4. Interrupt mid-transition (hover off, re-click): reverses cleanly, input never locked
+
+## Source
+
+Owner-curated (Web Standards: WAI-ARIA APG, WCAG 2.2 AA, Core Web Vitals, Production UI), added 2026-12-20. Not sourced from a reel or short; no creator credit applies. Rules grounded in the WAI-ARIA Authoring Practices Guide, WCAG 2.2 AA, Core Web Vitals, and production frontend practice; additions beyond those standards are marked `[Enhancement]`.

@@ -31,6 +31,8 @@ with reasons and examples — read
 
 - [Enhancement] Generation status via `aria-live`; Stop button labelled; streaming respects reduced-motion.
 
+- [Enhancement] Standalone upload queues and media rendering follow `media-and-file-upload`.
+
 ## Checklist
 
 - [ ] Focus ring without layout shift

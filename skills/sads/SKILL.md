@@ -85,6 +85,8 @@ within the same level. Genuine same-level conflicts go to the owner.
 
 - `layout-grid-system` — use when building or reviewing page layout 768px to ultrawide. Container max-widths, breakpoint scale, grid tracks, no body overflow-x.
 
+- `motion-and-microinteractions` — use when building or reviewing UI transitions and micro-feedback. Duration/easing tokens, compositor properties, reduced motion.
+
 ### Tier 2: Components & Interactions
 
 - `button-rules` — use when building or reviewing buttons, CTAs, dialogs. 44px target, action labels, one primary, loading without jump, disabled explains why.
@@ -114,6 +116,8 @@ within the same level. Genuine same-level conflicts go to the owner.
 
 - `tabs-and-disclosure` — use when building or reviewing in-page tabs, segmented controls, accordions, disclosures. APG keys, URL tab state.
 
+- `media-and-file-upload` — use when building or reviewing uploads and media rendering. Dropzone+picker, queue progress, CLS-proof images, alt/loading priorities.
+
 ### Tier 3: Screens & Flows
 
 - `dashboard-overview` — use when building or reviewing project/deployment overviews. Status dot plus word, last shipped, one primary, card actions in overflow.
@@ -124,6 +128,8 @@ within the same level. Genuine same-level conflicts go to the owner.
 - `first-run-onboarding` — use when building or reviewing signup and activation. One question, few steps, end at the core action, no tours.
 - `permission-prompts` — use when building or reviewing system permission asks. After the relevant action, pre-prompt context, one real shot.
 - `honest-promotions` — use when building or reviewing pricing, sales,
+
+- `error-and-recovery-states` — use when building or reviewing 404/403/500, error boundaries, offline, timeouts, session expiry. Isolated failures, three-part copy, recovery actions.
 
 When new sub-skills are added to this repo, add them to the correct tier
 in the same commit, with their trigger in one line.

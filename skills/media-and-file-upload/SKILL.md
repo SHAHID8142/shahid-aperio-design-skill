@@ -1,0 +1,60 @@
+---
+name: media-and-file-upload
+description: Design file upload queues and stable media rendering — dropzone plus picker, upfront constraints, per-file progress/cancel/retry, CLS-proof images, broken-media fallbacks, loading priorities and alt text. Use when building or reviewing uploads, galleries, avatars, or image-heavy screens.
+---
+
+# Media and file upload
+
+Constraints stated upfront, every file accounted for in the queue, and no image ever shifts the layout.
+
+For the explained do / don't version — how to design it and how not to,
+with reasons and examples — read
+[references/do-and-dont.md](references/do-and-dont.md) alongside this skill.
+
+## When to use
+
+**Use when:**
+
+- Drag-drop/picker uploads, multi-file queues.
+- Image/video rendering, avatars, galleries.
+- Reviewing CLS, broken images, or upload failures.
+
+**Do NOT use when:** AI composer attachments (use `ai-composer`), input borders (use `form-inputs`), or grid columns (use `layout-grid-system`).
+
+## Rules
+
+1. **Never drag-drop alone.** Every dropzone pairs with a keyboard-focusable picker (`<input type="file">` wired to a semantic button/label); drag-enter/leave handled without child-element highlight flicker.
+2. **Constraints upfront.** Accepted formats, max size, max count inside/beneath the dropzone ("PDF, PNG, JPG up to 10 MB, max 5 files"); client-side validation BEFORE network upload, invalid files fail immediately with specific reason.
+3. **Itemised queue.** Thumbnail or type icon, filename truncated without losing extension, human-readable size, determinate progress (`role="progressbar"`, `aria-valuenow`), per-file Cancel/Retry/Remove at ≥44px touch targets (see `button-rules`).
+4. **Failures stay visible.** Failed files remain in queue with inline reason and single-click Retry; succeeded files never cleared by a neighbour's failure.
+5. **Zero CLS media.** Explicit `width`/`height` or CSS `aspect-ratio` on every image/thumbnail/video embed; `object-fit: cover` (contain for logos/documents). Skeletons per `perceived-performance`.
+6. **Broken media falls back cleanly.** Neutral fallback, never the browser broken-image icon; avatars fall back to high-contrast initials or neutral silhouette.
+7. **Loading priorities deliberate.** Below-fold `loading="lazy"`; hero/LCP eager with `fetchpriority="high"`; purposeful alt (`alt=""` decorative, concise description informative).
+8. [Enhancement] Upload progress and completion announced politely (`aria-live`) without stealing focus.
+
+## Checklist
+
+- [ ] Dropzone + keyboard picker; no drag flicker
+- [ ] Constraints stated; pre-upload validation with reasons
+- [ ] Queue: thumb, name+ext, size, progressbar, 44px controls
+- [ ] Failures visible with Retry; successes preserved
+- [ ] Aspect-ratio reserved, CLS-safe; broken-media fallback
+- [ ] Lazy below fold, LCP eager, alt purposeful
+
+## Anti-patterns
+
+- Drag-only upload, keyboard users excluded.
+- Size limit discovered after a 50MB upload fails.
+- Failed file silently vanishing from queue.
+- Images popping in and shoving content (CLS).
+
+## Verify
+
+1. Keyboard only: open picker, select files, cancel/retry/remove each queue item
+2. Upload oversize/wrong-type file: immediate specific rejection, no network call
+3. Break an image URL: neutral fallback, layout unchanged; DevTools CLS < 0.1
+4. 375px: queue controls ≥44px, filenames truncate keeping extension, progress readable
+
+## Source
+
+Owner-curated (Web Standards: WAI-ARIA APG, WCAG 2.2 AA, Core Web Vitals, Production UI), added 2026-12-20. Not sourced from a reel or short; no creator credit applies. Rules grounded in the WAI-ARIA Authoring Practices Guide, WCAG 2.2 AA, Core Web Vitals, and production frontend practice; additions beyond those standards are marked `[Enhancement]`.

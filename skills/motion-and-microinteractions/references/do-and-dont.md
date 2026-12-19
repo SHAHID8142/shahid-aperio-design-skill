@@ -1,0 +1,90 @@
+# Reference: Motion and microinteractions — what to do, what not to do
+
+How to design this well, and how not to. Read this with `../SKILL.md`: the skill says when and what, this reference explains how and why. Owner-curated from WAI-ARIA APG, WCAG 2.2 AA, Core Web Vitals, and production UI practice (2026-12-20), not from a reel.
+
+## 1. Compositor properties only.
+
+**Do:** Animate `transform` and `opacity` (`clip-path`/`filter` sparingly); never layout properties (`width/height/top/left/margin/padding`) that force reflow.
+
+**Don't:** Animating width/height/top, jank on every interaction.
+
+**Why:** Fast, functional, interruptible: motion confirms action, never delays it. Applied consistently this becomes invisible; skipped, it becomes the friction users feel without naming.
+
+## 2. Duration tokens.
+
+**Do:** 100–150ms micro state changes (hover, checkbox, switch, press); 150–200ms small overlays (tooltips, popovers, dropdowns); 200–300ms larger surfaces (modals, drawers, panels — see `modals-and-drawers`, `menus-and-popovers`); rarely exceed 400ms for routine UI. Tokens stored per `design-tokens`.
+
+**Don't:** 600ms elastic bounce on a settings toggle.
+
+**Why:** Fast, functional, interruptible: motion confirms action, never delays it. Applied consistently this becomes invisible; skipped, it becomes the friction users feel without naming.
+
+## 3. Easing matches intent.
+
+**Do:** `ease-out` entering/responding, `ease-in` exiting, `ease-in-out` repositioning; no exaggerated elastic bounce on utility/data interfaces.
+
+**Don't:** Exit slower than enter; UI feels sticky.
+
+**Why:** Fast, functional, interruptible: motion confirms action, never delays it. Applied consistently this becomes invisible; skipped, it becomes the friction users feel without naming.
+
+## 4. Exits faster than enters.
+
+**Do:** Roughly 75–85% of enter duration, so dismissal feels immediate and never delays the next interaction.
+
+**Don't:** Parallax/looping motion ignoring reduced-motion.
+
+**Why:** Fast, functional, interruptible: motion confirms action, never delays it. Applied consistently this becomes invisible; skipped, it becomes the friction users feel without naming.
+
+## 5. Reduced motion unconditional.
+
+**Do:** `@media (prefers-reduced-motion: reduce)`: no sliding/zooming/parallax/looping; instant or ≤150ms opacity crossfade; essential loading/progress feedback stays visible.
+
+**Don't:** Skip this rule when inconvenient; inconsistency is what users notice.
+
+**Why:** Fast, functional, interruptible: motion confirms action, never delays it. Applied consistently this becomes invisible; skipped, it becomes the friction users feel without naming.
+
+## 6. Interruptible + tactile.
+
+**Do:** Hover-off or re-click mid-transition reverses cleanly, never snaps or locks input; subtle `:active` press feedback.
+
+**Don't:** Skip this rule when inconvenient; inconsistency is what users notice.
+
+**Why:** Fast, functional, interruptible: motion confirms action, never delays it. Applied consistently this becomes invisible; skipped, it becomes the friction users feel without naming.
+
+## 7. Never gate function behind entrance theatre.
+
+**Do:** No slow staggered page-load animations blocking reading/navigation on functional app screens.
+
+**Don't:** Skip this rule when inconvenient; inconsistency is what users notice.
+
+**Why:** Fast, functional, interruptible: motion confirms action, never delays it. Applied consistently this becomes invisible; skipped, it becomes the friction users feel without naming.
+
+## 8. Rule 8
+
+**Do:** [Enhancement] Motion tokens named by purpose (`--motion-micro`, `--motion-overlay`, `--motion-surface`) with easing tokens paired.
+
+**Don't:** Skip this rule when inconvenient; inconsistency is what users notice.
+
+**Why:** Fast, functional, interruptible: motion confirms action, never delays it. Applied consistently this becomes invisible; skipped, it becomes the friction users feel without naming.
+
+## Bad vs Good
+
+**Bad:**
+
+```html
+.panel { transition: width .6s cubic-bezier(.68,-0.55,.27,1.55); }
+```
+
+**Good:**
+
+```html
+.panel { transition: transform 240ms ease-out, opacity 240ms ease-out; } @media (prefers-reduced-motion: reduce){ .panel{transition:opacity 120ms linear} }
+```
+
+**Why the bad pattern fails:** Layout-property animation with bounce janks, delays, and can make motion-sensitive users ill.
+
+## Quick test
+
+1. DevTools Performance: transitions show no layout thrash; frame rate holds during overlay enter/exit
+2. Measure durations: micro 100–150ms, overlay 150–200ms, surface 200–300ms, exits faster
+3. Enable reduced-motion: sliding/zoom/loop gone, fades ≤150ms, progress still visible
+4. Interrupt mid-transition (hover off, re-click): reverses cleanly, input never locked

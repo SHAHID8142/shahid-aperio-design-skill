@@ -35,6 +35,8 @@ with reasons and examples — read
 
 - [Enhancement] Tokens ship as CSS custom properties (or platform equivalents) with semantic role names; primitives stay private.
 
+- [Enhancement] Motion duration/easing tokens follow `motion-and-microinteractions`.
+
 ## Checklist
 
 - [ ] Colour tokens named by role, not hue
