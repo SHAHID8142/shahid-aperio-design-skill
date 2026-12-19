@@ -36,6 +36,8 @@ with reasons and examples — read
 
 - **Scroll-driven animations and view transitions are CSS-native now.** Progress bars tied to scroll position and page-change transitions without JS libraries (merged from Html Css Js Developers CSS-2026 reel, 2026-12-13). [Enhancement] Support is uneven (scroll-driven animations and view transitions not yet in every engine): feature-detect with `@supports` and keep the no-animation fallback fully usable; reduced-motion rules still apply.
 
+- **Five small motions make a panel feel alive.** Hover fade on rows (background transition ~200ms), toggle knob slide (~250ms transform), slight overshoot easing for tactile controls (`cubic-bezier(0.34, 1.56, 0.64, 1)`), staggered entrance (fade-up ~400ms, ~80ms stagger), and a saving pulse (opacity ~0.6 at midpoint, 1s) so work-in-progress is visible. Animate transform/opacity only (merged from Devpulseco reel, date not visible, on-screen extracted).
+
 ## Checklist
 
 - [ ] Only transform/opacity animated (clip/filter sparing)

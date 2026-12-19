@@ -104,3 +104,11 @@ How to design this well, and how not to. Read this with `../SKILL.md`: the skill
 **Don't:** Assume every browser, or gate content behind the animation.
 
 **Why:** The source claim 'every major browser' overstates support; progressive enhancement keeps the effect without breaking other engines.
+
+## Merged: five small motions (Devpulseco)
+
+**Do:** Hover fade, knob slide, overshoot easing, staggered fade-up entrance, saving pulse — transform/opacity only.
+
+**Don't:** Instant state snaps on interactive rows/toggles, or silent saving states.
+
+**Why:** A correct but static panel feels dead; small compositor-cheap motion signals responsiveness.

@@ -13,6 +13,7 @@ even when individual links work — that limit is noted per account.
 | Charles Liu | Facebook | https://facebook.com/profile.php?id=61587620532182 | UI/UX + vibe-coding reels; also github.com/LemonFace0309/charles-skills | Profile/timeline 403 via connector; individual reel links extract fine | 2026-12-12 |
 | Html Css Js Developers | Facebook | (via individual reel links) | Daily CSS/JS trick reels | Individual links only so far | 2026-12-20 |
 | Memorisely | Facebook | (via individual reel links) | UX/design lesson reels | Individual links only so far | 2026-12-20 |
+| Devpulseco | Facebook | (via individual reel links) | CSS motion/design reels | Individual links only so far | 2026-12-20 |
 
 ## Owner accounts (saved collections)
 
