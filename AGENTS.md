@@ -16,6 +16,9 @@ in `skills/<name>/SKILL.md` and contain no agent-specific tooling.
   subject/face/product/horizon/divider in a frame, or splitting a section
   into columns. Subject on an intersection, 1/3 + 2/3 instead of 50/50,
   look room in the facing direction.
+- `whitespace-proximity` — use when building or reviewing forms, headings,
+  label/value rows, captions, or grouping. Related elements closer than
+  unrelated ones; labels tight to fields, headings to their section.
 
 ## Rules for agents working in this repo
 

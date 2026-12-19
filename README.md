@@ -77,6 +77,7 @@ and open the linked `SKILL.md` when a task matches.
 | [sads](skills/sads/SKILL.md) | Umbrella command: say `SADS` and the agent routes to the matching sub-skills below and applies them together. | Owner-defined |
 | [search-bar-obvious](skills/search-bar-obvious/SKILL.md) | Make a search field instantly recognisable as search: magnifier, scoped placeholder, visible shortcut, live results, clear + Escape order. | Design Motion reel, 2026-12-19 |
 | [rule-of-thirds-layout](skills/rule-of-thirds-layout/SKILL.md) | Compose with thirds instead of dead-center halves: subject on an intersection, 1/3 + 2/3 splits, look room, centered only when symmetry is the point. | Design Motion reel, 2026-12-18 |
+| [whitespace-proximity](skills/whitespace-proximity/SKILL.md) | Place white space so grouping is obvious: labels tight to fields, headings to their section, captions to their image, space before boxes. | Design Motion reel, 2026-12-18 |
 
 ## How a new skill is added
 

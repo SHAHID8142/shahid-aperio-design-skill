@@ -46,6 +46,9 @@ also carries its own `references/do-and-dont.md` — read it with the skill.
   faces/products/horizons/dividers in a frame. Subject on an intersection,
   1/3 + 2/3 splits instead of 50/50, look room in the facing direction,
   centered only when symmetry is the point.
+- `whitespace-proximity` — forms, headings, label/value rows, captions,
+  grouping. Labels tight to their field, headings closer to their section,
+  captions closer to their image; space groups before boxes do.
 
 When new sub-skills are added to this repo, add them to this list in the
 same commit, with their trigger in one line.
