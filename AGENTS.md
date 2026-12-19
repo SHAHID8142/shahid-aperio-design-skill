@@ -66,6 +66,7 @@ Conflict resolution hierarchy, highest first:
 | `voice-recording` | skills/voice-recording/SKILL.md | Building hold-to-record voice notes (slide to cancel, active state, accessible alternative) | Static audio playback players |
 | `media-and-file-upload` | skills/media-and-file-upload/SKILL.md | Building file dropzones, pickers, upload queues, progress/retry, or CLS-safe images and avatar fallbacks | Inline chat composer attachments (`ai-composer`) |
 | `pricing-tables` | skills/pricing-tables/SKILL.md | Pre-signup pricing cards, billing toggle, comparison matrix | Post-signup billing (`billing-page`) |
+| `bulk-actions-and-selection` | skills/bulk-actions-and-selection/SKILL.md | Multi-row checkboxes, cross-page select, bulk bar | Single-row actions (`table-row-actions`) |
 
 ### Tier 3: Screens, States & Flows
 
@@ -84,6 +85,8 @@ Conflict resolution hierarchy, highest first:
 | `permission-prompts` | skills/permission-prompts/SKILL.md | Requesting camera, mic, location, or notification permissions (in-context pre-prompt, one real shot) | App role/sharing settings (`share-dialog-safety`) |
 | `honest-promotions` | skills/honest-promotions/SKILL.md | Designing pricing discounts, badges, timers, or stock counters without dark patterns | Internal admin pages with no commercial offers |
 | `landing-hero-and-conversion` | skills/landing-hero-and-conversion/SKILL.md | Marketing hero, above-fold message, proof, primary CTA | Signed-in dashboards (`dashboard-overview`) |
+| `auth-and-login-screens` | skills/auth-and-login-screens/SKILL.md | Login, signup credentials, reset, OTP/2FA, passkey/OAuth | Post-signup activation (`first-run-onboarding`) |
+| `notifications-and-activity-feeds` | skills/notifications-and-activity-feeds/SKILL.md | Persistent inbox, unread triage, activity log | Ephemeral toasts (`toast-feedback`) |
 
 ## Rules for agents working in this repo
 

@@ -52,6 +52,8 @@ with reasons and examples — read
 
 - [Enhancement] Non-urgent toasts use `role="status"` (polite); only destructive-action confirmations may use `role="alert"`.
 
+- [Enhancement] Persistent notification inbox and unread state follow `notifications-and-activity-feeds`.
+
 ## Checklist
 
 - [ ] Minimum 4s + ~1s per 10 words; timer pauses on hover, focus, hidden tab

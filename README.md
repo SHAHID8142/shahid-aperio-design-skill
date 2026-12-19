@@ -75,7 +75,7 @@ and open the linked `SKILL.md` when a task matches.
 
 ## Skills
 
-1 umbrella router + 49 sub-skills.
+1 umbrella router + 52 sub-skills.
 
 > **`sads` — the umbrella command.** Say `SADS` or `/SADS` and the agent
 > routes to the matching sub-skills below and applies them together.
@@ -126,6 +126,7 @@ and open the linked `SKILL.md` when a task matches.
 | [voice-recording](skills/voice-recording/SKILL.md) | Voice notes and hold-to-act. Hold records, slide cancels, loud state, accessible alternative. | Design Motion reel, 2026-10-14 |
 | [media-and-file-upload](skills/media-and-file-upload/SKILL.md) | Uploads and media rendering. Dropzone+picker, queue progress, CLS-proof images, alt/loading priorities. | Owner-curated (Web Standards), 2026-12-20 |
 | [pricing-tables](skills/pricing-tables/SKILL.md) | Pre-signup pricing cards, truthful billing toggle, comparison matrix, FAQ. | Owner-curated (Web Standards), 2026-12-20 |
+| [bulk-actions-and-selection](skills/bulk-actions-and-selection/SKILL.md) | Multi-row selection, tri-state select-all, cross-page banner, bulk bar, partial-failure handling. | Owner-curated (Web Standards), 2026-12-20 |
 
 ### Tier 3: Screens, States & Flows
 
@@ -144,6 +145,8 @@ and open the linked `SKILL.md` when a task matches.
 | [permission-prompts](skills/permission-prompts/SKILL.md) | System permission asks. After the relevant action, pre-prompt context, one real shot. | Design Motion reel, 2026-10-21 |
 | [honest-promotions](skills/honest-promotions/SKILL.md) | Discounts without dark patterns: real reference prices, countdowns that end, stock counts that move. | Design Motion reel, 2026-11-27 |
 | [landing-hero-and-conversion](skills/landing-hero-and-conversion/SKILL.md) | Marketing hero: above-fold message, real proof, one primary CTA, fast LCP. | Owner-curated (Web Standards), 2026-12-20 |
+| [auth-and-login-screens](skills/auth-and-login-screens/SKILL.md) | Sign-in/up, reset, OTP/2FA, passkey/OAuth; password-manager friendly, enumeration-safe. | Owner-curated (Web Standards), 2026-12-20 |
+| [notifications-and-activity-feeds](skills/notifications-and-activity-feeds/SKILL.md) | Bell popover, inbox, unread triage, deep-linked items, activity feeds. | Owner-curated (Web Standards), 2026-12-20 |
 
 ## How a new skill is added
 

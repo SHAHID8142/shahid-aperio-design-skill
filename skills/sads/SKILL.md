@@ -5,7 +5,7 @@ description: Umbrella design-system router for Shahid Aperio Design Skill (SADS)
 
 # SADS — Shahid Aperio Design Skill Router
 
-When invoked with `SADS` or `/SADS`, act as a disciplined UI/UX router across the 49 sub-skills in `skills/`. Do **not** load every skill into context. Select only the skills directly needed for the current task, apply them together, and verify the result.
+When invoked with `SADS` or `/SADS`, act as a disciplined UI/UX router across the 52 sub-skills in `skills/`. Do **not** load every skill into context. Select only the skills directly needed for the current task, apply them together, and verify the result.
 
 ## When to use
 
@@ -32,7 +32,7 @@ Use these starter combinations for common requests, then adjust based on the exa
 | Common Task | Recommended Starter Bundle |
 |---|---|
 | **App Shell & Page Frame** | `app-shell-navigation`, `layout-grid-system`, `mobile-layout`, `design-tokens` |
-| **Data Table / Admin List** | `table-density`, `table-row-actions`, `filtering-and-pagination`, `status-badges`, `mobile-layout` (+ `data-grid-focus` if spreadsheet/cell-interactive) |
+| **Data Table / Admin List** | `table-density`, `table-row-actions`, `filtering-and-pagination`, `status-badges`, `mobile-layout` (+ `data-grid-focus` if spreadsheet/cell-interactive, + `bulk-actions-and-selection` if bulk-editable) |
 | **Settings or Multi-Field Form** | `form-flows-and-validation`, `form-inputs`, `button-rules`, `whitespace-proximity`, `toast-feedback` |
 | **SaaS Dashboard / Analytics** | `dashboard-overview`, `layout-grid-system`, `honest-charts`, `status-badges`, `error-and-recovery-states` |
 | **Billing / Pricing / Checkout** | `billing-page`, `honest-promotions`, `button-rules`, `form-inputs`, `error-and-recovery-states` |
@@ -40,6 +40,8 @@ Use these starter combinations for common requests, then adjust based on the exa
 | **AI Chat / Assistant Screen** | `ai-composer`, `blank-page`, `perceived-performance`, `error-and-recovery-states` (+ `voice-recording` if audio input exists) |
 | **Modal / Drawer / Overlay UI** | `modals-and-drawers`, `menus-and-popovers`, `button-rules`, `motion-and-microinteractions` (+ `share-dialog-safety` if permissions/links) |
 | **Marketing / Public Website** | `landing-hero-and-conversion`, `pricing-tables`, `footer-and-site-chrome`, `layout-grid-system`, `mobile-layout` |
+| **Auth / Login / 2FA Screen** | `auth-and-login-screens`, `form-inputs`, `button-rules`, `error-and-recovery-states` |
+| **Notifications & Activity Feed** | `notifications-and-activity-feeds`, `menus-and-popovers`, `tabs-and-disclosure`, `mobile-layout` |
 | **Design Tokens & Visual System** | `design-tokens`, `color-system`, `typography-scale`, `font-choice`, `icon-system` |
 
 ## 3. Do-Not-Confuse Boundaries (Disambiguation)
@@ -58,6 +60,9 @@ Use these starter combinations for common requests, then adjust based on the exa
   - Active filter/search returning zero matches -> `filtering-and-pagination`
 - **`pricing-tables` vs. `billing-page`:** Use `pricing-tables` for pre-signup public plan comparison. Use `billing-page` for post-signup subscription management, next charge, and cancellation.
 - **`footer-and-site-chrome` vs. `app-shell-navigation`:** Use `footer-and-site-chrome` for public marketing header/footer. Use `app-shell-navigation` for signed-in app sidebar, shell, and breadcrumbs.
+- **`auth-and-login-screens` vs. `first-run-onboarding`:** Use `auth-and-login-screens` for login, signup credentials, reset, and 2FA. Use `first-run-onboarding` for post-signup setup/activation steps.
+- **`bulk-actions-and-selection` vs. `table-row-actions`:** Use `bulk-actions-and-selection` for multi-row checkboxes, cross-page select, and the batch bar. Use `table-row-actions` for single-row inline icons + overflow.
+- **`notifications-and-activity-feeds` vs. `toast-feedback`:** Use `notifications-and-activity-feeds` for persistent inbox, unread state, and activity log. Use `toast-feedback` for ephemeral auto-dismissing action confirmations.
 - **`modals-and-drawers` vs. `share-dialog-safety`:** Use `modals-and-drawers` for general dialogs, slide-overs, and focus traps. Always add `share-dialog-safety` when the overlay controls people access, roles, or public links.
 
 ## 4. Conflict resolution hierarchy
@@ -73,7 +78,7 @@ When two active skills pull in opposite directions, resolve the clash using this
 
 ---
 
-## 5. Complete 49-Skill Routing Map
+## 5. Complete 52-Skill Routing Map
 
 ### Tier 1: Foundations (16 Skills)
 Global visual language, layout geometry, navigation frame, and motion physics.
@@ -97,7 +102,7 @@ Global visual language, layout geometry, navigation frame, and motion physics.
 | `human-texture` | Brand/hero/poster surfaces that must read human-made: grain, hand marks, material references | Dense admin/data UI (keep clean) |
 | `footer-and-site-chrome` | Public marketing header/footer, link columns, newsletter, legal bar | Signed-in app shell (`app-shell-navigation`) |
 
-### Tier 2: Components & Interactions (20 Skills)
+### Tier 2: Components & Interactions (21 Skills)
 Reusable UI controls, overlays, data widgets, and direct manipulation mechanics.
 
 | Skill | Use when (Triggers) | Do NOT use when (Skip) |
@@ -122,8 +127,9 @@ Reusable UI controls, overlays, data widgets, and direct manipulation mechanics.
 | `voice-recording` | Building hold-to-record voice notes (slide to cancel, active state, accessible alternative) | Static audio playback players |
 | `media-and-file-upload` | Building file dropzones, pickers, upload queues, progress/retry, or CLS-safe images and avatar fallbacks | Inline chat composer attachments (`ai-composer`) |
 | `pricing-tables` | Pre-signup pricing cards, billing toggle, comparison matrix, pricing FAQ | Post-signup billing (`billing-page`) |
+| `bulk-actions-and-selection` | Multi-row checkboxes, tri-state select-all, cross-page banner, bulk bar | Single-row actions (`table-row-actions`) |
 
-### Tier 3: Screens, States & Flows (13 Skills)
+### Tier 3: Screens, States & Flows (15 Skills)
 End-to-end user journeys, system states, and high-stakes domain screens.
 
 | Skill | Use when (Triggers) | Do NOT use when (Skip) |
@@ -141,6 +147,8 @@ End-to-end user journeys, system states, and high-stakes domain screens.
 | `permission-prompts` | Requesting camera, mic, location, or notification permissions (in-context pre-prompt, one real shot) | App role/sharing settings (`share-dialog-safety`) |
 | `honest-promotions` | Designing pricing discounts, badges, timers, or stock counters without dark patterns | Internal admin pages with no commercial offers |
 | `landing-hero-and-conversion` | Marketing hero, above-fold message, proof, primary CTA, fast LCP | Signed-in dashboards (`dashboard-overview`) |
+| `auth-and-login-screens` | Sign-in/up, reset, OTP/2FA, passkey/OAuth, re-auth | Post-signup activation (`first-run-onboarding`) |
+| `notifications-and-activity-feeds` | Bell popover, inbox, unread triage, activity feed | Ephemeral confirmations (`toast-feedback`) |
 
 ---
 

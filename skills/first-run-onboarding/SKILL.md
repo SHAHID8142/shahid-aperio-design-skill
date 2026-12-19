@@ -31,6 +31,8 @@ with reasons and examples — read
 
 - [Enhancement] Steps are real form semantics with labelled fields and error recovery, not tour overlays.
 
+- [Enhancement] Credential screens (login/signup/reset/2FA) follow `auth-and-login-screens`.
+
 ## Checklist
 
 - [ ] One question per step, no survey questions

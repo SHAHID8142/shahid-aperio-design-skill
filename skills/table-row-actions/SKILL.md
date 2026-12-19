@@ -34,6 +34,8 @@ with reasons and examples — read
 
 - [Enhancement] Overflow menu behaviour follows `menus-and-popovers`.
 
+- [Enhancement] Multi-row selection and batch actions follow `bulk-actions-and-selection`.
+
 ## Checklist
 
 - [ ] At most three icon actions visible per row

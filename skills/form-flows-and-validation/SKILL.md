@@ -34,6 +34,8 @@ with reasons and examples — read
 
 - **Reserve error space; the submit button never moves.** Inline errors appearing under fields must not push the submit button down (a 90px jump in the source example). Reserve message space under fields, pair with the top error summary linking to each broken field (merged from Design Motion form-mistakes reel, 2026-10-14).
 
+- [Enhancement] Auth-specific flows (OTP, enumeration-safe errors, password managers) follow `auth-and-login-screens`.
+
 ## Checklist
 
 - [ ] Single column 60–75ch; pairs only, stacked <640px
