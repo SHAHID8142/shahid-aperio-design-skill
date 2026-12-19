@@ -93,3 +93,11 @@ Search the codebase for raw colour, spacing, and shadow values outside the token
 ```
 
 **Why the bad pattern fails:** Hand-typed values make theming a find-and-replace across the codebase.
+
+## Merged: nested radius sum (Memorisely, 2026-12-15)
+
+**Do:** Outer radius = inner radius + padding (e.g. inner 8px + 12px padding = outer 20px).
+
+**Don't:** Same radius on parent and child corners.
+
+**Why:** Concentric corners share a centre; equal radii pinch the gap unevenly and read as misalignment.

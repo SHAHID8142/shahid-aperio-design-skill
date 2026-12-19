@@ -39,6 +39,8 @@ with reasons and examples — read
 
 - [Enhancement] Dark elevation tokens and zero-flash theming follow `dark-mode-craft`; focus-ring token follows `keyboard-and-focus-system`.
 
+- **Nested radius is one sum.** Outer corner radius = inner radius + padding between them. Equal radii on nested rounded corners look misaligned; compute, don't eyeball (merged from Memorisely reel, 2026-12-15, caption-extracted).
+
 ## Checklist
 
 - [ ] Colour tokens named by role, not hue

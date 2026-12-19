@@ -14,9 +14,6 @@ Fast inbox for design reels, shorts, and references waiting to be triaged into `
 - https://youtube.com/shorts/abcdefghijk
 -->
 
-- https://www.facebook.com/reel/1849072786299975/ | Charles Liu UI libraries roundup
-- https://www.facebook.com/reel/2463033184504154/ | Html Css Js Developers transition vs animation
-- https://www.facebook.com/reel/1101344396250012/ | Memorisely nested corner radius
 
 ---
 
@@ -39,3 +36,6 @@ Fast inbox for design reels, shorts, and references waiting to be triaged into `
 | 2026-12-20 | `NEW` | `ux-laws` | https://www.facebook.com/watch/?v=1807778290477289 | Strategy Fox UX laws; law 8 not captured. |
 | 2026-12-20 | `NEW` | `human-texture` | https://www.facebook.com/reel/28165385923100035/ | Denny Kurien aesthetics thesis. |
 | 2026-12-20 | `MERGE` | `color-system` | https://www.facebook.com/watch/?v=1718370492982533 | Strategy Fox 2+1 colour rule. |
+| 2026-12-20 | `SKIP` | — | https://www.facebook.com/reel/1849072786299975/ | Charles Liu UI libraries roundup; resource list, no transferable rule. |
+| 2026-12-20 | `MERGE` | `motion-and-microinteractions` | https://www.facebook.com/reel/2463033184504154/ | Html Css Js Developers transition vs animation; caption-extracted. |
+| 2026-12-20 | `MERGE` | `design-tokens` | https://www.facebook.com/reel/1101344396250012/ | Memorisely nested radius sum; caption-extracted. |

@@ -88,3 +88,11 @@ How to design this well, and how not to. Read this with `../SKILL.md`: the skill
 2. Measure durations: micro 100–150ms, overlay 150–200ms, surface 200–300ms, exits faster
 3. Enable reduced-motion: sliding/zoom/loop gone, fades ≤150ms, progress still visible
 4. Interrupt mid-transition (hover off, re-click): reverses cleanly, input never locked
+
+## Merged: transition vs animation (Html Css Js Developers, 2026-12-09)
+
+**Do:** Transitions for state changes triggered by the user; keyframe animations for autonomous loops (spinners, loaders).
+
+**Don't:** Looping keyframes for hover states, or transitions for infinite loaders.
+
+**Why:** The trigger defines the tool; mixing them creates motion that starts/stops at the wrong moments.

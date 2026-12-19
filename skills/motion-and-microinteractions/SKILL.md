@@ -32,6 +32,8 @@ with reasons and examples — read
 7. **Never gate function behind entrance theatre.** No slow staggered page-load animations blocking reading/navigation on functional app screens.
 8. [Enhancement] Motion tokens named by purpose (`--motion-micro`, `--motion-overlay`, `--motion-surface`) with easing tokens paired.
 
+- **Transition vs animation: trigger decides.** A transition waits for hover/click/class change and goes A→B once and back; an animation starts on its own, loops, and moves through keyframe steps. Hover means transition; spinner/loader means animation (merged from Html Css Js Developers reel, 2026-12-09, caption-extracted).
+
 ## Checklist
 
 - [ ] Only transform/opacity animated (clip/filter sparing)
