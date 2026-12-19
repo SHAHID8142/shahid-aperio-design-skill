@@ -1,6 +1,6 @@
 ---
 name: alignment-edges
-description: Align layout edges so screens look deliberate — one main edge, exact alignment or clear offset, spacing-grid edges, numbers right and text left in tables. Use when building or reviewing any layout, form, card list, or table that looks messy or broken.
+description: Align layout edges and contrast levels so screens look deliberate — one main edge, exact alignment or clear offset, spacing-grid edges, numbers right and text left, differences either identical or very different. Use when building or reviewing any layout, form, card list, table, type scale, or colour scale that looks messy or broken.
 ---
 
 # Alignment edges
@@ -49,6 +49,28 @@ with reasons and examples — read
    edge flips to the right; alignment logic mirrors with it instead of
    staying pinned to the left.
 
+### Contrast: identical or very different
+
+9. **Near-same looks like a mistake.** If two things are not the same,
+   make them very different (Robin Williams, *The Non-Designer's Design
+   Book*, 1994). A difference under about 10% reads as an error, not a
+   decision — the same near-miss logic as rule 2, applied to every
+   property.
+10. **Type levels jump clearly.** A heading is at least 1.5× its body
+    size (24 over 16, never 18 over 16). Build the type scale from a
+    clear ratio and use only its steps.
+11. **Greys and colours separate clearly.** Two greys are identical or at
+    least about 15 points of lightness apart; near-twin greys look like
+    a printing fault. Contrast for text still meets accessibility ratios
+    — separation never excuses unreadable text.
+12. **Gaps are equal or doubled.** Two gaps on screen are equal, or one
+    is about twice the other. Never 12 next to 14. This is the spacing
+    scale doing the same work as the alignment grid.
+13. **Three or four levels per property.** Size, weight, colour, and
+    spacing each get three or four clearly distinct levels — small,
+    medium, large — and nothing in between. Weight steps jump clearly
+    too (400 to 600, not 400 to 450) where the font allows.
+
 ## Checklist
 
 - [ ] One main edge; two or three edges total at most
@@ -59,6 +81,11 @@ with reasons and examples — read
 - [ ] Icons/round shapes optically nudged where needed
 - [ ] Mixed-size text baseline-aligned
 - [ ] RTL layout mirrors the main edge
+- [ ] No near-miss differences under ~10% in size, colour, or spacing
+- [ ] Heading at least 1.5× body; type scale uses clear ratio steps only
+- [ ] Greys identical or ≥15 lightness points apart; text contrast passes
+- [ ] Gaps equal or roughly doubled, never near-equal
+- [ ] Three or four distinct levels per property, nothing in between
 
 ## Anti-patterns
 
@@ -68,18 +95,23 @@ with reasons and examples — read
 - Proportional numerals in a data column, digits shifting width per row.
 - A lone element floating with no shared edge.
 - Mathematically aligned icons that visibly sit off the text edge.
+- Heading 18px over 16px body, near-twin greys, 12px gap beside 14px.
+- A scale with seven almost-identical levels nobody can tell apart.
 
 ## Verify
 
 Screenshot the screen and draw vertical lines through every left edge:
 count them, and flag any pair 1–4px apart. Check table columns for
 right-aligned numbers and aligned decimals. Zoom into icon-and-text rows
-to confirm optical alignment. Repeat in an RTL locale if the product
-supports one.
+to confirm optical alignment. List the distinct sizes, greys, and gaps
+actually used and flag any pair within about 10% of each other. Repeat
+in an RTL locale if the product supports one.
 
 ## Source
 
-Design Motion reel, posted 2026-12-16, extracted 2026-12-19 and rewritten
-in our own words; see `SOURCES.md` in the repo root. Decimal alignment
-with tabular numerals, optical alignment, baseline alignment, and RTL
-mirroring were added as owner-approved enhancements.
+Two Design Motion reels, extracted 2026-12-19 and rewritten in our own
+words; see `SOURCES.md` in the repo root. Alignment rules (posted
+2026-12-16) with decimal/tabular, optical, baseline, and RTL guidance
+added. Contrast rules (posted 2026-12-07) merged into this skill under
+the owner's standing merge rule, with type-ratio, accessibility-contrast,
+and weight-step guidance added.

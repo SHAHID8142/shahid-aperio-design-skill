@@ -55,6 +55,9 @@ also carries its own `references/do-and-dont.md` — read it with the skill.
 - `toast-feedback` — toasts, snackbars, transient feedback, delete/undo.
   Readable timers, one position, stack of three, Undo in the toast,
   blocking errors inline.
+- `share-dialog-safety` — share dialogs, invites, permissions, access
+  settings. People and link access separated, role per person, owner
+  locked, Copy link primary, public access warned in place.
 
 When new sub-skills are added to this repo, add them to this list in the
 same commit, with their trigger in one line.

@@ -92,6 +92,28 @@ mirror the alignment logic with it.
 reading edge. Alignment that ignores reading direction fights the
 reader on every line.
 
+## 8. Identical or very different
+
+**Do:** Make any two sizes, colours, weights, or gaps either exactly the
+same or clearly different — a heading at least 1.5× its body (24 over
+16), greys identical or about 15 lightness points apart, gaps equal or
+roughly doubled. Give each property three or four distinct levels and
+use only those.
+
+**Don't:** Leave near misses anywhere: 18px heading over 16px body, two
+near-twin greys, a 12px gap beside a 14px gap, seven almost-identical
+levels of anything.
+
+**Why:** A difference under about 10% does not read as a decision; it
+reads as an error (Robin Williams, 1994). Clear contrast is how hierarchy
+is seen. Near contrast is how sloppiness is seen — the same near-miss
+logic as misaligned edges, applied to every property. Separation never
+excuses unreadable text: contrast ratios for accessibility still apply.
+
+**Example:** Good — 16px body, 24px heading, 40px title; one grey for
+secondary text, clearly lighter than primary. Bad — 16, 18, 20, 22px
+text sizes and three greys nobody can tell apart, so nothing leads.
+
 ## Quick test
 
 Draw vertical lines through every left edge in a screenshot. One strong

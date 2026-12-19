@@ -25,6 +25,9 @@ in `skills/<name>/SKILL.md` and contain no agent-specific tooling.
 - `toast-feedback` — use when building or reviewing toasts, snackbars,
   transient feedback, or delete/undo flows. Readable timers, one position,
   small stacks, Undo in the toast, blocking errors inline.
+- `share-dialog-safety` — use when building or reviewing share dialogs,
+  invites, permissions, or access settings. People and link access
+  separated, role per person, owner locked, public access warned.
 
 ## Rules for agents working in this repo
 
