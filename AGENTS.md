@@ -1,0 +1,36 @@
+# AGENTS.md
+
+This repository is a collection of Agent Skills distilled from reels and
+shorts, for use in vibe-coded projects. It is harness-agnostic: skills live
+in `skills/<name>/SKILL.md` and contain no agent-specific tooling.
+
+## Catalog
+
+- `sads` — the umbrella command. When the user says `SADS` or `/SADS`,
+  route to the sub-skills below that match the task and apply them together,
+  naming which ones were used.
+- `search-bar-obvious` — use when building or reviewing any search field,
+  command palette, filter box, or list search. Makes search instantly
+  recognisable as search instead of looking like a generic text input.
+- `rule-of-thirds-layout` — use when composing hero sections, placing a
+  subject/face/product/horizon/divider in a frame, or splitting a section
+  into columns. Subject on an intersection, 1/3 + 2/3 instead of 50/50,
+  look room in the facing direction.
+
+## Rules for agents working in this repo
+
+- One video lesson becomes one skill. Do not merge unrelated lessons.
+- Rewrite instructions in your own words. Never paste a transcript, caption,
+  or on-screen text verbatim into a skill.
+- Log every source in `SOURCES.md` (creator, date, link, what was read).
+  If part of a video could not be read, say so; do not invent its content.
+- **Check the source before trusting it.** If a provided reel/short contains
+  a mistake, a wrong or outdated claim, or incomplete information, do not
+  copy it into a skill as-is. Flag the specific problem to the owner, propose
+  what can be improved, enhanced, or added, and ask the owner what to do
+  before finalising the skill. The owner's decision is recorded in
+  `SOURCES.md` alongside the source.
+- Every skill needs: when to use it, the rules, a checklist, anti-patterns,
+  and verification steps that can be checked in a real build.
+- Run `python3 scripts/check-skills.py` before committing. It must pass.
+- Keep skill names kebab-case and identical to their folder names.

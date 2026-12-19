@@ -1,0 +1,68 @@
+---
+name: sads
+description: Shahid Aperio Design Skill (SADS) — the umbrella command for this collection. Use whenever the user says SADS, /SADS, or asks to apply the Shahid Aperio design skills to a vibe-coded project, UI, or design review. Routes to the relevant sub-skills in this collection and applies their rules together.
+---
+
+# SADS — Shahid Aperio Design Skill
+
+`SADS` is the owner's command for this whole collection. When the user
+says **SADS** (or `/SADS`), do not treat it as a single rule. Treat it as:
+"apply the Shahid Aperio design skills that fit this task, together."
+
+## When to use
+
+- The user says `SADS`, `/SADS`, or "use SADS" in any agent or harness.
+- The user asks for a design, UI, or UX pass on a vibe-coded project and
+  this collection is installed.
+- A task matches any sub-skill below, even if the user did not name it.
+
+## Rules
+
+1. **Route first, then apply.** Identify which sub-skills match the task,
+   read each matching sub-skill in full, and apply their rules together.
+   Never apply a sub-skill whose trigger does not match the task.
+2. **Name what you applied.** In your reply, list the sub-skills you used
+   by name, so the owner can see which lessons shaped the work.
+3. **Conflicts:** a specific sub-skill rule beats a general one. If two
+   sub-skills genuinely conflict, stop and ask the owner; do not silently
+   pick one.
+4. **No invention.** Sub-skills contain only lessons extracted from sources
+   logged in `SOURCES.md`, rewritten in our own words. Do not add rules
+   that are not in a sub-skill and present them as SADS rules.
+5. **Verify, do not claim.** Every sub-skill has verification steps. Run
+   them against the real build and report what you actually checked.
+
+## Sub-skills in this collection
+
+- `search-bar-obvious` — search fields, command palettes, filter boxes,
+  and in-list search. Magnifier inside the field, placeholder naming the
+  searchable objects, visible working shortcut, live results with
+  highlighted matches, clear button, Escape clears before it closes.
+- `rule-of-thirds-layout` — hero sections, image placement, column splits,
+  faces/products/horizons/dividers in a frame. Subject on an intersection,
+  1/3 + 2/3 splits instead of 50/50, look room in the facing direction,
+  centered only when symmetry is the point.
+
+When new sub-skills are added to this repo, add them to this list in the
+same commit, with their trigger in one line.
+
+## Checklist
+
+- [ ] Matching sub-skills identified and read in full
+- [ ] Non-matching sub-skills left out, not applied by habit
+- [ ] Applied sub-skills named in the reply
+- [ ] Conflicts surfaced to the owner instead of silently resolved
+- [ ] Each applied sub-skill's verification steps run on the real build
+
+## Verify
+
+After a SADS pass, re-read the checklist above against the finished work.
+Confirm every claimed rule is visible in the build, every verification step
+was actually run, and the reply names the sub-skills used. If a step could
+not be run, say so plainly instead of claiming it passed.
+
+## Source
+
+Owner-defined umbrella command for this repository
+(`shahid-aperio-design-skill`). No external source; sub-skill sources are
+logged in `SOURCES.md` in the repo root.

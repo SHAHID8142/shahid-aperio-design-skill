@@ -1,1 +1,102 @@
 # shahid-aperio-design-skill
+
+Shahid Aperio Design Skill — agent skills distilled from reels and shorts,
+for vibe-coded projects. This is a private repository; installing from it
+requires being signed in to GitHub with access to it.
+
+**The command is `SADS`.** In any agent or harness where these skills are
+installed, say `SADS` (or `/SADS`) and the agent applies the sub-skills in
+this collection that match your task, together, naming which ones it used.
+That routing lives in [skills/sads/SKILL.md](skills/sads/SKILL.md).
+
+Each skill here started as a short-form video — a Facebook reel, a YouTube
+Short, or similar — that taught one concrete design, UX, or build lesson.
+The instruction in that video is extracted, rewritten in our own words as a
+reusable rule with a checklist and verification steps, and credited to its
+source in [SOURCES.md](SOURCES.md). No transcripts are copied verbatim, and
+no creator endorsement is claimed.
+
+Skills use the open Agent Skills format (`skills/<name>/SKILL.md` with
+`name` + `description` frontmatter), so they work in any agent or harness
+that supports skills — Claude Code, Codex, Cursor, Gemini CLI, Copilot,
+Windsurf, OpenCode, Hermes, and others — with no harness-specific code.
+
+## Install (one command)
+
+Requires Node.js 22.20 or later.
+
+Install every skill, globally, for all detected agents:
+
+```bash
+npx skills add SHAHID8142/shahid-aperio-design-skill -g -y
+```
+
+Install into the current project instead (drop `-g`):
+
+```bash
+npx skills add SHAHID8142/shahid-aperio-design-skill -y
+```
+
+Install one skill only:
+
+```bash
+npx skills add SHAHID8142/shahid-aperio-design-skill --skill search-bar-obvious -g -y
+```
+
+List what this repo offers without installing:
+
+```bash
+npx skills add SHAHID8142/shahid-aperio-design-skill -l
+```
+
+## Update (one command)
+
+Update only the skills that came from this repo:
+
+```bash
+npx skills update -g --source SHAHID8142/shahid-aperio-design-skill -y
+```
+
+Check whether updates exist without applying them:
+
+```bash
+npx skills check
+```
+
+## Manual install (no Node, any harness)
+
+Copy any `skills/<name>/` folder into your agent's skills directory, for
+example `~/.agents/skills/` (shared), `~/.claude/skills/` (Claude Code), or
+your project's `.agents/skills/`. Update by copying the newer folder over it.
+Agents that only read `AGENTS.md` can use the catalog in [AGENTS.md](AGENTS.md)
+and open the linked `SKILL.md` when a task matches.
+
+## Skills
+
+| Skill | What it does | Source |
+| --- | --- | --- |
+| [sads](skills/sads/SKILL.md) | Umbrella command: say `SADS` and the agent routes to the matching sub-skills below and applies them together. | Owner-defined |
+| [search-bar-obvious](skills/search-bar-obvious/SKILL.md) | Make a search field instantly recognisable as search: magnifier, scoped placeholder, visible shortcut, live results, clear + Escape order. | Design Motion reel, 2026-12-19 |
+| [rule-of-thirds-layout](skills/rule-of-thirds-layout/SKILL.md) | Compose with thirds instead of dead-center halves: subject on an intersection, 1/3 + 2/3 splits, look room, centered only when symmetry is the point. | Design Motion reel, 2026-12-18 |
+
+## How a new skill is added
+
+1. A reel/short link is provided.
+2. Its caption, transcript, and on-screen text are extracted through the
+   connected account where possible; what could not be read is stated plainly.
+3. The lesson is checked before it is trusted. If the video contains a
+   mistake, a wrong or outdated claim, or incomplete information, that is
+   flagged to the owner with proposals for what can be improved, enhanced,
+   or added — and the owner decides before the skill is finalised. Nothing
+   wrong or incomplete is copied into a skill silently.
+4. The lesson is rewritten as one skill: when to use it, the rules, a
+   checklist, anti-patterns, and how to verify the result in a real build.
+5. The source is logged in [SOURCES.md](SOURCES.md) with author, date, and
+   link. Claims stay limited to what the source actually showed.
+6. `python3 scripts/check-skills.py` must pass before the skill is committed.
+
+## Licence
+
+Not yet decided by the owner. Until a licence file is added, treat the
+contents as all-rights-reserved by their respective authors; source lessons
+remain credited to their creators in SOURCES.md.
