@@ -93,6 +93,62 @@ spacing left ambiguous.
 solves silently. When spacing carries the grouping, the few borders that
 remain actually mean something.
 
+## 8. Leave room for the eye to start
+
+**Do:** Leave roughly 30–50% of a marketing, editorial, or product
+screen empty, and give the most important element at least twice the
+gap used anywhere else.
+
+**Don't:** Fill every pixel because the space is there, or give every
+element the same modest gap.
+
+**Why:** Empty space is not wasted; it is the entry point. The eye
+starts where there is room, then travels to what the room surrounds.
+Importance shown by isolation reads instantly, before size or colour
+register. The exception is genuinely data-dense screens — dashboards
+and tables may run tighter, but their grouping ratios must survive.
+
+**Example:** Good — a headline and one button in a field of white.
+Bad — the same headline competing with six badges, three cards, and a
+banner, all touching.
+
+## 9. Around a group beats inside a group
+
+**Do:** Make the space around a group at least twice the space inside
+it, and decide macro space (between sections) separately from micro
+space (inside components).
+
+**Don't:** Use one gap value at every level of the layout.
+
+**Why:** Proximity is relative (Wertheimer, 1923). A group only reads
+as a group when the space separating it from neighbours clearly exceeds
+the space holding it together.
+
+## 10. Narrow the column
+
+**Do:** Cap body text at 45–75 characters per line and let the rest of
+a wide container stay empty.
+
+**Don't:** Stretch paragraphs to fill the full width of a wide screen.
+
+**Why:** Past about 75 characters the eye loses the return path to the
+next line; below 45 it stumbles word to word (Bringhurst). The empty
+space beside a narrow column is not missing content — it is what makes
+the text readable.
+
+## 11. Remove before shrinking
+
+**Do:** When a layout runs out of room, remove one element before
+shrinking any gaps. On mobile, protect proportionally more breathing
+room around the main element.
+
+**Don't:** Compress every gap a little to squeeze everything in.
+
+**Why:** Shrinking gaps destroys grouping everywhere at once; removing
+one element restores it everywhere. Fewer items with space around them
+look richer than everything squeezed in — and on a small screen, the
+main element needs its room most, not least.
+
 ## Quick test
 
 Shrink a screenshot to a quarter of its size, or blur it. If the groups

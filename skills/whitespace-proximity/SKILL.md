@@ -1,6 +1,6 @@
 ---
 name: whitespace-proximity
-description: Place white space so related elements read as belonging together — labels tight to their fields, headings closer to their section, captions closer to their image. Use when building or reviewing forms, settings rows, headings, captions, cards, or any layout where grouping feels ambiguous.
+description: Place and amount white space so related elements read as belonging together and the eye knows where to start — labels tight to fields, headings closer to their section, generous empty space around what matters. Use when building or reviewing forms, settings rows, headings, captions, cards, landing sections, or any layout that feels crowded or ambiguous.
 ---
 
 # Whitespace proximity
@@ -20,6 +20,8 @@ with reasons and examples — read
 - Label/value rows, settings lists, spec tables, receipts.
 - Captions under photos, figures, and charts.
 - Any layout where a reader might ask "which one does this belong to?"
+- Screens that feel crowded, filled edge to edge, or with nowhere for the
+  eye to start; text columns stretched to full width.
 
 ## Rules
 
@@ -52,6 +54,28 @@ with reasons and examples — read
    borders, cards, and dividers only when spacing alone cannot carry the
    grouping.
 
+### How much space
+
+8. **Leave a real share of the screen empty.** On marketing, editorial,
+   and product screens, roughly 30–50% empty space is where the eye
+   starts. Exception: data-dense dashboards and tables legitimately run
+   tighter — there, protect grouping ratios instead of chasing a
+   percentage.
+9. **Space around a group beats space inside it.** The gap around a group
+   is at least twice the gaps inside the group (Gestalt proximity,
+   Wertheimer 1923). Decide macro space (between sections) and micro
+   space (inside components) as separate choices.
+10. **The most important element gets the most room.** At least twice the
+    gap used anywhere else on the screen. Importance is shown by
+    isolation, not only by size or colour.
+11. **Narrow the text column.** Body text lines run 45–75 characters
+    (Bringhurst). Do not stretch paragraphs to fill a wide container;
+    cap the measure and let the rest stay empty.
+12. **Remove before shrinking.** Out of room? Remove one element before
+    shrinking the gaps. Fewer items with space around them look richer
+    than everything squeezed in. On mobile, protect proportionally more
+    breathing room around the main element, not less.
+
 ## Checklist
 
 - [ ] Every label is visibly closer to its field than to the group above
@@ -61,6 +85,11 @@ with reasons and examples — read
 - [ ] Captions closer to their image than to the next element
 - [ ] Error/help text tight under its own field
 - [ ] Groups readable from spacing alone, without borders
+- [ ] A real share of the screen empty (30–50% unless data-dense)
+- [ ] Space around each group at least 2× the space inside it
+- [ ] Most important element has at least 2× any other gap
+- [ ] Body text measure capped at 45–75 characters
+- [ ] Crowding fixed by removing an element before shrinking gaps
 
 ## Anti-patterns
 
@@ -71,6 +100,9 @@ with reasons and examples — read
 - Caption equidistant between its photo and the next paragraph.
 - Error message floating midway between two fields.
 - Adding card borders to fix grouping that spacing should have done.
+- Every pixel filled, so the eye has nowhere to start.
+- Paragraphs stretched full-width past 75 characters per line.
+- Shrinking all gaps to fit one more element instead of removing one.
 
 ## Verify
 
@@ -78,14 +110,18 @@ The squint test: screenshot the screen, shrink it to a quarter size or
 blur it, and check that groups still read correctly from spacing alone.
 Then measure three gaps — label-to-field vs label-to-previous-group,
 heading above vs below, caption-to-image vs caption-to-next — and confirm
-each ratio is at least 2:1 in the right direction. Repeat at mobile
-width, where stacked label/value pairs must stay tight.
+each ratio is at least 2:1 in the right direction. Estimate the empty
+share of the screen and the character count of a body-text line. Repeat
+at mobile width, where stacked label/value pairs must stay tight and the
+main element keeps its breathing room.
 
 ## Source
 
-Design Motion reel, posted 2026-12-18, extracted 2026-12-19 and rewritten
-in our own words; see `SOURCES.md` in the repo root. The source's pixel
-values were converted to spacing ratios, its 600px label/value figure was
-replaced with a connect-or-stack rule, and sticky-action, error-text,
-group-before-boxes, and squint-test guidance were added as owner-approved
-enhancements.
+Two Design Motion reels, extracted 2026-12-19 and rewritten in our own
+words; see `SOURCES.md` in the repo root. Placement rules (posted
+2026-12-18): pixel values converted to spacing ratios, the 600px
+label/value figure replaced with connect-or-stack, and sticky-action,
+error-text, group-before-boxes, and squint-test guidance added. Amount
+rules (posted 2026-12-11), merged into this skill by owner decision:
+30–50% empty with a data-dense exception, macro vs micro space, and
+mobile breathing room added. All enhancements owner-approved.
