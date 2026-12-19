@@ -71,6 +71,12 @@ with reasons and examples — read
     medium, large — and nothing in between. Weight steps jump clearly
     too (400 to 600, not 400 to 450) where the font allows.
 
+- **Side-menu titles share the icons' edge.** Group titles in a sidebar
+  start at the icons' left edge, not at the hover highlight's edge. If
+  titles align to the grey highlight box, they stick out past the icons
+  (8px in the source example) and the menu looks broken. Measure title
+  to icon: 0px offset.
+
 ## Checklist
 
 - [ ] One main edge; two or three edges total at most
@@ -115,3 +121,5 @@ words; see `SOURCES.md` in the repo root. Alignment rules (posted
 added. Contrast rules (posted 2026-12-07) merged into this skill under
 the owner's standing merge rule, with type-ratio, accessibility-contrast,
 and weight-step guidance added.
+
+Sidebar-title alignment merged from a ReUI reel (posted 2026-12-16) under the owner's standing merge rule.

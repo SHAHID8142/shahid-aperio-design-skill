@@ -28,6 +28,12 @@ with reasons and examples — read
 7. **No layout jump.** When data lands, every block fills its exact slot; skeleton dimensions equal final dimensions.
 8. **Respect reduced motion.** Shimmer and shake become static or fade under reduced-motion settings; pending state remains visible without animation.
 
+9. **One skeleton row per real row.** A table loading five rows shows
+   five grey rows, each as tall as a real row. One grey row for five
+   real rows makes everything below jump when data lands (231px in the
+   source example) — and users click the wrong thing. Test on a slow
+   connection: content below must move 0px.
+
 ## Checklist
 
 - [ ] Safe actions update on tap; payments/deletes show real pending
@@ -35,6 +41,7 @@ with reasons and examples — read
 - [ ] Retries and offline queue behind the scenes
 - [ ] Failure rolls back with explanation, never silently
 - [ ] Skeletons match final layout dimensions exactly
+- [ ] One skeleton row per real row; below-content moves 0px on load
 - [ ] Reduced-motion users get non-animated equivalents
 
 ## Anti-patterns
@@ -52,3 +59,5 @@ Throttle the network and tap: the UI must respond in one frame, pending marks sh
 ## Source
 
 Two Design Motion reels merged as one skill under the owner's standing merge rule, extracted 2026-12-19 and rewritten in our own words; see `SOURCES.md` in the repo root. Optimistic UI (posted 2026-11-22) and skeleton loading (posted 2026-11-06). Reduced-motion guidance added as an enhancement.
+
+Skeleton-rows rule merged from a ReUI reel (posted 2026-12-15) under the owner's standing merge rule.

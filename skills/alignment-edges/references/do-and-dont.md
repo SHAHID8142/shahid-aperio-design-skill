@@ -120,3 +120,15 @@ Draw vertical lines through every left edge in a screenshot. One strong
 line, at most two weaker ones, and no pair of lines a few pixels apart:
 that screen is aligned. A comb of near-miss lines is the mess you were
 feeling but could not name.
+
+## Sidebar titles and icons share one edge
+
+**Do:** Start side-menu group titles at the icons' left edge, ignoring
+where the hover highlight box begins. Measure title-to-icon offset: 0px.
+
+**Don't:** Align titles to the grey highlight background, leaving them
+sticking out past the icons below.
+
+**Why:** The eye follows the vertical edge formed by icons and titles.
+Two competing edges a few pixels apart read as a mistake — the classic
+near-miss this skill exists to prevent.

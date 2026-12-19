@@ -29,6 +29,10 @@ also carries its own `references/do-and-dont.md` — read it with the skill.
 - `toolbar-choices` — toolbars, editor chrome, crowded menus. Hick's law: 3–5 daily tools, one accent, labels under icons, rare behind More.
 - `money-screens` — banking, payments, wallets, transfer confirmation. Balance largest, signed transactions, confirmation repeats facts, explicit status.
 
+- `table-row-actions` — table row actions and data grids. Three icons visible, rest in overflow, tooltips on every icon.
+- `booking-calendar` — booking and scheduling pickers. Taken days unpickable, times per day, selection stated in words, timezone explicit.
+- `data-grid-focus` — editable grids and row popups. Escape restores the same cell, arrows keep working, destructive dialogs default to Cancel.
+
 ## Rules
 
 1. **Route first, then apply.** Identify which sub-skills match the task,

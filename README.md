@@ -94,6 +94,9 @@ and open the linked `SKILL.md` when a task matches.
 | [design-tokens](skills/design-tokens/SKILL.md) | Colour roles by job, spacing and type scales, nested radius rule, two-layer tinted shadow elevation, dark-mode surfaces. | Design Motion reels, 2026-11-11 + 2026-11-16 |
 | [toolbar-choices](skills/toolbar-choices/SKILL.md) | Hick's law toolbars: 3–5 daily tools, one accent, word under every icon, rare tools behind More, expert shortcuts. | Design Motion reel, 2026-11-13 |
 | [money-screens](skills/money-screens/SKILL.md) | Balance largest, signed transactions, confirmation repeats recipient/amount/arrival, pending-to-complete status, freeze on card screen. | Design Motion reel, 2026-11-09 |
+| [table-row-actions](skills/table-row-actions/SKILL.md) | Three icon actions visible per row, rest in overflow menu, tooltip and accessible name on every icon. | ReUI reel, 2026-12-19 |
+| [booking-calendar](skills/booking-calendar/SKILL.md) | Taken days unpickable, times listed per day, selection stated in words, timezone explicit, light and dark. | ReUI reel, 2026-12-18 |
+| [data-grid-focus](skills/data-grid-focus/SKILL.md) | Escape closes popups and restores the same cell, arrow keys keep working, destructive dialogs default to Cancel. | ReUI reel, 2026-12-14 |
 
 ## How a new skill is added
 

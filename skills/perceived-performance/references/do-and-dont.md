@@ -69,3 +69,14 @@ How to design this well, and how not to. Read this with `../SKILL.md`: the skill
 ## Quick test
 
 Throttle the network and tap: the UI must respond in one frame, pending marks show, and forced failure rolls back with a toast. Load a list slowly and compare skeleton slots with final layout for jump.
+
+## One grey row per real row
+
+**Do:** Show as many skeleton rows as will load, each the height of a
+real row, and verify on a throttled connection that nothing below moves.
+
+**Don't:** Show a single grey placeholder for a whole table.
+
+**Why:** The jump when data lands moves buttons out from under the
+user's finger or cursor. Zero-pixel movement is the test, not "looks
+close".
