@@ -1,6 +1,7 @@
 # shahid-aperio-design-skill
 
 [![Validate skills](https://github.com/SHAHID8142/shahid-aperio-design-skill/actions/workflows/validate-skills.yml/badge.svg)](https://github.com/SHAHID8142/shahid-aperio-design-skill/actions/workflows/validate-skills.yml)
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](./LICENSE)
 
 Shahid Aperio Design Skill — agent skills distilled from reels and shorts,
 for vibe-coded projects.
@@ -141,10 +142,20 @@ and open the linked `SKILL.md` when a task matches.
    link. Claims stay limited to what the source actually showed.
 6. `python3 scripts/check-skills.py` must pass before the skill is committed.
 
-## Licence
+## License
 
-Not yet decided by the owner. Until a licence file is added, treat the
-contents as all-rights-reserved by their respective authors; source lessons
-remain credited to their creators in SOURCES.md.
+Licensed under the Apache License 2.0. See [LICENSE](./LICENSE) and
+[NOTICE](./NOTICE).
+
+The license applies to this repository's original rewritten rules,
+checklists, examples, and scripts. Selected skills distill general UI/UX
+principles inspired by public educational reels, shorts, and web
+standards; [SOURCES.md](./SOURCES.md) credits the third-party creators
+whose lessons inspired specific skills. No verbatim transcripts, creator
+media, or proprietary brand assets are redistributed, and no endorsement
+or partnership with any credited creator is claimed.
+
+If you are a credited creator and want an attribution updated or a
+reference removed, open a GitHub issue and it will be acted on promptly.
 
 Reels that could not yet be extracted are tracked in [PENDING.md](PENDING.md).
