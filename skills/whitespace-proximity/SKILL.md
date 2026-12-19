@@ -76,6 +76,30 @@ with reasons and examples — read
     than everything squeezed in. On mobile, protect proportionally more
     breathing room around the main element, not less.
 
+### Borders last
+
+13. **Space separates before lines do.** Replace the line between groups
+    with space first (a clear gap separates better than a 1px border),
+    or with a background shift — the group on a slightly different
+    surface tone groups its rows without drawing a line.
+14. **One divider per level.** A card border plus a line under every row
+    draws the same edge twice. Pick one level to carry the separation.
+15. **Leftover lines go quiet.** When a divider must stay, drop it to
+    about 6–8% opacity so it guides the eye instead of shouting, and
+    inset row dividers to start at the text, not the icon, so icons read
+    as one column and the list as one block.
+16. **Tables: horizontal lines only.** Drop vertical rules; aligned
+    columns already separate themselves. A sticky header may keep one
+    divider under it.
+17. **Save borders for state.** A border on focus or selection means
+    something only when nothing else on screen has one. Selection must
+    not rely on the border/colour alone — pair it with a check, weight,
+    or label change.
+18. **Inputs keep their border.** A field without an edge looks like
+    plain text. Input outlines need at least 3:1 contrast against the
+    background — never the 6–8% divider treatment. In forced-colours /
+    high-contrast modes, borders that carry meaning must remain visible.
+
 ## Checklist
 
 - [ ] Every label is visibly closer to its field than to the group above
@@ -90,6 +114,10 @@ with reasons and examples — read
 - [ ] Most important element has at least 2× any other gap
 - [ ] Body text measure capped at 45–75 characters
 - [ ] Crowding fixed by removing an element before shrinking gaps
+- [ ] Groups separated by space or surface shift before any line
+- [ ] At most one divider per level; leftover dividers quiet and inset
+- [ ] No vertical table rules; borders reserved for focus/selection
+- [ ] Input borders present at ≥3:1 contrast
 
 ## Anti-patterns
 
@@ -103,6 +131,9 @@ with reasons and examples — read
 - Every pixel filled, so the eye has nowhere to start.
 - Paragraphs stretched full-width past 75 characters per line.
 - Shrinking all gaps to fit one more element instead of removing one.
+- A dozen borders on a settings panel that needed one.
+- Card border plus row dividers drawing the same edge twice.
+- Borderless inputs that read as plain text.
 
 ## Verify
 
@@ -117,11 +148,13 @@ main element keeps its breathing room.
 
 ## Source
 
-Two Design Motion reels, extracted 2026-12-19 and rewritten in our own
+Three Design Motion reels, extracted 2026-12-19 and rewritten in our own
 words; see `SOURCES.md` in the repo root. Placement rules (posted
 2026-12-18): pixel values converted to spacing ratios, the 600px
 label/value figure replaced with connect-or-stack, and sticky-action,
 error-text, group-before-boxes, and squint-test guidance added. Amount
 rules (posted 2026-12-11), merged into this skill by owner decision:
 30–50% empty with a data-dense exception, macro vs micro space, and
-mobile breathing room added. All enhancements owner-approved.
+mobile breathing room added. Borders-last rules (posted 2026-12-09)
+merged under the owner's standing merge rule, with forced-colours,
+sticky-header, and selection-not-colour-alone guidance added.

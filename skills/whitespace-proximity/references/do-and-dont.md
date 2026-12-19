@@ -149,6 +149,41 @@ one element restores it everywhere. Fewer items with space around them
 look richer than everything squeezed in — and on a small screen, the
 main element needs its room most, not least.
 
+## 12. Separate with space, not lines
+
+**Do:** Replace the line between groups with a clear gap, or put the
+group on a slightly shifted background surface. Keep at most one divider
+per level, drop any divider that must stay to about 6–8% opacity, and
+inset row dividers to start at the text rather than the icon.
+
+**Don't:** Border every card, row, and section until a settings panel
+looks like a spreadsheet, or draw the same edge twice with a card border
+plus row lines.
+
+**Why:** Lines are the lazy separator: each one adds visual weight, and
+a dozen of them shout over the content. Space and surface shifts group
+silently. A quiet, inset divider guides the eye along the text column
+instead of chopping the list into boxes.
+
+**Example:** Good — settings groups separated by space on a shifted
+surface, one faint divider where needed. Bad — every row boxed, every
+section outlined, icons cut off from their labels by full-width lines.
+
+## 13. Tables and state keep their borders
+
+**Do:** In data tables keep horizontal lines and drop vertical ones.
+Save visible borders for focus and selection, pair selection with more
+than colour alone, and always keep an input's border at at least 3:1
+contrast. In forced-colours mode, meaningful borders must survive.
+
+**Don't:** Grid every table cell, border everything so focus means
+nothing, or fade an input outline to divider opacity.
+
+**Why:** Aligned columns already separate themselves; vertical rules
+only add noise. A border is a signal — it works when it is rare. An
+input without an edge reads as plain text, so its border is not
+decoration but the affordance itself.
+
 ## Quick test
 
 Shrink a screenshot to a quarter of its size, or blur it. If the groups

@@ -41,6 +41,12 @@ in `skills/<name>/SKILL.md` and contain no agent-specific tooling.
   `SOURCES.md` alongside the source.
 - Every skill needs: when to use it, the rules, a checklist, anti-patterns,
   and verification steps that can be checked in a real build.
+- If a new reel/short is similar to an existing skill, merge it into that
+  skill as an enhanced version without asking the owner for permission
+  (owner rule, 2026-12-19). Credit it as an additional source in
+  `SOURCES.md` and record the merge there. Still flag mistakes or gaps in
+  the delivery message; the no-ask rule covers the merge decision, not
+  hiding problems.
 - Every skill also carries `references/do-and-dont.md`: the explained
   reference version of the lesson — what to do, what not to do, why, and a
   good-vs-bad example where one fits. The skill says when and what; the
