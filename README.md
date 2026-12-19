@@ -75,7 +75,7 @@ and open the linked `SKILL.md` when a task matches.
 
 ## Skills
 
-1 umbrella router + 55 sub-skills.
+1 umbrella router + 58 sub-skills.
 
 > **`sads` — the umbrella command.** Say `SADS` or `/SADS` and the agent
 > routes to the matching sub-skills below and applies them together.
@@ -101,6 +101,9 @@ and open the linked `SKILL.md` when a task matches.
 | [ux-laws](skills/ux-laws/SKILL.md) | Classic UX laws as concrete rules: Jakob, Hick, Miller, Gestalt grouping, Serial Position, Fitts. | Strategy Fox reel, extracted 2026-12-20 |
 | [human-texture](skills/human-texture/SKILL.md) | Deliberate grain/hand-mark imperfection so work reads human-made, not AI-clean. | Denny Kurien reel, extracted 2026-12-20 |
 | [footer-and-site-chrome](skills/footer-and-site-chrome/SKILL.md) | Public header/footer, link columns, newsletter, legal bar, mobile collapse. | Owner-curated (Web Standards), 2026-12-20 |
+| [dark-mode-craft](skills/dark-mode-craft/SKILL.md) | Dark elevation by lightness, desaturated accents, zero-flash theme, media adaptation. | Owner-curated (Web Standards), 2026-12-20 |
+| [ux-microcopy-and-labels](skills/ux-microcopy-and-labels/SKILL.md) | Verb+noun labels, blame-free errors, one vocabulary, unambiguous formatting. | Owner-curated (Web Standards), 2026-12-20 |
+| [keyboard-and-focus-system](skills/keyboard-and-focus-system/SKILL.md) | Focus-visible, tab order, roving tabindex, SPA focus, safe shortcuts. | Owner-curated (Web Standards), 2026-12-20 |
 
 ### Tier 2: Components & Interactions
 

@@ -32,6 +32,8 @@ with reasons and examples — read
 7. **No stacked modals.** Steps transition inside one dialog; complex workflows move to a dedicated page.
 8. [Enhancement] `prefers-reduced-motion`: overlay enter/exit becomes instant or fade-only.
 
+- [Enhancement] Global focus system outside dialogs follows `keyboard-and-focus-system`.
+
 ## Checklist
 
 - [ ] Container chosen by task size; mobile sheet behaviour

@@ -36,6 +36,8 @@ with reasons and examples — read
 
 - **Two colours work, one breaks rules.** Most UIs fail because every colour plays it safe: pick two colours to do the heavy lifting, then one unexpected accent to break the rules — that decision stops the scroll (merged from Strategy Fox saved reel, extracted 2026-12-20; palette names read, hex values unreadable and not transcribed).
 
+- [Enhancement] Dark-mode accent desaturation follows `dark-mode-craft`.
+
 ## Checklist
 
 - [ ] Screen proportions near 60-30-10; accent on ~3 elements max

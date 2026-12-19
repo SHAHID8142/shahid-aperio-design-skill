@@ -37,6 +37,8 @@ with reasons and examples — read
 
 - [Enhancement] Motion duration/easing tokens follow `motion-and-microinteractions`.
 
+- [Enhancement] Dark elevation tokens and zero-flash theming follow `dark-mode-craft`; focus-ring token follows `keyboard-and-focus-system`.
+
 ## Checklist
 
 - [ ] Colour tokens named by role, not hue

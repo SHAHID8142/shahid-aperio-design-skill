@@ -5,7 +5,7 @@ description: Umbrella design-system router for Shahid Aperio Design Skill (SADS)
 
 # SADS — Shahid Aperio Design Skill Router
 
-When invoked with `SADS` or `/SADS`, act as a disciplined UI/UX router across the 55 sub-skills in `skills/`. Do **not** load every skill into context. Select only the skills directly needed for the current task, apply them together, and verify the result.
+When invoked with `SADS` or `/SADS`, act as a disciplined UI/UX router across the 58 sub-skills in `skills/`. Do **not** load every skill into context. Select only the skills directly needed for the current task, apply them together, and verify the result.
 
 ## When to use
 
@@ -45,6 +45,7 @@ Use these starter combinations for common requests, then adjust based on the exa
 | **E-Commerce Catalog & Product Page** | `product-cards-and-pdp`, `filtering-and-pagination`, `honest-promotions`, `media-and-file-upload`, `mobile-layout` |
 | **Cart & Checkout Flow** | `cart-and-checkout-flow`, `form-flows-and-validation`, `form-inputs`, `modals-and-drawers`, `error-and-recovery-states` |
 | **Printable Invoice / Receipt / Document** | `print-and-invoice-views`, `alignment-edges`, `font-choice`, `whitespace-proximity` |
+| **Design System / Theme & Craft Audit** | `design-tokens`, `color-system`, `dark-mode-craft`, `ux-microcopy-and-labels`, `keyboard-and-focus-system` |
 | **Design Tokens & Visual System** | `design-tokens`, `color-system`, `typography-scale`, `font-choice`, `icon-system` |
 
 ## 3. Do-Not-Confuse Boundaries (Disambiguation)
@@ -69,6 +70,9 @@ Use these starter combinations for common requests, then adjust based on the exa
 - **`cart-and-checkout-flow` vs. `billing-page` vs. `money-screens`:** E-commerce cart/shipping/guest checkout vs SaaS subscriptions/proration vs fintech wallets/transfers.
 - **`product-cards-and-pdp` vs. `pricing-tables`:** Store product cards/variants/PDP vs SaaS tier plans.
 - **`print-and-invoice-views` vs. `table-density`:** `@media print` A4/Letter invoices/receipts vs interactive on-screen tables.
+- **`dark-mode-craft` vs. `design-tokens` vs. `color-system`:** Dark elevation/desaturation/zero-FOUC vs token architecture vs 60-30-10 ratios and general contrast.
+- **`ux-microcopy-and-labels` vs. `error-and-recovery-states`:** System-wide UI copy/vocabulary/formatting vs error boundaries and offline/timeout/401 recovery architecture.
+- **`keyboard-and-focus-system` vs. `modals-and-drawers` / `data-grid-focus`:** Global focus-visible/tab order/roving tabindex/SPA focus/shortcut safety vs overlay traps and spreadsheet cell restore.
 - **`modals-and-drawers` vs. `share-dialog-safety`:** Use `modals-and-drawers` for general dialogs, slide-overs, and focus traps. Always add `share-dialog-safety` when the overlay controls people access, roles, or public links.
 
 ## 4. Conflict resolution hierarchy
@@ -84,9 +88,9 @@ When two active skills pull in opposite directions, resolve the clash using this
 
 ---
 
-## 5. Complete 55-Skill Routing Map
+## 5. Complete 58-Skill Routing Map
 
-### Tier 1: Foundations (16 Skills)
+### Tier 1: Foundations (19 Skills)
 Global visual language, layout geometry, navigation frame, and motion physics.
 
 | Skill | Use when (Triggers) | Do NOT use when (Skip) |
@@ -107,6 +111,9 @@ Global visual language, layout geometry, navigation frame, and motion physics.
 | `ux-laws` | Auditing usability fundamentals: Jakob, Hick, Miller, Gestalt grouping, Serial Position, Fitts | Single-component detailed specs (use that component's skill) |
 | `human-texture` | Brand/hero/poster surfaces that must read human-made: grain, hand marks, material references | Dense admin/data UI (keep clean) |
 | `footer-and-site-chrome` | Public marketing header/footer, link columns, newsletter, legal bar | Signed-in app shell (`app-shell-navigation`) |
+| `dark-mode-craft` | Dark elevation, desaturated accents, zero-FOUC theme, media dimming | Token architecture (`design-tokens`) |
+| `ux-microcopy-and-labels` | Verb+noun buttons, blame-free errors, vocabulary, formatting | Error architecture (`error-and-recovery-states`) |
+| `keyboard-and-focus-system` | Focus-visible, tab order, roving tabindex, SPA focus, shortcut safety | Dialog traps (`modals-and-drawers`) |
 
 ### Tier 2: Components & Interactions (21 Skills)
 Reusable UI controls, overlays, data widgets, and direct manipulation mechanics.

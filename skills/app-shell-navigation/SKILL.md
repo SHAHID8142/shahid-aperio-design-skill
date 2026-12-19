@@ -34,6 +34,8 @@ with reasons and examples — read
 
 - [Enhancement] Public marketing header/footer follows `footer-and-site-chrome`.
 
+- [Enhancement] System-wide focus/tab-order rules follow `keyboard-and-focus-system`.
+
 ## Checklist
 
 - [ ] Landmarks present; skip link first tab stop and visible on focus

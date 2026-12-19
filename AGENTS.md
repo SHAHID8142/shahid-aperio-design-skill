@@ -41,6 +41,9 @@ Conflict resolution hierarchy, highest first:
 | `ux-laws` | skills/ux-laws/SKILL.md | Auditing usability fundamentals: Jakob, Hick, Miller, Gestalt, Fitts | Single-component specs (use that skill) |
 | `human-texture` | skills/human-texture/SKILL.md | Human-made brand/hero/poster surfaces, grain and material references | Dense admin UI (keep clean) |
 | `footer-and-site-chrome` | skills/footer-and-site-chrome/SKILL.md | Public marketing header/footer, link columns, newsletter, legal bar | Signed-in app shell (`app-shell-navigation`) |
+| `dark-mode-craft` | skills/dark-mode-craft/SKILL.md | Dark elevation, desaturated accents, zero-FOUC theme | Token architecture (`design-tokens`) |
+| `ux-microcopy-and-labels` | skills/ux-microcopy-and-labels/SKILL.md | Verb+noun copy, vocabulary, formatting | Error architecture (`error-and-recovery-states`) |
+| `keyboard-and-focus-system` | skills/keyboard-and-focus-system/SKILL.md | Focus-visible, tab order, roving tabindex, shortcut safety | Dialog traps (`modals-and-drawers`) |
 
 ### Tier 2: Components & Interactions
 

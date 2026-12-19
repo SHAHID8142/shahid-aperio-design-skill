@@ -33,6 +33,8 @@ with reasons and examples — read
 
 - [Enhancement] Loading buttons set `aria-busy="true"` and keep their accessible name stable.
 
+- [Enhancement] Button label wording (verb+noun) follows `ux-microcopy-and-labels`.
+
 ## Checklist
 
 - [ ] Target at least 44px tall
