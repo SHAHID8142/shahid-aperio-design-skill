@@ -76,7 +76,7 @@ and open the linked `SKILL.md` when a task matches.
 
 ## Skills
 
-1 umbrella router + 71 sub-skills.
+1 umbrella router + 72 sub-skills.
 
 > **`sads` — the umbrella command.** Say `SADS` or `/SADS` and the agent
 > routes to the matching sub-skills below and applies them together.
@@ -158,6 +158,7 @@ and open the linked `SKILL.md` when a task matches.
 | [product-cards-and-pdp](skills/product-cards-and-pdp/SKILL.md) | Product cards/PDP: uniform ratios, labelled variants, keyboard gallery, sticky add-to-cart. | Owner-curated (Web Standards), 2026-12-20 |
 | [cart-and-checkout-flow](skills/cart-and-checkout-flow/SKILL.md) | Cart + guest checkout, early costs, promo disclosure, Pay-total button, confirmation. | Owner-curated (Web Standards), 2026-12-20 |
 | [print-and-invoice-views](skills/print-and-invoice-views/SKILL.md) | Printable invoices/receipts: @page A4/Letter, chrome stripped, break control. | Owner-curated (Web Standards), 2026-12-20 |
+| [app-security-hardening](skills/app-security-hardening/SKILL.md) | Anti-clone hardening: server-side logic, no secrets/source maps in bundle, rate-limited APIs. | Spillin AI reel, 2026-12-20 |
 | [redesign-preservation](skills/redesign-preservation/SKILL.md) | Redesign without loss: scope triage, preservation, before/after inventory diff. | Unslop (CC BY 4.0) + Hallmark audit, 2026-12-20 |
 | [email-design](skills/email-design/SKILL.md) | Email templates that survive mail clients, images-off readable. | Impeccable audit, 2026-12-20 |
 | [web-performance-budget](skills/web-performance-budget/SKILL.md) | Bundle discipline with a measured initial-JavaScript ceiling. | Impeccable audit, 2026-12-20 |

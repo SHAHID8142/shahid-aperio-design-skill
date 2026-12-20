@@ -5,7 +5,7 @@ description: Umbrella design-system router for Shahid Aperio Design Skill (SADS)
 
 # SADS — Shahid Aperio Design Skill Router
 
-When invoked with `SADS` or `/SADS`, act as a disciplined UI/UX router across the 71 sub-skills in `skills/`. Do **not** load every skill into context. Select only the skills directly needed for the current task, apply them together, and verify the result.
+When invoked with `SADS` or `/SADS`, act as a disciplined UI/UX router across the 72 sub-skills in `skills/`. Do **not** load every skill into context. Select only the skills directly needed for the current task, apply them together, and verify the result.
 
 ## When to use
 
@@ -165,7 +165,7 @@ Reusable UI controls, overlays, data widgets, and direct manipulation mechanics.
 | `gesture-and-drag-controls` | Custom sliders/drag surviving interrupted gestures | Standard inputs (`form-inputs`) |
 | `image-code-treatments` | Canvas glyph/halftone/dither on one main visual | Ordinary images (`media-and-file-upload`) |
 
-### Tier 3: Screens, States & Flows (27 Skills)
+### Tier 3: Screens, States & Flows (28 Skills)
 End-to-end user journeys, system states, and high-stakes domain screens.
 
 | Skill | Use when (Triggers) | Do NOT use when (Skip) |
@@ -188,6 +188,7 @@ End-to-end user journeys, system states, and high-stakes domain screens.
 | `product-cards-and-pdp` | Product cards, PDP gallery/variants, sticky add-to-cart | SaaS tier plans (`pricing-tables`) |
 | `cart-and-checkout-flow` | Cart drawer/page, guest checkout, cost transparency, confirmation | SaaS billing (`billing-page`) |
 | `print-and-invoice-views` | @media print invoices/receipts, A4/Letter, break control | On-screen tables (`table-density`) |
+| `app-security-hardening` | Server-side logic/entitlements, bundle hygiene, authenticated rate-limited APIs | Sign-in screens (`auth-and-login-screens`) |
 
 ---
 | `redesign-preservation` | Redesign triage, audit-first, preserve content/wiring/brand | Greenfield builds |

@@ -14,9 +14,6 @@ Fast inbox for design reels, shorts, and references waiting to be triaged into `
 - https://youtube.com/shorts/abcdefghijk
 -->
 
-- https://www.facebook.com/reel/1805105517244684/ | Heyyali 10 premium design tips
-- https://www.facebook.com/reel/2809687042759421/ | Spillin AI anti-clone security
-- https://www.facebook.com/reel/28980080115002696/ | Html Css Js Developers JS 2026 features
 
 ---
 
@@ -48,3 +45,6 @@ Fast inbox for design reels, shorts, and references waiting to be triaged into `
 | 2026-12-20 | `MERGE` | `form-inputs` | https://www.facebook.com/reel/2204863977079343/ | Ania Kubow floating label; label-persistence enhancement. |
 | 2026-12-20 | `MERGE` | `color-system` | https://www.facebook.com/reel/1445378334392310/ | Memorisely colour signal budget; transcript partial. |
 | 2026-12-20 | `MERGE` | `auth-and-login-screens` | https://www.facebook.com/reel/2224659141450288/ | Zander combined sign-up form; on-screen extracted, audio unread. |
+| 2026-12-20 | `MERGE` | `motion-and-microinteractions` + `ux-laws` | https://www.facebook.com/reel/1805105517244684/ | Heyyali premium tips. |
+| 2026-12-20 | `NEW` | `app-security-hardening` | https://www.facebook.com/reel/2809687042759421/ | Spillin AI anti-clone; clone-test claim unverified, not repeated. |
+| 2026-12-20 | `MERGE` | `booking-calendar` | https://www.facebook.com/reel/28980080115002696/ | Temporal line only; JS features otherwise SKIP. |

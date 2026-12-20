@@ -37,6 +37,8 @@ with reasons and examples — read
 **External audit additions (2026-12-20):**
 - [C1] Decision points offer at most four options (C1); Miller 7±2 governs chunking of information, not choices presented for a decision.
 
+- **Fitts, Hick, Doherty as premium checks.** Big and close beats tiny and far (Fitts); every extra choice slows decisions, cut the menu (Hick); respond under 400ms or it feels broken (Doherty threshold) (merged from Heyyali reel, 2026-12-18).
+
 ## Checklist
 
 - [ ] Conventions where users expect them (Jakob)

@@ -102,6 +102,7 @@ explicitly asked. Hybrid screens: one primary type + 1–2 cross-type skills.
 | `product-cards-and-pdp` | skills/product-cards-and-pdp/SKILL.md | Product cards, variants, PDP gallery, sticky add-to-cart | SaaS tiers (`pricing-tables`) |
 | `cart-and-checkout-flow` | skills/cart-and-checkout-flow/SKILL.md | Cart, guest checkout, cost transparency, confirmation | SaaS billing (`billing-page`) |
 | `print-and-invoice-views` | skills/print-and-invoice-views/SKILL.md | @media print invoices/receipts A4/Letter | On-screen tables (`table-density`) |
+| `app-security-hardening` | skills/app-security-hardening/SKILL.md | Pre-launch hardening, bundle/API exposure audit | Sign-in screen design (`auth-and-login-screens`) |
 | `redesign-preservation` | skills/redesign-preservation/SKILL.md | Redesign triage, audit-first, preserve content/wiring/brand | Greenfield builds |
 | `email-design` | skills/email-design/SKILL.md | HTML email: 600px column, inline CSS, no hover dependence | Web pages |
 | `web-performance-budget` | skills/web-performance-budget/SKILL.md | Route splitting, dependency audit, initial-JS budget | Loading states (`perceived-performance`) |

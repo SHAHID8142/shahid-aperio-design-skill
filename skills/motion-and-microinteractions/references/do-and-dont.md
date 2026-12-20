@@ -120,3 +120,11 @@ How to design this well, and how not to. Read this with `../SKILL.md`: the skill
 **Don't:** Treat it as taste; if the check cannot be shown, it is not applied.
 
 **Why:** Adopted from the Impeccable/Hallmark/Unslop gap audit, rewritten measurably; credits in `SOURCES.md`.
+
+## Merged: premium micro-motion (Heyyali, 2026-12-18)
+
+**Do:** Success pulse, expand-in-place, blur icon morph, rubber-band edges, mask reveals, dim-to-focus, less motion on frequent actions.
+
+**Don't:** Text-only confirmation, element swaps, hard icon cuts, everything loud at once.
+
+**Why:** Continuity cues make state changes feel physical and premium.

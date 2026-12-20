@@ -32,6 +32,8 @@ with reasons and examples — read
 
 - [Enhancement] Calendar grid uses `role="grid"`, arrow-key navigation, and `aria-selected` on the chosen day.
 
+- **Temporal for date/time when supported.** Prefer the Temporal API's explicit date/time types over legacy Date arithmetic for booking logic; feature-detect and fall back, checking browser support before production (merged from Html Css Js Developers JS-2026 reel, 2026-12-18; rest of that reel skipped as language features, not UI rules).
+
 ## Checklist
 
 - [ ] Unavailable days disabled and visibly inert
