@@ -17,7 +17,7 @@ Say `SADS` (or `/SADS`) in your coding agent to invoke the `sads` umbrella route
 
 ### Sources & Quality Gates
 
-* **36 distilled short-form lessons** rewritten from educational reels and shorts across four creators (Design Motion, ReUI, Strategy Fox, and Denny Kurien), including `ux-laws` and `human-texture`, with creator attribution logged in `SOURCES.md`.
+* **63 distilled short-form lessons** rewritten from educational reels and shorts across nine creators (Design Motion, ReUI, Strategy Fox, Denny Kurien, Html Css Js Developers, Memorisely, Devpulseco, Ania Kubow, and Zander), including `ux-laws` and `human-texture`, with creator attribution logged in `SOURCES.md`.
 * **22 owner-curated web-standards skills** grounded in WAI-ARIA APG, WCAG 2.2 AA, CSS Paged Media, Core Web Vitals, and production UI engineering across core app shells, overlays, forms, data workflows, marketing sites, auth, e-commerce, print views, dark mode, microcopy, and keyboard focus.
 * **Automated validation & intake:** Every skill folder, cross-reference, and catalog entry is checked by `python3 scripts/check-skills.py`, with pending reels tracked in `PENDING.md` and release history tracked in `CHANGELOG.md`.
 

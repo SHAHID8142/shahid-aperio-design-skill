@@ -1,6 +1,6 @@
 # Sources
 
-Every skill in this repo traces to a short-form video the owner provided.
+Reel-sourced skills in this repo trace to a short-form video the owner provided; owner-curated skills are grounded in web standards and carry no creator credit.
 Instructions are rewritten in our own words; transcripts and captions are
 not copied verbatim. Listing a source credits the creator and does not
 imply endorsement.
@@ -51,7 +51,6 @@ imply endorsement.
 | 2026-12-20 | [honest-charts](skills/honest-charts/SKILL.md) | Design Motion | https://facebook.com/reel/2112714999632984/ (posted 2026-10-17) | No transcript; partial on-screen extraction in browser; enhancements labelled. |
 | 2026-12-20 | [tree-navigation](skills/tree-navigation/SKILL.md) | Design Motion | https://facebook.com/reel/1356361676386493/ (posted 2026-10-16) | No transcript; partial on-screen extraction in browser; enhancements labelled. |
 | 2026-12-20 | [ai-composer](skills/ai-composer/SKILL.md) | Design Motion | https://facebook.com/reel/948658184599694/ (posted 2026-10-16) | No transcript; on-screen text extracted in browser. |
-| 2026-12-20 | — still pending, partial extraction only | Design Motion | https://facebook.com/reel/1440498064725043/ (posted 2026-10-14) | No transcript; browser extraction could not read individual form-mistake headlines cleanly. Not turned into a skill; remains in PENDING.md. |
 | 2026-12-20 | [money-screens](skills/money-screens/SKILL.md) | Design Motion | https://facebook.com/reel/2529407787540474/ (posted 2026-10-14) | No transcript; partial on-screen extraction in browser (pay button carries total); merged into this skill. |
 | 2026-12-20 | [voice-recording](skills/voice-recording/SKILL.md) | Design Motion | https://facebook.com/reel/2184179815777851/ (posted 2026-10-14) | No transcript; partial on-screen extraction in browser; enhancements labelled. |
 | 2026-12-20 | [command-palette](skills/command-palette/SKILL.md) | Design Motion | https://facebook.com/reel/1675555607481018/ (posted 2026-10-14) | No transcript; partial on-screen extraction in browser (decisions 1-4 read). |
