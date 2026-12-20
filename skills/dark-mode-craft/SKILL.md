@@ -32,6 +32,9 @@ with reasons and examples — read
 7. **Audit dark independently.** Disabled controls, placeholders, input borders ≥3:1, row hover, chart gridlines checked in dark, not assumed from light.
 8. [Enhancement] Dark tokens named by elevation role (`--surface-1/2/3`), never by raw colour, so steps stay systematic (see `design-tokens`).
 
+**External audit additions (2026-12-20):**
+- [U41/U49] Dark derivation by numbers: paper lightness 12–18, +3% lightness per elevation level, accent chroma/lightness shifted not hue, hue fixed across modes, body weight reduced ~50; light-on-dark text gets extra leading/tracking.
+
 ## Checklist
 
 - [ ] Tinted canvas + off-white text, no pure pairing

@@ -41,6 +41,9 @@ with reasons and examples — read
 
 - **Nested radius is one sum.** Outer corner radius = inner radius + padding between them. Equal radii on nested rounded corners look misaligned; compute, don't eyeball (merged from Memorisely reel, 2026-12-15, caption-extracted).
 
+**External audit additions (2026-12-20):**
+- [U8/U26/U27/U57/U58] Theme selection, caret, scrollbar, and link underline from the palette, not browser defaults; no colour/font literal outside the token block; token export traps checked (Tailwind v4 `@theme static`, `--spacing-*` naming, shadcn collisions, DTCG `$type`), a locked-system file is never silently overwritten; radius scales by element size, not all-pill; no hard offset shadow as default elevation.
+
 ## Checklist
 
 - [ ] Colour tokens named by role, not hue

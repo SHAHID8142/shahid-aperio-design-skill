@@ -57,6 +57,9 @@ with reasons and examples — read
 
 - [Enhancement] Icon stroke token is tied to font-weight token so the match survives theme changes.
 
+**External audit additions (2026-12-20):**
+- [U3/U51/U58] No emoji or unicode glyphs as UI icons — one real icon set; sizes 16/20/24/32 on grid, `currentColor`, aligned to first text line; no hate-symbol or geometric-mask ornament.
+
 ## Checklist
 
 - [ ] Exactly one icon family across the product

@@ -88,3 +88,11 @@ How to design this well, and how not to. Read this with `../SKILL.md`: the skill
 2. Upload oversize/wrong-type file: immediate specific rejection, no network call
 3. Break an image URL: neutral fallback, layout unchanged; DevTools CLS < 0.1
 4. 375px: queue controls ≥44px, filenames truncate keeping extension, progress readable
+
+## External audit additions (2026-12-20)
+
+**Do:** Apply the [U12/U22/U23/U56/U58] rule in `../SKILL.md` and prove it with its stated check.
+
+**Don't:** Treat it as taste; if the check cannot be shown, it is not applied.
+
+**Why:** Adopted from the Impeccable/Hallmark/Unslop gap audit, rewritten measurably; credits in `SOURCES.md`.

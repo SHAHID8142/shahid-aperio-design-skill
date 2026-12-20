@@ -88,3 +88,11 @@ How to design this well, and how not to. Read this with `../SKILL.md`: the skill
 2. Navigate: exactly one aria-current=page, visible without colour (greyscale check)
 3. Collapse sidebar, reload: state persisted, icons labelled by tooltip and accessible name
 4. 375px: drawer or ≤5 bottom tabs, 44px targets, safe-area clear, no horizontal scroll
+
+## External audit additions (2026-12-20)
+
+**Do:** Apply the [U52] rule in `../SKILL.md` and prove it with its stated check.
+
+**Don't:** Treat it as taste; if the check cannot be shown, it is not applied.
+
+**Why:** Adopted from the Impeccable/Hallmark/Unslop gap audit, rewritten measurably; credits in `SOURCES.md`.

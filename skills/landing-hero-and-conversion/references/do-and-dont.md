@@ -80,3 +80,11 @@ How to design this well, and how not to. Read this with `../SKILL.md`: the skill
 2. Contrast-sample text over hero image at desktop and mobile crops
 3. Keyboard: CTA reachable in order, no carousel stealing focus
 4. LCP image fetchpriority high with reserved aspect-ratio; CLS < 0.1
+
+## External audit additions (2026-12-20)
+
+**Do:** Apply the [U1/U16/U20/U21/U24/U55/U56/U58] rule in `../SKILL.md` and prove it with its stated check.
+
+**Don't:** Treat it as taste; if the check cannot be shown, it is not applied.
+
+**Why:** Adopted from the Impeccable/Hallmark/Unslop gap audit, rewritten measurably; credits in `SOURCES.md`.

@@ -3,7 +3,7 @@
 [![Validate skills](https://github.com/SHAHID8142/shahid-aperio-design-skill/actions/workflows/validate-skills.yml/badge.svg)](https://github.com/SHAHID8142/shahid-aperio-design-skill/actions/workflows/validate-skills.yml)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](./LICENSE)
 
-Shahid Aperio Design Skill — 58 UI/UX agent sub-skills plus the `sads`
+Shahid Aperio Design Skill — 71 UI/UX agent sub-skills plus the `sads`
 umbrella router, for vibe-coded projects.
 
 **The command is `SADS`.** In any agent or harness where these skills are
@@ -76,7 +76,7 @@ and open the linked `SKILL.md` when a task matches.
 
 ## Skills
 
-1 umbrella router + 58 sub-skills.
+1 umbrella router + 71 sub-skills.
 
 > **`sads` — the umbrella command.** Say `SADS` or `/SADS` and the agent
 > routes to the matching sub-skills below and applies them together.
@@ -105,6 +105,8 @@ and open the linked `SKILL.md` when a task matches.
 | [dark-mode-craft](skills/dark-mode-craft/SKILL.md) | Dark elevation by lightness, desaturated accents, zero-flash theme, media adaptation. | Owner-curated (Web Standards), 2026-12-20 |
 | [ux-microcopy-and-labels](skills/ux-microcopy-and-labels/SKILL.md) | Verb+noun labels, blame-free errors, one vocabulary, unambiguous formatting. | Owner-curated (Web Standards), 2026-12-20 |
 | [keyboard-and-focus-system](skills/keyboard-and-focus-system/SKILL.md) | Focus-visible, tab order, roving tabindex, SPA focus, safe shortcuts. | Owner-curated (Web Standards), 2026-12-20 |
+| [rtl-bidi-layout](skills/rtl-bidi-layout/SKILL.md) | Right-to-left mirroring, logical properties, icon flip rules, digit/punctuation discipline. | Unslop (CC BY 4.0) + Impeccable + Hallmark audit, 2026-12-20 |
+| [cjk-typography](skills/cjk-typography/SKILL.md) | Chinese/Japanese/Korean type: loaded script family, leading, line-break and punctuation rules. | Unslop (CC BY 4.0) audit, 2026-12-20 |
 
 ### Tier 2: Components & Interactions
 
@@ -131,6 +133,8 @@ and open the linked `SKILL.md` when a task matches.
 | [media-and-file-upload](skills/media-and-file-upload/SKILL.md) | Uploads and media rendering. Dropzone+picker, queue progress, CLS-proof images, alt/loading priorities. | Owner-curated (Web Standards), 2026-12-20 |
 | [pricing-tables](skills/pricing-tables/SKILL.md) | Pre-signup pricing cards, truthful billing toggle, comparison matrix, FAQ. | Owner-curated (Web Standards), 2026-12-20 |
 | [bulk-actions-and-selection](skills/bulk-actions-and-selection/SKILL.md) | Multi-row selection, tri-state select-all, cross-page banner, bulk bar, partial-failure handling. | Owner-curated (Web Standards), 2026-12-20 |
+| [gesture-and-drag-controls](skills/gesture-and-drag-controls/SKILL.md) | Drag/slider robustness: cancellation, second pointer, scroll axis, keyboard parity. | Impeccable audit, 2026-12-20 |
+| [image-code-treatments](skills/image-code-treatments/SKILL.md) | Code-rendered image treatments within a canvas pixel budget. | Unslop (CC BY 4.0) audit, 2026-12-20 |
 
 ### Tier 3: Screens, States & Flows
 
@@ -154,6 +158,15 @@ and open the linked `SKILL.md` when a task matches.
 | [product-cards-and-pdp](skills/product-cards-and-pdp/SKILL.md) | Product cards/PDP: uniform ratios, labelled variants, keyboard gallery, sticky add-to-cart. | Owner-curated (Web Standards), 2026-12-20 |
 | [cart-and-checkout-flow](skills/cart-and-checkout-flow/SKILL.md) | Cart + guest checkout, early costs, promo disclosure, Pay-total button, confirmation. | Owner-curated (Web Standards), 2026-12-20 |
 | [print-and-invoice-views](skills/print-and-invoice-views/SKILL.md) | Printable invoices/receipts: @page A4/Letter, chrome stripped, break control. | Owner-curated (Web Standards), 2026-12-20 |
+| [redesign-preservation](skills/redesign-preservation/SKILL.md) | Redesign without loss: scope triage, preservation, before/after inventory diff. | Unslop (CC BY 4.0) + Hallmark audit, 2026-12-20 |
+| [email-design](skills/email-design/SKILL.md) | Email templates that survive mail clients, images-off readable. | Impeccable audit, 2026-12-20 |
+| [web-performance-budget](skills/web-performance-budget/SKILL.md) | Bundle discipline with a measured initial-JavaScript ceiling. | Impeccable audit, 2026-12-20 |
+| [imagery-and-proof-slots](skills/imagery-and-proof-slots/SKILL.md) | Imagery/proof slot planning: always renders, capped empties, photo budget. | Hallmark audit, 2026-12-20 |
+| [page-anatomy-by-job](skills/page-anatomy-by-job/SKILL.md) | Job-led page anatomy: placement, native sections, matching close. | Hallmark audit, 2026-12-20 |
+| [anti-template-rotation](skills/anti-template-rotation/SKILL.md) | Anti-template rotation across consecutive builds. | Hallmark audit, 2026-12-20 |
+| [brand-truth-verification](skills/brand-truth-verification/SKILL.md) | Brand truth: safe fetch, mechanical extraction, dated cache. | Hallmark audit, 2026-12-20 |
+| [comp-before-build](skills/comp-before-build/SKILL.md) | Comp-before-build direction approval. | Hallmark audit, 2026-12-20 |
+| [page-shape-vocabulary](skills/page-shape-vocabulary/SKILL.md) | Page-shape vocabulary instead of hero-features-footer reflex. | Hallmark audit, 2026-12-20 |
 
 ## How a new skill is added
 

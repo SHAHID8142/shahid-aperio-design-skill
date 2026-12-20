@@ -31,6 +31,9 @@ with reasons and examples — read
 6. **Decision blockers below cards.** Currency note, plain refund/cancel policy, short FAQ accordion on seats/upgrades/custom quotes.
 7. [Enhancement] Toggle state reflected in URL (`?billing=yearly`) so shared links show the same prices.
 
+**External audit additions (2026-12-20):**
+- [U54] Featured tier distinguished by button and word, not card colour alone; taller tier via grid rows, never negative margins.
+
 ## Checklist
 
 - [ ] ≤3 tiers (4 with Enterprise); stacked <768px, recommended first/marked

@@ -61,3 +61,11 @@ Open at 375px: no horizontal scroll, tables readable as cards, tap every input (
 ```
 
 **Why the bad pattern fails:** A squeezed desktop table forces horizontal hunting on every phone.
+
+## External audit additions (2026-12-20)
+
+**Do:** Apply the [U10/U55] rule in `../SKILL.md` and prove it with its stated check.
+
+**Don't:** Treat it as taste; if the check cannot be shown, it is not applied.
+
+**Why:** Adopted from the Impeccable/Hallmark/Unslop gap audit, rewritten measurably; credits in `SOURCES.md`.

@@ -31,6 +31,9 @@ with reasons and examples — read
 6. **Tooltips per WCAG 1.4.13.** Appear on hover AND keyboard `:focus-visible`, remain hoverable without vanishing, dismiss on Escape without moving the pointer.
 7. [Enhancement] Type-ahead in menus (first-letter jump) per APG; submenu, if any, opens on ArrowRight and closes on ArrowLeft.
 
+**External audit additions (2026-12-20):**
+- [U31] Tooltip delay 800–1000ms on hover, 0ms on keyboard focus.
+
 ## Checklist
 
 - [ ] Pattern chosen correctly: tooltip vs popover vs menu

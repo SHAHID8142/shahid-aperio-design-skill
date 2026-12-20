@@ -88,3 +88,11 @@ body{background:#000;color:#fff} .card{box-shadow:0 8px 24px #000}
 2. Contrast-sample text/icons/borders in dark
 3. Elevation steps distinguishable without shadows
 4. Disabled/placeholder/hover/gridline audit in dark only
+
+## External audit additions (2026-12-20)
+
+**Do:** Apply the [U41/U49] rule in `../SKILL.md` and prove it with its stated check.
+
+**Don't:** Treat it as taste; if the check cannot be shown, it is not applied.
+
+**Why:** Adopted from the Impeccable/Hallmark/Unslop gap audit, rewritten measurably; credits in `SOURCES.md`.

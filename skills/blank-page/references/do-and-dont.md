@@ -61,3 +61,11 @@ Open a new page: type immediately without clicking. Hover: chrome appears. First
 ```
 
 **Why the bad pattern fails:** Chrome over a blank page and a near-invisible placeholder read as broken, not inviting.
+
+## External audit additions (2026-12-20)
+
+**Do:** Apply the [U13] rule in `../SKILL.md` and prove it with its stated check.
+
+**Don't:** Treat it as taste; if the check cannot be shown, it is not applied.
+
+**Why:** Adopted from the Impeccable/Hallmark/Unslop gap audit, rewritten measurably; credits in `SOURCES.md`.

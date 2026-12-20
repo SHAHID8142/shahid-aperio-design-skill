@@ -40,6 +40,9 @@ with reasons and examples — read
 
 - **Colour is a signal budget.** Every colour says "look here"; seven colours send seven competing signals and nobody knows which to follow. Neutralise chrome (bars, nav icons, avatar backgrounds), keep one mode consistent top and bottom, slim sections to background + elevated surface, and spend colour only where attention must go (merged from Memorisely reel, 2026-11-19, transcript partial).
 
+**External audit additions (2026-12-20):**
+- [U2/U26/U40] No gradient-text/glow decoration (see `gradient-color`); pure #000/#fff and framework default palette values banned outside tokens, no colour literal outside the token block; OKLCH ramps taper chroma near black/white, simulate colour-vision deficiency before shipping, secondary text on coloured surfaces tinted from that hue.
+
 ## Checklist
 
 - [ ] Screen proportions near 60-30-10; accent on ~3 elements max

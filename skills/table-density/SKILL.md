@@ -53,6 +53,9 @@ with reasons and examples — read
 
 - [Enhancement] Filtering, sorting, and pagination state follow `filtering-and-pagination`.
 
+**External audit additions (2026-12-20):**
+- [U57] Row states recognisable without colour alone — pass a greyscale screenshot test.
+
 ## Checklist
 
 - [ ] Each preset couples row height + padding + font size as tokens

@@ -88,3 +88,11 @@ How to design this well, and how not to. Read this with `../SKILL.md`: the skill
 2. Trigger errors: plain cause + exact fix, no blame/codes
 3. Grep product copy for synonym drift per concept
 4. Dates/plurals/currency consistent across screens
+
+## External audit additions (2026-12-20)
+
+**Do:** Apply the [U6/U17/U18/U43] rule in `../SKILL.md` and prove it with its stated check.
+
+**Don't:** Treat it as taste; if the check cannot be shown, it is not applied.
+
+**Why:** Adopted from the Impeccable/Hallmark/Unslop gap audit, rewritten measurably; credits in `SOURCES.md`.

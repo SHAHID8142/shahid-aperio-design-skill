@@ -36,6 +36,9 @@ with reasons and examples — read
 
 - [Enhancement] System-wide focus/tab-order rules follow `keyboard-and-focus-system`.
 
+**External audit additions (2026-12-20):**
+- [U52] Sidebar is earned past roughly seven destinations; modal is the last resort for navigation-level tasks.
+
 ## Checklist
 
 - [ ] Landmarks present; skip link first tab stop and visible on focus

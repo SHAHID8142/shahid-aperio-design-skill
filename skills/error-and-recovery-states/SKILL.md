@@ -32,6 +32,9 @@ with reasons and examples — read
 7. **404/403 actionable.** Primary navigation preserved where possible; escape paths Home/Search/Back; 403 explains missing permission and how to request access. Zero-match lists follow `filtering-and-pagination`.
 8. [Enhancement] Error boundaries report to monitoring with the same error ID shown to users, so support can correlate.
 
+**External audit additions (2026-12-20):**
+- [U13] Failed and no-permission states are typed distinctly from empty states, each naming its own recovery action (see `blank-page`).
+
 ## Checklist
 
 - [ ] Widget failures isolated; shell survives

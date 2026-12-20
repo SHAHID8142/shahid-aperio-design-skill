@@ -34,6 +34,9 @@ with reasons and examples — read
 9. **Fitts's Law: big and near wins.** Primary actions large and within thumb reach (source example ~0.5s near+big vs ~2.4s far+tiny); 44px minimum targets (see `mobile-layout`, `button-rules`).
 10. [Enhancement] Audit order: Jakob (conventions) → Hick/Miller (load) → Gestalt grouping (proximity/similarity/region/continuity) → Serial Position → Fitts. Fix in that order; later laws cannot rescue broken conventions.
 
+**External audit additions (2026-12-20):**
+- [C1] Decision points offer at most four options (C1); Miller 7±2 governs chunking of information, not choices presented for a decision.
+
 ## Checklist
 
 - [ ] Conventions where users expect them (Jakob)

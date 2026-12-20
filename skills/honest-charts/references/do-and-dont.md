@@ -61,3 +61,11 @@ Read the axis before the shape: baseline, units, range. Check the visual ratio m
 ```
 
 **Why the bad pattern fails:** A truncated bar axis manufactures growth that the data does not contain.
+
+## External audit additions (2026-12-20)
+
+**Do:** Apply the [U14/U58] rule in `../SKILL.md` and prove it with its stated check.
+
+**Don't:** Treat it as taste; if the check cannot be shown, it is not applied.
+
+**Why:** Adopted from the Impeccable/Hallmark/Unslop gap audit, rewritten measurably; credits in `SOURCES.md`.

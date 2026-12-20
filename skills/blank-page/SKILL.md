@@ -33,6 +33,9 @@ with reasons and examples — read
 
 - [Enhancement] Full-page and widget error states follow `error-and-recovery-states`.
 
+**External audit additions (2026-12-20):**
+- [U13] Typed empty states — first-use, cleared, no-results, no-permission, failed — each with its own next action; never a bare 'no results'.
+
 ## Checklist
 
 - [ ] Cursor in title on open, no create step

@@ -35,6 +35,9 @@ with reasons and examples — read
 
 - [Enhancement] Button label wording (verb+noun) follows `ux-microcopy-and-labels`.
 
+**External audit additions (2026-12-20):**
+- [U32/U38/U42] Eight states per control; disabled combines opacity, not-allowed cursor, and native attribute; success styling only from a server result; copy-button swaps its label for ~2.5s with no toast; optically trim label cap-height so text sits visually centred at every size.
+
 ## Checklist
 
 - [ ] Target at least 44px tall

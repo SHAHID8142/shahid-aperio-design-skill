@@ -36,6 +36,9 @@ with reasons and examples — read
 
 - **`object-fit: cover` stops image stretching.** Fill the box and crop cleanly; pair with `aspect-ratio` so space is reserved before load (merged from Html Css Js Developers reel, 2026-12-13). [Enhancement] Cover crops content — never use it where edges carry meaning (charts, documents, faces at frame edge); use contain there.
 
+**External audit additions (2026-12-20):**
+- [U12/U22/U23/U56/U58] Responsive images with srcset/sizes, picture for art direction, hero under 2MB, WebP/AVIF at 2x; no stock URL from memory, licensed photos credited, paid stock banned, uniform treatment, captions state facts; video autoplay only muted+playsinline+poster, captions present, loops over 5s get a pause control and pause on hover/focus/off-screen/reduced-motion; grain added in code not baked into prompts; no geometric mask faking a photo contour.
+
 ## Checklist
 
 - [ ] Dropzone + keyboard picker; no drag flicker

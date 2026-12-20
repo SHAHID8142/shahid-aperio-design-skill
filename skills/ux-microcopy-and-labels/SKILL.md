@@ -32,6 +32,9 @@ with reasons and examples — read
 7. **Cut filler.** "Invoice saved" not "Successfully saved!"; "Manage settings" not "Please click here to manage your settings".
 8. [Enhancement] Maintain a product glossary in the design system; new terms reviewed against it before shipping.
 
+**External audit additions (2026-12-20):**
+- [U6/U17/U18/U43] Say each fact once; a section closer restating its heading is filler. Banned copy tells: placeholder/buzzword names, filler openers, decoration text (rotated labels, scroll cues, version pills) without a fact; no exclamation marks in UI text, no greeting headline, short strings take no terminal period, hype lexicon banned; link text makes sense alone, accessible name starts with the visible label, progress is determinate only, never invented.
+
 ## Checklist
 
 - [ ] Verb+noun buttons; destructive matches headline

@@ -61,3 +61,11 @@ Count questions and steps to first core action. Remove any step that does not mo
 ```
 
 **Why the bad pattern fails:** Every extra signup question costs activations before value is felt.
+
+## External audit additions (2026-12-20)
+
+**Do:** Apply the [U48] rule in `../SKILL.md` and prove it with its stated check.
+
+**Don't:** Treat it as taste; if the check cannot be shown, it is not applied.
+
+**Why:** Adopted from the Impeccable/Hallmark/Unslop gap audit, rewritten measurably; credits in `SOURCES.md`.

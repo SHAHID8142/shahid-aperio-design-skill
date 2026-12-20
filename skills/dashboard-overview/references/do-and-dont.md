@@ -69,3 +69,11 @@ Blur the overview: one primary should stand out, status readable as dots. Count 
 ```
 
 **Why the bad pattern fails:** Alarm-coloured cards and competing primaries make the overview unreadable at a glance.
+
+## External audit additions (2026-12-20)
+
+**Do:** Apply the [U14/U15/U52/U58] rule in `../SKILL.md` and prove it with its stated check.
+
+**Don't:** Treat it as taste; if the check cannot be shown, it is not applied.
+
+**Why:** Adopted from the Impeccable/Hallmark/Unslop gap audit, rewritten measurably; credits in `SOURCES.md`.

@@ -93,3 +93,11 @@ Tab through the form: every field shows a clear focus ring. Tap each field on a 
 **Don't:** Placeholder-as-label, label disappearing after typing, animation as the only focus cue.
 
 **Why:** The motion is delightful; losing the label costs memory and accessibility.
+
+## External audit additions (2026-12-20)
+
+**Do:** Apply the [U33/U34] rule in `../SKILL.md` and prove it with its stated check.
+
+**Don't:** Treat it as taste; if the check cannot be shown, it is not applied.
+
+**Why:** Adopted from the Impeccable/Hallmark/Unslop gap audit, rewritten measurably; credits in `SOURCES.md`.

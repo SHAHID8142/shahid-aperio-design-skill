@@ -88,3 +88,11 @@ How to design this well, and how not to. Read this with `../SKILL.md`: the skill
 2. Go offline mid-task: banner appears, actions queue/disable, reconnect announced, work intact
 3. Hang a request >15s: longer-than-usual notice with Retry/Cancel; double-click Retry sends one request
 4. Expire session with unsaved draft: re-auth inline, draft restored; 404/403 keep navigation and escape paths
+
+## External audit additions (2026-12-20)
+
+**Do:** Apply the [U13] rule in `../SKILL.md` and prove it with its stated check.
+
+**Don't:** Treat it as taste; if the check cannot be shown, it is not applied.
+
+**Why:** Adopted from the Impeccable/Hallmark/Unslop gap audit, rewritten measurably; credits in `SOURCES.md`.

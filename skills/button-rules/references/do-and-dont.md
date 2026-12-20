@@ -77,3 +77,11 @@ Tab to every button and confirm the focus ring. Double-click the primary during 
 ```
 
 **Why the bad pattern fails:** 'Submit' promises nothing specific, so users hesitate or double-submit.
+
+## External audit additions (2026-12-20)
+
+**Do:** Apply the [U32/U38/U42] rule in `../SKILL.md` and prove it with its stated check.
+
+**Don't:** Treat it as taste; if the check cannot be shown, it is not applied.
+
+**Why:** Adopted from the Impeccable/Hallmark/Unslop gap audit, rewritten measurably; credits in `SOURCES.md`.

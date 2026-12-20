@@ -33,6 +33,9 @@ with reasons and examples — read
 
 - [Enhancement] Credential screens (login/signup/reset/2FA) follow `auth-and-login-screens`.
 
+**External audit additions (2026-12-20):**
+- [U48] Hints are dismissible with a persistent don't-show-again; help is searchable and organised by task.
+
 ## Checklist
 
 - [ ] One question per step, no survey questions

@@ -49,6 +49,8 @@ explicitly asked. Hybrid screens: one primary type + 1–2 cross-type skills.
 | `dark-mode-craft` | skills/dark-mode-craft/SKILL.md | Dark elevation, desaturated accents, zero-FOUC theme | Token architecture (`design-tokens`) |
 | `ux-microcopy-and-labels` | skills/ux-microcopy-and-labels/SKILL.md | Verb+noun copy, vocabulary, formatting | Error architecture (`error-and-recovery-states`) |
 | `keyboard-and-focus-system` | skills/keyboard-and-focus-system/SKILL.md | Focus-visible, tab order, roving tabindex, shortcut safety | Dialog traps (`modals-and-drawers`) |
+| `rtl-bidi-layout` | skills/rtl-bidi-layout/SKILL.md | RTL locales: logical properties, mirroring, bidi isolation | Latin-only pages (`layout-grid-system`) |
+| `cjk-typography` | skills/cjk-typography/SKILL.md | CJK script families, leading, line-breaking, punctuation | RTL work (`rtl-bidi-layout`) |
 
 ### Tier 2: Components & Interactions
 
@@ -75,6 +77,8 @@ explicitly asked. Hybrid screens: one primary type + 1–2 cross-type skills.
 | `media-and-file-upload` | skills/media-and-file-upload/SKILL.md | Building file dropzones, pickers, upload queues, progress/retry, or CLS-safe images and avatar fallbacks | Inline chat composer attachments (`ai-composer`) |
 | `pricing-tables` | skills/pricing-tables/SKILL.md | Pre-signup pricing cards, billing toggle, comparison matrix | Post-signup billing (`billing-page`) |
 | `bulk-actions-and-selection` | skills/bulk-actions-and-selection/SKILL.md | Multi-row checkboxes, cross-page select, bulk bar | Single-row actions (`table-row-actions`) |
+| `gesture-and-drag-controls` | skills/gesture-and-drag-controls/SKILL.md | Custom sliders/drag surviving interrupted gestures | Standard inputs (`form-inputs`) |
+| `image-code-treatments` | skills/image-code-treatments/SKILL.md | Canvas glyph/halftone/dither on one main visual | Ordinary images (`media-and-file-upload`) |
 
 ### Tier 3: Screens, States & Flows
 
@@ -98,6 +102,15 @@ explicitly asked. Hybrid screens: one primary type + 1–2 cross-type skills.
 | `product-cards-and-pdp` | skills/product-cards-and-pdp/SKILL.md | Product cards, variants, PDP gallery, sticky add-to-cart | SaaS tiers (`pricing-tables`) |
 | `cart-and-checkout-flow` | skills/cart-and-checkout-flow/SKILL.md | Cart, guest checkout, cost transparency, confirmation | SaaS billing (`billing-page`) |
 | `print-and-invoice-views` | skills/print-and-invoice-views/SKILL.md | @media print invoices/receipts A4/Letter | On-screen tables (`table-density`) |
+| `redesign-preservation` | skills/redesign-preservation/SKILL.md | Redesign triage, audit-first, preserve content/wiring/brand | Greenfield builds |
+| `email-design` | skills/email-design/SKILL.md | HTML email: 600px column, inline CSS, no hover dependence | Web pages |
+| `web-performance-budget` | skills/web-performance-budget/SKILL.md | Route splitting, dependency audit, initial-JS budget | Loading states (`perceived-performance`) |
+| `imagery-and-proof-slots` | skills/imagery-and-proof-slots/SKILL.md | Marketing imagery slots, photo-area budget, proof placement | Upload mechanics (`media-and-file-upload`) |
+| `page-anatomy-by-job` | skills/page-anatomy-by-job/SKILL.md | Page structure from visitor job: subscribe/book/buy/hire | Hero execution (`landing-hero-and-conversion`) |
+| `anti-template-rotation` | skills/anti-template-rotation/SKILL.md | Fingerprint log limiting shared axes across recent builds | Single-page shape (`page-shape-vocabulary`) |
+| `brand-truth-verification` | skills/brand-truth-verification/SKILL.md | Theme real brands from fetched values, never memory | Palette invention (`color-system`) |
+| `comp-before-build` | skills/comp-before-build/SKILL.md | Two comps one axis, approval gate, exact-size check | Full builds |
+| `page-shape-vocabulary` | skills/page-shape-vocabulary/SKILL.md | Named macrostructures, card-deck delta rule | Section execution (`layout-grid-system`) |
 
 ## Rules for agents working in this repo
 

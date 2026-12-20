@@ -32,6 +32,9 @@ with reasons and examples — read
 7. **Zero traps.** Tab/Shift+Tab/Enter/Space/arrows/Escape reach, operate, and exit every control.
 8. [Enhancement] Focus indicator tokenised (`--focus-ring`) so every component inherits identical treatment (see `design-tokens`).
 
+**External audit additions (2026-12-20):**
+- [U31/U57] Focus ring appears instantly, never fades, at ≥3:1 against both element and page; shortcuts rendered as keycaps.
+
 ## Checklist
 
 - [ ] Focus-visible 2px/2px offset/3:1 everywhere

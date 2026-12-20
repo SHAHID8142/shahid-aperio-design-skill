@@ -80,3 +80,11 @@ How to design this well, and how not to. Read this with `../SKILL.md`: the skill
 2. Contrast-check all text over texture at final size
 3. Remove the texture: if nothing changes, it was decoration, not system
 4. 375px: texture scales without moiré or muddiness
+
+## External audit additions (2026-12-20)
+
+**Do:** Apply the [U50/U56] rule in `../SKILL.md` and prove it with its stated check.
+
+**Don't:** Treat it as taste; if the check cannot be shown, it is not applied.
+
+**Why:** Adopted from the Impeccable/Hallmark/Unslop gap audit, rewritten measurably; credits in `SOURCES.md`.

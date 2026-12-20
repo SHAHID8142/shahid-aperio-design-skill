@@ -40,6 +40,9 @@ with reasons and examples — read
 
 - **`scroll-behavior: smooth` for anchor glides — reduced-motion gated.** Anchor links glide instead of jumping, but only inside `@media (prefers-reduced-motion: no-preference)` (merged from Html Css Js Developers reel, 2026-12-13, which itself flagged reduced motion).
 
+**External audit additions (2026-12-20):**
+- [U7/U11/U36/U37/U47] Content visible with JS off — reveal-hidden states only under a JS-added class; entrance capped at one reveal, stagger ≤6 items at 40–60ms, rise 6–12px, ≤3 motion primitives per page, loops pause offscreen/hidden; hover is one signal — no identical lift/scale on every card, no image zoom on hover, no hover on non-interactive elements, hover never moves neighbours; no parallax, custom cursor, or pulsing dot, infinite loops only for loaders/one ≤4s/one ambient ≥8s, scroll choreography one pattern with static end-state default; no flashing above threshold, reduced-motion keeps a meaningful state alternative instead of a global kill.
+
 ## Checklist
 
 - [ ] Only transform/opacity animated (clip/filter sparing)

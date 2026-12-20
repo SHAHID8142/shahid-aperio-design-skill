@@ -51,6 +51,9 @@ with reasons and examples — read
 
 - [Enhancement] Sizes in `rem`, measure in `ch`, so user font preferences and zoom compose.
 
+**External audit additions (2026-12-20):**
+- [U9/U41/U57/U59] Balanced headings and pretty body wrap; manual breaks only at phrase boundaries, checked 375–1440px; curly quotes and true ellipsis; display cap ~6rem, tracking ≥−0.04em, paragraph rhythm by spacing XOR indent, light-on-dark gets more leading/tracking/weight; never negative tracking below 16px, no italic emphasis in labels; labels ≤15px never uppercase/small-caps/wide-tracked, mono is not a label costume, a heading is one weight/style/colour with no styled word inside.
+
 ## Checklist
 
 - [ ] Sizes from one ratio; four or five per screen at most

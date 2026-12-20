@@ -50,6 +50,9 @@ with reasons and examples — read
 
 - [Enhancement] Product-card compare-at pricing and checkout promo honesty follow `product-cards-and-pdp` and `cart-and-checkout-flow`.
 
+**External audit additions (2026-12-20):**
+- [U5] Never invent proof — metrics, testimonials, logos, ratings trace to owner material or are removed/visibly marked unverified; a bare figure carries unit, source, and meaning.
+
 ## Checklist
 
 - [ ] Reference price is a price actually charged (EU: lowest in 30 days)

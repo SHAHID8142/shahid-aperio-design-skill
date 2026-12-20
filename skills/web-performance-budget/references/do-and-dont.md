@@ -1,0 +1,60 @@
+# Reference: Web performance budget — what to do, what not to do
+
+How to design this well, and how not to. Read this with `../SKILL.md`.
+Adopted 2026-12-20 from the external-skills gap audit; inspiration
+credited in `../SKILL.md` Source and `SOURCES.md`, rewritten, not copied.
+
+## 1. Split by route.
+
+**Do:** Initial JavaScript covers the first screen only; other routes load on demand.
+
+**Don't:** Admin-only code shipped to marketing visitors.
+
+**Why:** Measurable in a browser, DOM, or keyboard check; vague intent fails review.
+
+## 2. Drop unused dependencies.
+
+**Do:** Every shipped dependency is imported by shipped code; audit on a schedule.
+
+**Don't:** Budget claimed with no measured number.
+
+**Why:** Measurable in a browser, DOM, or keyboard check; vague intent fails review.
+
+## 3. Lazy below the fold.
+
+**Do:** Non-critical widgets, charts, and embeds load after first paint or on approach.
+
+**Don't:** Admin-only code shipped to marketing visitors.
+
+**Why:** Measurable in a browser, DOM, or keyboard check; vague intent fails review.
+
+## 4. Budget with a number.
+
+**Do:** State an initial-JS ceiling and fail review when a change crosses it without justification.
+
+**Don't:** Budget claimed with no measured number.
+
+**Why:** Measurable in a browser, DOM, or keyboard check; vague intent fails review.
+
+## 5. Measure on throttled profiles.
+
+**Do:** Budget checks run on mid-tier mobile CPU/network, not the developer machine.
+
+**Don't:** Admin-only code shipped to marketing visitors.
+
+**Why:** Measurable in a browser, DOM, or keyboard check; vague intent fails review.
+
+## Bad vs Good
+
+**Bad:** Shipping the anti-pattern above and calling it done.
+
+**Good:** Applying rule 1, then proving it with the first Verify step
+in `../SKILL.md` before handoff.
+
+```text
+check: rule 1 measured -> pass/fail with value
+```
+
+## Quick test
+
+Bundle analyser shows initial JS equals first-screen code. If that cannot be shown, the rule is not applied yet.

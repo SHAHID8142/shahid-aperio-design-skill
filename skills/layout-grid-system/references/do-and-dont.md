@@ -88,3 +88,11 @@ How to design this well, and how not to. Read this with `../SKILL.md`: the skill
 **Don't:** Padding hacks, four-property overlays, flex centring chains.
 
 **Why:** One declarative line states intent and removes layout-shift hacks.
+
+## External audit additions (2026-12-20)
+
+**Do:** Apply the [U4/U24/U28/U29] rule in `../SKILL.md` and prove it with its stated check.
+
+**Don't:** Treat it as taste; if the check cannot be shown, it is not applied.
+
+**Why:** Adopted from the Impeccable/Hallmark/Unslop gap audit, rewritten measurably; credits in `SOURCES.md`.

@@ -104,3 +104,11 @@ How to design this well, and how not to. Read this with `../SKILL.md`: the skill
 2. Count visible choices at each decision point; stage anything beyond a scannable set
 3. 375px: primary action thumb-reachable and ≥44px; grouping readable without borders
 4. First/last list items carry the key offer or action
+
+## External audit additions (2026-12-20)
+
+**Do:** Apply the [C1] rule in `../SKILL.md` and prove it with its stated check.
+
+**Don't:** Treat it as taste; if the check cannot be shown, it is not applied.
+
+**Why:** Adopted from the Impeccable/Hallmark/Unslop gap audit, rewritten measurably; credits in `SOURCES.md`.

@@ -69,3 +69,11 @@ is a system. Anything else is decoration by accident.
 ```
 
 **Why the bad pattern fails:** Small text on very long lines makes readers lose the return path and quit.
+
+## External audit additions (2026-12-20)
+
+**Do:** Apply the [U9/U41/U57/U59] rule in `../SKILL.md` and prove it with its stated check.
+
+**Don't:** Treat it as taste; if the check cannot be shown, it is not applied.
+
+**Why:** Adopted from the Impeccable/Hallmark/Unslop gap audit, rewritten measurably; credits in `SOURCES.md`.

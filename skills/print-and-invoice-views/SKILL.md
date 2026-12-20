@@ -32,6 +32,9 @@ with reasons and examples — read
 7. **Verify both paper sizes.** Print Preview 100% A4 and Letter: no clipped currency columns, no wrapped figures, clean page-2 on 20+ line items.
 8. [Enhancement] Filename for Save PDF defaults to document reference (invoice-1042.pdf) via document title.
 
+**External audit additions (2026-12-20):**
+- [U46] Print expands sections that are hidden on screen but relevant on paper; page numbers and document metadata present in multi-page output.
+
 ## Checklist
 
 - [ ] @page 12–18mm, A4+Letter, Print action present

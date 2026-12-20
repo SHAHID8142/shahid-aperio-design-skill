@@ -32,6 +32,9 @@ with reasons and examples — read
 7. **Multiple panels may stay open.** No auto-collapse on opening another; sudden height collapse causes disorienting scroll jumps.
 8. [Enhancement] Tab activation mode (automatic vs manual) chosen deliberately: automatic only when panels render instantly.
 
+**External audit additions (2026-12-20):**
+- [U30] CSS-only radio tabs never position panels absolute at top:0; switching tabs must not jump page scroll.
+
 ## Checklist
 
 - [ ] Links for routes, ARIA tabs only in-page

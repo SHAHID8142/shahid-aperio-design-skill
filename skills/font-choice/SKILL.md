@@ -32,6 +32,9 @@ with reasons and examples — read
 
 - [Enhancement] `font-display: swap` with metric-compatible fallback to limit layout shift (CLS).
 
+**External audit additions (2026-12-20):**
+- [U39/U59] Subset fonts, preload critical faces only, ship used weights only, `font-synthesis:none`, banned-default list enforced; mono never used as a label costume. Dense app surfaces may use a deliberate system stack (C13 split); marketing surfaces may not.
+
 ## Checklist
 
 - [ ] Font chosen for product character, not default habit

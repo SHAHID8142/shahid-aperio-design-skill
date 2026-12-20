@@ -88,3 +88,11 @@ How to design this well, and how not to. Read this with `../SKILL.md`: the skill
 2. 20+ line items: header repeats page 2, totals unsplit
 3. Dark theme on screen still prints white/dark
 4. Links readable on paper; QR scans
+
+## External audit additions (2026-12-20)
+
+**Do:** Apply the [U46] rule in `../SKILL.md` and prove it with its stated check.
+
+**Don't:** Treat it as taste; if the check cannot be shown, it is not applied.
+
+**Why:** Adopted from the Impeccable/Hallmark/Unslop gap audit, rewritten measurably; credits in `SOURCES.md`.

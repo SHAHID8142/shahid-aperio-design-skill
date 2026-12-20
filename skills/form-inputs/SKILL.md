@@ -42,6 +42,9 @@ with reasons and examples — read
 
 - **Floating label + centre-grow underline (decorative variant).** Label sits inside, floats up and shrinks on `:focus-within` via transform; bottom accent pseudo-element scales X 0→1 from centre (origin left = wipe) (merged from Ania Kubow reel, 2026-11-17, transcript-extracted). [Enhancement] Keep the floated label readable at filled state, never placeholder-only labelling, and keep a visible border/focus indicator beyond the animated line.
 
+**External audit additions (2026-12-20):**
+- [U33/U34] Input geometry stable: constant border width, ring via outline, height equals adjacent button, helper text reserves one line-height and error replaces it with zero layout shift; paste never blocked, explicit button `type`, submit stays enabled until the request starts, failed submit focuses the first invalid field.
+
 ## Checklist
 
 - [ ] Visible label outside every field

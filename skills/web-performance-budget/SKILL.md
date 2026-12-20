@@ -1,0 +1,54 @@
+---
+name: web-performance-budget
+description: Keep shipped bundles lean — route-level code splitting, unused dependency removal, lazy loading below the fold, and an initial-JavaScript budget tied to the first screen. Use when auditing bundle size or setting performance budgets.
+---
+
+# Web performance budget
+
+Keep shipped bundles lean — route-level code splitting, unused dependency removal, lazy loading below the fold, and an initial-JavaScript budget tied to the first screen..
+
+For the explained do / don't version — how to design it and how not to,
+with reasons and examples — read
+[references/do-and-dont.md](references/do-and-dont.md) alongside this skill.
+
+## When to use
+
+**Use when:**
+
+- Bundle audits, code splitting, load budgets.
+
+**Do NOT use when:** Perceived loading states (`perceived-performance`) or image sizing (`media-and-file-upload`).
+
+## Rules
+
+1. **Split by route.** Initial JavaScript covers the first screen only; other routes load on demand.
+2. **Drop unused dependencies.** Every shipped dependency is imported by shipped code; audit on a schedule.
+3. **Lazy below the fold.** Non-critical widgets, charts, and embeds load after first paint or on approach.
+4. **Budget with a number.** State an initial-JS ceiling and fail review when a change crosses it without justification.
+5. **Measure on throttled profiles.** Budget checks run on mid-tier mobile CPU/network, not the developer machine.
+
+6. [Enhancement] State the check result in handoff with the measured value, not an adjective.
+
+## Checklist
+
+- [ ] Split by route
+- [ ] Drop unused dependencies
+- [ ] Lazy below the fold
+- [ ] Budget with a number
+- [ ] Measure on throttled profiles
+
+## Anti-patterns
+
+- Admin-only code shipped to marketing visitors.
+- Budget claimed with no measured number.
+
+## Verify
+
+1. Bundle analyser shows initial JS equals first-screen code.
+2. Throttled load meets the stated ceiling.
+3. Handoff names the measured result for each check above.
+
+## Source
+
+Gap-audit adoption 2026-12-20, inspired by Impeccable (Apache-2.0) — gap-audit inspiration, rewritten; no endorsement. Rules rewritten in
+SADS measurable format; no external text copied.

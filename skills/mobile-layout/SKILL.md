@@ -33,6 +33,9 @@ with reasons and examples — read
 
 - [Enhancement] Page grid above 640px follows `layout-grid-system`; navigation shell follows `app-shell-navigation`.
 
+**External audit additions (2026-12-20):**
+- [U10/U55] Detect input capability with pointer/hover queries, not device or width alone (touch laptop and tablet-with-keyboard both correct); leave 30–40% text-expansion room; dense previews are simplified on mobile, never shrunk until illegible.
+
 ## Checklist
 
 - [ ] Tables as cards or key columns under 640px

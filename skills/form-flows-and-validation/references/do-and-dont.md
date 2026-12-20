@@ -96,3 +96,11 @@ How to design this well, and how not to. Read this with `../SKILL.md`: the skill
 **Don't:** Let three inline errors shove the submit button down the page.
 
 **Why:** Users aim at where the button was; a jumping submit makes them chase it and miss.
+
+## External audit additions (2026-12-20)
+
+**Do:** Apply the [U19] rule in `../SKILL.md` and prove it with its stated check.
+
+**Don't:** Treat it as taste; if the check cannot be shown, it is not applied.
+
+**Why:** Adopted from the Impeccable/Hallmark/Unslop gap audit, rewritten measurably; credits in `SOURCES.md`.

@@ -5,7 +5,7 @@ description: Umbrella design-system router for Shahid Aperio Design Skill (SADS)
 
 # SADS — Shahid Aperio Design Skill Router
 
-When invoked with `SADS` or `/SADS`, act as a disciplined UI/UX router across the 58 sub-skills in `skills/`. Do **not** load every skill into context. Select only the skills directly needed for the current task, apply them together, and verify the result.
+When invoked with `SADS` or `/SADS`, act as a disciplined UI/UX router across the 71 sub-skills in `skills/`. Do **not** load every skill into context. Select only the skills directly needed for the current task, apply them together, and verify the result.
 
 ## When to use
 
@@ -107,9 +107,9 @@ When two active skills pull in opposite directions, resolve the clash using this
 
 ---
 
-## 5. Complete 58-Skill Routing Map
+## 5. Complete 71-Skill Routing Map
 
-### Tier 1: Foundations (19 Skills)
+### Tier 1: Foundations (21 Skills)
 Global visual language, layout geometry, navigation frame, and motion physics.
 
 | Skill | Use when (Triggers) | Do NOT use when (Skip) |
@@ -133,8 +133,10 @@ Global visual language, layout geometry, navigation frame, and motion physics.
 | `dark-mode-craft` | Dark elevation, desaturated accents, zero-FOUC theme, media dimming | Token architecture (`design-tokens`) |
 | `ux-microcopy-and-labels` | Verb+noun buttons, blame-free errors, vocabulary, formatting | Error architecture (`error-and-recovery-states`) |
 | `keyboard-and-focus-system` | Focus-visible, tab order, roving tabindex, SPA focus, shortcut safety | Dialog traps (`modals-and-drawers`) |
+| `rtl-bidi-layout` | RTL locales: logical properties, mirroring, bidi isolation | Latin-only pages (`layout-grid-system`) |
+| `cjk-typography` | CJK script families, leading, line-breaking, punctuation | RTL work (`rtl-bidi-layout`) |
 
-### Tier 2: Components & Interactions (21 Skills)
+### Tier 2: Components & Interactions (23 Skills)
 Reusable UI controls, overlays, data widgets, and direct manipulation mechanics.
 
 | Skill | Use when (Triggers) | Do NOT use when (Skip) |
@@ -160,8 +162,10 @@ Reusable UI controls, overlays, data widgets, and direct manipulation mechanics.
 | `media-and-file-upload` | Building file dropzones, pickers, upload queues, progress/retry, or CLS-safe images and avatar fallbacks | Inline chat composer attachments (`ai-composer`) |
 | `pricing-tables` | Pre-signup pricing cards, billing toggle, comparison matrix, pricing FAQ | Post-signup billing (`billing-page`) |
 | `bulk-actions-and-selection` | Multi-row checkboxes, tri-state select-all, cross-page banner, bulk bar | Single-row actions (`table-row-actions`) |
+| `gesture-and-drag-controls` | Custom sliders/drag surviving interrupted gestures | Standard inputs (`form-inputs`) |
+| `image-code-treatments` | Canvas glyph/halftone/dither on one main visual | Ordinary images (`media-and-file-upload`) |
 
-### Tier 3: Screens, States & Flows (18 Skills)
+### Tier 3: Screens, States & Flows (27 Skills)
 End-to-end user journeys, system states, and high-stakes domain screens.
 
 | Skill | Use when (Triggers) | Do NOT use when (Skip) |
@@ -186,6 +190,15 @@ End-to-end user journeys, system states, and high-stakes domain screens.
 | `print-and-invoice-views` | @media print invoices/receipts, A4/Letter, break control | On-screen tables (`table-density`) |
 
 ---
+| `redesign-preservation` | Redesign triage, audit-first, preserve content/wiring/brand | Greenfield builds |
+| `email-design` | HTML email: 600px column, inline CSS, no hover dependence | Web pages |
+| `web-performance-budget` | Route splitting, dependency audit, initial-JS budget | Loading states (`perceived-performance`) |
+| `imagery-and-proof-slots` | Marketing imagery slots, photo-area budget, proof placement | Upload mechanics (`media-and-file-upload`) |
+| `page-anatomy-by-job` | Page structure from visitor job: subscribe/book/buy/hire | Hero execution (`landing-hero-and-conversion`) |
+| `anti-template-rotation` | Fingerprint log limiting shared axes across recent builds | Single-page shape (`page-shape-vocabulary`) |
+| `brand-truth-verification` | Theme real brands from fetched values, never memory | Palette invention (`color-system`) |
+| `comp-before-build` | Two comps one axis, approval gate, exact-size check | Full builds |
+| `page-shape-vocabulary` | Named macrostructures, card-deck delta rule | Section execution (`layout-grid-system`) |
 
 ## 6. Mandatory Output Report
 
@@ -196,6 +209,13 @@ Whenever `SADS` runs, include a brief audit block at the end of your response:
 - **Nearby Skills Skipped:** `<1 to 3 close skills intentionally excluded and why>`
 - **Conflicts Resolved:** `<state any clash resolved via Section 4, or "None">`
 - **Verification Checked:** `<concrete checks passed: keyboard, contrast, 375px mobile, light/dark, or error states>`
+
+**External audit additions (2026-12-20):**
+
+- [U45] **Mode per surface.** Classify each surface persuade / operate / read / experience; design ambition scales to the mode (a tool landing page and its app screen route differently).
+- [U53] **Waiver discipline.** The accessibility/security floor is never waivable; other exceptions are logged with guard and reason, more than three exceptions means it is house style and gets written as a rule; finish review by a non-builder where possible.
+- [U60] **Material inventory first.** Before building, inventory real material, pictures, and absent proof; facts are never inferred to fill slots.
+- [C1/C6/C25] Decision points offer at most four options; nested cards are banned (nested-radius formula covers legitimate panels); in RTL/CJK locales, locale correctness wins over Latin defaults (see `rtl-bidi-layout`, `cjk-typography`).
 
 ## Checklist
 

@@ -31,6 +31,9 @@ with reasons and examples — read
 
 - [Enhancement] Charts expose a text/table alternative (`role="img"` + description or visually-hidden table).
 
+**External audit additions (2026-12-20):**
+- [U14/U58] One dominant chart at least two-thirds width, one accent series, chart type chosen by the data question, parts-of-whole as stacked bar never pie/gauge, over 7 categories becomes a table; no decorative sparklines.
+
 ## Checklist
 
 - [ ] Bars from zero; line truncation labelled

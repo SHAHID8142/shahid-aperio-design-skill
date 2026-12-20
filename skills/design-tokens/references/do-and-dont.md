@@ -101,3 +101,11 @@ Search the codebase for raw colour, spacing, and shadow values outside the token
 **Don't:** Same radius on parent and child corners.
 
 **Why:** Concentric corners share a centre; equal radii pinch the gap unevenly and read as misalignment.
+
+## External audit additions (2026-12-20)
+
+**Do:** Apply the [U8/U26/U27/U57/U58] rule in `../SKILL.md` and prove it with its stated check.
+
+**Don't:** Treat it as taste; if the check cannot be shown, it is not applied.
+
+**Why:** Adopted from the Impeccable/Hallmark/Unslop gap audit, rewritten measurably; credits in `SOURCES.md`.

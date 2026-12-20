@@ -69,3 +69,11 @@ font-family: "Brand Sans", system-ui; /* never loaded */
 ```
 
 **Why the bad pattern fails:** Specifying an unloaded font shows the designer one face and visitors another.
+
+## External audit additions (2026-12-20)
+
+**Do:** Apply the [U39/U59] rule in `../SKILL.md` and prove it with its stated check.
+
+**Don't:** Treat it as taste; if the check cannot be shown, it is not applied.
+
+**Why:** Adopted from the Impeccable/Hallmark/Unslop gap audit, rewritten measurably; credits in `SOURCES.md`.

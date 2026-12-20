@@ -88,3 +88,11 @@ How to design this well, and how not to. Read this with `../SKILL.md`: the skill
 2. Reload with ?tab=security: correct tab active; share link lands on it
 3. Accordion: headers are buttons/details, aria-expanded correct, two panels open together
 4. 375px: tab bar scrolls with cue or adapts; headers ≥44px
+
+## External audit additions (2026-12-20)
+
+**Do:** Apply the [U30] rule in `../SKILL.md` and prove it with its stated check.
+
+**Don't:** Treat it as taste; if the check cannot be shown, it is not applied.
+
+**Why:** Adopted from the Impeccable/Hallmark/Unslop gap audit, rewritten measurably; credits in `SOURCES.md`.

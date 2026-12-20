@@ -31,6 +31,9 @@ with reasons and examples — read
 6. **One texture system per surface.** Mixing risograph grain + holographic foil + clay shadows is costume, not craft.
 7. [Enhancement] Print-origin textures (risograph, letterpress, screen print) suit print-adjacent brands: the medium of the business becomes the look of the site.
 
+**External audit additions (2026-12-20):**
+- [U50/U56] Texture budget: one family per page, opacity caps, never animated, `pointer-events:none`, contrast verified on the textured result; grain applied in code, not baked into generated imagery.
+
 ## Checklist
 
 - [ ] Material reference named, with its process rules

@@ -32,6 +32,9 @@ with reasons and examples — read
 7. **Clean utility bar.** Copyright, Privacy/Terms, optional language/theme switcher, alignment intact at 375px.
 8. [Enhancement] Footer repeats the primary CTA once for long pages, styled secondary so it never competes with in-page primaries.
 
+**External audit additions (2026-12-20):**
+- [U35/U51] Button and nav labels never wrap 320–1920px; footer labels shorten, then nowrap, then collapse, in that order; logo is a flat monochrome wordmark, no gradient tile.
+
 ## Checklist
 
 - [ ] Header 4–6 links, ≤2 actions, 64–72px, drawer <768px with Escape

@@ -88,3 +88,11 @@ How to design this well, and how not to. Read this with `../SKILL.md`: the skill
 2. 375px: footer accordions work, utility bar aligned, no overflow
 3. Contrast-check footer links light and dark themes
 4. Newsletter submit: inline success/error without reload
+
+## External audit additions (2026-12-20)
+
+**Do:** Apply the [U35/U51] rule in `../SKILL.md` and prove it with its stated check.
+
+**Don't:** Treat it as taste; if the check cannot be shown, it is not applied.
+
+**Why:** Adopted from the Impeccable/Hallmark/Unslop gap audit, rewritten measurably; credits in `SOURCES.md`.

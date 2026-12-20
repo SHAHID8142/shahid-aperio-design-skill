@@ -36,6 +36,9 @@ with reasons and examples — read
 
 - [Enhancement] Multi-row selection and batch actions follow `bulk-actions-and-selection`.
 
+**External audit additions (2026-12-20):**
+- [U38] Drag-reorder ships arrow-key alternative plus live-region announcement of the new position.
+
 ## Checklist
 
 - [ ] At most three icon actions visible per row

@@ -42,6 +42,9 @@ with reasons and examples — read
 
 - [Enhancement] Timeouts, offline, and failure recovery follow `error-and-recovery-states`; transition timing follows `motion-and-microinteractions`.
 
+**External audit additions (2026-12-20):**
+- [U44] Core Web Vitals budgets LCP <2.5s and INP <200ms; reserve embed space, never inject content above existing content, `will-change` only during animation, virtualise long lists.
+
 ## Checklist
 
 - [ ] Safe actions update on tap; payments/deletes show real pending

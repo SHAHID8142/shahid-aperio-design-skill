@@ -80,3 +80,11 @@ How to design this well, and how not to. Read this with `../SKILL.md`: the skill
 2. 375px: single column, recommended tier first/marked, CTAs ≥44px
 3. Keyboard/screen reader: toggle state announced, matrix Yes/No readable as text
 4. Prices and CTAs align across cards with uneven descriptions
+
+## External audit additions (2026-12-20)
+
+**Do:** Apply the [U54] rule in `../SKILL.md` and prove it with its stated check.
+
+**Don't:** Treat it as taste; if the check cannot be shown, it is not applied.
+
+**Why:** Adopted from the Impeccable/Hallmark/Unslop gap audit, rewritten measurably; credits in `SOURCES.md`.

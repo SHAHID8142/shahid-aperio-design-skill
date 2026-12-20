@@ -34,6 +34,9 @@ with reasons and examples — read
 
 - **CSS one-liners replace hacks.** `display:grid; place-items:center` centres both axes; `aspect-ratio: 16/9` reserves video boxes without the padding hack; `inset: 0` covers overlays in one declaration (merged from Html Css Js Developers reel, 2026-12-13, transcript-extracted).
 
+**External audit additions (2026-12-20):**
+- [U4/U24/U28/U29] No identical icon+heading+text card grid as page scaffold, no card-in-card, icon-in-tile, or thick side stripe (C6: nested cards banned; nested-radius formula in `design-tokens` applies to legitimate panels); `overflow-x:clip` on html+body, never 100vw, dvh/svh not vh, never two `sticky;top:0`, tokenised z-scale; flex/grid children shrink below content size with deliberate truncate/clamp/wrap per element (100-char unbroken word must not overflow).
+
 ## Checklist
 
 - [ ] Container max-widths set (workspace + prose)

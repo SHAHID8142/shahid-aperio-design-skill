@@ -49,6 +49,9 @@ with reasons and examples — read
 
 - [Enhancement] Animated gradients respect `prefers-reduced-motion` (static end state).
 
+**External audit additions (2026-12-20):**
+- [U2] No gradient text, coloured glows, neon borders, or glass highlight as decoration; grep `background-clip:text` returns zero on marketing surfaces.
+
 ## Checklist
 
 - [ ] Distant-hue gradients interpolate in OKLCH

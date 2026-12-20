@@ -34,6 +34,9 @@ with reasons and examples — read
 
 - [Enhancement] Card overflow menus follow `menus-and-popovers`; page frame follows `app-shell-navigation`.
 
+**External audit additions (2026-12-20):**
+- [U14/U15/U52/U58] Stat cards are label + figure + compared change only — no sparkline or icon filler, every delta states its comparison basis; every data region ships loading/empty/error/full states, tables before cards; no big-number hero block.
+
 ## Checklist
 
 - [ ] Status dot + word, no alarm-coloured cards

@@ -36,6 +36,9 @@ with reasons and examples — read
 
 - [Enhancement] Auth-specific flows (OTP, enumeration-safe errors, password managers) follow `auth-and-login-screens`.
 
+**External audit additions (2026-12-20):**
+- [U19] An unwired form never prints success: it states nothing was sent, and handoff names the missing endpoint.
+
 ## Checklist
 
 - [ ] Single column 60–75ch; pairs only, stacked <640px

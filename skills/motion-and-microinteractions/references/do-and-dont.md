@@ -112,3 +112,11 @@ How to design this well, and how not to. Read this with `../SKILL.md`: the skill
 **Don't:** Instant state snaps on interactive rows/toggles, or silent saving states.
 
 **Why:** A correct but static panel feels dead; small compositor-cheap motion signals responsiveness.
+
+## External audit additions (2026-12-20)
+
+**Do:** Apply the [U7/U11/U36/U37/U47] rule in `../SKILL.md` and prove it with its stated check.
+
+**Don't:** Treat it as taste; if the check cannot be shown, it is not applied.
+
+**Why:** Adopted from the Impeccable/Hallmark/Unslop gap audit, rewritten measurably; credits in `SOURCES.md`.

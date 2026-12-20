@@ -80,3 +80,11 @@ How to design this well, and how not to. Read this with `../SKILL.md`: the skill
 2. Open menu near each viewport edge: flips/shifts, ≥8px padding, fully visible
 3. Tab to tooltip trigger: tooltip shows on focus, Escape dismisses, pointer can hover tooltip without it vanishing
 4. 375px touch: items ≥44px, menu fits width, destructive separated at bottom
+
+## External audit additions (2026-12-20)
+
+**Do:** Apply the [U31] rule in `../SKILL.md` and prove it with its stated check.
+
+**Don't:** Treat it as taste; if the check cannot be shown, it is not applied.
+
+**Why:** Adopted from the Impeccable/Hallmark/Unslop gap audit, rewritten measurably; credits in `SOURCES.md`.
