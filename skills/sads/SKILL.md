@@ -107,7 +107,7 @@ When two active skills pull in opposite directions, resolve the clash using this
 
 ---
 
-## 5. Complete 71-Skill Routing Map
+## 5. Complete 72-Skill Routing Map
 
 ### Tier 1: Foundations (21 Skills)
 Global visual language, layout geometry, navigation frame, and motion physics.

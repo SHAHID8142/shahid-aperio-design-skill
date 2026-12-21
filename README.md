@@ -3,7 +3,7 @@
 [![Validate skills](https://github.com/SHAHID8142/shahid-aperio-design-skill/actions/workflows/validate-skills.yml/badge.svg)](https://github.com/SHAHID8142/shahid-aperio-design-skill/actions/workflows/validate-skills.yml)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](./LICENSE)
 
-Shahid Aperio Design Skill — 71 UI/UX agent sub-skills plus the `sads`
+Shahid Aperio Design Skill — 72 UI/UX agent sub-skills plus the `sads`
 umbrella router, for vibe-coded projects.
 
 **The command is `SADS`.** In any agent or harness where these skills are
