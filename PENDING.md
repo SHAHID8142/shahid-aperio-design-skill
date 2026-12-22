@@ -16,6 +16,7 @@ Fast inbox for design reels, shorts, and references waiting to be triaged into `
 
 - https://www.facebook.com/reel/2706393109789085/ | Mindset Affiliates login checklist
 - https://www.facebook.com/reel/1201772838863030/ | Design Motion tooltip rules
+- https://www.facebook.com/reel/1681285053675618/ | Will Francis vibe-coded tells
 
 ---
 
