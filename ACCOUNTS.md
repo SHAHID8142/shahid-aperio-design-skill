@@ -20,6 +20,7 @@ even when individual links work — that limit is noted per account.
 | Spillin AI | Facebook | (via individual reel links) | Vibe-coding/security reels | Individual links only so far | 2026-12-20 |
 | Mindset Affiliates | Facebook | (via individual reel links) | Build/security checklist reels | Individual links only so far | 2026-12-21 |
 | Will Francis | Facebook | (via individual reel links) | AI/vibe-coding design reels | Individual links only so far | 2026-12-22 |
+| Zakaria Ourhou | Facebook | (via individual reel links) | Web design lesson reels | Individual links only so far | 2026-12-23 |
 
 ## Owner accounts (saved collections)
 
