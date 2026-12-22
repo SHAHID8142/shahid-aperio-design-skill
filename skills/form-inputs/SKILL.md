@@ -45,6 +45,8 @@ with reasons and examples — read
 **External audit additions (2026-12-20):**
 - [U33/U34] Input geometry stable: constant border width, ring via outline, height equals adjacent button, helper text reserves one line-height and error replaces it with zero layout shift; paste never blocked, explicit button `type`, submit stays enabled until the request starts, failed submit focuses the first invalid field.
 
+- **Dropdown is not the default choice control.** AI defaults to dropdowns because they compress any option count; choose by count and comparison need instead. [Enhancement] 2 options = toggle/segmented, 3–5 visible options = radio/segmented, 6+ or space-constrained = dropdown, long searchable lists = combobox (merged from Memorisely reel, 2026-11-02, caption-extracted).
+
 ## Checklist
 
 - [ ] Visible label outside every field

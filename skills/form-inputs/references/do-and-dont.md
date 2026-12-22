@@ -101,3 +101,11 @@ Tab through the form: every field shows a clear focus ring. Tap each field on a 
 **Don't:** Treat it as taste; if the check cannot be shown, it is not applied.
 
 **Why:** Adopted from the Impeccable/Hallmark/Unslop gap audit, rewritten measurably; credits in `SOURCES.md`.
+
+## Merged: dropdown overuse (Memorisely, 2026-11-02)
+
+**Do:** Visible options for small sets, dropdown only when count/space demands, combobox for searchable lists.
+
+**Don't:** Dropdown for 2–5 options users must compare.
+
+**Why:** Hidden options cost a click and memory; visible options compare at a glance.

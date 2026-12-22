@@ -32,7 +32,8 @@ with reasons and examples — read
 7. [Enhancement] Type-ahead in menus (first-letter jump) per APG; submenu, if any, opens on ArrowRight and closes on ArrowLeft.
 
 **External audit additions (2026-12-20):**
-- [U31] Tooltip delay 800–1000ms on hover, 0ms on keyboard focus.
+
+- **Tooltip rules.** Open after 400–600ms hover (supersedes the earlier 800–1000ms audit value), close 100ms after pointer leaves, skip the delay moving between adjacent triggers, instant on keyboard focus; label + shortcut only (full sentence = popover); 6–8px offset, small arrow, flips to never cover trigger; max 240px wide, 13px text, strong contrast; never hide essential info in a tooltip — touch has no hover and the control must make sense without it (merged from Design Motion reel, 2026-12-22, transcript-extracted).
 
 ## Checklist
 

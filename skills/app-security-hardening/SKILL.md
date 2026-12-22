@@ -32,6 +32,8 @@ with reasons and examples — read
 7. **Legal layer.** Terms ban copying/scraping, copyright notice on site and code, dated commits kept as proof of prior creation. [Enhancement] This deters and documents; it does not technically prevent cloning — never present it as protection.
 8. **Honest threat model.** [Enhancement] Hardening slows copying and protects revenue logic; the visible UI can always be rebuilt. Spend effort on server value (data, logic, service), not on obfuscating markup.
 
+- **Account-attack limits.** Failed-attempt limits/lockout, admin two-factor mandatory, sessions expire after inactivity, passwords hashed with a modern KDF never stored as text (merged from Mindset Affiliates reel, 2026-12-21). [Enhancement] Hashing means Argon2id/bcrypt/scrypt with per-user salt via a maintained auth library, never hand-rolled.
+
 ## Checklist
 
 - [ ] Paid/entitlement checks verified server-side with a tampered client

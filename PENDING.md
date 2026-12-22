@@ -14,12 +14,6 @@ Fast inbox for design reels, shorts, and references waiting to be triaged into `
 - https://youtube.com/shorts/abcdefghijk
 -->
 
-- https://www.facebook.com/reel/2706393109789085/ | Mindset Affiliates login checklist
-- https://www.facebook.com/reel/1201772838863030/ | Design Motion tooltip rules
-- https://www.facebook.com/reel/1681285053675618/ | Will Francis vibe-coded tells
-- https://www.facebook.com/reel/1949112399831796/ | Memorisely dropdown overuse
-- https://www.facebook.com/reel/1148511354225576/ | Zakaria Ourhou hero structure
-- https://www.facebook.com/reel/2360569791149858/ | Zakaria Ourhou design steps
 
 ---
 
@@ -54,3 +48,9 @@ Fast inbox for design reels, shorts, and references waiting to be triaged into `
 | 2026-12-20 | `MERGE` | `motion-and-microinteractions` + `ux-laws` | https://www.facebook.com/reel/1805105517244684/ | Heyyali premium tips. |
 | 2026-12-20 | `NEW` | `app-security-hardening` | https://www.facebook.com/reel/2809687042759421/ | Spillin AI anti-clone; clone-test claim unverified, not repeated. |
 | 2026-12-20 | `MERGE` | `booking-calendar` | https://www.facebook.com/reel/28980080115002696/ | Temporal line only; JS features otherwise SKIP. |
+| 2026-12-23 | `MERGE` | `auth-and-login-screens` + `app-security-hardening` | https://www.facebook.com/reel/2706393109789085/ | Mindset Affiliates login checklist. |
+| 2026-12-23 | `MERGE` | `menus-and-popovers` | https://www.facebook.com/reel/1201772838863030/ | Design Motion tooltips; 400-600ms supersedes U31 800-1000ms. |
+| 2026-12-23 | `MERGE` | `color-system` | https://www.facebook.com/reel/1681285053675618/ | Will Francis tells; cream-orange added, rest already covered. |
+| 2026-12-23 | `MERGE` | `form-inputs` | https://www.facebook.com/reel/1949112399831796/ | Memorisely dropdown overuse; caption only. |
+| 2026-12-23 | `MERGE` | `landing-hero-and-conversion` | https://www.facebook.com/reel/1148511354225576/ | Zakaria Ourhou hero structure. |
+| 2026-12-23 | `MERGE` | `whitespace-proximity` + `product-cards-and-pdp` | https://www.facebook.com/reel/2360569791149858/ | Zakaria Ourhou design steps. |

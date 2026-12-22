@@ -88,3 +88,11 @@ How to design this well, and how not to. Read this with `../SKILL.md`: the skill
 **Don't:** Treat it as taste; if the check cannot be shown, it is not applied.
 
 **Why:** Adopted from the Impeccable/Hallmark/Unslop gap audit, rewritten measurably; credits in `SOURCES.md`.
+
+## Merged: tooltip rules (Design Motion, 2026-12-22)
+
+**Do:** 400–600ms open, 100ms close, no delay between neighbours, label+shortcut, 6–8px offset with flip, ≤240px.
+
+**Don't:** Instant open on pass-through, essential info tooltip-only, sentence-length tooltips.
+
+**Why:** Instant tooltips flicker and obstruct; delayed label-only tooltips inform without getting in the way.

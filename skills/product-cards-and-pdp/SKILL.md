@@ -32,6 +32,8 @@ with reasons and examples — read
 7. **Terms near the button.** Shipping estimate, delivery window, returns beside purchase; deep specs/reviews in tabs/accordions (see `tabs-and-disclosure`).
 8. [Enhancement] Out-of-stock PDP keeps price/variants visible with notify capture instead of a dead page.
 
+- **Card composition steps.** Options in one line, price inside the button, one card; sparse-info images fill full width unboxed instead of sitting in an empty box; bigger heading, brighter button colour (merged from Zakaria Ourhou reel, 2026-11-17).
+
 ## Checklist
 
 - [ ] Uniform ratio; baselines aligned

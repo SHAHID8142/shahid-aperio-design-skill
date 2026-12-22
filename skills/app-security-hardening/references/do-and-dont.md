@@ -36,3 +36,11 @@ POST /api/export  -> 403 for free accounts (server-side entitlement check)
 ## Quick test
 
 Search the production bundle for a known secret string and call one paid API as a free user. Both must fail.
+
+## Merged: account-attack limits (Mindset Affiliates, 2026-12-21)
+
+**Do:** Attempt limits, admin 2FA, session expiry, Argon2id/bcrypt hashing via maintained library.
+
+**Don't:** Unlimited password guesses, permanent sessions, plaintext or fast-hash storage.
+
+**Why:** Login is the cheapest attack surface; limits and hashing cap the damage of guessing and leaks.

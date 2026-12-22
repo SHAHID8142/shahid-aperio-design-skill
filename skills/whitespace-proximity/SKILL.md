@@ -124,6 +124,8 @@ with reasons and examples — read
 **External audit additions (2026-12-20):**
 - [U25] Surface ladder per seam — whitespace, then hairline, then tinted well, then card (border XOR shadow on marketing surfaces); vary the rung between adjacent seams.
 
+- **Group, don't separate everything.** Elements grouped into blocks read as units; uniform detail size flattens hierarchy — small label above each detail, two-column detail layout (merged from Zakaria Ourhou reel, 2026-11-17, transcript-extracted).
+
 ## Checklist
 
 - [ ] Every label is visibly closer to its field than to the group above

@@ -43,6 +43,8 @@ with reasons and examples — read
 **External audit additions (2026-12-20):**
 - [U2/U26/U40] No gradient-text/glow decoration (see `gradient-color`); pure #000/#fff and framework default palette values banned outside tokens, no colour literal outside the token block; OKLCH ramps taper chroma near black/white, simulate colour-vision deficiency before shipping, secondary text on coloured surfaces tinted from that hue.
 
+- **Cream-and-orange is the current AI tell.** The default AI palette migrated from purple gradients to cream + orange with one metallic/coloured headline word; supplying real brand colours and fonts is the fastest escape (merged from Will Francis reel, 2026-12-20, transcript partial; other tells already covered by audit upgrades U1/U4/U26/U39).
+
 ## Checklist
 
 - [ ] Screen proportions near 60-30-10; accent on ~3 elements max

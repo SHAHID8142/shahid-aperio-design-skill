@@ -34,6 +34,8 @@ with reasons and examples — read
 
 - **One combined log-in-or-sign-up form, email-first.** Strip confirm-password/username fields; a single email field with a real visible label and example placeholder (clear control when filled), social button above an "or" divider, passwordless verification-code step with resend helper text, primary button named for the action ("Continue with email"), and terms/privacy microcopy directly under the button with linked policies. Same structure in light and dark (merged from Zander reel, date not visible, on-screen extracted; audio unread). [Enhancement] Passwordless codes need paste/autofill support, expiry messaging, and a fallback for users without inbox access.
 
+- **Login pre-launch checklist.** Forgot-password present, reset links expire, email verification, show-password toggle, social sign-in option, identical error for wrong email or wrong password (merged from Mindset Affiliates reel, 2026-12-21, transcript-extracted).
+
 ## Checklist
 
 - [ ] Autocomplete exact; paste never blocked
