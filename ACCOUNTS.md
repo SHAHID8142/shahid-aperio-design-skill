@@ -18,6 +18,7 @@ even when individual links work — that limit is noted per account.
 | Zander | Facebook | (via individual reel links) | UX/UI design reels | Individual links only so far | 2026-12-20 |
 | Heyyali | Facebook | (via individual reel links) | UX/UI design tips reels | Individual links only so far | 2026-12-20 |
 | Spillin AI | Facebook | (via individual reel links) | Vibe-coding/security reels | Individual links only so far | 2026-12-20 |
+| Mindset Affiliates | Facebook | (via individual reel links) | Build/security checklist reels | Individual links only so far | 2026-12-21 |
 
 ## Owner accounts (saved collections)
 

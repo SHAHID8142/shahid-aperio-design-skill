@@ -14,6 +14,7 @@ Fast inbox for design reels, shorts, and references waiting to be triaged into `
 - https://youtube.com/shorts/abcdefghijk
 -->
 
+- https://www.facebook.com/reel/2706393109789085/ | Mindset Affiliates login checklist
 
 ---
 
