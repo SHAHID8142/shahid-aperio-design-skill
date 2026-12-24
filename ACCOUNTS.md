@@ -21,6 +21,8 @@ even when individual links work — that limit is noted per account.
 | Mindset Affiliates | Facebook | (via individual reel links) | Build/security checklist reels | Individual links only so far | 2026-12-21 |
 | Will Francis | Facebook | (via individual reel links) | AI/vibe-coding design reels | Individual links only so far | 2026-12-22 |
 | Zakaria Ourhou | Facebook | (via individual reel links) | Web design lesson reels | Individual links only so far | 2026-12-23 |
+| Strategy Fox | Facebook | (via individual reel links) | UX laws/colour lesson reels | Individual links only so far | 2026-12-24 |
+| Denny Kurien | Facebook | (via individual reel links) | Human texture/design reels | Individual links only so far | 2026-12-24 |
 
 ## Owner accounts (saved collections)
 
