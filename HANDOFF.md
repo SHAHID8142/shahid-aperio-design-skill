@@ -1,0 +1,43 @@
+# SADS Handoff — read this first
+
+You are taking over SADS (`SHAHID8142/shahid-aperio-design-skill`, public, Apache-2.0) for Shahidul Islam, Sr. Graphic Designer (15+ years), Asia/Dhaka. He sends Facebook/YouTube reel or short links; each becomes a checked design skill in this repo. Say SADS or /SADS invokes the router in `skills/sads/SKILL.md`.
+
+## Current state (2026-12-24)
+- 73 skills = 1 router (`sads`) + 72 sub-skills. Tiers: 21 Foundations / 23 Components & Interactions / 28 Screens, States & Flows.
+- `python3 scripts/check-skills.py --strict` must pass 0 errors, 0 warnings before any push.
+- PENDING.md Inbox at handoff: Zakaria Ourhou fix-bad-designs reel, GadirLabs make-app-fast reel (perceived performance). Process both first.
+- Nightly routine was set on the old account (process full inbox every night ~23:30 Dhaka, report commit); recreate it on the new account.
+
+## How Shahidul works
+- Short, direct instructions ("Push", "Process inbox", "Approved", a link). A single reel link is a complete instruction: decode, extract, triage, inbox, push, report commit + what could actually be read + inbox count.
+- "Process inbox" = execute all triaged items, no re-asking. A bare "Approved" after a decision report = full recommended package.
+- Report verified facts only: commit SHA, checker output, counts read from disk/live. State unreadable parts plainly, never invent.
+- If a spec's numbers are stale against disk/live repo, correct plainly and proceed on true state.
+- Approval gates are real for big/irreversible work; show scope first. No merge/deploy/production changes without explicit approval.
+
+## Standing SADS rules
+1. Every skill has `references/do-and-dont.md` (Do/Don't/Why, Bad vs Good with code, quick test) and SKILL.md links it.
+2. Reel similar to existing skill: merge as enhanced version without asking; credit the additional source in SOURCES.md.
+3. Reel has mistakes/incomplete info: flag the specific problem, propose improvements, never copy wrong instructions silently.
+4. Never alter/fabricate claims attributed to source creators in SOURCES.md. Standards-based additions are marked `[Enhancement]`. Owner-curated skills never get fabricated reel credits.
+5. Rewrite lessons in your own words; never copy transcript/caption verbatim. Log creator, date, link, and what was actually read (transcript / caption only / on-screen).
+6. New skill registration: folder `skills/<kebab-name>/`, router tier table, README tier table, AGENTS.md tier table, SOURCES.md row, counts updated everywhere, bundles/boundaries where relevant.
+7. Track every new source creator in ACCOUNTS.md. Dedupe against SOURCES.md + PENDING.md Processed before inboxing.
+8. Do not silently rewrite SKILL.md files to silence validator errors/warnings; report and ask.
+9. Router law: Project-Type Pre-Filter first (Marketing Site / SaaS App / E-Commerce / Printable-Docs), 3-6 skills per task max 8, conflict hierarchy Accessibility/Security/Data Safety > Mobile & Input Usability > Interaction Clarity & Honest UX > Visual Polish & Compact Density, mandatory audit block (Project Type, Skills Applied, Nearby Skills Skipped, Conflicts Resolved, Verification Checked).
+10. Tooltip hover delay is 400-600ms (Design Motion), superseding the old Hallmark 800-1000ms.
+
+## Extraction routes
+- Facebook: decode share link, then post read for caption/transcript/author/date. Some profiles return 403 Profile Not Accessible and some reels 404 via connector; then watch in browser and extract on-screen text. Audio you cannot hear is unreadable, not invented.
+- His saved-reels collection lives on his second Facebook account; the connector holds one account at a time.
+
+## Open items (do not re-ask unprompted)
+- CHANGELOG.md v1.0.0 notes still describe 59 skills vs current 73; update-vs-v1.1.0 choice is his.
+- `.github/workflows/validate-skills.yml` cannot be pushed by the GitHub integration (403, no workflow scope); he commits it via Actions tab, then verify first CI run green. README badge already points at it.
+- GitHub Release v1.0.0 publish and About description/topics are his manual UI steps.
+- `templates/workspace-agents-dispatcher.md` placeholders await his exact backend/SEO/security skill slugs.
+- ACCOUNTS.md "Owner accounts (saved collections)" section: his call to keep/trim/remove.
+- Install on his machine unverified: `npx skills add SHAHID8142/shahid-aperio-design-skill -g -y`; update: `npx skills update -g --source SHAHID8142/shahid-aperio-design-skill -y`.
+
+## First message to send the new agent
+"Read HANDOFF.md, README.md, AGENTS.md, PENDING.md, ACCOUNTS.md and SOURCES.md in SHAHID8142/shahid-aperio-design-skill, verify live state (skill count, checker --strict, inbox), report it back, then process the inbox. From now on process the full inbox every night and report the commit. I will send reel links; inbox, triage and push each one, and merge similar lessons into existing skills."
