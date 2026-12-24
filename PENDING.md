@@ -19,6 +19,7 @@ Fast inbox for design reels, shorts, and references waiting to be triaged into `
 - https://www.facebook.com/reel/1153816864380843/ | Design Motion grey scale
 - https://www.facebook.com/reel/1452642379767283/ | Coding With Abdullah skeleton vs spinner
 - https://www.facebook.com/reel/1203591608905939/ | Hamza Jilani upload details
+- https://www.facebook.com/reel/1879261156447872/ | Professor Glitch salon booking app
 
 ---
 
