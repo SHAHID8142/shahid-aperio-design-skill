@@ -3,7 +3,7 @@
 [![Validate skills](https://github.com/SHAHID8142/shahid-aperio-design-skill/actions/workflows/validate-skills.yml/badge.svg)](https://github.com/SHAHID8142/shahid-aperio-design-skill/actions/workflows/validate-skills.yml)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](./LICENSE)
 
-Shahid Aperio Design Skill — 73 UI/UX agent sub-skills plus the `sads`
+Shahid Aperio Design Skill — 74 UI/UX agent sub-skills plus the `sads`
 umbrella router, for vibe-coded projects.
 
 **The command is `SADS`.** In any agent or harness where these skills are
@@ -76,7 +76,7 @@ and open the linked `SKILL.md` when a task matches.
 
 ## Skills
 
-1 umbrella router + 73 sub-skills.
+1 umbrella router + 74 sub-skills.
 
 > **`sads` — the umbrella command.** Say `SADS` or `/SADS` and the agent
 > routes to the matching sub-skills below and applies them together.
@@ -141,6 +141,7 @@ and open the linked `SKILL.md` when a task matches.
 
 | Skill | What it does | Source |
 | --- | --- | --- |
+| [state-management](skills/state-management/SKILL.md) | Every state designed (loading/empty/partial/stale/offline/conflict/permission) and state ownership (URL/server/client/storage), one source of truth. | Owner request, 2026-12-24 |
 | [perceived-performance](skills/perceived-performance/SKILL.md) | Optimistic updates for safe actions, pending marks, quiet retry with visible rollback, skeletons matching real content. | Design Motion reels, 2026-11-22 + 2026-11-06 |
 | [error-and-recovery-states](skills/error-and-recovery-states/SKILL.md) | 404/403/500, error boundaries, offline, timeouts, session expiry. Isolated failures, three-part copy, recovery actions. | Owner-curated (Web Standards), 2026-12-20 |
 | [blank-page](skills/blank-page/SKILL.md) | Editors and empty states. Focus in title, chrome on hover, one hint, starting points fold away. | Design Motion reel, 2026-10-26 |

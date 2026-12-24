@@ -85,6 +85,7 @@ explicitly asked. Hybrid screens: one primary type + 1–2 cross-type skills.
 
 | Skill | Path | Use when | Skip / See instead |
 | --- | --- | --- | --- |
+| `state-management` | skills/state-management/SKILL.md | Designing all screen states (loading/empty/partial/stale/offline/conflict/permission) and state ownership (URL/server/client/storage) | Static pages with no data or interaction |
 | `perceived-performance` | skills/perceived-performance/SKILL.md | Adding optimistic updates, pending indicators, quiet retry/rollback, or content-matched skeletons | Hard error screens or offline banners (`error-and-recovery-states`) |
 | `error-and-recovery-states` | skills/error-and-recovery-states/SKILL.md | Handling 404/403/500 pages, widget error boundaries, offline banners, timeouts, or 401 recovery | Fresh first-run empty canvases (`blank-page`) |
 | `blank-page` | skills/blank-page/SKILL.md | Designing empty editors, fresh workspaces, or zero-data initial screens (title focus, hover chrome) | Zero results after applying filters (`filtering-and-pagination`) |

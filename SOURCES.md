@@ -112,3 +112,4 @@ imply endorsement.
 | 2026-12-23 | [landing-hero-and-conversion](skills/landing-hero-and-conversion/SKILL.md) | Zakaria Ourhou (Facebook reel, posted 2026-11-18) | https://www.facebook.com/reel/1148511354225576/ | MERGE: hero structure by type, transcript-extracted. |
 | 2026-12-23 | [whitespace-proximity](skills/whitespace-proximity/SKILL.md) + [product-cards-and-pdp](skills/product-cards-and-pdp/SKILL.md) | Zakaria Ourhou (Facebook reel, posted 2026-11-17) | https://www.facebook.com/reel/2360569791149858/ | MERGE: grouping/card steps, transcript-extracted. |
 | 2026-12-24 | [mobile-keyboard-inputs](skills/mobile-keyboard-inputs/SKILL.md) | Owner request (Shahidul, 2026-12-24) | — | NEW Tier 2: phone keyboard adapts per field (email/phone/decimal/calculator keypad). |
+| 2026-12-24 | [state-management](skills/state-management/SKILL.md) | Owner request (Shahidul, 2026-12-24) | — | NEW Tier 3: comprehensive state design + ownership. |
