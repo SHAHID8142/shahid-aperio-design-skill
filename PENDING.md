@@ -64,3 +64,4 @@ Fast inbox for design reels, shorts, and references waiting to be triaged into `
 | 2026-12-23 | `MERGE` | `whitespace-proximity` + `product-cards-and-pdp` | https://www.facebook.com/reel/2360569791149858/ | Zakaria Ourhou design steps. |
 | 2026-12-24 | `SKIP` | — | https://www.facebook.com/reel/1854646239016338/ | CodeCupps BFF backend architecture; not UI/UX, skipped per sweep rule. |
 | 2026-12-24 | `SKIP` | — | https://www.facebook.com/reel/2217862142359829/ | KodeKloud payment gateway system design; backend, not UI/UX. |
+| 2026-12-24 | `SKIP` | — | https://www.facebook.com/reel/1274175121464493/ | The Faction Group AI code-review pipeline; not UI/UX. |
