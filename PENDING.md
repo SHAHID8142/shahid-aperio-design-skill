@@ -10,7 +10,7 @@ Fast inbox for design reels, shorts, and references waiting to be triaged into `
 ## Inbox (Unprocessed)
 
 <!-- Paste links below as plain bullets. Examples:
-- https://www.facebook.com/reel/123456789 | table filter chips
+Example: facebook reel link format | table filter chips
 - https://youtube.com/shorts/abcdefghijk
 -->
 
@@ -87,8 +87,8 @@ Fast inbox for design reels, shorts, and references waiting to be triaged into `
 | 2026-12-23 | `MERGE` | `form-inputs` | https://www.facebook.com/reel/1949112399831796/ | Memorisely dropdown overuse; caption only. |
 | 2026-12-23 | `MERGE` | `landing-hero-and-conversion` | https://www.facebook.com/reel/1148511354225576/ | Zakaria Ourhou hero structure. |
 | 2026-12-23 | `MERGE` | `whitespace-proximity` + `product-cards-and-pdp` | https://www.facebook.com/reel/2360569791149858/ | Zakaria Ourhou design steps. |
-| 2026-12-24 | `SKIP` | — | https://www.facebook.com/reel/1854646239016338/ | CodeCupps BFF backend architecture; not UI/UX, skipped per sweep rule. |
-| 2026-12-24 | `SKIP` | — | https://www.facebook.com/reel/2217862142359829/ | KodeKloud payment gateway system design; backend, not UI/UX. |
-| 2026-12-24 | `SKIP` | — | https://www.facebook.com/reel/1274175121464493/ | The Faction Group AI code-review pipeline; not UI/UX. |
-| 2026-12-24 | `SKIP` | — | https://www.facebook.com/reel/1686391829719301/ | KodeKloud login-bot bcrypt interview; backend security, not UI/UX. |
+| 2026-12-24 | `SKIP` | — | https://www.facebook.com/reel/1854646239016338/ | CodeCupps BFF backend architecture; not UI/UX, skipped per sweep rule. Superseded 2026-12-24: re-inboxed under widened UI/UX + development rule; process from Inbox. |
+| 2026-12-24 | `SKIP` | — | https://www.facebook.com/reel/2217862142359829/ | KodeKloud payment gateway system design; backend, not UI/UX. Superseded 2026-12-24: re-inboxed under widened UI/UX + development rule; process from Inbox. |
+| 2026-12-24 | `SKIP` | — | https://www.facebook.com/reel/1274175121464493/ | The Faction Group AI code-review pipeline; not UI/UX. Superseded 2026-12-24: re-inboxed under widened UI/UX + development rule; process from Inbox. |
+| 2026-12-24 | `SKIP` | — | https://www.facebook.com/reel/1686391829719301/ | KodeKloud login-bot bcrypt interview; backend security, not UI/UX. Superseded 2026-12-24: re-inboxed under widened UI/UX + development rule; process from Inbox. |
 | 2026-12-24 | `SKIP` | — | https://www.facebook.com/reel/1578621730282880/ | Faction Group legal documents; business/legal, not UI/UX or development. |
