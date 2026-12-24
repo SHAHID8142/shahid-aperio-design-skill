@@ -28,6 +28,7 @@ even when individual links work — that limit is noted per account.
 | Hamza Jilani | Facebook | (via individual reel links) | UI/UX design reels (Arabic) | Individual links only so far | 2026-12-24 |
 | Professor Glitch | Facebook | (via individual reel links) | AI app-building tutorials | Individual links only so far | 2026-12-24 |
 | CodeCupps | Facebook | (via individual reel links) | Backend/architecture reels | Individual links only; UI/UX filter applies | 2026-12-24 |
+| KodeKloud | Facebook | (via individual reel links) | System design/backend reels | Individual links only; UI/UX filter applies | 2026-12-24 |
 
 ## Owner accounts (saved collections)
 
