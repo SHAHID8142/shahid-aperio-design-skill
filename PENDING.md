@@ -62,3 +62,4 @@ Fast inbox for design reels, shorts, and references waiting to be triaged into `
 | 2026-12-23 | `MERGE` | `form-inputs` | https://www.facebook.com/reel/1949112399831796/ | Memorisely dropdown overuse; caption only. |
 | 2026-12-23 | `MERGE` | `landing-hero-and-conversion` | https://www.facebook.com/reel/1148511354225576/ | Zakaria Ourhou hero structure. |
 | 2026-12-23 | `MERGE` | `whitespace-proximity` + `product-cards-and-pdp` | https://www.facebook.com/reel/2360569791149858/ | Zakaria Ourhou design steps. |
+| 2026-12-24 | `SKIP` | — | https://www.facebook.com/reel/1854646239016338/ | CodeCupps BFF backend architecture; not UI/UX, skipped per sweep rule. |
