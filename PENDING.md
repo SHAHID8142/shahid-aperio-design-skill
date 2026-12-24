@@ -85,3 +85,4 @@ Fast inbox for design reels, shorts, and references waiting to be triaged into `
 | 2026-12-24 | `SKIP` | — | https://www.facebook.com/reel/2217862142359829/ | KodeKloud payment gateway system design; backend, not UI/UX. |
 | 2026-12-24 | `SKIP` | — | https://www.facebook.com/reel/1274175121464493/ | The Faction Group AI code-review pipeline; not UI/UX. |
 | 2026-12-24 | `SKIP` | — | https://www.facebook.com/reel/1686391829719301/ | KodeKloud login-bot bcrypt interview; backend security, not UI/UX. |
+| 2026-12-24 | `SKIP` | — | https://www.facebook.com/reel/1578621730282880/ | Faction Group legal documents; business/legal, not UI/UX or development. |
