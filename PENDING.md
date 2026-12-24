@@ -11,7 +11,7 @@ Fast inbox for design reels, shorts, and references waiting to be triaged into `
 
 <!-- Paste links below as plain bullets. Examples:
 Example: facebook reel link format | table filter chips
-- https://youtube.com/shorts/abcdefghijk
+Example: youtube shorts link format
 -->
 
 - https://www.facebook.com/reel/1134333712854585/ | Zakaria Ourhou fix bad designs
