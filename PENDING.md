@@ -45,6 +45,7 @@ Fast inbox for design reels, shorts, and references waiting to be triaged into `
 - https://www.facebook.com/reel/4384241861893228/ | Faction Group database indexes
 - https://www.facebook.com/reel/1339298594739587/ | Faction Group dependency audit
 - https://www.facebook.com/reel/960174057144522/ | Cloud X Berry 8 API laws
+- https://www.facebook.com/reel/3293635037482070/ | Faction Group Cloudflare origin IP
 
 ---
 
