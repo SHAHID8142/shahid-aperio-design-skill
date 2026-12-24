@@ -31,6 +31,7 @@ even when individual links work — that limit is noted per account.
 | KodeKloud | Facebook | (via individual reel links) | System design/backend reels | Individual links only; UI/UX filter applies | 2026-12-24 |
 | Cloud X Berry | Facebook | (via individual reel links) | App/API security reels | Individual links only so far | 2026-12-24 |
 | The Faction Group LLC | Facebook | (via individual reel links) | Production/dev engineering reels | QUEUED for full account sweep (Shahidul, 2026-12-24) | 2026-12-24 |
+| Harun R. Rayhan | Facebook | (via individual reel links) | Vibe-coding app security reels (Bengali) | QUEUED for full account sweep (Shahidul, 2026-12-24) | 2026-12-24 |
 
 ## Owner accounts (saved collections)
 
