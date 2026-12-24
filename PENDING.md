@@ -22,6 +22,10 @@ Fast inbox for design reels, shorts, and references waiting to be triaged into `
 - https://www.facebook.com/reel/1879261156447872/ | Professor Glitch salon booking app
 - https://www.facebook.com/reel/2381731945955968/ | Memorisely token naming
 - https://www.facebook.com/reel/1916015099704184/ | Charles Liu fluted glass
+- https://www.facebook.com/reel/1854646239016338/ | CodeCupps BFF pattern (dev, re-inboxed)
+- https://www.facebook.com/reel/2217862142359829/ | KodeKloud payment gateway idempotency (dev, re-inboxed)
+- https://www.facebook.com/reel/1274175121464493/ | Faction Group AI code review (dev, re-inboxed)
+- https://www.facebook.com/reel/1686391829719301/ | KodeKloud login bot defence (dev, re-inboxed)
 
 ---
 

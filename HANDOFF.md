@@ -28,7 +28,7 @@ You are taking over SADS (`SHAHID8142/shahid-aperio-design-skill`, public, Apach
 10. Tooltip hover delay is 400-600ms (Design Motion), superseding the old Hallmark 800-1000ms.
 
 ## Account sweep rule (Shahidul, 2026-12-24)
-Sweep all tracked accounts' reels/shorts without him sharing links manually. Extract ONLY UI/UX-related, helpful instruction. Anything else (build tutorials, business, entertainment, off-topic) is skipped without extraction or writing. Report per account: enumerated, new, extracted, skipped off-topic, blocked.
+Sweep all tracked accounts' reels/shorts without him sharing links manually. Extract UI/UX instruction AND development/building instruction (frontend, backend, architecture, process) that helps build products. Skip only unrelated content (business, entertainment, off-topic). Report per account: enumerated, new, extracted, skipped off-topic, blocked.
 
 ## Extraction routes
 - Facebook: decode share link, then post read for caption/transcript/author/date. Some profiles return 403 Profile Not Accessible and some reels 404 via connector; then watch in browser and extract on-screen text. Audio you cannot hear is unreadable, not invented.
