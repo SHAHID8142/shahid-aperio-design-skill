@@ -26,6 +26,21 @@ Fast inbox for design reels, shorts, and references waiting to be triaged into `
 - https://www.facebook.com/reel/2217862142359829/ | KodeKloud payment gateway idempotency (dev, re-inboxed)
 - https://www.facebook.com/reel/1274175121464493/ | Faction Group AI code review (dev, re-inboxed)
 - https://www.facebook.com/reel/1686391829719301/ | KodeKloud login bot defence (dev, re-inboxed)
+- https://www.facebook.com/reel/1499501438916518/ | Design Motion three suns shadows
+- https://www.facebook.com/reel/1481098980892516/ | Design Motion search findable
+- https://www.facebook.com/reel/1839201624078136/ | Design Motion table density jobs
+- https://www.facebook.com/reel/1132184059605167/ | Design Motion banking safe
+- https://www.facebook.com/reel/2606990526379913/ | Design Motion brand tokens
+- https://www.facebook.com/reel/1537468401463400/ | Design Motion swap font
+- https://www.facebook.com/reel/1847944009718376/ | Design Motion billing trust
+- https://www.facebook.com/reel/2529407787540474/ | Design Motion Stripe checkout
+- https://www.facebook.com/reel/1675555607481018/ | Design Motion Raycast instant
+- https://www.facebook.com/reel/1111460338008332/ | Design Motion invisible containers
+- https://www.facebook.com/reel/1114841577734481/ | Design Motion drag decisions
+- https://www.facebook.com/reel/1077130178294248/ | Design Motion typography system
+- https://www.facebook.com/reel/1562348875576398/ | Design Motion AI dashboard slop
+- https://www.facebook.com/reel/2286226512205780/ | Design Motion pull to refresh
+- https://www.facebook.com/reel/1338683461665391/ | Design Motion button states
 
 ---
 
