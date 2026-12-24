@@ -27,6 +27,9 @@ You are taking over SADS (`SHAHID8142/shahid-aperio-design-skill`, public, Apach
 9. Router law: Project-Type Pre-Filter first (Marketing Site / SaaS App / E-Commerce / Printable-Docs), 3-6 skills per task max 8, conflict hierarchy Accessibility/Security/Data Safety > Mobile & Input Usability > Interaction Clarity & Honest UX > Visual Polish & Compact Density, mandatory audit block (Project Type, Skills Applied, Nearby Skills Skipped, Conflicts Resolved, Verification Checked).
 10. Tooltip hover delay is 400-600ms (Design Motion), superseding the old Hallmark 800-1000ms.
 
+## Account sweep rule (Shahidul, 2026-12-24)
+Sweep all tracked accounts' reels/shorts without him sharing links manually. Extract ONLY UI/UX-related, helpful instruction. Anything else (build tutorials, business, entertainment, off-topic) is skipped without extraction or writing. Report per account: enumerated, new, extracted, skipped off-topic, blocked.
+
 ## Extraction routes
 - Facebook: decode share link, then post read for caption/transcript/author/date. Some profiles return 403 Profile Not Accessible and some reels 404 via connector; then watch in browser and extract on-screen text. Audio you cannot hear is unreadable, not invented.
 - His saved-reels collection lives on his second Facebook account; the connector holds one account at a time.
