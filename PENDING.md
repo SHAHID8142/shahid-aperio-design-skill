@@ -44,6 +44,7 @@ Fast inbox for design reels, shorts, and references waiting to be triaged into `
 - https://www.facebook.com/reel/1374158158689114/ | Cloud X Berry API security mistakes
 - https://www.facebook.com/reel/4384241861893228/ | Faction Group database indexes
 - https://www.facebook.com/reel/1339298594739587/ | Faction Group dependency audit
+- https://www.facebook.com/reel/960174057144522/ | Cloud X Berry 8 API laws
 
 ---
 
