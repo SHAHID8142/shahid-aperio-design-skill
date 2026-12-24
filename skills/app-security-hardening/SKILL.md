@@ -34,6 +34,18 @@ with reasons and examples — read
 
 - **Account-attack limits.** Failed-attempt limits/lockout, admin two-factor mandatory, sessions expire after inactivity, passwords hashed with a modern KDF never stored as text (merged from Mindset Affiliates reel, 2026-12-21). [Enhancement] Hashing means Argon2id/bcrypt/scrypt with per-user salt via a maintained auth library, never hand-rolled.
 
+
+- **Never trust the client; server truth confirms (merged from Design Motion reel, posted 2026-07-31, on-screen text read 2026-12-24).** Client-side validation is fast feedback only; the server re-checks everything, including who is logged in, and the database write is atomic — all of it or none. Confirmation shown to the user comes from the server's response, not local assumption. Conflict resolved: the source shows optimistic UI inside an order flow; in SADS optimism stays scoped to safe/reversible actions (`perceived-performance` rule 2) and order/payment success is only ever server-confirmed.
+
+
+- **API access control in depth (merged from Cloud X Berry reel, posted 2026-11-25, transcript partial — cut off at mistake 5 of 10, remainder not attributed).** Hiding a feature in the UI is not security; attackers call the backend directly, so the backend verifies identity and permission on every request: who is requesting, what action, on which resource. Users must not reach data, actions, or fields (roles, pricing) beyond their permission. Validate the whole journey, not just single endpoints, so steps cannot be skipped to claim rewards (cart → pay → reward). Do not blindly trust external APIs (payments, auth, data): validate their responses and tokens on your side so a compromised provider does not compromise you. SSRF guard: never let user input choose URLs your server fetches without an allowlist and private-address blocking. [Enhancement] The caption also names rate limiting, input validation, sensitive-data exposure, and misconfiguration; those are covered by rules above and `auth-and-login-screens`, and are not credited as extracted detail.
+
+
+- **Protect the origin behind the CDN (merged from The Faction Group LLC reel, posted 2026-08-17, caption only — diagnosis read, no remediation returned).** A CDN/WAF only protects traffic that goes through it; an attacker who finds the real origin IP bypasses WAF, DDoS, and bot filtering entirely. Origin IPs leak through DNS history, email headers, and misconfigured subdomains — audit those. A CDN is an architecture to configure, not a switch to flip. [Enhancement] Remediation (ours, not the source's): restrict origin ingress to the CDN's published IP ranges or use authenticated origin pull / a tunnel, rotate an origin IP that has already leaked, and send mail from separate infrastructure so headers never name the origin.
+
+
+- **Signup abuse defence (merged from Harun R. Rayhan reel, posted 2026-09-02, Bengali caption only).** Rate-limit signup and auth endpoints — in the source case it contained a fake-signup attack's damage — and audit your own app for the controls before an attack, not after. Flagged gap: the source's IP banning is incomplete as stated; shared NAT/carrier IPs, dynamic addresses, and IPv6 rotation make permanent bans cause collateral lockouts while remaining easy to evade. [Enhancement] Frame bans as temporary and escalating, layered with CAPTCHA (with an accessible alternative), email verification, and device/behaviour signals; see `login-bot-defence` and `auth-and-login-screens`.
+
 ## Checklist
 
 - [ ] Paid/entitlement checks verified server-side with a tampered client

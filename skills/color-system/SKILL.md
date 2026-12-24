@@ -29,7 +29,7 @@ with reasons and examples — read
 4. **Tint your greys.** Mix roughly 4% of the accent hue into neutrals so the screen feels warm or cool on purpose, not by accident.
 5. **Blur test.** Blur the screen: three flat zones in 60-30-10 proportion, not confetti.
 6. **Contrast ratios, checked not eyeballed.** Body text 4.5:1; large text (24px, or 19px bold) 3:1; icons and input borders 3:1; placeholders 4.5:1 because they are still text. Light grey on white near 2:1 fails on a phone in sun.
-7. **Solid greys per theme.** Not black at 50% opacity — transparency changes with every background it crosses.
+7. **Solid greys per theme.** Not black at 50% opacity — transparency changes with every background it crosses. One scoped exception (merged 2026-12-24, grey-scale reel): a border sitting on a photo or coloured banner may use transparent black/white so it blends with what is under it; on flat themed surfaces the solid rule stands.
 8. **Text on images needs a scrim,** checked at the brightest spot behind the words. Disabled controls and logos are the recognised exemptions; everything else passes.
 
 - [Enhancement] Contrast pairs are tokenised (`--text-on-surface`) and checked in CI/design review for both themes.
@@ -44,6 +44,9 @@ with reasons and examples — read
 - [U2/U26/U40] No gradient-text/glow decoration (see `gradient-color`); pure #000/#fff and framework default palette values banned outside tokens, no colour literal outside the token block; OKLCH ramps taper chroma near black/white, simulate colour-vision deficiency before shipping, secondary text on coloured surfaces tinted from that hue.
 
 - **Cream-and-orange is the current AI tell.** The default AI palette migrated from purple gradients to cream + orange with one metallic/coloured headline word; supplying real brand colours and fonts is the fastest escape (merged from Will Francis reel, 2026-12-20, transcript partial; other tells already covered by audit upgrades U1/U4/U26/U39).
+
+
+**Grey scale construction (merged from Design Motion reel, posted 2026-12-23, caption + transcript read 2026-12-24).** Build 9–11 grey steps (50–900); every grey in the UI comes from the scale, no one-off hex values. Space steps by perceived lightness (OKLCH), not equal hex jumps: mid-scale neighbours 6–10 lightness points apart, and any grey within 3 points of an existing step merges into it. Tint greys with 2–4% of the brand/accent hue (rule 4). One job per step: 50/100 surfaces, 200/300 borders, 500 secondary text, 800/900 primary text — but secondary text must still pass 4.5:1 on the darkest surface it sits on; if 500 fails there, use 600. Dark mode does not flip the scale: page 900, cards 800, text 100 (not pure white; see `dark-mode-craft`). Borders over photos/coloured banners use alpha black/white — the scoped exception in rule 7. [Enhancement] Assign disabled and placeholder steps explicitly; the source leaves them unnamed and placeholder text still owes 4.5:1.
 
 ## Checklist
 

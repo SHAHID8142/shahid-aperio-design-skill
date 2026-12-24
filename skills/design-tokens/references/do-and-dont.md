@@ -109,3 +109,21 @@ Search the codebase for raw colour, spacing, and shadow values outside the token
 **Don't:** Treat it as taste; if the check cannot be shown, it is not applied.
 
 **Why:** Adopted from the Impeccable/Hallmark/Unslop gap audit, rewritten measurably; credits in `SOURCES.md`.
+
+
+## Merged: token naming grammar (Memorisely, 2026-11-26)
+
+**Do:** Element → priority → state names for semantic tokens; one fixed priority/state vocabulary; primitives private.
+
+**Don't:** Hue names (`blue-500`) as component-facing tokens; invented per-component state words.
+
+**Why:** A predictable grammar lets a person or an agent guess the right token without opening the file.
+
+
+## Merged: identity rules before templates (Design Motion, 2026-11-04)
+
+**Do:** Let the product's world choose type and colour; write the rules in one design document; hold light and dark to the same rules; preserve an existing system's tokens.
+
+**Don't:** Start from a generic template and recolour it; override a supplied design system; spend accent colour where no action is needed.
+
+**Why:** Rules carry identity across every screen; templates carry sameness.

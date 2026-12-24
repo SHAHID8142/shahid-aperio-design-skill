@@ -126,6 +126,9 @@ with reasons and examples — read
 
 - **Group, don't separate everything.** Elements grouped into blocks read as units; uniform detail size flattens hierarchy — small label above each detail, two-column detail layout (merged from Zakaria Ourhou reel, 2026-11-17, transcript-extracted).
 
+
+**Diagnostic fixes (merged from Zakaria Ourhou reel, posted 2026-11-25, transcript read 2026-12-24).** Name the symptom, apply the matching fix, then verify with the owning skill: crowded feel → more space between sections (this skill); messy look → fix alignment (`alignment-edges`); hard-to-read text → shorter line length, more line-height (`typography-scale`); low contrast → darken text or lighten background, then prove 4.5:1 (`color-system`); too much text → break it up. Flagged gap: the source's "two or three columns" for excess text only helps at wide measures and hurts on mobile and for sequential reading — columns are a wide-screen option, never the blanket fix; the 45–75ch measure cap still governs.
+
 ## Checklist
 
 - [ ] Every label is visibly closer to its field than to the group above

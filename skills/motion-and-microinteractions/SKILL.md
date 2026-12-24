@@ -45,6 +45,9 @@ with reasons and examples — read
 
 - **Premium micro-motion set.** Pulse to confirm success (feel it, don't just say "saved"); expand the same element instead of swapping it so the eye never loses it; cross-fade icons with blur (hard swap reads as glitch); rubber-band past scroll edges (hard stop feels broken); mask/wipe reveals over plain fades; stage focus by dimming the rest; animation budget falls as frequency of use rises (merged from Heyyali reel, 2026-12-18, transcript-extracted).
 
+
+**Pull-to-refresh (merged from Design Motion reel, posted 2026-08-13, on-screen text read 2026-12-24; no numeric thresholds returned).** Refresh triggers only after the pull passes a clear threshold; the pull has resistance so the gesture feels weighted; the stretched state hands off directly into the loading indicator as one continuous motion; haptic feedback fires at the threshold, before release; on return, a small overshoot then settle; the list never freezes during refresh — scrolling stays live. Framing: a pull is a promise, the gesture commits the app to actually refreshing. [Enhancement] Provide a non-gesture refresh path (button/menu) and an error state when refresh fails; respect reduced-motion by removing overshoot; guard against a second pull while already refreshing. Gesture mechanics: `gesture-and-drag-controls`.
+
 ## Checklist
 
 - [ ] Only transform/opacity animated (clip/filter sparing)

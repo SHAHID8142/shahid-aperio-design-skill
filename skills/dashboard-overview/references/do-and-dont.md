@@ -77,3 +77,12 @@ Blur the overview: one primary should stand out, status readable as dots. Count 
 **Don't:** Treat it as taste; if the check cannot be shown, it is not applied.
 
 **Why:** Adopted from the Impeccable/Hallmark/Unslop gap audit, rewritten measurably; credits in `SOURCES.md`.
+
+
+## Merged: AI-dashboard tells (Design Motion, 2026-09-08)
+
+**Do:** One flat accent, numbers as heroes without pastel icon tiles, one primary metric, hairline borders with shadow reserved for overlays, period-named tabular numbers with sparklines.
+
+**Don't:** Purple-blue gradients everywhere; four identical floating cards; greeting-plus-badge placeholder copy.
+
+**Why:** Slop is decoration standing where hierarchy should be; each fix returns meaning to colour, size, and shadow.

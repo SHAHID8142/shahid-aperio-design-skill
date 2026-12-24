@@ -58,3 +58,12 @@ check: rule 1 measured -> pass/fail with value
 ## Quick test
 
 Drag, scroll across, release outside, drag again — still works. If that cannot be shown, the rule is not applied yet.
+
+
+## Merged: board drag decisions (Design Motion, 2026-09-29)
+
+**Do:** Lifted preview (scale, shadow, tilt), card-sized placeholder, WIP limit on the header, collapsed done column with count, swimlanes over a second board.
+
+**Don't:** Flat preview that looks ungrabbed; thin-line placeholder that makes the column jump; hidden limits; horizontal scroll as navigation; two boards drifting apart.
+
+**Why:** Drag is a gesture but the board is a system; each decision keeps the system's state readable while a card moves.

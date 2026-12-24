@@ -54,6 +54,9 @@ with reasons and examples — read
 **External audit additions (2026-12-20):**
 - [U9/U41/U57/U59] Balanced headings and pretty body wrap; manual breaks only at phrase boundaries, checked 375–1440px; curly quotes and true ellipsis; display cap ~6rem, tracking ≥−0.04em, paragraph rhythm by spacing XOR indent, light-on-dark gets more leading/tracking/weight; never negative tracking below 16px, no italic emphasis in labels; labels ≤15px never uppercase/small-caps/wide-tracked, mono is not a label costume, a heading is one weight/style/colour with no styled word inside.
 
+
+**Typography as a system (merged from Design Motion reel, posted 2026-09-19, caption + browser watch 2026-12-24; narration complete, specimen panels unreadable and not used).** Same font, seven decisions. Five sizes maximum on one ratio (the source uses 1.25), never hand-picked pixels. Three text colours — primary, secondary, muted — do more than ten sizes: colour ranks inside a line, size ranks between blocks. Two weights, 400 and 600: regular for reading, semibold for scanning; when everything is bold nothing is. Line height moves opposite to size (about 1.1 on headings, 1.5 on body); one value everywhere is an AI tell. Tracking tightens above 24px (about −2%) and small uppercase labels open up (about +5%). Body measure 45–75 characters; cap the measure, not the container. Numbers in tables, prices, and timers use tabular figures so columns do not wobble. Most of this reinforces the rules above; the net-new framing is colour-ranks-within-line vs size-ranks-between-blocks and the explicit tracking values.
+
 ## Checklist
 
 - [ ] Sizes from one ratio; four or five per screen at most

@@ -5,7 +5,7 @@ description: Umbrella design-system router for Shahid Aperio Design Skill (SADS)
 
 # SADS — Shahid Aperio Design Skill Router
 
-When invoked with `SADS` or `/SADS`, act as a disciplined UI/UX router across the 86 sub-skills in `skills/`. Do **not** load every skill into context. Select only the skills directly needed for the current task, apply them together, and verify the result.
+When invoked with `SADS` or `/SADS`, act as a disciplined UI/UX router across the 94 sub-skills in `skills/`. Do **not** load every skill into context. Select only the skills directly needed for the current task, apply them together, and verify the result.
 
 ## When to use
 
@@ -107,14 +107,15 @@ When two active skills pull in opposite directions, resolve the clash using this
 
 ---
 
-## 5. Complete 86-Skill Routing Map
+## 5. Complete 94-Skill Routing Map
 
-### Tier 1: Foundations (27 Skills)
+### Tier 1: Foundations (22 Skills)
 Global visual language, layout geometry, navigation frame, and motion physics.
 
 | Skill | Use when (Triggers) | Do NOT use when (Skip) |
 |---|---|---|
 | `design-tokens` | Defining CSS variables, color roles, spacing/type scales, nested radius, shadows, or dark surfaces | One-off copy or behavior fixes with existing tokens |
+| `elevation-shadow-system` | Shadow direction, elevation scale, blur/drop tokens | Flat hairline-only surfaces |
 | `color-system` | Setting palette proportions (60-30-10), tinted greys, accents, or checking WCAG contrast | Purely structural wireframes without color work |
 | `gradient-color` | Designing or fixing CSS gradients (OKLCH interpolation, hue paths, contrast across stops) | Flat solid surfaces without gradients |
 | `font-choice` | Selecting, loading, or pairing UI typefaces and tabular numerals | Adjusting existing type sizes only (`typography-scale`) |
@@ -136,7 +137,7 @@ Global visual language, layout geometry, navigation frame, and motion physics.
 | `rtl-bidi-layout` | RTL locales: logical properties, mirroring, bidi isolation | Latin-only pages (`layout-grid-system`) |
 | `cjk-typography` | CJK script families, leading, line-breaking, punctuation | RTL work (`rtl-bidi-layout`) |
 
-### Tier 2: Components & Interactions (26 Skills)
+### Tier 2: Components & Interactions (24 Skills)
 Reusable UI controls, overlays, data widgets, and direct manipulation mechanics.
 
 | Skill | Use when (Triggers) | Do NOT use when (Skip) |
@@ -166,7 +167,7 @@ Reusable UI controls, overlays, data widgets, and direct manipulation mechanics.
 | `gesture-and-drag-controls` | Custom sliders/drag surviving interrupted gestures | Standard inputs (`form-inputs`) |
 | `image-code-treatments` | Canvas glyph/halftone/dither on one main visual | Ordinary images (`media-and-file-upload`) |
 
-### Tier 3: Screens, States & Flows (33 Skills)
+### Tier 3: Screens, States & Flows (48 Skills)
 End-to-end user journeys, system states, and high-stakes domain screens.
 
 | Skill | Use when (Triggers) | Do NOT use when (Skip) |
@@ -214,6 +215,13 @@ End-to-end user journeys, system states, and high-stakes domain screens.
 | `collaboration-multiplayer` | Multiplayer editing: presence, conflicts, history, comments, offline sync | Single-user states (`state-management`) |
 | `trust-and-ethics` | Dark-pattern audit: consent, cookies, cancel, pricing honesty, compliance | Promotions alone (`honest-promotions`) |
 | `paywall-and-upgrade-flows` | Paywalls, trials, feature gates, usage limits, upgrade/downgrade paths | Pricing page layout (`pricing-tables`) |
+| `booking-system-build` | Whole booking system: interview spec, DB double-booking guard, sync, reminders, abuse caps | Slot picker UI alone (`booking-calendar`) |
+| `backend-for-frontend` | Per-client API layer (mobile vs dashboard), response shaping, team decoupling | Single client / simple CRUD |
+| `payment-idempotency-and-ledger` | Idempotency keys, append-only ledger, signed webhooks, reconciliation | Checkout UI (`cart-and-checkout-flow`) |
+| `login-bot-defence` | Pre-bcrypt bot filtering, fingerprint/device-trust tiers, login capacity | Sign-in screens (`auth-and-login-screens`) |
+| `database-indexing-and-query-performance` | Missing indexes, EXPLAIN, slow-query log, pagination, N+1 | Bundle weight (`web-performance-budget`) |
+| `rest-api-design` | REST resources, predictable URLs, status codes, error shape, versioning | API security (`app-security-hardening`) |
+| `ai-code-review-pipeline` | AI PR review stage, architecture prompts, merge gate, human call | Hand review; tests still required |
 
 ## 6. Mandatory Output Report
 

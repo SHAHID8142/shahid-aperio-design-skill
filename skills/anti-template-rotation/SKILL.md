@@ -28,6 +28,9 @@ with reasons and examples — read
 
 5. [Enhancement] State the check result in handoff with the measured value, not an adjective.
 
+
+- **Dashboard slop fingerprint (merged from Design Motion reel, posted 2026-09-08):** gradient header/button/chart, pastel icon tiles, four identical shadowed cards, placeholder greeting copy. Treat the set as a banned fingerprint for dashboards; fixes live in `dashboard-overview`.
+
 ## Checklist
 
 - [ ] Fingerprint every build

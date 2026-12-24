@@ -37,6 +37,9 @@ with reasons and examples — read
 **External audit additions (2026-12-20):**
 - [U14/U15/U52/U58] Stat cards are label + figure + compared change only — no sparkline or icon filler, every delta states its comparison basis; every data region ships loading/empty/error/full states, tables before cards; no big-number hero block.
 
+
+**AI-dashboard tells (merged from Design Motion reel, posted 2026-09-08, caption + browser watch 2026-12-24; narration complete, tell cards 02–05 not frozen cleanly).** Five tells, five fixes. Gradient on header, button, and chart fill: generated UI paints gradients where it has nothing to say — one flat accent so colour means something (see `gradient-color`, `color-system`). Icons in pastel tiles, a colour per card: decoration, not information — drop the tiles, the number is the hero. Four identical cards, same size and badge: no hierarchy is a spreadsheet with padding — one primary metric big, the rest secondary, the eye lands once. Large corners and drop shadow on everything: when every card floats, nothing does — hairline borders, tighter radius on smaller parts, shadow only on what opens above the page (see `elevation-shadow-system`). Placeholder copy and shapeless numbers: name the period, use tabular digits, a sparkline instead of a percentage badge (see `honest-charts`). Flagged: the source's auto-fix plugin claim is promotional and unverified, not repeated.
+
 ## Checklist
 
 - [ ] Status dot + word, no alarm-coloured cards

@@ -45,6 +45,12 @@ with reasons and examples — read
 **External audit additions (2026-12-20):**
 - [U44] Core Web Vitals budgets LCP <2.5s and INP <200ms; reserve embed space, never inject content above existing content, `will-change` only during animation, virtualise long lists.
 
+
+**Photo placeholders, cached opening (merged from GadirLabs reel, posted 2026-12-24, transcript read 2026-12-24).** For photos specifically, show a tiny blurred placeholder copy immediately and fade the real image in over it; skeletons (rule 6) remain for layout/text shape — that boundary resolves the apparent clash. Open the app on the last screen from cache and fetch fresh data in the background (stale-while-revalidate), never on a blank loading screen. Flagged: the source's "~200 bytes" placeholder figure is unrealistic for an image file (a BlurHash-style string is ~30 chars, a real low-quality placeholder is usually KBs) and is not copied. [Enhancement] Never reopen on a logged-out or another user's cached screen; cached content carries a visible staleness path when refresh fails (see `state-management`). The reel's optimistic-like/offline-queue point duplicates rules 1 and 4 and is logged as reinforcement only.
+
+
+- **Optimism has a boundary (merged from Design Motion reel, posted 2026-07-31):** "fast apps cheat" with optimistic UI only where rule 2 allows — safe, reversible actions. Orders and payments confirm from the server response, never from local assumption; see `app-security-hardening`.
+
 ## Checklist
 
 - [ ] Safe actions update on tap; payments/deletes show real pending

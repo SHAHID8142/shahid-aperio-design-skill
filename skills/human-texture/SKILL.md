@@ -34,6 +34,9 @@ with reasons and examples — read
 **External audit additions (2026-12-20):**
 - [U50/U56] Texture budget: one family per page, opacity caps, never animated, `pointer-events:none`, contrast verified on the textured result; grain applied in code, not baked into generated imagery.
 
+
+- **Fluted glass as material (merged from Charles Liu reel, posted 2026-12-23):** ribbed-glass distortion over one photo, type sharp above it — a human-made material cue for hero/poster surfaces. Mechanics and limits live in `image-code-treatments`.
+
 ## Checklist
 
 - [ ] Material reference named, with its process rules

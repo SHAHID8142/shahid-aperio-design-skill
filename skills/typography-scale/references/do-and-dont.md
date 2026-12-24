@@ -77,3 +77,12 @@ is a system. Anything else is decoration by accident.
 **Don't:** Treat it as taste; if the check cannot be shown, it is not applied.
 
 **Why:** Adopted from the Impeccable/Hallmark/Unslop gap audit, rewritten measurably; credits in `SOURCES.md`.
+
+
+## Merged: typography as a system (Design Motion, 2026-09-19)
+
+**Do:** Five ratio sizes, three text colours, two weights, leading inverse to size, tracking by size, 45–75ch measure, tabular numbers.
+
+**Don't:** Hand-picked pixel sizes; ten sizes doing the work of three colours; bold everywhere; one line-height for headings and body.
+
+**Why:** A small system of decisions ranks every line consistently; ad-hoc sizes rank nothing.

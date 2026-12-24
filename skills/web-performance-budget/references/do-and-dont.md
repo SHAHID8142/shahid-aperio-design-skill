@@ -58,3 +58,12 @@ check: rule 1 measured -> pass/fail with value
 ## Quick test
 
 Bundle analyser shows initial JS equals first-screen code. If that cannot be shown, the rule is not applied yet.
+
+
+## Merged: dependency audit cadence (The Faction Group LLC, 2026-05-12)
+
+**Do:** Monthly audit, committed lockfile, triage by severity/reachability, fixes verified by tests.
+
+**Don't:** Count only direct dependencies; blind auto-fix on a release branch; floating versions with no lockfile.
+
+**Why:** Transitive dependencies are shipped code you did not choose; unreviewed, they carry both weight and vulnerabilities.

@@ -96,3 +96,12 @@ How to design this well, and how not to. Read this with `../SKILL.md`: the skill
 **Don't:** Treat it as taste; if the check cannot be shown, it is not applied.
 
 **Why:** Adopted from the Impeccable/Hallmark/Unslop gap audit, rewritten measurably; credits in `SOURCES.md`.
+
+
+## Merged: upload details (Hamza Jilani, 2026-12-10)
+
+**Do:** Drag-over triple signal before release; percentage + approximate time left; per-file retry that resumes; thumbnail/type/size confirmation.
+
+**Don't:** Silent dropzone; bare spinner for a long upload; one failed file cancelling nine good ones; restart-from-zero after a stall at 90%.
+
+**Why:** Uploading is anxious waiting; visible state and resumability turn it into a decision the user controls.

@@ -88,3 +88,12 @@ How to design this well, and how not to. Read this with `../SKILL.md`: the skill
 2. Destructive dialog: initial focus on Cancel, target named in button
 3. Unsaved form: backdrop click/Escape warns before discard
 4. 375px: drawer becomes sheet/full-screen, close reachable, background does not scroll or jump
+
+
+## Merged: container choice (Design Motion, 2026-10-03)
+
+**Do:** Sheet when context must stay visible, modal for a full stop, drawer on desktop (320px–40%); snap points peek/half/full; flick velocity dismisses; replace content instead of stacking sheets.
+
+**Don't:** Modal for a quick edit that needs the page; random sheet heights; distance-only dismiss; two stacked sheets; drawer so wide it becomes a page.
+
+**Why:** The container decides whether the user keeps their place or loses it; fit is a context decision, not a style choice.

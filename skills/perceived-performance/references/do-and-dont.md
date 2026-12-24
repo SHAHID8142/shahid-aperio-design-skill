@@ -104,3 +104,12 @@ close".
 **Don't:** Treat it as taste; if the check cannot be shown, it is not applied.
 
 **Why:** Adopted from the Impeccable/Hallmark/Unslop gap audit, rewritten measurably; credits in `SOURCES.md`.
+
+
+## Merged: photo placeholder + cached opening (GadirLabs, 2026-12-24)
+
+**Do:** Blurred tiny placeholder for photos, skeleton for layout; reopen on the cached last screen, refresh behind it.
+
+**Don't:** Skeleton blocks where a photo will land; blank loading screen on every launch; another account's cached screen after sign-out.
+
+**Why:** The eye recognises a blurred photo instantly; a remembered screen feels like the app never left.

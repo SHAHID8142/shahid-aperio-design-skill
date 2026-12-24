@@ -29,6 +29,9 @@ with reasons and examples — read
 
 6. [Enhancement] State the check result in handoff with the measured value, not an adjective.
 
+
+**Fluted glass (merged from Charles Liu reel, posted 2026-12-23, transcript read 2026-12-24; source credit line "IB: Easya" preserved in `SOURCES.md`).** Ribbed/fluted glass over a photo acts like tiny lenses: the image breaks into strips but stays recognisable, while text sits above the treatment and stays sharp. Crop so the subject fills most of the frame, grade the background deep, keep the title large and thin with small text in the corners, and apply the effect to the photo only — never over the type. Scoped as a deliberate material treatment on one hero/poster visual, not decorative glassmorphism (see `gradient-color`). Flagged gaps: the source names no implementation (rib width, displacement values) and its font name was unreadable in transcription, so neither is copied. [Enhancement] Check text contrast at the brightest rib behind the words, keep a static fallback, and stop distorting before the subject stops being recognisable.
+
 ## Checklist
 
 - [ ] One treated visual

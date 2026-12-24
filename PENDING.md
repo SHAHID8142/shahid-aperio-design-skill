@@ -14,39 +14,6 @@ Example: facebook reel link format | table filter chips
 Example: youtube shorts link format
 -->
 
-- https://www.facebook.com/reel/1134333712854585/ | Zakaria Ourhou fix bad designs
-- https://www.facebook.com/reel/1160131520186936/ | GadirLabs make app fast
-- https://www.facebook.com/reel/1153816864380843/ | Design Motion grey scale
-- https://www.facebook.com/reel/1452642379767283/ | Coding With Abdullah skeleton vs spinner
-- https://www.facebook.com/reel/1203591608905939/ | Hamza Jilani upload details
-- https://www.facebook.com/reel/1879261156447872/ | Professor Glitch salon booking app
-- https://www.facebook.com/reel/2381731945955968/ | Memorisely token naming
-- https://www.facebook.com/reel/1916015099704184/ | Charles Liu fluted glass
-- https://www.facebook.com/reel/1854646239016338/ | CodeCupps BFF pattern (dev, re-inboxed)
-- https://www.facebook.com/reel/2217862142359829/ | KodeKloud payment gateway idempotency (dev, re-inboxed)
-- https://www.facebook.com/reel/1274175121464493/ | Faction Group AI code review (dev, re-inboxed)
-- https://www.facebook.com/reel/1686391829719301/ | KodeKloud login bot defence (dev, re-inboxed)
-- https://www.facebook.com/reel/1499501438916518/ | Design Motion three suns shadows
-- https://www.facebook.com/reel/1481098980892516/ | Design Motion search findable
-- https://www.facebook.com/reel/1839201624078136/ | Design Motion table density jobs
-- https://www.facebook.com/reel/1132184059605167/ | Design Motion banking safe
-- https://www.facebook.com/reel/2606990526379913/ | Design Motion brand tokens
-- https://www.facebook.com/reel/1537468401463400/ | Design Motion swap font
-- https://www.facebook.com/reel/1847944009718376/ | Design Motion billing trust
-- https://www.facebook.com/reel/2529407787540474/ | Design Motion Stripe checkout
-- https://www.facebook.com/reel/1675555607481018/ | Design Motion Raycast instant
-- https://www.facebook.com/reel/1111460338008332/ | Design Motion invisible containers
-- https://www.facebook.com/reel/1114841577734481/ | Design Motion drag decisions
-- https://www.facebook.com/reel/1077130178294248/ | Design Motion typography system
-- https://www.facebook.com/reel/1562348875576398/ | Design Motion AI dashboard slop
-- https://www.facebook.com/reel/2286226512205780/ | Design Motion pull to refresh
-- https://www.facebook.com/reel/1338683461665391/ | Design Motion button states
-- https://www.facebook.com/reel/1374158158689114/ | Cloud X Berry API security mistakes
-- https://www.facebook.com/reel/4384241861893228/ | Faction Group database indexes
-- https://www.facebook.com/reel/1339298594739587/ | Faction Group dependency audit
-- https://www.facebook.com/reel/960174057144522/ | Cloud X Berry 8 API laws
-- https://www.facebook.com/reel/3293635037482070/ | Faction Group Cloudflare origin IP
-- https://www.facebook.com/reel/1808416697004759/ | Harun R. Rayhan fake signup rate limit IP ban
 
 ---
 
@@ -92,3 +59,36 @@ Example: youtube shorts link format
 | 2026-12-24 | `SKIP` | — | https://www.facebook.com/reel/1274175121464493/ | The Faction Group AI code-review pipeline; not UI/UX. Superseded 2026-12-24: re-inboxed under widened UI/UX + development rule; process from Inbox. |
 | 2026-12-24 | `SKIP` | — | https://www.facebook.com/reel/1686391829719301/ | KodeKloud login-bot bcrypt interview; backend security, not UI/UX. Superseded 2026-12-24: re-inboxed under widened UI/UX + development rule; process from Inbox. |
 | 2026-12-24 | `SKIP` | — | https://www.facebook.com/reel/1578621730282880/ | Faction Group legal documents; business/legal, not UI/UX or development. |
+| 2026-12-25 | `MERGE` | `whitespace-proximity` + `alignment-edges` + `typography-scale` + `color-system` | https://www.facebook.com/reel/1134333712854585/ | Zakaria Ourhou diagnostic fixes; columns scoped. |
+| 2026-12-25 | `MERGE` | `perceived-performance` + `media-and-file-upload` | https://www.facebook.com/reel/1160131520186936/ | GadirLabs placeholders/cached opening/early upload; byte figure flagged. |
+| 2026-12-25 | `MERGE` | `color-system` + `dark-mode-craft` | https://www.facebook.com/reel/1153816864380843/ | Design Motion grey scale; alpha + spacing conflicts resolved. |
+| 2026-12-25 | `SKIP` | — | https://www.facebook.com/reel/1452642379767283/ | Coding With Abdullah skeleton vs spinner; duplicate of perceived-performance. |
+| 2026-12-25 | `MERGE` | `media-and-file-upload` | https://www.facebook.com/reel/1203591608905939/ | Hamza Jilani upload details. |
+| 2026-12-25 | `NEW` | `booking-system-build` | https://www.facebook.com/reel/1879261156447872/ | Professor Glitch booking system; flags in SOURCES. |
+| 2026-12-25 | `MERGE` | `design-tokens` | https://www.facebook.com/reel/2381731945955968/ | Memorisely token naming; transcript truncated. |
+| 2026-12-25 | `MERGE` | `image-code-treatments` + `human-texture` | https://www.facebook.com/reel/1916015099704184/ | Charles Liu fluted glass; IB: Easya credit kept. |
+| 2026-12-25 | `NEW` | `backend-for-frontend` | https://www.facebook.com/reel/1854646239016338/ | CodeCupps BFF pattern. |
+| 2026-12-25 | `NEW` | `payment-idempotency-and-ledger` | https://www.facebook.com/reel/2217862142359829/ | KodeKloud payment idempotency; caption only. |
+| 2026-12-25 | `NEW` | `ai-code-review-pipeline` | https://www.facebook.com/reel/1274175121464493/ | Faction Group AI code review; browser-watch extracted. |
+| 2026-12-25 | `NEW` | `login-bot-defence` | https://www.facebook.com/reel/1686391829719301/ | KodeKloud login bot defence; caption only, fingerprint flagged. |
+| 2026-12-25 | `NEW` | `elevation-shadow-system` | https://www.facebook.com/reel/1499501438916518/ | Design Motion three suns shadows. |
+| 2026-12-25 | `SKIP` | — | https://www.facebook.com/reel/1481098980892516/ | Duplicate, already search-bar-obvious 2026-12-19. |
+| 2026-12-25 | `SKIP` | — | https://www.facebook.com/reel/1839201624078136/ | Duplicate, already table-density 2026-12-19. |
+| 2026-12-25 | `SKIP` | — | https://www.facebook.com/reel/1132184059605167/ | Duplicate, already money-screens 2026-12-19. |
+| 2026-12-25 | `MERGE` | `design-tokens` + `design-system-governance` | https://www.facebook.com/reel/2606990526379913/ | Design Motion brand tokens; browser watch. |
+| 2026-12-25 | `SKIP` | — | https://www.facebook.com/reel/1537468401463400/ | Duplicate, already font-choice 2026-12-20. |
+| 2026-12-25 | `SKIP` | — | https://www.facebook.com/reel/1847944009718376/ | Duplicate, already billing-page 2026-12-20. |
+| 2026-12-25 | `SKIP` | — | https://www.facebook.com/reel/2529407787540474/ | Duplicate, already money-screens 2026-12-20 (partial). |
+| 2026-12-25 | `SKIP` | — | https://www.facebook.com/reel/1675555607481018/ | Duplicate, already command-palette 2026-12-20 (partial). |
+| 2026-12-25 | `MERGE` | `modals-and-drawers` + `gesture-and-drag-controls` | https://www.facebook.com/reel/1111460338008332/ | Design Motion containers; browser watch. |
+| 2026-12-25 | `MERGE` | `gesture-and-drag-controls` | https://www.facebook.com/reel/1114841577734481/ | Design Motion drag decisions; browser watch. |
+| 2026-12-25 | `MERGE` | `typography-scale` | https://www.facebook.com/reel/1077130178294248/ | Design Motion typography system; browser watch. |
+| 2026-12-25 | `MERGE` | `dashboard-overview` + `anti-template-rotation` | https://www.facebook.com/reel/1562348875576398/ | Design Motion AI dashboard slop; browser watch. |
+| 2026-12-25 | `MERGE` | `motion-and-microinteractions` + `gesture-and-drag-controls` | https://www.facebook.com/reel/2286226512205780/ | Design Motion pull to refresh. |
+| 2026-12-25 | `MERGE` | `app-security-hardening` + `perceived-performance` | https://www.facebook.com/reel/1338683461665391/ | Design Motion behind a button click; optimism scoped. |
+| 2026-12-25 | `MERGE` | `app-security-hardening` | https://www.facebook.com/reel/1374158158689114/ | Cloud X Berry API security; transcript partial 5/10. |
+| 2026-12-25 | `NEW` | `database-indexing-and-query-performance` | https://www.facebook.com/reel/4384241861893228/ | Faction Group database indexes; caption only. |
+| 2026-12-25 | `MERGE` | `web-performance-budget` | https://www.facebook.com/reel/1339298594739587/ | Faction Group dependency audit; caption only. |
+| 2026-12-25 | `NEW` | `rest-api-design` | https://www.facebook.com/reel/960174057144522/ | Cloud X Berry 8 API laws; caption+chapters only. |
+| 2026-12-25 | `MERGE` | `app-security-hardening` | https://www.facebook.com/reel/3293635037482070/ | Faction Group Cloudflare origin IP; caption only. |
+| 2026-12-25 | `MERGE` | `app-security-hardening` | https://www.facebook.com/reel/1808416697004759/ | Harun R. Rayhan fake signup; IP-ban gap flagged. |

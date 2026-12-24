@@ -39,6 +39,12 @@ with reasons and examples — read
 **External audit additions (2026-12-20):**
 - [U12/U22/U23/U56/U58] Responsive images with srcset/sizes, picture for art direction, hero under 2MB, WebP/AVIF at 2x; no stock URL from memory, licensed photos credited, paid stock banned, uniform treatment, captions state facts; video autoplay only muted+playsinline+poster, captions present, loops over 5s get a pause control and pause on hover/focus/off-screen/reduced-motion; grain added in code not baked into prompts; no geometric mask faking a photo contour.
 
+
+**Start uploading before submit (merged from GadirLabs reel, posted 2026-12-24).** Begin uploading photos/videos while the user is still filling the form, so most of the wait is gone by the time they press share/post. [Enhancement] Uploads started early need an orphan policy: abandoned forms delete or expire their uploads, the user can remove a file and its upload, and nothing becomes public before the explicit submit — uploading early is transport, not consent to publish.
+
+
+**Upload details that reassure (merged from Hamza Jilani reel, posted 2026-12-10, Arabic transcript read 2026-12-24).** Dragging a file over the dropzone gets a visible response before release — border change, highlight, and changing text together — or the user hesitates. Progress shows percentage and time remaining, not a bare spinner, so the user can decide to wait or leave. A stalled upload keeps its file and offers retry beside it, resuming from where it stopped instead of restarting at zero. Thumbnail, type, and size confirm the right file arrived (filename alone does not). Many files at once: each file owns its progress and retry; one failure never stops the rest. [Enhancement] Percentage is the primary signal and ETA is labelled approximate (estimates lie); resume needs server-side chunk support, not just UI; drag-over signals must not rely on colour alone.
+
 ## Checklist
 
 - [ ] Dropzone + keyboard picker; no drag flicker

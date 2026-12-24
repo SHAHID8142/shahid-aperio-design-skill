@@ -44,3 +44,12 @@ Search the production bundle for a known secret string and call one paid API as 
 **Don't:** Unlimited password guesses, permanent sessions, plaintext or fast-hash storage.
 
 **Why:** Login is the cheapest attack surface; limits and hashing cap the damage of guessing and leaks.
+
+
+## Merged: API access control (Cloud X Berry, 2026-11-25, transcript partial)
+
+**Do:** Authorize who + action + resource on the server every time; validate whole flows; verify external providers' responses; allowlist server-side fetches.
+
+**Don't:** Hide the admin button and call it security; trust a payment/auth provider's word unchecked; fetch arbitrary user-supplied URLs server-side.
+
+**Why:** Attackers skip your UI and talk to the API; the API is the real perimeter.

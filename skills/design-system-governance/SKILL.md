@@ -37,6 +37,9 @@ with reasons and examples — read
 - [Enhancement] Publish a changelog users actually read: what changed, who is affected, what to do, by when.
 - [Enhancement] Run a quarterly drift audit: forked components and one-off overrides counted and scheduled for merge-back.
 
+
+- **The design document is the contract (merged from Design Motion reel, posted 2026-11-04):** identity decisions live as written rules in one document every screen is checked against, in both themes; a supplied existing system keeps its tokens. Token mechanics in `design-tokens`.
+
 ## Verify
 
 1. Every component lists owner, version, status, and replacement if deprecated.

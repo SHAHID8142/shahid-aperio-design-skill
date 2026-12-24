@@ -35,6 +35,9 @@ with reasons and examples — read
 **External audit additions (2026-12-20):**
 - [U41/U49] Dark derivation by numbers: paper lightness 12–18, +3% lightness per elevation level, accent chroma/lightness shifted not hue, hue fixed across modes, body weight reduced ~50; light-on-dark text gets extra leading/tracking.
 
+
+- **Grey steps in dark mode (merged from Design Motion grey-scale reel, posted 2026-12-23):** do not flip the light scale — page takes the 900 step, cards 800, text 100 rather than pure white. The full ramp construction lives in `color-system`.
+
 ## Checklist
 
 - [ ] Tinted canvas + off-white text, no pure pairing

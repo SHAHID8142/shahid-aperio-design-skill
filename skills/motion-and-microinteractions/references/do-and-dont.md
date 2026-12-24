@@ -128,3 +128,12 @@ How to design this well, and how not to. Read this with `../SKILL.md`: the skill
 **Don't:** Text-only confirmation, element swaps, hard icon cuts, everything loud at once.
 
 **Why:** Continuity cues make state changes feel physical and premium.
+
+
+## Merged: pull-to-refresh (Design Motion, 2026-08-13)
+
+**Do:** Threshold + resistance + haptic at the commit point, continuous handoff into loading, list stays scrollable.
+
+**Don't:** Refresh on any small tug; frozen list; jump cut from stretched to spinner.
+
+**Why:** The gesture must feel like a commitment the app then honours.

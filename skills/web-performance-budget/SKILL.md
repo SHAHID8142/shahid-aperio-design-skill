@@ -29,6 +29,9 @@ with reasons and examples — read
 
 6. [Enhancement] State the check result in handoff with the measured value, not an adjective.
 
+
+- **Dependency audit cadence (merged from The Faction Group LLC reel, posted 2026-05-12, caption only).** Your real dependency count includes transitive dependencies, far beyond what you directly installed. Run the ecosystem audit (`npm audit` or equivalent) on a monthly cadence, budget about ten minutes, and commit the lockfile so versions are locked and reproducible. Flagged: the source's "847 dependencies, you installed 7" is an illustrative figure, not a measurement. [Enhancement] Audit output needs triage — reachability and severity before action; blind `audit fix` can break builds, so fixes land with tests green, and exact-pinning everything is not required when the lockfile is committed. Vulnerability angle: `app-security-hardening`.
+
 ## Checklist
 
 - [ ] Split by route

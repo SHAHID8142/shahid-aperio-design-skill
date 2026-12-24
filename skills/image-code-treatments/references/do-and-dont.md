@@ -58,3 +58,12 @@ check: rule 1 measured -> pass/fail with value
 ## Quick test
 
 Profiler shows no per-frame pixel reads. If that cannot be shown, the rule is not applied yet.
+
+
+## Merged: fluted glass (Charles Liu, 2026-12-23)
+
+**Do:** Fluted/ribbed treatment on the photo only, subject filling the frame, sharp type above it, one treated visual per surface.
+
+**Don't:** Effect over the text; glass as generic decoration on cards and panels; distortion so strong the subject is lost.
+
+**Why:** The strips create material and depth while the untouched type keeps the poster readable.

@@ -109,3 +109,12 @@ color: #595959; /* solid grey, 7:1 on white */
 **Don't:** Treat it as taste; if the check cannot be shown, it is not applied.
 
 **Why:** Adopted from the Impeccable/Hallmark/Unslop gap audit, rewritten measurably; credits in `SOURCES.md`.
+
+
+## Merged: grey scale construction (Design Motion, 2026-12-23)
+
+**Do:** 9–11 OKLCH-spaced steps, one job per step, secondary text proven 4.5:1 on its darkest surface, dark mode remapped (900/800/100) not flipped.
+
+**Don't:** One-off greys outside the scale; equal hex jumps that bunch at one end; alpha greys on flat surfaces (alpha is only for borders over photos/colour).
+
+**Why:** A constructed ramp stays even in both themes; guessed greys drift into near-twins and contrast failures.

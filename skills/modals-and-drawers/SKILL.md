@@ -34,6 +34,9 @@ with reasons and examples — read
 
 - [Enhancement] Global focus system outside dialogs follows `keyboard-and-focus-system`.
 
+
+**Choose the container by context (merged from Design Motion reel, posted 2026-10-03, caption + browser watch 2026-12-24; cards 03/05/06 not frozen cleanly, narration complete).** One action, three containers — modal, bottom sheet, side drawer — and only one fits. Keep the page, or stop it: a sheet keeps the page visible (edit the address while the order stays in view); a modal hides it behind a scrim for a full stop (deleting the account). A sheet never sits at a random height: three snap points — peek (summary), half (the form), full (long content) — and a release between two springs to the nearest. Drag-to-dismiss reads speed, not distance: a quick flick closes from anywhere, a slow drag must cross halfway (velocity above threshold OR distance over 50%); distance alone feels stuck. On desktop the sheet becomes a side drawer, minimum 320px or the form breaks, maximum 40% of screen or it becomes a page, with the list readable beside it. Never stack two sheets: tapping an item inside a sheet replaces the content and adds a back arrow — one sheet, one swipe to leave. Flagged: "only one fits" is scoped per breakpoint; the same action may legitimately be a sheet on phone and a drawer on desktop (see `mobile-layout`).
+
 ## Checklist
 
 - [ ] Container chosen by task size; mobile sheet behaviour

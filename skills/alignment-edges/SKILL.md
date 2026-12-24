@@ -63,9 +63,12 @@ with reasons and examples — read
 10. **Type levels jump clearly.** A heading is at least 1.5× its body
     size (24 over 16, never 18 over 16). Build the type scale from a
     clear ratio and use only its steps.
-11. **Greys and colours separate clearly.** Two greys are identical or at
-    least about 15 points of lightness apart; near-twin greys look like
-    a printing fault. Contrast for text still meets accessibility ratios
+11. **Greys and colours separate clearly.** Two greys placed side by side
+    in the UI are identical or at least about 15 points of lightness
+    apart; near-twin greys look like a printing fault. (Scoped 2026-12-24:
+    steps inside the grey ramp itself may sit 6–10 OKLCH lightness points
+    apart — see `color-system` — the 15-point rule governs adjacent
+    surfaces, not ramp construction.) Contrast for text still meets accessibility ratios
     — separation never excuses unreadable text.
 12. **Gaps are equal or doubled.** Two gaps on screen are equal, or one
     is about twice the other. Never 12 next to 14. This is the spacing

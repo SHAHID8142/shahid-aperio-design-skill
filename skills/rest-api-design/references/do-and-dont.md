@@ -1,0 +1,85 @@
+# REST API design — do and don't
+
+The source presents eight "laws"; treat them as conventions. Consistency
+inside your API beats any single choice, and the test is guessability: a
+developer who has seen one endpoint can predict the rest without docs.
+
+**Do:** Name resources in URLs and let methods carry the verb, with one
+pattern everywhere.
+
+```text
+GET    /orders          list (paginated)
+POST   /orders          create        → 201
+GET    /orders/{id}     read one      → 200, or 404 if it never existed
+PATCH  /orders/{id}     update
+DELETE /orders/{id}     remove
+GET    /orders?status=paid&sort=-created_at&page=2
+```
+
+**Don't:** Encode actions in route names or return 200 for everything.
+
+```text
+POST /createOrder        GET /deleteOrder?id=7   (mutates on GET)
+POST /fetchOrders        → 200 {"ok": false, "error": "..."}  for every failure
+```
+
+**Why:** Resource URLs plus intended methods make behaviour predictable:
+`GET` one order reads it, `DELETE` removes it, a never-existing order is a
+404. Verb routes and universal 200s force clients to memorise every route
+and parse bodies to learn whether anything worked. (Examples here are
+[Enhancement] illustrations; the source returned chapter headings only.)
+
+## Errors and formats
+
+**Do:** One error shape on every endpoint — machine-readable code,
+human-readable message, field detail where relevant — and consistent field
+names, date/ID formats, and envelope across all responses.
+
+**Don't:** Invent a new error structure or naming style per endpoint.
+
+**Why:** Clients write one error handler and one parser; inconsistency is a
+tax on every consumer, forever.
+
+## Where things belong
+
+**Do:** Path identifies the resource; query parameters filter, sort, and
+paginate; the body carries data being created or updated.
+
+**Don't:** Cram filter options into path segments
+(`/orders/paid/last-week/by-date`).
+
+**Why:** Path segments are identity. Options in the path explode the route
+table and break the predictable pattern clients guess from.
+
+## Change carefully [Enhancement detail]
+
+**Do:** Prefer additive changes; version breaking changes; publish how long
+old versions live and how deprecation is announced. Authenticate and
+authorise every endpoint server-side, paginate lists with a capped size,
+accept idempotency keys for unsafe retries, and communicate rate limits in
+headers with a clear too-many-requests response.
+
+**Don't:** Rename fields, change status codes, or drop routes under live
+clients without versioning or notice.
+
+**Why:** Clients are compiled against your current behaviour. Silent
+breakage is discovered by users; a stated policy turns change into a
+migration instead of an outage.
+
+## Bad vs Good
+
+Bad: `/getUserOrders`, deletes via GET, 200-with-error-body, three error
+shapes, unbounded lists, fields renamed in place.
+Good: predictable resource routes, methods used as intended, meaningful
+status codes, one error shape, filters in query, paginated lists,
+versioned breaking changes — guessable without docs.
+
+## Quick test
+
+1. Unfamiliar developer guesses another resource's routes, including the
+   404 case, without docs; guesses match.
+2. Create/read/update/delete/not-found/validation/unauthenticated each
+   return their distinct status code.
+3. Errors from several endpoints share identical shape.
+4. GET mutates nothing; page size is capped; retried create with the same
+   idempotency key makes one record; rate-limit response is clear.

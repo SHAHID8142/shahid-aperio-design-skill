@@ -31,6 +31,7 @@ explicitly asked. Hybrid screens: one primary type + 1–2 cross-type skills.
 | Skill | Path | Use when | Skip / See instead |
 | --- | --- | --- | --- |
 | `design-tokens` | skills/design-tokens/SKILL.md | Defining CSS variables, color roles, spacing/type scales, nested radius, shadows, or dark surfaces | One-off copy or behavior fixes with existing tokens |
+| `elevation-shadow-system` | skills/elevation-shadow-system/SKILL.md | Setting shadow direction, elevation scale (card/menu/dialog), blur/drop tokens | Flat surfaces with hairline borders only (`dashboard-overview`) |
 | `color-system` | skills/color-system/SKILL.md | Setting palette proportions (60-30-10), tinted greys, accents, or checking WCAG contrast | Purely structural wireframes without color work |
 | `gradient-color` | skills/gradient-color/SKILL.md | Designing or fixing CSS gradients (OKLCH interpolation, hue paths, contrast across stops) | Flat solid surfaces without gradients |
 | `font-choice` | skills/font-choice/SKILL.md | Selecting, loading, or pairing UI typefaces and tabular numerals | Adjusting existing type sizes only (`typography-scale`) |
@@ -126,6 +127,13 @@ explicitly asked. Hybrid screens: one primary type + 1–2 cross-type skills.
 | `collaboration-multiplayer` | skills/collaboration-multiplayer/SKILL.md | Multiplayer editing: presence, conflicts, history, comments, offline sync | Single-user states (`state-management`) |
 | `trust-and-ethics` | skills/trust-and-ethics/SKILL.md | Dark-pattern audit: consent, cookies, cancel, pricing honesty, compliance | Promotions alone (`honest-promotions`) |
 | `paywall-and-upgrade-flows` | skills/paywall-and-upgrade-flows/SKILL.md | Paywalls, trials, feature gates, usage limits, upgrade/downgrade paths | Pricing page layout (`pricing-tables`) |
+| `booking-system-build` | skills/booking-system-build/SKILL.md | Building a whole booking system: owner interview, slot flow, DB double-booking guard, calendar sync, reminders, abuse caps | Slot picker UI alone (`booking-calendar`) |
+| `backend-for-frontend` | skills/backend-for-frontend/SKILL.md | Splitting APIs per client (mobile vs dashboard BFF), response shaping, client-team decoupling | Single client or simple CRUD (one API is enough) |
+| `payment-idempotency-and-ledger` | skills/payment-idempotency-and-ledger/SKILL.md | Payment backend integrity: idempotency keys, append-only ledger, signed webhooks, reconciliation | Checkout UI (`cart-and-checkout-flow`) |
+| `login-bot-defence` | skills/login-bot-defence/SKILL.md | Credential-stuffing defence: pre-bcrypt filtering, fingerprint/device-trust tiers, login capacity | Sign-in screen design (`auth-and-login-screens`) |
+| `database-indexing-and-query-performance` | skills/database-indexing-and-query-performance/SKILL.md | Slow queries, missing indexes, EXPLAIN checks, slow-query logging, pagination, N+1 | Frontend bundle weight (`web-performance-budget`) |
+| `rest-api-design` | skills/rest-api-design/SKILL.md | Designing REST endpoints: resources, predictable URLs, status codes, error shape, versioning | API security enforcement (`app-security-hardening`) |
+| `ai-code-review-pipeline` | skills/ai-code-review-pipeline/SKILL.md | AI review stage on every PR, architecture-focused prompts, merge gates, human final call | Hand-reviewing one change, or tests (review complements, never replaces) |
 
 ## Rules for agents working in this repo
 

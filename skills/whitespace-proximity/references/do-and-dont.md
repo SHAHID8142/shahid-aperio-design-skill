@@ -229,3 +229,12 @@ they should be unequal.
 **Don't:** Treat it as taste; if the check cannot be shown, it is not applied.
 
 **Why:** Adopted from the Impeccable/Hallmark/Unslop gap audit, rewritten measurably; credits in `SOURCES.md`.
+
+
+## Merged: diagnostic symptom → fix (Zakaria Ourhou, 2026-11-25)
+
+**Do:** Diagnose first (crowded / messy / hard to read / low contrast / too much text), fix with the owning skill, verify with its check.
+
+**Don't:** Apply one favourite fix (more columns, more colour) to every symptom; columns on a phone for long text.
+
+**Why:** Each symptom has a different cause; the wrong fix adds a second problem.

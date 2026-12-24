@@ -3,7 +3,7 @@
 [![Validate skills](https://github.com/SHAHID8142/shahid-aperio-design-skill/actions/workflows/validate-skills.yml/badge.svg)](https://github.com/SHAHID8142/shahid-aperio-design-skill/actions/workflows/validate-skills.yml)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](./LICENSE)
 
-Shahid Aperio Design Skill — 86 UI/UX agent sub-skills plus the `sads`
+Shahid Aperio Design Skill — 94 UI/UX and development agent sub-skills plus the `sads`
 umbrella router, for vibe-coded projects.
 
 **The command is `SADS`.** In any agent or harness where these skills are
@@ -76,7 +76,7 @@ and open the linked `SKILL.md` when a task matches.
 
 ## Skills
 
-1 umbrella router + 86 sub-skills.
+1 umbrella router + 94 sub-skills.
 
 > **`sads` — the umbrella command.** Say `SADS` or `/SADS` and the agent
 > routes to the matching sub-skills below and applies them together.
@@ -87,6 +87,7 @@ and open the linked `SKILL.md` when a task matches.
 | Skill | What it does | Source |
 | --- | --- | --- |
 | [design-tokens](skills/design-tokens/SKILL.md) | Colour roles by job, spacing and type scales, nested radius rule, two-layer tinted shadow elevation, dark-mode surfaces. | Design Motion reels, 2026-11-11 + 2026-11-16 |
+| [elevation-shadow-system](skills/elevation-shadow-system/SKILL.md) | One light source for every shadow: drop/blur elevation scale (card/menu/dialog), lighter as it rises, values in tokens. | Design Motion reel, 2026-12-23 |
 | [color-system](skills/color-system/SKILL.md) | 60-30-10 proportions, accent counted, tinted greys, blur test, WCAG contrast ratios for text, icons, borders, placeholders. | Design Motion reels, 2026-11-20 + 2026-11-14 |
 | [gradient-color](skills/gradient-color/SKILL.md) | Gradients that keep their colour: interpolate in OKLCH, choose the hue path, fall back to sRGB, check contrast throughout. | Design Motion reel, 2026-12-03 |
 | [font-choice](skills/font-choice/SKILL.md) | Choosing UI typefaces. Font from the product's world, actually loaded, one family two weights, tabular numbers. | Design Motion reels, 2026-11-02 + 2026-10-30 |
@@ -182,6 +183,13 @@ and open the linked `SKILL.md` when a task matches.
 | [collaboration-multiplayer](skills/collaboration-multiplayer/SKILL.md) | Shared work: presence, cursors, conflicts, locking, version history, comments, offline merge. | Owner-curated (gap research), 2026-12-24 |
 | [trust-and-ethics](skills/trust-and-ethics/SKILL.md) | Anti-dark-pattern audit: symmetric consent, easy cancel, honest pricing, data/delete honesty. | Owner-curated (gap research), 2026-12-24 |
 | [paywall-and-upgrade-flows](skills/paywall-and-upgrade-flows/SKILL.md) | Paywalls that convert honestly: value first, plain terms, limits warned, dignified downgrade. | Owner-curated (gap research), 2026-12-24 |
+| [booking-system-build](skills/booking-system-build/SKILL.md) | Build a booking system end to end: owner interview spec, slot flow, database double-booking guard, reminders, abuse caps. | Professor Glitch reel, 2026-12-20 |
+| [backend-for-frontend](skills/backend-for-frontend/SKILL.md) | One backend per frontend over shared services: shaped responses per client, no over-fetch, teams decoupled. | CodeCupps reel, 2026-12-15 |
+| [payment-idempotency-and-ledger](skills/payment-idempotency-and-ledger/SKILL.md) | No double charges: idempotency keys, append-only payment ledger, signed webhook ingestion, reconciliation. | KodeKloud reel, 2026-05-27 |
+| [login-bot-defence](skills/login-bot-defence/SKILL.md) | Filter credential-stuffing traffic before bcrypt: fingerprint + device trust tiers, CAPTCHA for the borderline. | KodeKloud reel, 2026-10-15 |
+| [database-indexing-and-query-performance](skills/database-indexing-and-query-performance/SKILL.md) | Indexes before full-table scans bite: query-shaped indexes, EXPLAIN checks, slow-query logging, pagination. | The Faction Group LLC reel, 2026-08-30 |
+| [rest-api-design](skills/rest-api-design/SKILL.md) | Predictable REST APIs: resources not actions, honest status codes, consistent errors and formats, careful change. | Cloud X Berry reel, 2026-10-14 |
+| [ai-code-review-pipeline](skills/ai-code-review-pipeline/SKILL.md) | AI reviewer on every PR, prompted for architecture not syntax, merge gated on review, human decides. | The Faction Group LLC reel, 2026-06-06 |
 
 ## How a new skill is added
 
