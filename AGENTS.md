@@ -58,6 +58,7 @@ explicitly asked. Hybrid screens: one primary type + 1–2 cross-type skills.
 | --- | --- | --- | --- |
 | `button-rules` | skills/button-rules/SKILL.md | Designing buttons, CTAs, primary/secondary hierarchy, loading states, or disabled explanations | Plain inline text links |
 | `form-inputs` | skills/form-inputs/SKILL.md | Styling or building inputs, textareas, selects, labels, focus rings, borders, or blur validation | Multi-step wizard layout or submit summaries (`form-flows-and-validation`) |
+| `mobile-keyboard-inputs` | skills/mobile-keyboard-inputs/SKILL.md | Mobile keyboards per field: email @ keys, phone/decimal/numeric pads, calculator keypad, enterkeyhint, autofill tokens | Desktop-only forms or field styling (`form-inputs`) |
 | `search-bar-obvious` | skills/search-bar-obvious/SKILL.md | Building an in-page or header search box (magnifier, scoped placeholder, shortcut, clear/Escape) | Global `Cmd+K` launcher (`command-palette`) |
 | `command-palette` | skills/command-palette/SKILL.md | Building a `Cmd+K` / `Ctrl+K` launcher, cached results, progress hairline, or nested action palette | Standard inline search field (`search-bar-obvious`) |
 | `toolbar-choices` | skills/toolbar-choices/SKILL.md | Designing editor, canvas, or workspace action strips (3–5 core tools, labels, More overflow) | Main app navigation (`app-shell-navigation`) |

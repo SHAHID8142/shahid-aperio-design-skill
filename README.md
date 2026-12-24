@@ -3,7 +3,7 @@
 [![Validate skills](https://github.com/SHAHID8142/shahid-aperio-design-skill/actions/workflows/validate-skills.yml/badge.svg)](https://github.com/SHAHID8142/shahid-aperio-design-skill/actions/workflows/validate-skills.yml)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](./LICENSE)
 
-Shahid Aperio Design Skill — 72 UI/UX agent sub-skills plus the `sads`
+Shahid Aperio Design Skill — 73 UI/UX agent sub-skills plus the `sads`
 umbrella router, for vibe-coded projects.
 
 **The command is `SADS`.** In any agent or harness where these skills are
@@ -76,7 +76,7 @@ and open the linked `SKILL.md` when a task matches.
 
 ## Skills
 
-1 umbrella router + 72 sub-skills.
+1 umbrella router + 73 sub-skills.
 
 > **`sads` — the umbrella command.** Say `SADS` or `/SADS` and the agent
 > routes to the matching sub-skills below and applies them together.
@@ -114,6 +114,7 @@ and open the linked `SKILL.md` when a task matches.
 | --- | --- | --- |
 | [button-rules](skills/button-rules/SKILL.md) | 44px target, action labels, one primary per screen, loading without jump, visible focus, disabled explains why. | Design Motion reel, 2026-11-08 |
 | [form-inputs](skills/form-inputs/SKILL.md) | Visible label, 44px height, 16px text, real focus ring, 3:1 border, errors after blur, right keyboard. | Design Motion reel, 2026-11-18 |
+| [mobile-keyboard-inputs](skills/mobile-keyboard-inputs/SKILL.md) | Phone keyboard adapts per field: email @ keys, phone pad, decimal pad, calculator keypad for calculation fields. | Owner request, 2026-12-24 |
 | [search-bar-obvious](skills/search-bar-obvious/SKILL.md) | Make a search field instantly recognisable as search: magnifier, scoped placeholder, visible shortcut, live results, clear + Escape order. | Design Motion reel, 2026-12-19 |
 | [command-palette](skills/command-palette/SKILL.md) | Cmd+K palettes and launchers. Cached results first, progress hairline, action bar, second palette. | Design Motion reel, 2026-10-14 |
 | [toolbar-choices](skills/toolbar-choices/SKILL.md) | Hick's law toolbars: 3–5 daily tools, one accent, word under every icon, rare tools behind More, expert shortcuts. | Design Motion reel, 2026-11-13 |
