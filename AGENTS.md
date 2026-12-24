@@ -114,6 +114,18 @@ explicitly asked. Hybrid screens: one primary type + 1–2 cross-type skills.
 | `brand-truth-verification` | skills/brand-truth-verification/SKILL.md | Theme real brands from fetched values, never memory | Palette invention (`color-system`) |
 | `comp-before-build` | skills/comp-before-build/SKILL.md | Two comps one axis, approval gate, exact-size check | Full builds |
 | `page-shape-vocabulary` | skills/page-shape-vocabulary/SKILL.md | Named macrostructures, card-deck delta rule | Section execution (`layout-grid-system`) |
+| `accessibility-audit` | skills/accessibility-audit/SKILL.md | Auditing accessibility: WCAG 2.2 AA, keyboard walk, focus, contrast, target size, extremes | Single component styling (use that skill) |
+| `information-architecture` | skills/information-architecture/SKILL.md | Planning site/app structure, section labels, breadcrumbs, mega menus, findability | Visual shell (`app-shell-navigation`) |
+| `internationalization` | skills/internationalization/SKILL.md | Adding languages/regions: locale formats, plurals, expansion, translation workflow | RTL mirroring alone (`rtl-bidi-layout`) |
+| `content-design` | skills/content-design/SKILL.md | Copy system: glossary, voice/tone, reading level, error/empty patterns | Single labels (`ux-microcopy-and-labels`) |
+| `design-system-governance` | skills/design-system-governance/SKILL.md | Component library governance: API, versioning, deprecation, docs, adoption | Token definitions (`design-tokens`) |
+| `research-and-testing` | skills/research-and-testing/SKILL.md | Usability testing, heuristic evaluation, UX metrics and instrumentation | Visual critique alone (`ux-laws`) |
+| `data-visualization-deep` | skills/data-visualization-deep/SKILL.md | Choosing/building charts by question, annotation, small multiples, table pairing | Basic chart honesty (`honest-charts`) |
+| `search-ux-deep` | skills/search-ux-deep/SKILL.md | Search system: autocomplete, ranking, zero-results, synonyms, facets | Search box alone (`search-bar-obvious`) |
+| `ai-ux-patterns` | skills/ai-ux-patterns/SKILL.md | AI features: copilots/agents, citations, approval, undo, scope, streaming | Chat input alone (`ai-composer`) |
+| `collaboration-multiplayer` | skills/collaboration-multiplayer/SKILL.md | Multiplayer editing: presence, conflicts, history, comments, offline sync | Single-user states (`state-management`) |
+| `trust-and-ethics` | skills/trust-and-ethics/SKILL.md | Dark-pattern audit: consent, cookies, cancel, pricing honesty, compliance | Promotions alone (`honest-promotions`) |
+| `paywall-and-upgrade-flows` | skills/paywall-and-upgrade-flows/SKILL.md | Paywalls, trials, feature gates, usage limits, upgrade/downgrade paths | Pricing page layout (`pricing-tables`) |
 
 ## Rules for agents working in this repo
 

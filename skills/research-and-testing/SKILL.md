@@ -1,0 +1,57 @@
+---
+name: research-and-testing
+description: Plan usability tests, heuristic evaluations, and UX analytics so design decisions rest on evidence: tasks, participants, metrics per flow, and reporting by impact. Use when validating a design, auditing usability, or deciding what to measure.
+---
+
+# Research and testing
+
+Opinion scales badly. Research turns arguments about screens into evidence about tasks: can people finish, how fast, where do they fail, and what will we change.
+
+For the explained do / don't version — how to design it and how not to,
+with reasons and examples — read
+[references/do-and-dont.md](references/do-and-dont.md) alongside this skill.
+
+## When to use
+
+**Use when:**
+
+- Validating a new flow, redesign, or navigation before building.
+- Auditing usability of an existing product.
+- Deciding which UX metrics to instrument per flow.
+
+**Do NOT use when:** visual critique alone (use `ux-laws`) or accessibility conformance (use `accessibility-audit`).
+
+## Rules
+
+1. **Start from a decision.** Every study names the decision it informs; research without a decision is entertainment.
+2. **Tasks, not tours.** Participants attempt realistic goals with realistic data; never ask do you like it, watch whether it works.
+3. **Five users find most problems.** Small rounds, fix, retest; breadth across segments beats depth in one segment.
+4. **Recruit the actual audience.** Skill, language, device, and assistive technology match production; colleagues are not participants.
+5. **Measure task success first.** Completion, time, errors, and first-click correctness; satisfaction scores come after behaviour.
+6. **Heuristic evaluation is structured.** Two or more evaluators, named heuristics, severity by impact and frequency, findings merged and deduplicated (see `ux-laws`).
+7. **Instrument the funnel you designed.** Each flow emits start, step, error, abandon, and complete events with the same names as the screens (see `state-management`).
+8. **Analytics show where, research shows why.** A drop-off number triggers a test or interview, never a redesign by guesswork.
+9. **Report by impact, not by screen.** Findings ranked by task blocked, users affected, and fix cost; every finding has an owner and a retest.
+10. **Close the loop.** Fixes are retested with the same tasks; the before and after numbers travel together.
+
+- [Enhancement] Keep a research repository: study, tasks, findings, decisions, retest results, searchable by flow.
+- [Enhancement] Add a five-user test to the definition of done for major flows, budgeted like QA.
+
+## Verify
+
+1. Study plan names the decision, tasks, participants, and success measures.
+2. Findings ranked by impact with owners and retest dates.
+3. Funnel events exist for start, step, error, abandon, complete.
+4. Fixes retested on the same tasks with before/after numbers.
+5. Repository entry filed where the next team will find it.
+
+## Source
+
+Owner-curated gap research, 2026-12-24 (SADS gap analysis): no existing skill covered this ground. Rules written from web standards and production UI practice, cross-linked to existing SADS skills.
+
+## Checklist
+
+1. Decision-first studies, realistic tasks, real audience.
+2. Behaviour measured before opinion collected.
+3. Heuristics and analytics combined, neither alone.
+4. Findings owned, fixed, and retested.

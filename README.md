@@ -3,7 +3,7 @@
 [![Validate skills](https://github.com/SHAHID8142/shahid-aperio-design-skill/actions/workflows/validate-skills.yml/badge.svg)](https://github.com/SHAHID8142/shahid-aperio-design-skill/actions/workflows/validate-skills.yml)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](./LICENSE)
 
-Shahid Aperio Design Skill — 74 UI/UX agent sub-skills plus the `sads`
+Shahid Aperio Design Skill — 86 UI/UX agent sub-skills plus the `sads`
 umbrella router, for vibe-coded projects.
 
 **The command is `SADS`.** In any agent or harness where these skills are
@@ -76,7 +76,7 @@ and open the linked `SKILL.md` when a task matches.
 
 ## Skills
 
-1 umbrella router + 74 sub-skills.
+1 umbrella router + 86 sub-skills.
 
 > **`sads` — the umbrella command.** Say `SADS` or `/SADS` and the agent
 > routes to the matching sub-skills below and applies them together.
@@ -170,6 +170,18 @@ and open the linked `SKILL.md` when a task matches.
 | [brand-truth-verification](skills/brand-truth-verification/SKILL.md) | Brand truth: safe fetch, mechanical extraction, dated cache. | Hallmark audit, 2026-12-20 |
 | [comp-before-build](skills/comp-before-build/SKILL.md) | Comp-before-build direction approval. | Hallmark audit, 2026-12-20 |
 | [page-shape-vocabulary](skills/page-shape-vocabulary/SKILL.md) | Page-shape vocabulary instead of hero-features-footer reflex. | Hallmark audit, 2026-12-20 |
+| [accessibility-audit](skills/accessibility-audit/SKILL.md) | WCAG 2.2 AA end-to-end audit: keyboard walk, focus, contrast, targets, dragging alternatives, extremes. | Owner-curated (gap research), 2026-12-24 |
+| [information-architecture](skills/information-architecture/SKILL.md) | Navigation structure: task grouping, predictive labels, wayfinding, breadcrumbs, mega menus, findability testing. | Owner-curated (gap research), 2026-12-24 |
+| [internationalization](skills/internationalization/SKILL.md) | Locale system: formats, pluralisation, text expansion, translation workflow, global names/addresses. | Owner-curated (gap research), 2026-12-24 |
+| [content-design](skills/content-design/SKILL.md) | Words as system: one vocabulary, voice/tone, reading level, copy patterns for error/empty/success. | Owner-curated (gap research), 2026-12-24 |
+| [design-system-governance](skills/design-system-governance/SKILL.md) | System governance: component ownership/API, versioning, deprecation, docs, contribution, adoption. | Owner-curated (gap research), 2026-12-24 |
+| [research-and-testing](skills/research-and-testing/SKILL.md) | Evidence for decisions: usability tests, heuristic evaluation, UX analytics, findings by impact. | Owner-curated (gap research), 2026-12-24 |
+| [data-visualization-deep](skills/data-visualization-deep/SKILL.md) | Chart choice by question, honest scales, annotation, small multiples, table pairing. | Owner-curated (gap research), 2026-12-24 |
+| [search-ux-deep](skills/search-ux-deep/SKILL.md) | Search system: autocomplete, ranking, zero-results recovery, synonyms, facets, analytics. | Owner-curated (gap research), 2026-12-24 |
+| [ai-ux-patterns](skills/ai-ux-patterns/SKILL.md) | Trustworthy AI: sources/citations, confidence, streaming, approval, undo, scope, labelling. | Owner-curated (gap research), 2026-12-24 |
+| [collaboration-multiplayer](skills/collaboration-multiplayer/SKILL.md) | Shared work: presence, cursors, conflicts, locking, version history, comments, offline merge. | Owner-curated (gap research), 2026-12-24 |
+| [trust-and-ethics](skills/trust-and-ethics/SKILL.md) | Anti-dark-pattern audit: symmetric consent, easy cancel, honest pricing, data/delete honesty. | Owner-curated (gap research), 2026-12-24 |
+| [paywall-and-upgrade-flows](skills/paywall-and-upgrade-flows/SKILL.md) | Paywalls that convert honestly: value first, plain terms, limits warned, dignified downgrade. | Owner-curated (gap research), 2026-12-24 |
 
 ## How a new skill is added
 

@@ -1,0 +1,57 @@
+---
+name: content-design
+description: Design the words as a system: voice and tone, reading level, terminology, and repeatable patterns for errors, empty states, onboarding, and help. Use when copy is inconsistent, confusing, or written screen by screen without a system.
+---
+
+# Content design
+
+Content design is interface design with words. Users read the product to use it; when every screen speaks a different language, the product feels broken even when it works.
+
+For the explained do / don't version — how to design it and how not to,
+with reasons and examples — read
+[references/do-and-dont.md](references/do-and-dont.md) alongside this skill.
+
+## When to use
+
+**Use when:**
+
+- Copy differs screen to screen, or terms multiply for the same thing.
+- Errors, empty states, and onboarding need repeatable patterns.
+- Setting voice, tone, and reading level for a product.
+
+**Do NOT use when:** single labels and button text (use `ux-microcopy-and-labels`) or marketing page copy alone (use `landing-hero-and-conversion`).
+
+## Rules
+
+1. **One vocabulary, enforced.** One term per concept everywhere: UI, help, emails, errors; a glossary owns the list (see `ux-microcopy-and-labels`).
+2. **Voice is constant, tone flexes.** Personality stays recognisable; tone softens for errors and money, brightens for success (see `human-texture`).
+3. **Write at the reader level.** Short sentences, plain words, reading age matched to audience; jargon only where the audience owns it.
+4. **Patterns, not one-offs.** Error, empty, success, confirmation, and permission copy each follow a template: what happened, why, what next (see `error-and-recovery-states`, `blank-page`).
+5. **Front-load meaning.** Headings and first lines carry the point; users scan, so the important word comes first (see `typography-scale`).
+6. **Numbers and dates follow one style.** Format, units, and relative-versus-absolute time decided once, applied everywhere (see `internationalization`).
+7. **Inclusive by default.** No gendered assumptions, no idioms that exclude, no blame; describe people the way they describe themselves.
+8. **Content is designed with the layout.** Copy length, line breaks, and hierarchy are decided together, never poured into finished boxes (see `whitespace-proximity`).
+9. **Help lives where the question occurs.** Inline hints first, contextual help second, docs last; consistent placement across pages (see `accessibility-audit`).
+10. **Every string has an owner and a review path.** Copy changes go through the same review as code; stale help is a bug with a severity.
+
+- [Enhancement] Maintain a copy pattern library with approved examples per pattern; new screens compose, not invent.
+- [Enhancement] Audit quarterly: search for banned terms, duplicate concepts, and reading-level drift.
+
+## Verify
+
+1. Same concept uses the same term in UI, help, email, and errors.
+2. Error and empty copy follows the pattern: what, why, what next.
+3. Reading level measured and within the agreed band.
+4. Headings alone tell the story when scanned top to bottom.
+5. Glossary and pattern library exist and new copy cites them.
+
+## Source
+
+Owner-curated gap research, 2026-12-24 (SADS gap analysis): no existing skill covered this ground. Rules written from web standards and production UI practice, cross-linked to existing SADS skills.
+
+## Checklist
+
+1. One vocabulary, constant voice, flexible tone.
+2. Repeatable patterns for error, empty, success, permission.
+3. Plain language at the agreed reading level.
+4. Copy owned, reviewed, and audited like code.

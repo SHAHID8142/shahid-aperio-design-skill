@@ -1,0 +1,57 @@
+---
+name: design-system-governance
+description: Govern a design system so it stays one system: component APIs, versioning, deprecation, documentation, contribution model, and adoption measurement. Use when a component library drifts, forks, or nobody knows which version is current.
+---
+
+# Design system governance
+
+A design system without governance becomes twelve design systems. Tokens and components are the easy half; ownership, versioning, and deprecation decide whether it survives contact with teams.
+
+For the explained do / don't version — how to design it and how not to,
+with reasons and examples — read
+[references/do-and-dont.md](references/do-and-dont.md) alongside this skill.
+
+## When to use
+
+**Use when:**
+
+- A component library exists but teams fork, copy, or ignore it.
+- Deciding component APIs, variants, and breaking-change policy.
+- Documenting, versioning, or deprecating components and tokens.
+
+**Do NOT use when:** defining the tokens themselves (use `design-tokens`) or one component spec (use that component skill).
+
+## Rules
+
+1. **Every component has an owner.** Named person or team answers questions, reviews changes, and owns deprecation; unowned components rot.
+2. **API before pixels.** Props, variants, states, and slots are designed as a contract; visual tweaks never silently change behaviour (see `state-management`).
+3. **Variants are finite and named.** If a variant cannot be named in the docs, it does not ship; one-off overrides are the fork factory.
+4. **Versioning is semantic and communicated.** Breaking changes bump major, ship with migration notes and codemods where possible, never surprise consumers.
+5. **Deprecation has a date and a path.** Deprecated means marked, warned in tooling, replacement named, removal scheduled; silent deletion breaks trust.
+6. **Documentation shows usage, not just props.** Do and do-not examples, accessibility notes, content guidance, and live examples per component (see `content-design`).
+7. **Contribution model is explicit.** Anyone may propose; acceptance criteria, review SLA, and quality bar are written down before the first external contribution.
+8. **Accessibility is part of done.** No component ships without keyboard, focus, name, and contrast verified (see `accessibility-audit`).
+9. **Adoption is measured.** Coverage of product surfaces using system components is tracked; low adoption is a system bug, not a team failure.
+10. **Tokens and components version together.** A token rename is a breaking change with the same ceremony as a component API change (see `design-tokens`).
+
+- [Enhancement] Publish a changelog users actually read: what changed, who is affected, what to do, by when.
+- [Enhancement] Run a quarterly drift audit: forked components and one-off overrides counted and scheduled for merge-back.
+
+## Verify
+
+1. Every component lists owner, version, status, and replacement if deprecated.
+2. A breaking change ships with migration notes before consumers upgrade.
+3. Docs show do and do-not usage plus accessibility behaviour per component.
+4. Adoption coverage is measured and trending up.
+5. No unnamed variants or silent overrides exist in product code.
+
+## Source
+
+Owner-curated gap research, 2026-12-24 (SADS gap analysis): no existing skill covered this ground. Rules written from web standards and production UI practice, cross-linked to existing SADS skills.
+
+## Checklist
+
+1. Ownership, API contract, finite named variants.
+2. Semantic versioning, dated deprecation with a path.
+3. Usage documentation and explicit contribution model.
+4. Adoption and drift measured on a schedule.
