@@ -24,6 +24,7 @@ even when individual links work — that limit is noted per account.
 | Strategy Fox | Facebook | (via individual reel links) | UX laws/colour lesson reels | Individual links only so far | 2026-12-24 |
 | Denny Kurien | Facebook | (via individual reel links) | Human texture/design reels | Individual links only so far | 2026-12-24 |
 | GadirLabs | Facebook | (via individual reel links) | App performance/UI reels | Individual links only so far | 2026-12-24 |
+| Coding With Abdullah | Facebook | (via individual reel links) | Frontend/UX visual reels | Individual links only so far | 2026-12-24 |
 
 ## Owner accounts (saved collections)
 
