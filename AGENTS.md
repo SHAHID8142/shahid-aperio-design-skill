@@ -18,7 +18,8 @@ Conflict resolution hierarchy, highest first:
 4. Visual Polish & Compact Density
 
 Project-Type Pre-Filter: classify first — Marketing Site, SaaS App,
-E-Commerce, or Printable/Docs — then scan only that type's pool in
+E-Commerce, Printable/Docs, or Development/Backend & Process — then scan
+only that type's pool in
 `skills/sads/SKILL.md` Step 0 and skip non-matching domain skills unless
 explicitly asked. Hybrid screens: one primary type + 1–2 cross-type skills.
 

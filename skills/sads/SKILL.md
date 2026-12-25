@@ -1,17 +1,17 @@
 ---
 name: sads
-description: Umbrella design-system router for Shahid Aperio Design Skill (SADS). Trigger when the user says "SADS" or "/SADS" while designing, building, refactoring, or auditing any UI screen, component, or flow. Selects only the matching sub-skills from Foundation, Component, and Flow tiers, resolves rule conflicts, and reports which skills were applied.
+description: Umbrella design-and-development router for Shahid Aperio Design Skill (SADS). Trigger when the user says "SADS" or "/SADS" while designing, building, refactoring, or auditing any UI screen, component, or flow, or any development/building work (frontend, backend, APIs, architecture, process). Selects only the matching sub-skills from Foundation, Component, and Flow tiers, resolves rule conflicts, and reports which skills were applied.
 ---
 
 # SADS — Shahid Aperio Design Skill Router
 
-When invoked with `SADS` or `/SADS`, act as a disciplined UI/UX router across the 94 sub-skills in `skills/`. Do **not** load every skill into context. Select only the skills directly needed for the current task, apply them together, and verify the result.
+When invoked with `SADS` or `/SADS`, act as a disciplined UI/UX and development router across the 94 sub-skills in `skills/`. Do **not** load every skill into context. Select only the skills directly needed for the current task, apply them together, and verify the result.
 
 ## When to use
 
-**Use when:** the user says `SADS` or `/SADS` while designing, building, refactoring, or auditing any UI screen, component, or flow.
+**Use when:** the user says `SADS` or `/SADS` while designing, building, refactoring, or auditing any UI screen, component, or flow, or while doing development/building work (frontend, backend, APIs, databases, security, architecture, or build process).
 
-**Do NOT use when:** the task is not UI design/build/audit work, or a single named sub-skill already covers it exactly.
+**Do NOT use when:** the task is neither UI/UX nor development/building work, or a single named sub-skill already covers it exactly.
 
 ## Rules
 
@@ -31,16 +31,19 @@ Before scanning the tier tables, classify the request into **one primary
 Project Type**: **Marketing Site** (landing, public site, portfolio,
 pricing), **SaaS App** (authenticated dashboards, admin, forms, auth, AI,
 fintech, workspaces), **E-Commerce** (storefront, catalog, PDP, cart,
-checkout), or **Printable / Docs** (invoices, receipts, quotes, print/PDF).
+checkout), **Printable / Docs** (invoices, receipts, quotes, print/PDF), or
+**Development / Backend & Process** (APIs, databases, payments backend,
+auth defence, code review, build architecture).
 
 | Project Type | Priority Skill Pool (Scan First) | Default Skip List (Ignore Unless Explicitly Asked) |
 |---|---|---|
-| Marketing Site | `landing-hero-and-conversion`, `pricing-tables`, `footer-and-site-chrome`, `rule-of-thirds-layout`, `honest-promotions`, `layout-grid-system`, `mobile-layout`, `media-and-file-upload`, `motion-and-microinteractions`, `dark-mode-craft` | `app-shell-navigation`, `dashboard-overview`, `data-grid-focus`, `table-density`, `table-row-actions`, `bulk-actions-and-selection`, `tree-navigation`, `toolbar-choices`, `command-palette`, `billing-page`, `money-screens`, `share-dialog-safety`, `ai-composer`, `voice-recording`, `notifications-and-activity-feeds`, `product-cards-and-pdp`, `cart-and-checkout-flow`, `print-and-invoice-views` |
-| SaaS App | `app-shell-navigation`, `layout-grid-system`, `mobile-layout`, `dashboard-overview`, `table-density`, `table-row-actions`, `data-grid-focus`, `bulk-actions-and-selection`, `filtering-and-pagination`, `form-inputs`, `form-flows-and-validation`, `auth-and-login-screens`, `modals-and-drawers`, `menus-and-popovers`, `tabs-and-disclosure`, `search-bar-obvious`, `command-palette`, `toolbar-choices`, `tree-navigation`, `toast-feedback`, `status-badges`, `notifications-and-activity-feeds`, `perceived-performance`, `error-and-recovery-states`, `blank-page`, `first-run-onboarding`, `share-dialog-safety`, `billing-page`, `money-screens`, `honest-charts`, `booking-calendar`, `ai-composer`, `voice-recording`, `permission-prompts`, `media-and-file-upload`, `dark-mode-craft` | `landing-hero-and-conversion`, `footer-and-site-chrome`, `rule-of-thirds-layout`, `pricing-tables`, `product-cards-and-pdp`, `cart-and-checkout-flow`, `honest-promotions`, `print-and-invoice-views` |
-| E-Commerce | `product-cards-and-pdp`, `cart-and-checkout-flow`, `honest-promotions`, `filtering-and-pagination`, `search-bar-obvious`, `footer-and-site-chrome`, `landing-hero-and-conversion`, `media-and-file-upload`, `mobile-layout`, `layout-grid-system`, `form-inputs`, `form-flows-and-validation`, `modals-and-drawers`, `toast-feedback`, `error-and-recovery-states`, `auth-and-login-screens`, `print-and-invoice-views` | `app-shell-navigation`, `dashboard-overview`, `data-grid-focus`, `table-density`, `table-row-actions`, `bulk-actions-and-selection`, `tree-navigation`, `toolbar-choices`, `command-palette`, `ai-composer`, `voice-recording`, `share-dialog-safety`, `billing-page`, `money-screens`, `blank-page`, `honest-charts`, `pricing-tables` |
-| Printable / Docs | `print-and-invoice-views`, `alignment-edges`, `font-choice`, `typography-scale`, `whitespace-proximity`, `color-system`, `ux-microcopy-and-labels`, `layout-grid-system` | `dark-mode-craft`, `motion-and-microinteractions`, `mobile-layout`, `app-shell-navigation`, `footer-and-site-chrome`, `modals-and-drawers`, `menus-and-popovers`, `toast-feedback`, `command-palette`, `toolbar-choices`, `tree-navigation`, `ai-composer`, `voice-recording`, `perceived-performance`, `table-density`, `table-row-actions`, `data-grid-focus`, `bulk-actions-and-selection`, `notifications-and-activity-feeds` |
+| Marketing Site | `landing-hero-and-conversion`, `pricing-tables`, `footer-and-site-chrome`, `rule-of-thirds-layout`, `honest-promotions`, `layout-grid-system`, `mobile-layout`, `media-and-file-upload`, `motion-and-microinteractions`, `dark-mode-craft`, `human-texture`, `imagery-and-proof-slots`, `page-anatomy-by-job`, `page-shape-vocabulary`, `anti-template-rotation`, `brand-truth-verification`, `comp-before-build`, `redesign-preservation`, `email-design`, `content-design`, `information-architecture`, `trust-and-ethics`, `web-performance-budget`, `accessibility-audit` | `app-shell-navigation`, `dashboard-overview`, `data-grid-focus`, `table-density`, `table-row-actions`, `bulk-actions-and-selection`, `tree-navigation`, `toolbar-choices`, `command-palette`, `billing-page`, `money-screens`, `share-dialog-safety`, `ai-composer`, `voice-recording`, `notifications-and-activity-feeds`, `product-cards-and-pdp`, `cart-and-checkout-flow`, `print-and-invoice-views` |
+| SaaS App | `app-shell-navigation`, `layout-grid-system`, `mobile-layout`, `dashboard-overview`, `table-density`, `table-row-actions`, `data-grid-focus`, `bulk-actions-and-selection`, `filtering-and-pagination`, `form-inputs`, `form-flows-and-validation`, `auth-and-login-screens`, `modals-and-drawers`, `menus-and-popovers`, `tabs-and-disclosure`, `search-bar-obvious`, `command-palette`, `toolbar-choices`, `tree-navigation`, `toast-feedback`, `status-badges`, `notifications-and-activity-feeds`, `perceived-performance`, `error-and-recovery-states`, `blank-page`, `first-run-onboarding`, `share-dialog-safety`, `billing-page`, `money-screens`, `honest-charts`, `booking-calendar`, `ai-composer`, `voice-recording`, `permission-prompts`, `media-and-file-upload`, `dark-mode-craft`, `state-management`, `mobile-keyboard-inputs`, `search-ux-deep`, `data-visualization-deep`, `ai-ux-patterns`, `collaboration-multiplayer`, `paywall-and-upgrade-flows`, `booking-system-build`, `app-security-hardening`, `gesture-and-drag-controls`, `internationalization`, `rtl-bidi-layout`, `cjk-typography`, `trust-and-ethics`, `accessibility-audit` | `landing-hero-and-conversion`, `footer-and-site-chrome`, `rule-of-thirds-layout`, `pricing-tables`, `product-cards-and-pdp`, `cart-and-checkout-flow`, `honest-promotions`, `print-and-invoice-views` |
+| E-Commerce | `product-cards-and-pdp`, `cart-and-checkout-flow`, `honest-promotions`, `filtering-and-pagination`, `search-bar-obvious`, `footer-and-site-chrome`, `landing-hero-and-conversion`, `media-and-file-upload`, `mobile-layout`, `layout-grid-system`, `form-inputs`, `form-flows-and-validation`, `modals-and-drawers`, `toast-feedback`, `error-and-recovery-states`, `auth-and-login-screens`, `print-and-invoice-views`, `mobile-keyboard-inputs`, `search-ux-deep`, `state-management`, `trust-and-ethics`, `internationalization`, `rtl-bidi-layout`, `cjk-typography`, `image-code-treatments`, `accessibility-audit` | `app-shell-navigation`, `dashboard-overview`, `data-grid-focus`, `table-density`, `table-row-actions`, `bulk-actions-and-selection`, `tree-navigation`, `toolbar-choices`, `command-palette`, `ai-composer`, `voice-recording`, `share-dialog-safety`, `billing-page`, `money-screens`, `blank-page`, `honest-charts`, `pricing-tables` |
+| Printable / Docs | `print-and-invoice-views`, `alignment-edges`, `font-choice`, `typography-scale`, `whitespace-proximity`, `color-system`, `ux-microcopy-and-labels`, `layout-grid-system`, `content-design`, `email-design` | `dark-mode-craft`, `motion-and-microinteractions`, `mobile-layout`, `app-shell-navigation`, `footer-and-site-chrome`, `modals-and-drawers`, `menus-and-popovers`, `toast-feedback`, `command-palette`, `toolbar-choices`, `tree-navigation`, `ai-composer`, `voice-recording`, `perceived-performance`, `table-density`, `table-row-actions`, `data-grid-focus`, `bulk-actions-and-selection`, `notifications-and-activity-feeds` |
+| Development / Backend & Process | `backend-for-frontend`, `rest-api-design`, `database-indexing-and-query-performance`, `payment-idempotency-and-ledger`, `login-bot-defence`, `ai-code-review-pipeline`, `app-security-hardening`, `booking-system-build`, `web-performance-budget`, `state-management` | `landing-hero-and-conversion`, `pricing-tables`, `footer-and-site-chrome`, `rule-of-thirds-layout`, `honest-promotions`, `product-cards-and-pdp`, `cart-and-checkout-flow`, `print-and-invoice-views`, `human-texture`, `imagery-and-proof-slots` |
 
-- **Always-Eligible Foundations:** `design-tokens`, `color-system`, `gradient-color`, `font-choice`, `typography-scale`, `icon-system`, `whitespace-proximity`, `alignment-edges`, `button-rules`, `ux-microcopy-and-labels`, `keyboard-and-focus-system` may join any screen-based type when directly relevant (never automatically; 3–6 target, max 8).
+- **Always-Eligible Foundations:** `design-tokens`, `color-system`, `gradient-color`, `font-choice`, `typography-scale`, `icon-system`, `whitespace-proximity`, `alignment-edges`, `button-rules`, `ux-microcopy-and-labels`, `keyboard-and-focus-system`, `elevation-shadow-system`, `ux-laws` may join any screen-based type when directly relevant (never automatically; 3–6 target, max 8).
 - **Hybrid Screens:** pick one primary Project Type, pull only the 1–2 specific cross-type skills needed (e.g. SaaS invoice + print mode). Never merge two full pools.
 - **Explicit User Override:** a named feature (pricing table inside an app, Cmd+K on a docs site) allows that skill even from the Default Skip list.
 
@@ -64,8 +67,14 @@ Use these starter combinations for common requests, then adjust based on the exa
 | **E-Commerce Catalog & Product Page** | `product-cards-and-pdp`, `filtering-and-pagination`, `honest-promotions`, `media-and-file-upload`, `mobile-layout` |
 | **Cart & Checkout Flow** | `cart-and-checkout-flow`, `form-flows-and-validation`, `form-inputs`, `modals-and-drawers`, `error-and-recovery-states` |
 | **Printable Invoice / Receipt / Document** | `print-and-invoice-views`, `alignment-edges`, `font-choice`, `whitespace-proximity` |
-| **Design System / Theme & Craft Audit** | `design-tokens`, `color-system`, `dark-mode-craft`, `ux-microcopy-and-labels`, `keyboard-and-focus-system` |
+| **Design System / Theme & Craft Audit** | `design-tokens`, `color-system`, `dark-mode-craft`, `ux-microcopy-and-labels`, `keyboard-and-focus-system`, `design-system-governance` |
 | **Design Tokens & Visual System** | `design-tokens`, `color-system`, `typography-scale`, `font-choice`, `icon-system` |
+| **Backend / API Build** | `backend-for-frontend`, `rest-api-design`, `app-security-hardening`, `database-indexing-and-query-performance`, `ai-code-review-pipeline` |
+| **Booking System** | `booking-system-build`, `booking-calendar`, `state-management`, `notifications-and-activity-feeds` |
+| **Accessibility Audit** | `accessibility-audit`, `keyboard-and-focus-system`, `color-system`, `research-and-testing` |
+| **Search System** | `search-ux-deep`, `search-bar-obvious`, `command-palette`, `filtering-and-pagination` |
+| **AI Feature** | `ai-ux-patterns`, `ai-composer`, `perceived-performance`, `error-and-recovery-states` |
+| **Mobile Form** | `mobile-keyboard-inputs`, `form-inputs`, `form-flows-and-validation` |
 
 ## 3. Do-Not-Confuse Boundaries (Disambiguation)
 
@@ -227,7 +236,7 @@ End-to-end user journeys, system states, and high-stakes domain screens.
 
 Whenever `SADS` runs, include a brief audit block at the end of your response:
 
-- **Project Type:** <Marketing Site | SaaS App | E-Commerce | Printable/Docs | Hybrid (Primary + Secondary)>
+- **Project Type:** <Marketing Site | SaaS App | E-Commerce | Printable/Docs | Development/Backend & Process | Hybrid (Primary + Secondary)>
 - **Skills Applied:** `<comma-separated list of sub-skills used>`
 - **Nearby Skills Skipped:** `<1 to 3 close skills intentionally excluded and why>`
 - **Conflicts Resolved:** `<state any clash resolved via Section 4, or "None">`
