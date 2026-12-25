@@ -33,6 +33,7 @@ explicitly asked. Hybrid screens: one primary type + 1–2 cross-type skills.
 | --- | --- | --- | --- |
 | `design-tokens` | skills/design-tokens/SKILL.md | Defining CSS variables, color roles, spacing/type scales, nested radius, shadows, or dark surfaces | One-off copy or behavior fixes with existing tokens |
 | `elevation-shadow-system` | skills/elevation-shadow-system/SKILL.md | Setting shadow direction, elevation scale (card/menu/dialog), blur/drop tokens | Flat surfaces with hairline borders only (`dashboard-overview`) |
+| `container-discipline` | skills/container-discipline/SKILL.md | Card-under-card nesting, container budget, card vs section vs panel vs row, flattening groups | Page grid/tracks (`layout-grid-system`) or shadow values (`elevation-shadow-system`) |
 | `color-system` | skills/color-system/SKILL.md | Setting palette proportions (60-30-10), tinted greys, accents, or checking WCAG contrast | Purely structural wireframes without color work |
 | `gradient-color` | skills/gradient-color/SKILL.md | Designing or fixing CSS gradients (OKLCH interpolation, hue paths, contrast across stops) | Flat solid surfaces without gradients |
 | `font-choice` | skills/font-choice/SKILL.md | Selecting, loading, or pairing UI typefaces and tabular numerals | Adjusting existing type sizes only (`typography-scale`) |

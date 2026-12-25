@@ -3,7 +3,7 @@
 [![Validate skills](https://github.com/SHAHID8142/shahid-aperio-design-skill/actions/workflows/validate-skills.yml/badge.svg)](https://github.com/SHAHID8142/shahid-aperio-design-skill/actions/workflows/validate-skills.yml)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](./LICENSE)
 
-Shahid Aperio Design Skill — 94 UI/UX and development agent sub-skills plus the `sads`
+Shahid Aperio Design Skill — 95 UI/UX and development agent sub-skills plus the `sads`
 umbrella router, for vibe-coded projects.
 
 **The command is `SADS`.** In any agent or harness where these skills are
@@ -76,7 +76,7 @@ and open the linked `SKILL.md` when a task matches.
 
 ## Skills
 
-1 umbrella router + 94 sub-skills.
+1 umbrella router + 95 sub-skills.
 
 > **`sads` — the umbrella command.** Say `SADS` or `/SADS` and the agent
 > routes to the matching sub-skills below and applies them together.
@@ -88,6 +88,7 @@ and open the linked `SKILL.md` when a task matches.
 | --- | --- | --- |
 | [design-tokens](skills/design-tokens/SKILL.md) | Colour roles by job, spacing and type scales, nested radius rule, two-layer tinted shadow elevation, dark-mode surfaces. | Design Motion reels, 2026-11-11 + 2026-11-16 |
 | [elevation-shadow-system](skills/elevation-shadow-system/SKILL.md) | One light source for every shadow: drop/blur elevation scale (card/menu/dialog), lighter as it rises, values in tokens. | Design Motion reel, 2026-12-23 |
+| [container-discipline](skills/container-discipline/SKILL.md) | Stop card-under-card nesting: two-visible-container budget, earn every border/fill/shadow, flatten with spacing, dividers, and type, padding math at 375px. | Owner request, 2026-12-25 |
 | [color-system](skills/color-system/SKILL.md) | 60-30-10 proportions, accent counted, tinted greys, blur test, WCAG contrast ratios for text, icons, borders, placeholders. | Design Motion reels, 2026-11-20 + 2026-11-14 |
 | [gradient-color](skills/gradient-color/SKILL.md) | Gradients that keep their colour: interpolate in OKLCH, choose the hue path, fall back to sRGB, check contrast throughout. | Design Motion reel, 2026-12-03 |
 | [font-choice](skills/font-choice/SKILL.md) | Choosing UI typefaces. Font from the product's world, actually loaded, one family two weights, tabular numbers. | Design Motion reels, 2026-11-02 + 2026-10-30 |
