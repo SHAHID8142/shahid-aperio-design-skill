@@ -198,7 +198,9 @@ def main():
             err("SYNC", "skills/sads/SKILL.md", f"router missing {marker!r}")
     # Tier membership + trigger/skip tables live in references/catalog.md
     # (Level 3) so the router stays lean; validate them there. Catalog is
-    # the tier source of truth: router/README/AGENTS must agree per skill.
+    # the tier source of truth: router/AGENTS must agree per skill.
+    # README is intentionally minimal: it links the catalog instead of
+    # duplicating all tier tables (count lines + links still checked).
     if "references/catalog.md" not in router:
         err("SYNC", "skills/sads/SKILL.md", "router does not link references/catalog.md")
 
@@ -246,11 +248,11 @@ def main():
         err("SYNC", "skills/sads/references/catalog.md",
             f"catalog lists non-existent skill {name}")
 
-    # Wrong-tier placement: AGENTS/README/router tier lists must match catalog.
+    # Wrong-tier placement: AGENTS/router tier lists must match catalog.
     agents_tiers = tier_map(docs["AGENTS.md"], r"^\| `([a-z0-9-]+)` \| skills/",
                             "AGENTS.md")
-    readme_tiers = tier_map(docs["README.md"], r"^\| \[([a-z0-9-]+)\]\(skills/",
-                            "README.md")
+    if "skills/sads/references/catalog.md" not in docs["README.md"]:
+        err("SYNC", "README.md", "minimal README must link the catalog")
     router_tiers = {}
     for m in re.finditer(r"^- \*\*Tier (\d+): .+? \((\d+) Skills\):\*\* (.*)$",
                          router, re.M):
@@ -261,7 +263,6 @@ def main():
                 f"Tier {m.group(1)} heading says {m.group(2)} skills, "
                 f"list has {len(slugs)}")
     for label, mapping in (("AGENTS.md", agents_tiers),
-                           ("README.md", readme_tiers),
                            ("skills/sads/SKILL.md", router_tiers)):
         if sorted(mapping) != [0, 1, 2, 3, 4]:
             err("SYNC", label, f"expected tiers 0-4, found {sorted(mapping)}")
@@ -346,7 +347,8 @@ def main():
                 # Convention: backticked slug catalog; path must exist on disk.
                 if f"`{name}`" not in doc:
                     err("SYNC", label, f"{name} not in catalog")
-            elif name not in linked:
+            elif label != "README.md" and name not in linked:
+                # README minimal: catalog link replaces per-skill entries.
                 err("SYNC", label, f"{name} has no skills/{name}/SKILL.md entry")
     if "Oct–Nov 2026" in docs["README.md"] or "Oct-Nov 2026" in docs["README.md"]:
         err("HYGIENE", "README.md", "vague source date 'Oct–Nov 2026' remains")
