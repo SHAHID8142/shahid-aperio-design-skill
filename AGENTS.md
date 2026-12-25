@@ -188,7 +188,7 @@ auto-update without permission.
 | `ai-code-review-pipeline` | skills/ai-code-review-pipeline/SKILL.md | AI review stage on every PR, architecture-focused prompts, merge gates, human final call | Hand-reviewing one change, or tests (review complements, never replaces) |
 | `chunked-build-workflow` | skills/chunked-build-workflow/SKILL.md | Multi-section build: roadmap, questions, component preview, one section per approval gate | Single fix/polish |
 | `cms-build` | skills/cms-build/SKILL.md | Client-editable CMS: collections, real uploads, auth/roles, draft/publish, settings, inquiries, SEO, backups | Hosted SaaS CMS; upload widget alone |
-| `agent-handoff-and-logs` | skills/agent-handoff-and-logs/SKILL.md | Multi-session/multi-agent continuity: log, decisions, handoff packet, sign-off, verified resume | Single-session fix |
+| `agent-handoff-and-logs` | skills/agent-handoff-and-logs/SKILL.md | Multi-session/multi-agent continuity: log, decisions, handoff, sign-off, verified resume, change propagation to docs, log archiving | Single-session fix |
 
 ## Rules for agents working in this repo
 

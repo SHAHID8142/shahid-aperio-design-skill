@@ -35,6 +35,8 @@ with reasons and examples — read
 
 - [Enhancement] Tokens ship as CSS custom properties (or platform equivalents) with semantic role names; primitives stay private.
 
+- [Enhancement] **One source, generated docs, drift check.** Token values live in exactly one source file; design-system docs, previews, and platform outputs are generated from it (Style Dictionary or equivalent), never hand-copied. Changing a value (e.g. accent blue → red) updates source + generated docs/preview + decision record in the same chunk, proven by grepping the old value to zero in current code/docs (dated history exempt). See `agent-handoff-and-logs` rule 12. A hex typed into documentation by hand is a stale doc waiting for its date.
+
 - [Enhancement] Motion duration/easing tokens follow `motion-and-microinteractions`.
 
 - [Enhancement] Dark elevation tokens and zero-flash theming follow `dark-mode-craft`; focus-ring token follows `keyboard-and-focus-system`.
@@ -72,6 +74,7 @@ with reasons and examples — read
 1. Grep components for raw hex/px/shadow values outside token files: near zero
 2. Toggle dark mode: roles swap, elevation reads via lighter surface + 1px top border
 3. Nested card corner: outer radius = inner radius + padding (concentric)
+4. [Enhancement] Last token change: old value greps to zero in current code/docs/preview; docs generated from token source, not hand-edited
 
 ## Source
 

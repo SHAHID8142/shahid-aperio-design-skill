@@ -1,6 +1,6 @@
 ---
 name: agent-handoff-and-logs
-description: Log, handoff, sign-off, and multi-agent continuity — append-only work log, decisions record, build-state file, structured handoff packet, chunk claiming/locking, resume protocol that verifies live state before trusting the log, and owner approval recorded, so a new agent resumes exactly where the previous one stopped. Use on any multi-session or multi-agent project.
+description: Log, handoff, sign-off, and multi-agent continuity — append-only work log, decisions record, build-state file, handoff packet, claim/locking, verified resume, same-chunk change propagation to docs with old-value grep proof, hot/warm/cold log archiving. Use on any multi-session or multi-agent project.
 ---
 
 # Agent handoff and logs
@@ -10,7 +10,11 @@ stops or becomes unavailable, agent B starts cold — re-asks answered
 questions, redoes finished work, contradicts recorded decisions, or
 worse, trusts a stale summary and builds on a state that no longer
 exists. Chat memory dies with the session; files in the repo survive.
-Continuity is a file discipline, not a memory feature.
+Continuity is a file discipline, not a memory feature. Two sibling
+failures ride along: a change lands in code but not docs (accent
+blue → red, design-system page still blue), and the record grows
+until reading it burns tokens. Fixed below: propagate every change
+same chunk; archive by tier so the hot record stays small.
 
 For the explained do / don't version — how to design it and how not to,
 with reasons and examples — read
@@ -25,6 +29,10 @@ with reasons and examples — read
 - Resuming work another agent/session started, or handing work over.
 - Chunked builds (`chunked-build-workflow`) needing gates, sign-off,
   and resume safety between chunks.
+- Any change that other files describe: tokens/colours, names, prices,
+  settings, routes, component behaviour (propagation, rule 12).
+- Long-term projects whose LOG/DECISIONS files keep growing
+  (archiving, rules 13–15).
 
 **Do NOT use when:** a single-session, single-file fix with nothing to
 resume (the diff is the record); choosing build sequence/gates (use
@@ -41,10 +49,12 @@ multiplayer product features for end users (use
    `docs/LOG.md` (append-only history: dated entries, who did what,
    evidence, next); `docs/DECISIONS.md` (choices + why + who approved,
    ADR-style, superseded never deleted); `docs/HANDOFF.md` (the packet
-   for the next agent, rewritten at every handoff). [Enhancement]
-   State says *where we are*, log says *how we got here*, decisions
-   say *why*, handoff says *what you do first*. One file doing all
-   four does none reliably.
+   for the next agent, rewritten at every handoff); plus
+   `docs/INDEX.md`, the one-screen hot summary + archive pointers
+   (rule 13). [Enhancement] State says *where we are*, log says
+   *how we got here*, decisions say *why*, handoff says *what you
+   do first*, index says *what to read*. One file doing all of
+   them does none reliably.
 2. **Log every work session, append-only.** Each `LOG.md` entry:
    date/time with timezone, agent name + model/tool, task/chunk,
    what was done, evidence (commit SHA, test/render result, file
@@ -120,17 +130,63 @@ multiplayer product features for end users (use
     append a correction — deleting the line does not un-leak it.
 11. **Keep the record small enough to actually be read.** BUILD-STATE
     and HANDOFF stay one-screen-ish; LOG grows append-only but each
-    entry stays tight; old log sections may be archived to
-    `docs/log-archive/` with a pointer, never deleted. If resuming
-    requires reading an hour of prose, the system has failed — fix
-    the record, don't blame the reader.
-12. **Anti-patterns — refuse these shapes.** Handoff written from chat
-    narrative without checking git/files; log edited to look cleaner;
-    "done" signed without evidence; two agents editing one chunk;
-    resume by restarting from the brief; decisions living only in
-    chat; approval assumed because nobody objected; packet with no
-    next action; secrets pasted "for convenience". Each one makes the
-    next agent slower or wronger than starting cold.
+    entry stays tight; old sections archive by tier (rules 13–15),
+    never deleted. If resuming requires reading an hour of prose, the
+    system has failed — fix the record, don't blame the reader.
+12. **Change propagation: one change, every record, same chunk.** A change is not done
+    when the code changes; it is done when every place that *describes* it agrees. Same
+    chunk, before sign-off, update all that apply: code; token/theme source; design-
+    system docs (`DESIGN.md`, component preview/HTML, Storybook); README; BUILD-STATE;
+    LOG entry; DECISIONS if it was a choice (accent blue → red is a decision, record old
+    → new + why + who approved); screenshots/preview images; settings/CMS defaults;
+    tests/fixtures naming the old value. [Enhancement] Proof, not promise: grep the repo
+    for the old value in all its spellings (hex, rgb/hsl, token name, colour word, old
+    name/route/price) — **zero results** outside dated history (LOG/DECISIONS/archive
+    entries describing the past stay, they are history, not current truth) — and paste
+    the grep + result count into the log entry. Any hit in current docs/code = chunk not
+    done. Prevention beats grep: single-source values (tokens/settings file) and
+    *generate* docs/previews from that source where possible (see `design-tokens`); a
+    hand-copied value in docs is a stale doc waiting for its date. Stale-doc check at
+    every gate/resume: spot-grep 2–3 current values (accent, product name, price) across
+    docs vs code; mismatch = fix in this chunk and log the drift as a correction.
+13. **Hot / warm / cold tiers — the record has a reading budget.** [Enhancement] **Hot**
+    (read every resume, target ≤ ~2k tokens total): `docs/INDEX.md` (one-screen summary:
+    goal, current state, active decisions one line each, archive pointers, last-
+    compacted date), BUILD-STATE, HANDOFF, latest ~10 LOG entries. **Warm** (read on
+    need): current-quarter LOG/DECISIONS detail, component preview, roadmap. **Cold**
+    (read only when a question points there): `docs/archive/LOG-YYYY-Qn.md`,
+    `docs/archive/DECISIONS-YYYY.md`, old handoffs — full verbatim history, indexed from
+    INDEX, never loaded by default. Budgets: INDEX ≤ 80 lines, BUILD-STATE ≤ 100,
+    HANDOFF ≤ 80, hot LOG section ≤ 200 lines; a file over budget triggers compaction
+    (rule 14), not a longer read.
+14. **Compaction protocol — summarise closed work, archive verbatim, delete nothing.**
+    Trigger: LOG or DECISIONS over ~300 lines / ~4k tokens, or monthly/quarterly,
+    whichever first; run it as its own small chunk between gates, never mid-chunk.
+    Steps: (a) copy the closed period verbatim to `docs/archive/LOG-YYYY-Qn.md`
+    (decisions likewise); (b) replace it in the hot file with a compact summary block:
+    per closed chunk 1–3 lines (what, verdict, commit/evidence pointer, owner approval
+    date), per decision one line (date, decision, status active/superseded, archive
+    link); (c) update INDEX (state, active decisions, archive pointers, last-compacted
+    date); (d) log the compaction itself as an entry (what moved where, line counts
+    before/after). [Enhancement] Summaries keep load-bearing facts — decisions,
+    approvals, evidence pointers, open risks — and drop process narration; anything a
+    future agent might dispute stays reachable verbatim in cold. Compaction that deletes
+    is data loss with good manners.
+15. **Reading protocol — index first, archive on demand.** Resume reads hot only: INDEX
+    → BUILD-STATE → HANDOFF → latest LOG entries → active-decisions lines. Open
+    warm/cold only when the task or a pointer demands it (a decision's why, a chunk's
+    evidence, a regression's origin), and say which archive file was opened and why.
+    Never bulk-read `docs/archive/` "for context"; that re-creates the token burn
+    archiving exists to prevent. Same discipline as SADS loading: metadata/index first,
+    detail on need.
+16. **Anti-patterns — refuse these shapes.** Handoff written from chat narrative without
+    checking git/files; log edited to look cleaner; "done" signed without evidence; two
+    agents editing one chunk; resume by restarting from the brief; decisions living only
+    in chat; approval assumed because nobody objected; packet with no next action;
+    secrets pasted "for convenience"; colour/name/price changed in code with docs
+    updated "later"; old value still greppable in current docs at sign-off; whole
+    archive loaded to answer one question; compaction that deletes instead of archiving.
+    Each one makes the next agent slower or wronger than starting cold.
 
 ## Handoff packet format
 
@@ -161,6 +217,10 @@ Sign-off: <agent, date, verdict good/not good/why, untested list>
 - [ ] Decisions recorded with why; superseded, never silently contradicted
 - [ ] Owner approvals/waivers recorded with date and risk
 - [ ] No secrets in any record file; packet readable in minutes
+- [ ] Change propagated same chunk (code/tokens/docs/preview/state/
+      log/decisions); old-value grep = 0 current, proof in LOG
+- [ ] Hot tier in budget; compaction on threshold; archive verbatim
+- [ ] Resume read hot only; archive opened on demand, named, justified
 
 ## Verify
 
@@ -174,17 +234,23 @@ Sign-off: <agent, date, verdict good/not good/why, untested list>
    work, no re-asked answered question, claim transferred openly.
 5. [Enhancement] Grep the record files for secret shapes (keys,
    tokens, passwords): zero values, only locations named.
+6. Propagation test: pick the last value change (accent/name/price);
+   grep old value across code + current docs + preview: zero hits
+   outside dated history; new value present in token source, docs,
+   and preview; DECISIONS records old → new.
+7. Budget test: INDEX + BUILD-STATE + HANDOFF + latest LOG entries
+   read in one sitting (~2k tokens); archives exist for closed
+   periods, linked from INDEX, verbatim; nothing deleted.
 
 ## Source
 
-Owner request (Shahidul, 2026-12-25): log management, handoff,
-sign-off, and multi-agent management in SADS, so when one agent stops
-or he switches agents, the next resumes exactly where the previous
-ended; asked for research to make it better. Research applied:
-freeze/transfer/thaw handoff phases with verify-before-write against
-repository reality; structured packet fields (summary, changed files,
-failed attempts, open risks, load-bearing next action); state/log/
-decisions separation and size discipline; progress-file + git-history
-resume (long-running agent harness practice). File layout, claim/
-locking, sign-off, and stale-detection rules developed from that spec;
-added specifics marked [Enhancement].
+Owner request (Shahidul, 2026-12-25): log/handoff/sign-off/multi-agent
+continuity so the next agent resumes where the previous ended; research
+applied: freeze/transfer/thaw, verify-before-write, structured packet,
+state/log/decisions separation, progress-file + git resume. Owner
+follow-up (2026-12-25): accent blue → red changed in code, docs never
+updated; long-term LOG/DECISIONS grow until reading burns tokens.
+Applied: single-source tokens + generated docs + grep drift checks;
+hot/warm/cold tiers, index-first reading, threshold compaction keeping
+load-bearing facts, verbatim cold archive. Added specifics and all
+thresholds/budgets marked [Enhancement].

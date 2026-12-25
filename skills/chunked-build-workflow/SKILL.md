@@ -93,7 +93,12 @@ other skills own each slice's craft.
 9. **Correction loop stays inside the chunk.** Corrections are applied
    to the current section, re-verified, re-reported at the same gate.
    If a correction changes an approved component, update the preview/
-   library and every already-approved use, and say so. [Enhancement]
+   library and every already-approved use, and say so. Any value
+   change (accent colour, name, price) propagates in the same chunk
+   to code, tokens, design-system docs, preview, README, state/log/
+   decisions, with old-value grep = zero in current files as proof
+   (see `agent-handoff-and-logs` rule 12) — docs updated "later"
+   means the chunk is not done. [Enhancement]
    After two correction rounds on the same point, stop guessing:
    show 2–3 concrete options (rendered, not described) and let the
    owner pick.

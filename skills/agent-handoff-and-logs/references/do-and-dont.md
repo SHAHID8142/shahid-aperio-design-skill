@@ -59,6 +59,41 @@ logs "for convenience".
 **Why:** Every future session reads the log; a pasted secret is a
 leaked secret, and deleting the line does not un-leak it.
 
+**Do:** Propagate every change in the same chunk: code, tokens,
+design-system docs, preview/screenshots, README, BUILD-STATE, LOG,
+DECISIONS (old → new + why). Prove it: grep the old value in all
+spellings — zero hits in current files, proof in the log entry.
+**Don't:** Change accent blue → red in code and update docs "later".
+**Why:** Later never comes; the next agent reads blue in the docs,
+builds blue, and the owner pays for the same change twice. Dated
+history (old LOG/DECISIONS entries) keeps the old value — that is
+history, not current truth.
+
+**Do:** Single-source values (token/settings file) and generate
+docs/previews from that source where possible.
+**Don't:** Hand-copy hex values, names, or prices into documentation.
+**Why:** A hand-copied value is a stale doc waiting for its date;
+generated docs cannot drift from the source they were built from.
+
+**Do:** Tier the record: hot INDEX + STATE + HANDOFF + latest LOG
+(~2k tokens, read every resume), warm current quarter, cold verbatim
+archive in `docs/archive/` opened only on demand.
+**Don't:** One ever-growing LOG.md read in full at every resume.
+**Why:** Reading cost grows with project age until continuity itself
+burns the budget; tiers keep resume cost flat forever.
+
+**Do:** Compact on threshold (~300 lines / ~4k tokens, or quarterly):
+archive the closed period verbatim, leave 1–3 line summaries +
+one-line decisions + pointers, update INDEX, log the compaction.
+**Don't:** Delete or rewrite history to make files shorter.
+**Why:** Summaries keep load-bearing facts cheap; verbatim cold keeps
+disputes answerable. Deletion is data loss with good manners.
+
+**Do:** Read index first; open an archive file only when a pointer or
+question demands it, and name which file and why.
+**Don't:** Bulk-read `docs/archive/` "for context".
+**Why:** That re-creates exactly the token burn archiving prevents.
+
 ## Bad vs Good
 
 Bad: Agent A builds half a site, session ends. Agent B opens the
@@ -71,7 +106,23 @@ HANDOFF names the exact stopping point and next action. B reads,
 verifies git matches, reports understanding, claims chunk 3, and
 continues — no redo, no re-ask, no contradiction.
 
+Bad: Accent changed blue → red in code; DESIGN.md, preview, and
+README still say blue; LOG grows to 2,000 lines; next agent reads it
+all (token burn), trusts the docs, ships blue buttons on a red site.
+Good: Same chunk updates token source, generated docs/preview,
+README, STATE, DECISIONS (blue → red + why); old-hex grep = 0 in
+current files, pasted in LOG. Closed quarters sit verbatim in
+`docs/archive/`; resume reads INDEX + STATE + HANDOFF + latest
+entries only.
+
 ```text
+Propagation gate (before sign-off):
+[ ] Code + token/settings source updated
+[ ] Docs/preview/screenshots/README regenerated or updated
+[ ] BUILD-STATE + LOG + DECISIONS (old -> new) updated
+[ ] Old value grepped in all spellings: 0 hits in current files
+    (dated history exempt); grep + count pasted in LOG entry
+
 Resume gate (all must be true before editing):
 [ ] BUILD-STATE + HANDOFF + latest LOG + DECISIONS read
 [ ] Live state verified: git status/branch/HEAD, named files exist,
@@ -89,3 +140,7 @@ Resume gate (all must be true before editing):
 3. Latest LOG entry vs latest commit: log is not older.
 4. Stop mid-chunk and switch agents: resume with zero redone work.
 5. [Enhancement] Grep record files for secret shapes: zero values.
+6. Last value change: old value greps to zero in current code/docs/
+   preview; new value in token source + docs + DECISIONS.
+7. Hot tier (INDEX+STATE+HANDOFF+latest LOG) ≈ ≤2k tokens; closed
+   periods archived verbatim and linked; nothing deleted.
