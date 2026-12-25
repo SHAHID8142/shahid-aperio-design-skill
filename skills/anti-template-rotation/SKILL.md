@@ -30,6 +30,19 @@ with reasons and examples — read
 
 
 - **Dashboard slop fingerprint (merged from Design Motion reel, posted 2026-09-08):** gradient header/button/chart, pastel icon tiles, four identical shadowed cards, placeholder greeting copy. Treat the set as a banned fingerprint for dashboards; fixes live in `dashboard-overview`.
+- **Anti-rut derivation.** Name the category-default page and its
+  predictable opposite; both are the rut and stay out of candidates.
+  A brief's literal metaphor spends at most one candidate. Derive
+  candidates from the audience's cultural world including graphic
+  and screen traditions, spanning at least three material families;
+  on Operate/Read never derive from tools the audience operates.
+  Calibration: if the aesthetic is guessable from category alone,
+  or category-plus-avoidance, rework. Saturated clusters to name
+  explicitly: cream + high-contrast serif + terracotta; near-black
+  + neon glow; broadsheet hairlines + italic serif + tracked mono;
+  flat ink + hard offset + condensed display. Reflex display faces
+  need a reason no other face satisfies; subject association is
+  never that reason. Owner-pinned aesthetics win over slop warnings.
 
 ## Checklist
 

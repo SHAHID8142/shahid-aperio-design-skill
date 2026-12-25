@@ -164,6 +164,21 @@ dialog promises); endpoint naming/response shape
     kills the old. Reset responses stay enumeration-safe (rule 10).
 
 16. **Scoped keys, default-deny, non-REST fence (OpenWA merge).** API keys carry explicit scopes (resource + action, e.g. `orders:read`) and deny everything outside them by default — a key is never "full access unless restricted". Scope is fenced per transport: a key granted for REST does not silently work over websocket, GraphQL, CLI, webhook-admin, or any non-REST surface; each surface re-checks the same scope server-side before acting.
+- **Credential lifecycle.** MFA enroll/replace/disable requires prior
+  assurance; step-up binds principal+session+operation; WebAuthn
+  challenge/RP-ID/origin binding; account linking needs verified
+  ownership plus step-up; attempt counters must not become a lockout
+  denial-of-service; rotation invalidates verifier caches; sessions
+  die on password change, disable, and role downgrade everywhere.
+  Weakest parallel path is the policy: issue, store, transmit,
+  consume, refresh, revoke.
+- **Derived copies and deletion.** Tenant field is not isolation:
+  name the enforcing query/policy per path including raw clients,
+  joins, aggregates. Search/cache/index/thumbnail/export/backup
+  copies carry ACLs and invalidation; signed URLs bind operation,
+  object, expiry and die on ACL change; deletion propagates to
+  queued work, retries, exports; restore re-authorizes and reapplies
+  post-snapshot revocations; cursors bind principal and filter.
 
 ## Anti-patterns
 

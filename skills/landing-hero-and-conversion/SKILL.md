@@ -35,6 +35,16 @@ with reasons and examples — read
 - [U1/U16/U20/U21/U24/U55/U56/U58] No inert eyebrow/ordinal label above a heading unless it carries a fact (delete it; if no fact is lost it fails); missing fact/asset = exact-size blank slot, max 2/page, unknown links never invented; capture the real product before mocking, inspect captures for private data; no drawn illustration past icon size, no hand-drawn browser chrome, at most 1 device frame with real content; budgets ~80 words per screen window, page ≤450 words, 6–9 sections, vary section mass/composition; marketing pills removed or quiet text, feature cards concrete with no emoji+bold+vague pattern, first screen no dead band; hero image one subject, calm headline zone, no baked text/logos/fake UI, edges blended, mock names consistent; no numbered markers without sequence, no big-number hero block.
 
 - **Hero lead by business type.** Core structure: value heading + reinforcing subtext in simple language, one product visual, one CTA. SaaS may add metrics/trust indicators, e-commerce leads with the main product, studio leads with branding/visual identity (merged from Zakaria Ourhou reel, 2026-11-18, transcript-extracted).
+- **Render-geometry checks.** Hero complete at 1280x800; at
+  1440x900 the next section starts around y760-900, visual centre
+  within 60px of the text block, gap at most 120px; at 1920
+  gutters at least 120px and grids gain no columns; section gaps
+  at least 120px and varied; thin sections pass a mass test (visual
+  at least 300px, three-across, 3-row list, or statement; body at
+  least 3/4 container); dead band over 160px fails; accent footprint
+  about 5% of viewport, over 8% fails unless posture declared.
+  Scene hero is one composition option: full-bleed scene, subject
+  one side, headline on a calm empty zone, lower fifth calm.
 
 ## Checklist
 

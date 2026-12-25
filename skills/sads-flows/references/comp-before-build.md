@@ -25,6 +25,32 @@ with reasons and examples — read
 4. **Name the divergence.** The largest remaining difference between comp and build is stated in handoff.
 
 5. [Enhancement] State the check result in handoff with the measured value, not an adjective.
+- **Comp as measured contract.** Before asset production, map every
+  salient region with stable id/kind/note/box, split by what varies
+  independently (frame plate, image, each moving part separately;
+  separate text bounded separately). Medium follows the pixels:
+  painted material (figure, photo, product object, texture) ships
+  as a raster plate; text, controls, chrome, countable diagrams,
+  and anything that must move/scale/respond stay semantic code.
+  Drawing painted material in CSS/SVG silently deletes the approved
+  design; dropping an image-native region is an owner scope decision,
+  never silent flattening. A comp crop is reference, never a
+  production asset; plates are made before page code at >=1.5x
+  region size, alpha checked on light and dark grounds, provenance
+  recorded with each shipping raster. Owner reviews plates and
+  which regions code draws before page code, then the assembled
+  first viewport. After three failed hero/responsive attempts, stop
+  and put the current build in front of the owner.
+- **Comp prompt and judging.** Prompt carries only what the image
+  model cannot know: surface kind and viewport, product and visitor
+  job in plain words, real content (names, numbers with units,
+  offer/state, next action by name), what leads, parts in reading
+  order, frame or explicitly no nav. Leave sizes/positions/colours
+  out unless owner-pinned. A reference contributes palette/type/
+  component character, never its content. Judge the render alone:
+  subject pointable, mode readable without caption, one dominant
+  move, rest quiet at real reading size; poster-like renders are
+  not comps. Comp at the surface's own viewport.
 
 ## Checklist
 

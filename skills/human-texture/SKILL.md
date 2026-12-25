@@ -36,6 +36,13 @@ with reasons and examples — read
 
 
 - **Fluted glass as material (merged from Charles Liu reel, posted 2026-12-23):** ribbed-glass distortion over one photo, type sharp above it — a human-made material cue for hero/poster surfaces. Mechanics and limits live in `image-code-treatments`.
+- **Texture budget.** Opacity at most 0.08 page, 0.15 plate, 0.05
+  or nothing under body text; low-frequency wash at most 0.12 with
+  contrast measured on the result; aria-hidden, no image requests
+  (data-URI only); halftone never over type; misregistration 1-3px,
+  one focal word, settle once; deckle one edge, one class. Affinity
+  rule: texture only where the lineage earns it, never modern-minimal
+  ambience.
 
 ## Checklist
 

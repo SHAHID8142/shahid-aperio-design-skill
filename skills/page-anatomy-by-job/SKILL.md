@@ -27,6 +27,18 @@ with reasons and examples — read
 4. **Close matches job.** The closing block type (form, booking, purchase, contact) matches the named job exactly.
 
 5. [Enhancement] State the check result in handoff with the measured value, not an adjective.
+- **Surface mode per surface, not per product.** Classify each
+  surface Persuade (decide/act), Operate (complete a task), Read
+  (understand), or Experience (inside the work); a tool's landing
+  page is Persuade, a fashion house's docs are Read. Cap what the
+  visual world may supply: on Operate only type, palette, density,
+  and one named signature move — never layout, navigation model,
+  controls, or a costume of a tool the audience operates. On Read
+  the world owns the frame while the reading column stays calm at
+  real measure. On Persuade the primary action exists in working
+  form (search with route+dates, open slots, add-to-cart), not a
+  decorative link to it. Name-covered check: reads as its category,
+  job doable, cleaner and more distinctive than category standard.
 
 ## Checklist
 

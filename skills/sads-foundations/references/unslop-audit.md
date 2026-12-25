@@ -86,6 +86,43 @@ Ambiguous: ask one short question (look or function?).
    alone miss visual tells (identical cards, dead bands), screenshots
    alone miss copy/code tells. Both, or the audit is partial and
    labelled partial.
+- **Direction five lines, then passes in order.** Before editing,
+  write Product / Character (2-3 concrete words; clean, modern,
+  sleek, minimal, premium banned as character) / World / Moments
+  (1-2 rich places) / Signature (one detail, consistently), and
+  stop on it. Fix passes run spacing, colour, icons, copy, type,
+  layout, details, visuals, motion — copy before type/layout because
+  headline length decides size, visuals last because they must fit a
+  working screen; finish a pass across the whole screen before the
+  next; render at most 3 times per run. No-slop verdict means say
+  so, at most 3 refinements, never change a good screen to differ.
+  Severity order decides what is in scope; pass order decides the
+  sequence of fixing it.
+- **Critique method integrity.** Record design judgment before
+  seeing detector findings so the scanner never anchors taste; keep
+  assessments isolated until synthesis. A single-context run declares
+  itself degraded on line one. An empty scan reports what was
+  scanned (files/URLs/viewports), never "clean". Every defect is its
+  own numbered finding so the next run marks fixed/partly/still-open
+  without altering old scores. Inapplicable heuristics are n/a with
+  reason and the denominator renormalises. Persona walk (power user,
+  first-timer, accessibility-dependent, stress tester, distracted
+  mobile) through the primary action, exact failing elements named.
+- **Fresh-context visual review and pre-emit critique.** Hero is
+  reviewed before sections below exist, by a reviewer given only
+  screenshots, direction lines, and material rows; first-word
+  verdict recapture / rebuild / fix / ship, findings worst-first,
+  builder scores fixes resolved/partial/unresolved on recapture.
+  Pre-emit: score Philosophy/Hierarchy/Execution/Specificity/
+  Restraint/Variety 1-5; below 3 forces revision, weakest axis and
+  fix named, straight 5s name what was cut. Mirror test: would a
+  neighbouring prompt get this exact combination?
+
+Run the deterministic static tier first:
+`node "<sads-skill-dir>/scripts/sads-slop-check.mjs" <path>` —
+FAIL/WARN/NOTE grades stay separate, waivers need a concrete
+`sads-waive: <rule> <reason>` line (boilerplate/reused rejected).
+Manual counting still covers visual tells the script cannot see.
 
 ## The tell checklist
 

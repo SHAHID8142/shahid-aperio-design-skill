@@ -37,6 +37,23 @@ with reasons and examples — read
 
 - [Enhancement] Keep an AI action log per user: what ran, on what, approved by whom, undo available until when.
 - [Enhancement] Red-team prompts in QA: injection, leakage, and confident wrongness tested like security bugs (see `app-security-hardening`).
+- **AI security boundary.** Prompt injection alone is not a finding;
+  require a code-level boundary failure. A guardrail prompt is not
+  a boundary — only deterministic checks count. Indirect injection
+  via RAG/ingested content, cross-tenant retrieval/cache bleed (ACL
+  filter in query and every cache key), persistent memory poisoning
+  (provenance: who writes, preference vs policy), and role confusion
+  in prompt assembly/compaction are audit surfaces.
+- **Tool agency.** Tool-argument injection into sinks: schema is
+  parsing, not authorization; handlers re-check requester and
+  resource. Approval binds exact normalized tool + args + amount +
+  expiry; retry/resume cannot mutate an approved action. MCP and
+  sub-agents get least authority, metadata never grants capability,
+  tool identity binds to the authenticated connection, definitions
+  are pinned and re-approved on change. Workspace-supplied agent
+  config/hooks must not execute or widen permissions before a trust
+  decision. Generated code runs sandboxed; context sent to
+  providers is field-allowlisted with retention stated. [Enhancement]
 
 ## Anti-patterns
 

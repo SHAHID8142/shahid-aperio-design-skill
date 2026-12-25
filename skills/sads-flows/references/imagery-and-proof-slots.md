@@ -26,6 +26,16 @@ with reasons and examples — read
 5. **Proof near claims.** Screenshots, logos, and quotes sit beside the claim they support, not in a distant strip.
 
 6. [Enhancement] State the check result in handoff with the measured value, not an adjective.
+- **Generated visual workflow.** Prompt order: subject, setting,
+  light/palette, style, composition, exclusions, format at 2x. Show
+  prompt, model, and size; ask on cost even when told to just do it;
+  generate in parallel with early passes; change the prompt rather
+  than reroll; save into project assets, never a temp URL; no-tool
+  fallback is an exact-size empty slot; prompt lives in the report,
+  not on the page. Grain in the prompt bakes checker pattern — add
+  grain in code. Object moments use exact page-colour background and
+  named angle; straight-on device with HTML overlay rotated together
+  so text stays real; same-story data across elements.
 
 ## Checklist
 

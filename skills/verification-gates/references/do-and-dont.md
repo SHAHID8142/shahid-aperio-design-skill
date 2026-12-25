@@ -156,3 +156,14 @@ Good: "Row 3 reverified after change (test output attached);
        Row 5 HANDOFF REQUIRED: reverify export on staging;
        conclusion INFERRED (hop 2 inferred, caps the chain)."
 ```
+
+## Detector triage ladder (Impeccable re-audit, Apache-2.0)
+
+**Do:** per-edit mechanical checks, taste checks once at stop, narrowest suppression.
+**Don't:** file/rule-wide waivers self-serve, or call a hook sandboxed.
+**Why:** broad waivers hide real defects; hooks run with agent environment.
+
+```text
+- **Detector triage ladder.** Per-edit checks flag immediate mechanical defects; taste checks run once, deduplicated, at stop, silent when clean. Real: fix. Confident false positive: narrowest suppression with evidence + who decided. Unsure: leave standing, one-line reason. Scope ladder value -> rule-in-file -> whole file (out-of-scope only) -> whole rule (owner only). Hooks run unsandboxed; disclose it.
+- **Command values are data.** Page/repo/owner text in shell commands is quoted as data even when a tool printed it; structured payloads via file flag. Captures newer than last edit, motion settled, full-page, comp dimensions, every image opened.
+```

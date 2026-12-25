@@ -76,6 +76,60 @@ lawyer/auditor — say so).
    what was out of scope, and what remains unproven. A clean
    report states its scope limits; "secure" without scope is a
    banned claim.
+9. **Threat-model file before hunting.** Keep an owner-approved
+   `THREAT-MODEL.md` (<=250 lines): principals least-to-most trusted
+   and what each controls, assets, Wanted / Not wanted with reason,
+   validation proof required, surfaces with path globs and testable
+   invariants naming the enforcing file/symbol, stable IDs retired
+   never renumbered. No secrets or open defects in it. Two
+   exceptions only: code contradicts it (believe code, report the
+   correction) and a critical defect (report it, name the entry).
+   Agent drafts are marked `(assumed)` and are not owner guidance
+   until corrected. Diff review reads it from the base commit so a
+   change cannot switch off its own review.
+10. **Candidate gate and verdicts.** A candidate must name the
+    lower-trust principal, controlled input, missing/wrong control,
+    crossed boundary, affected resource, and concrete result.
+    Verdicts: `confirmed`; `needs_validation` (exact blocker plus
+    owner-observed check, no severity); `rejected` (reason kept);
+    `primitive` (real weakness needing another defect, state
+    would-need/would-give); `conditional` (outside fact it holds
+    on). A TODO or "accepted" comment never drops a candidate.
+    Severity = gain beyond current access x blast radius x
+    preconditions; confidence high means every step was read.
+11. **Coverage ledger, critic, two terminal states.** Units are
+    surface x boundary x subsystem x attack class, each planned /
+    covered / candidate / blocked / deferred / out-of-scope with
+    reason; covered needs reviewed paths and checks, not "auth
+    reviewed". Reserve budget for a coverage critic (unmapped entry
+    points, parallel paths, unjustified exclusions) and validation
+    before hunting. An audit ends only as complete with artifacts,
+    or `incomplete` with the exact reason — never implied coverage.
+12. **Two-pass hunting: present, then absent.** Pass 1 traces
+    input to sink in present code. Pass 2 lists controls that must
+    exist before reading implementation, compares siblings, checks
+    every transport/retry/fallback path to the same effect, state
+    outliving the request, limits before auth, check-form vs
+    use-form disagreement, and whether failure paths fail closed.
+    Add lifecycle pass (one stored-state family: sessions, tokens,
+    grants, codes — every create/use/end/copy flow), entry-point
+    peer-outlier pass (control most peers have, one lacks), variant
+    search for the same root cause, and chain step for primitives.
+13. **Diff gate fails closed.** Gate on severity + confidence +
+    scope; partial coverage is incomplete, malformed reviewer
+    output is "did not run", never "no findings". Baseline
+    findings do not re-block unless the change worsens them.
+    Pipeline: pinned reviewer copy from target branch, model
+    credential only in the reviewer job, comments from a separate
+    job, fork PRs get no secrets; start report-only, then tighten.
+14. **Framework defaults and dependency reachability.** When
+    config exists, check defaults it does not override (CSRF
+    exemptions, debug, cookie flags, CORS, admin, host check) and
+    trace what sets each mode flag and its unset value. An advisory
+    is not a finding without locked version plus a path from
+    lower-trust input to affected code. Sending package names to
+    an advisory service needs owner approval; never send private
+    registry packages.
 
 ## Checklist
 

@@ -77,3 +77,14 @@ generated apps leak data or money before anyone notices.
 Bad:  NEXT_PUBLIC_STRIPE_SECRET=... moved to .env, done
 Good: secret rotated, server-only, bundle searched clean, report names only
 ```
+
+## Attack taxonomy checklist (Cloudflare, MIT, 2026-12-25)
+
+**Do:** walk field-level authz, files/parsers, SSRF, client-side,
+cache/host, crypto binding, and input-to-cost per surface.
+**Don't:** stop at route-level auth and parameterised queries.
+**Why:** parallel paths and derived copies are where controls differ.
+
+```text
+surface -> principal -> input -> control -> boundary -> cost -> verdict
+```

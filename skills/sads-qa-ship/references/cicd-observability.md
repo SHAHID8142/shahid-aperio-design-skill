@@ -165,6 +165,7 @@ queries (`database-indexing-and-query-performance`).
     percentages illustrative, thresholds not. GitOps only
     when already on Kubernetes/multi-service — never adopt
     that machinery to copy this shape (rule 7 wins).
+- **Workflow trust boundary.** Untrusted code (fork PR/issue comment) never runs with protected secrets/write tokens; workflow expressions never reach a shell unquoted; cache/artifact/workspace never mix trust levels; private names must not resolve publicly; build inputs pinned; test/sign/publish bind one immutable digest; update metadata binds version/channel/expiry/rollback; install enforces the lockfile.
 
 ## Checklist
 

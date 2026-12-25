@@ -85,6 +85,43 @@ with reasons and examples — read
   monitoring. Re-run the attacker review after any major feature;
   report vulnerability / location / exploit path / fix, data-theft
   first.
+- **Field-level and bulk authorization.** Read allowlists per role
+  (serializer/expand/GraphQL fields), write allowlists against mass
+  assignment including aliases, per-item checks on bulk/batch/export,
+  aggregate bulk-read caps per actor across equivalent routes, and
+  search/sort/filter oracles treated as data access.
+- **Files, parsers, interpreters.** Traversal including symlink,
+  encoded, and rooted components; zip-slip; XXE; unsafe
+  deserialization; caller-selected targets as opaque IDs; one
+  file-type decision from decoded content with nosniff and
+  attachment; uploads outside script-handler roots; CSV/formula
+  injection; argv option injection (`--` marker), NoSQL operator
+  objects, template/expression source from input, output-context
+  encoding (HTML escape is not script/URL/CSS encoding).
+- **SSRF and client-side depth.** Classify the parsed binary
+  address (loopback/private/link-local/mapped IPv6/non-decimal),
+  connected address must equal approved address (DNS rebinding),
+  strip credentials on redirect host/scheme change, derived fetches
+  (PDF/preview renderers) under the same policy, stored webhook
+  destinations rechecked per delivery. Client: DOM XSS sources,
+  prototype pollution, postMessage exact origin+source, cross-site
+  WebSocket origin, service-worker/cache identity across account
+  switch, sanitizer as last transform, user bytes on an untrusted
+  origin, analytics/replay masked before capture.
+- **Cache, host, crypto binding.** Unkeyed input must not poison
+  cache; private responses never shared-cached; host/forwarded
+  headers trusted only from the edge that sets them; public-path
+  allowlists match exact canonical segments; routes outside the
+  auth layer are findings. Crypto binds context (tenant/purpose/key
+  version), verified object is the consumed object, algorithm
+  allowlist only, failure never falls back to no-crypto.
+- **Input-to-cost table.** For each expensive path record earliest
+  size/cardinality limit, work before auth, fan-out, persistence,
+  shared pool, cleanup owner, recovery. Check superlinear parsing,
+  decompression amplification after every expansion, unbounded
+  buffering/cardinality, detached work after cancellation, quota
+  escape via attacker-chosen dimension, retry storms. Validate by
+  analysis and small fixtures, never stress tests. [Enhancement]
 
 ## Checklist
 

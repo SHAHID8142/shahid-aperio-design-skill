@@ -27,6 +27,11 @@ with reasons and examples — read
 6. **Script type rules.** No letter-spacing or synthetic italic on Arabic/Hebrew; increase size and leading versus Latin equivalents; use native punctuation.
 
 7. [Enhancement] State the check result in handoff with the measured value, not an adjective.
+- **Quoted-text residue.** No gradient, glow, or animation on
+  Quranic or quoted text; exact text from a verified source only.
+  Cairo/Tajawal-by-default is a tell, fake bold is banned, Arabic
+  body leading 1.6-1.8 and headings 1.3-1.4, hype/greeting copy
+  cut like any filler.
 
 ## Checklist
 

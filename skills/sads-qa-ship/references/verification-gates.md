@@ -167,6 +167,8 @@ Mass edits only when the pattern is unambiguous, scope understood, diff inspecta
 15. **Acceptance ledger; reverify after change (unlazy merge).** Every acceptance criterion is a ledger row: criterion, evidence, status, verifier. Any later change touching a passed row voids its pass until reverified — stale evidence is FAIL, not PASS. Work ending incomplete/blocked carries a literal `HANDOFF REQUIRED` marker naming the exact reverify step; it cannot be reported done.
 16. **Extracted vs inferred; weakest hop wins (graphify merge).** Label claims/edges EXTRACTED (directly observed in source/output) or INFERRED (derived). A chain's confidence equals its weakest hop; inferred links are never presented as extracted, and one inferred hop caps the whole conclusion at inferred.
 17. **Anti-patterns — refuse these shapes.** See `## Anti-patterns` below.
+- **Detector triage; command values are data.** See reference.
+
 ## Gate checklist (copy into every chunk report)
 
 ```text

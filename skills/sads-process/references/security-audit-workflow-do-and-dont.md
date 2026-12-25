@@ -59,3 +59,18 @@ Good: "Baseline 2026-12-25 @ <sha>, scope: web app + API, excl.
 Open the last two reports. Pass = same finding IDs traceable
 across both, a baseline diff up front, verifier reproductions for
 confirmed items, and zero production secrets or credentials used.
+
+## Re-audit additions (Cloudflare security-audit-skill, MIT, 2026-12-25)
+
+**Do:** write the threat model, gate candidates, ledger coverage,
+hunt absent controls, fail the diff gate closed.
+**Don't:** present scanner output, partial coverage, or a clean
+scan of unstated scope as "secure".
+**Why:** most missed findings are missing controls on parallel
+paths, not wrong lines in reviewed code.
+
+```text
+candidate: principal -> input -> missing control -> boundary -> result
+verdict: confirmed | needs_validation | rejected | primitive | conditional
+coverage: unit -> covered(paths,checks) | deferred(reason) | incomplete
+```

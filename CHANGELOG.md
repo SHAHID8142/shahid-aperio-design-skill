@@ -2,6 +2,13 @@
 
 ## Unreleased — current state 2026-12-25 (139 skill folders)
 
+Re-audit 2026-12-25 (Hallmark 04977e1 / Unslop 7b01aa9 unchanged since Dec-20;
+Impeccable baf94cc; Cloudflare security-audit ff8913c): deepened
+security-audit-workflow + attack taxonomy, surface modes, comp contract,
+native idioms, critique integrity, direction/pass order, render geometry,
+scroll/texture/export recipes, and new `sads-slop-check.mjs` static tier.
+Counts unchanged (merges only). Credits in SOURCES.md.
+
 > The v1.0.0 notes below describe the 59-skill state of 2026-12-20 and are
 > **stale** against the current library. They are kept as the historical
 > release text; whether to update them in place or publish a v1.1.0 entry

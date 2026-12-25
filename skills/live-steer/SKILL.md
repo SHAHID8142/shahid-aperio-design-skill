@@ -101,6 +101,20 @@ surface (CLI/API/print — use their preview forms).
    picking are later chunks — say so instead of promising. If the
    overlay does not appear, check CSP first, then that the dev server
    is actually running; never debug by weakening security settings.
+- **Annotation and identity lock.** A pin binds to the child element
+  under it; closed loop means emphasis, arrow direction, cross/slash
+  delete, scribble emphasis-or-delete by context; ask one short
+  question only if an ambiguous stroke changes the brief, otherwise
+  state the reading in one sentence. Before editing, lock identity
+  in one concrete sentence (surface/accent values, loaded faces,
+  layout topology, surface treatment, copy voice); skip an axis
+  rather than fabricate, never name an aesthetic family. Departure
+  only on explicit current-request redesign intent; unsure means
+  preserve. Ambiguous targets resolve by common container, visible
+  text, or index; plural repeated items target their container.
+  Manual-edit batches report applied vs failed ids; partial is a
+  valid result; never roll back without asking the owner. Reuse the
+  running dev server/tab and never kill the owner's server on close.
 
 ## Checklist
 

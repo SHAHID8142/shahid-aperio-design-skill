@@ -99,6 +99,21 @@ patterns (use `menus-and-popovers`); push strategy (use
     rotation restore the user's place: scroll position, draft text,
     selected tab, in-progress form. An app that resets to home after
     a phone call teaches users not to trust it.
+- **Native idioms, translated never transplanted.** iOS: tab bar
+  2-5 sections (never actions), large titles collapsing on scroll,
+  semantic system colours/materials, grouped/inset settings lists,
+  sheet vs full-screen modality with swipe-to-dismiss unless
+  data-loss guard, 11pt floor / 17pt body. Android: navigation bar
+  3-5 compact to rail/drawer expanded, predictive Back, edge-to-edge
+  insets including IME, one FAB for one primary action, snackbar
+  for transient feedback, Material colour roles, Dynamic Color with
+  static fallback, sp units. Structure follows window-size classes,
+  never device-model checks; multitasking can hand a phone-width
+  window to a tablet; foldables tested folded/unfolded/tabletop;
+  landscape restructures, orientation locked only when task demands.
+  Verify with simulator/emulator captures per shipped device class,
+  dark plus large type in the pass, settings restored after; state
+  plainly that posture/gestures/performance need hardware.
 
 ## Checklist
 
