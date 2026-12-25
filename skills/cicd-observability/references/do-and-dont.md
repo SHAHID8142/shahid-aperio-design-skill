@@ -151,3 +151,27 @@ release versions, symptom alerts with runbooks test-fired,
 and deploy markers on the dashboard. Fail = "CI runs tests
 and we have a monitoring dashboard" with no rollback
 rehearsal, no alert test, and logs nobody can search.
+
+## Background jobs: outbox, not hope
+
+**Do:** write the state change and an outbox job row in one
+transaction; a relay publishes to the queue; the worker checks
+the unique job ID before acting, so a duplicate delivery is a
+no-op. Set the visibility/lease timeout above the slowest
+legitimate job, retry with backoff, and dead-letter poison jobs
+with an alert plus a safe replay.
+
+**Don't:** save to the database, then enqueue, and hope nothing
+crashes in between; send email inline in the request; retry
+forever; or assume exactly-once delivery from any queue.
+
+**Why:** the gap between save and enqueue is where accounts get
+created but welcome emails never exist. At-least-once plus
+idempotency is the honest guarantee; exactly-once is a claim
+to verify, never assume.
+
+```text
+Bad:  save account -> crash -> enqueue never happens
+Good: BEGIN; save account; insert outbox(job_id); COMMIT
+      relay -> queue -> worker(job_id, idempotent) -> DLQ on poison
+```

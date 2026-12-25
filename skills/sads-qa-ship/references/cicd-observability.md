@@ -141,6 +141,19 @@ queries (`database-indexing-and-query-performance`).
     added as a chunk. Postmortem is blameless and written;
     the fix lands in CI or observability, not in memory.
 
+19. **Background jobs are outbox-first, never inline-or-hope.**
+    Slow work (email, reports, webhooks) leaves the request
+    path for a queue + worker. State change and job record
+    commit in ONE database transaction (transactional
+    outbox); a crash between save and enqueue must not lose
+    the job. Delivery is at-least-once: workers are
+    idempotent on a unique job ID, visibility/lease timeout
+    exceeds worst-case job time, retries back off, and
+    poison jobs land in a dead-letter queue with an alert
+    and a replay path — never silent drop, never infinite
+    retry. [Enhancement] Relay publishes outbox rows and
+    marks them sent; duplicate publish is expected and safe.
+
 ## Checklist
 
 - [ ] Protected main; PR checks: lint, types, tests, build
@@ -192,6 +205,10 @@ queries (`database-indexing-and-query-performance`).
    alert reaches a person with its runbook, and the deploy
    marker shows which release introduced it.
 
+6. Job test: kill the worker mid-job and crash between
+   state save and enqueue — job still runs exactly once in
+   effect, poison job reaches DLQ with alert.
+
 ## Source
 
 Owner request (Shahidul, 2026-12-25): new skill in the
@@ -202,3 +219,8 @@ backward-compatible migrations) and marked [Enhancement] where
 mechanisms or thresholds are judgement calls. Provider limits
 and prices must be re-checked live per `verification-gates`.
 No source creator is quoted or paraphrased.
+
+Merge 2026-12-25: KodeKloud background job-processing reel
+(caption + media summary read, no transcript returned) —
+transactional outbox, visibility timeout, at-least-once
+idempotent workers, DLQ; relay/lease specifics [Enhancement].

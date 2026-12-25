@@ -30,6 +30,8 @@ Example: youtube shorts link format
 
 ## Processed (Agent-Managed Log)
 
+- https://www.facebook.com/share/v/1KszhWAHJJ/ | MERGE cicd-observability (KodeKloud background jobs/outbox, 2026-12-25)
+
 - https://www.facebook.com/share/v/1AGZLkfH7Y/ | MERGE backend-auth-rbac (KodeKloud password hashing/salting, 2026-12-25)
 
 - https://www.facebook.com/share/r/1DB8Qy5Xon/ | MERGE motion+elevation+typography (NextGOC nine UI rules, 2026-12-25)
