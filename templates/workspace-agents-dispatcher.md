@@ -29,6 +29,23 @@ verdict: what is good, what is not good, and why. `/SADS challenge`,
 `/SADS autopsy`, `/SADS redteam` are intensifiers only; their absence
 never switches the modes off.
 
+## SADS Self-Update — Daily Check (write into project memory)
+At the first SADS use in a session/project — session start or between
+chunks only, **never mid-task** — if the last check is >24h old (state
+file `.sads/last-update-check` or agent memory; no record = check now),
+check for SADS updates: `npx skills check`, or compare installed
+`VERSION` against `SHAHID8142/shahid-aperio-design-skill` `main` on
+GitHub. If newer: report what changed in plain words (new/changed
+skills and rules from recent commits/`CHANGELOG.md` if available; say
+so if unknown), then **ask the owner's permission** — never auto-update.
+On yes: `npx skills update -g --source
+SHAHID8142/shahid-aperio-design-skill -y` (global) or without `-g`
+(project; manual installs copy newer folders over), verify skill
+count/catalog against the new `VERSION`, record check time + version.
+On no: record the check, snooze 24h, never nag again that session.
+Offline/failure: one-line note, continue work, retry next day; a failed
+check never blocks a task.
+
 ## Phase Routing
 | Phase / Touchpoint | Skill to Load | Trigger Scope |
 |---|---|---|

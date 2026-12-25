@@ -55,6 +55,20 @@ write these three core directions into that project's agent memory file
 (`AGENTS.md` or equivalent) so they persist. `/SADS challenge|autopsy|redteam`
 are intensifiers only. Full text: `skills/sads/SKILL.md` Core Behaviour.
 
+**Self-update — daily check, permission first (owner rule, 2026-12-25).**
+At the first SADS use in a session/project (session start or between
+chunks, never mid-task), if the last check is >24h old
+(`.sads/last-update-check` or agent memory; no record = check now), run
+`npx skills check` or compare installed `VERSION` against
+`SHAHID8142/shahid-aperio-design-skill` `main`. If newer: summarise what
+changed (new/changed skills and rules; say if unknown), ask the owner's
+permission, and only on yes update (`npx skills update -g --source
+SHAHID8142/shahid-aperio-design-skill -y`, or without `-g` for project
+installs), verify count/catalog against the new `VERSION`, and record
+check time + version. On no: snooze 24h, no nagging that session.
+Offline/failure: one-line note, continue work, retry next day. Never
+auto-update without permission.
+
 ## Catalog
 
 - `sads` — umbrella router, skills/sads/SKILL.md. Say `SADS` or `/SADS` to route.

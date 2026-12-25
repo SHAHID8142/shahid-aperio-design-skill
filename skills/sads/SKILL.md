@@ -58,6 +58,21 @@ a verdict. **Memory duty:** first SADS use in a project, write these three
 directions into its agent memory file if absent. Commands below only
 intensify modes.
 
+**Self-update — daily check, never auto-update (owner rule, 2026-12-25).**
+Old installs silently miss new skills/rules. At **first SADS use in a
+session/project** (session start or between chunks, **never mid-task**),
+if last check >24h ago (`.sads/last-update-check` or agent memory; no
+record = check now): `npx skills check`, or compare installed `VERSION`
+against `SHAHID8142/shahid-aperio-design-skill` `main`. If newer, report
+what changed plainly (new/changed skills/rules from commits/`CHANGELOG.md`
+if available; say if unknown) and **ask permission** — never update
+without a yes. On yes: `npx skills update -g --source
+SHAHID8142/shahid-aperio-design-skill -y` (drop `-g` for project installs;
+manual installs copy newer folders over), verify count/catalog vs new
+`VERSION`, record check time + version. On no: record, snooze 24h, no
+nagging that session. Offline/failure: one-line note, continue work,
+retry next day; a failed check never blocks a task.
+
 ## Commands
 
 Grammar: `/SADS [command] [target]` — pre-sets mode/budget/bundle, then

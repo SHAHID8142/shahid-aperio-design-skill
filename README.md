@@ -3,7 +3,7 @@
 [![Validate skills](https://github.com/SHAHID8142/shahid-aperio-design-skill/actions/workflows/validate-skills.yml/badge.svg)](https://github.com/SHAHID8142/shahid-aperio-design-skill/actions/workflows/validate-skills.yml)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](./LICENSE)
 
-Shahid Aperio Design Skill — 98 UI/UX and development agent sub-skills plus the `sads`
+Shahid Aperio Design Skill — 101 UI/UX and development agent sub-skills plus the `sads`
 umbrella router, for vibe-coded projects.
 
 **The command is `SADS`.** In any agent or harness where these skills are
@@ -21,6 +21,18 @@ blame, no comfort) — and ends with an honest verdict: what is good, what
 is not good, and why. You never have to ask for them; the commands below
 only intensify them. On first use in a project the agent writes these
 directions into that project's agent memory file so they persist.
+
+**Self-update, daily check:** SADS changes often, so an old install
+silently misses new skills and rules. Wherever SADS is installed, the
+agent checks for updates at least once every 24 hours — at the first
+SADS use in a session or project (never mid-task) — by running
+`npx skills check` or comparing the installed `VERSION` file against
+this repo's `main`. If an update exists, it tells you what changed in
+plain words and **asks your permission first**; it never updates on its
+own. On yes it runs the update command below, verifies the new skill
+count, and records the check; on no it waits 24 hours before asking
+again. Offline or check failed: it notes it, carries on with your work,
+and retries the next day.
 
 ### Commands
 
