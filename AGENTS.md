@@ -215,6 +215,7 @@ auto-update without permission.
 | `backend-auth-rbac` | skills/backend-auth-rbac/SKILL.md | Sessions/tokens, roles/permissions, tenant isolation, auth audit log | Sign-in UI (`auth-and-login-screens`) |
 | `cicd-observability` | skills/cicd-observability/SKILL.md | CI/CD pipelines, logs/metrics/traces, alerts, error tracking | Launch checklist (`ship-safely`) |
 | `saga-distributed-workflows` | skills/saga-distributed-workflows/SKILL.md | Cross-service workflows (order/payment/inventory) needing compensating actions | Single-database flows (one transaction); checkout UI (`cart-and-checkout-flow`) |
+| `database-scaling-and-sharding` | skills/database-scaling-and-sharding/SKILL.md | One database saturated: scaling ladder, shard key/router, hot shard, cross-shard queries, replication vs sharding | Slow queries (`database-indexing-and-query-performance`); schema (`database-schema-migrations`) |
 
 ## Rules for agents working in this repo
 
