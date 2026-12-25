@@ -78,6 +78,18 @@ grants.
 when"; without the log the honest answer is "unknown", which
 destroys trust.
 
+**Do:** Choose session vs JWT from measured need: one app →
+server-side session (instant revoke, simple); many services or
+proven lookup load → short-lived signed access token verified
+locally per service, refresh token rotated every use, reuse of
+an old refresh token revokes the whole family.
+**Don't:** Adopt JWT because big apps use it, give access tokens
+day-long lifetimes, or store refresh tokens where page scripts
+can read them.
+**Why:** JWT removes the central lookup but also removes instant
+revocation until expiry; that trade is only worth paying when
+the lookup is a measured problem. [Enhancement]
+
 ## Bad vs Good
 
 Bad — UI-only check, unscoped query, leak by id:

@@ -76,15 +76,25 @@ dialog promises); endpoint naming/response shape
    change; idle + absolute expiry both set. Logout actually
    invalidates server-side — clearing a cookie alone is not
    logout if the token still works.
-6. **Tokens (JWT/API) with eyes open.** Short-lived access tokens;
-   refresh tokens rotated on use with reuse detection (a replayed
-   old refresh token revokes the family). Validate signature,
-   issuer, audience, and expiry on every request; pin the
-   algorithm — never accept `none` or let the token choose.
+6. **Tokens (JWT/API) with eyes open.** Short-lived access tokens
+   (minutes, e.g. ~15, not days); refresh tokens rotated on use
+   with reuse detection (a replayed old refresh token revokes the
+   family and ends the session — treat reuse as theft). Validate
+   signature, issuer, audience, and expiry on every request; pin
+   the algorithm — never accept `none` or let the token choose.
    [Enhancement] A JWT cannot be un-issued before expiry, so
    anything needing instant revocation (ban, role removal,
    password change) needs a server-side check or very short
    lifetimes — state which, in the design, before building.
+   [Enhancement] Session-vs-JWT is a measured decision, not a
+   fashion: server-side sessions cost a lookup per request but
+   revoke instantly and stay simple — right default for one app;
+   signed JWTs let each service verify locally with the public
+   key and no central lookup — worth it when many services or
+   measured lookup load demand it, at the price of revocation
+   lag, key rotation, and clock-skew handling. Never adopt JWT
+   (or split services) for scale the app does not have; record
+   the choice and its revocation story in the design.
 7. **API keys and service accounts are identities too.** Keys are
    shown once, stored hashed, scoped to named permissions and
    tenant, expirable and revocable, and labelled with owner +

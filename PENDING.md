@@ -29,6 +29,8 @@ Example: youtube shorts link format
 
 ## Processed (Agent-Managed Log)
 
+- https://www.facebook.com/share/v/1ANuzCeaRH/ | MERGE backend-auth-rbac (KodeKloud session vs JWT, 2026-12-25)
+
 - https://www.facebook.com/share/r/1ANcNhDJMo/ | NEW database-scaling-and-sharding (CodeCupps database sharding, 2026-12-25)
 - https://www.facebook.com/share/r/1FcWksZLdb/ | NEW saga-distributed-workflows (CodeCupps saga pattern, 2026-12-25)
 
