@@ -86,3 +86,11 @@ is a system. Anything else is decoration by accident.
 **Don't:** Hand-picked pixel sizes; ten sizes doing the work of three colours; bold everywhere; one line-height for headings and body.
 
 **Why:** A small system of decisions ranks every line consistently; ad-hoc sizes rank nothing.
+
+## Merged: display headline values (NextGOC, 2026-12-25)
+
+**Do:** Display headlines (~40px+) at about −0.03em tracking, line-height near 1.0.
+
+**Don't:** Apply −0.03em/lh 1.0 to body or small headings, or below the −0.04em tracking floor. [Enhancement] If descenders collide, 1.05 beats the round number.
+
+**Why:** Big type has loose default spacing; tightening makes multi-line titles one block.

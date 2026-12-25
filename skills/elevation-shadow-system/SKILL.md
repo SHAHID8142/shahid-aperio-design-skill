@@ -59,26 +59,27 @@ with reasons and examples — read
    - [Enhancement] As an illustrative starting point only, something like
      0.16 → 0.12 → 0.08 across card/menu/dialog shows the intended falloff;
      tune against real backgrounds and text contrast.
-7. **Store the scale in design tokens; never guess per component.** Each
+7. **Each level is two shadows, not one.** A tight, darker contact shadow close under the surface plus a wide, soft ambient shadow further out (merged from NextGOC reel, posted 2026-12-25). A single blur reads fake. [Enhancement] Both layers derive from the level's one height number — contact drop/blur smaller, ambient larger — and both are stored in the level token, so the one-number rule above still holds.
+8. **Store the scale in design tokens; never guess per component.** Each
    elevation level is one named token (see `design-tokens`) that components
    reference. A new layer picks the token for its height; it does not
    author a new shadow.
-8. [Enhancement] **Decide spread deliberately.** The source scale uses no
+9. [Enhancement] **Decide spread deliberately.** The source scale uses no
    spread term; if a surface needs one (for example a slight negative
    spread to keep a large blur from washing out), set it per token level,
    not per component.
-9. [Enhancement] **Tint the shadow from the surface hue.** Pure black
+10. [Enhancement] **Tint the shadow from the surface hue.** Pure black
    shadows grey out coloured surfaces; deriving the shadow colour from the
    background/surface hue keeps elevation feeling like shade rather than
    dirt. Keep the tint consistent across the scale.
-10. [Enhancement] **Dark mode needs weaker shadows plus lightness.** On dark
+11. [Enhancement] **Dark mode needs weaker shadows plus lightness.** On dark
     surfaces shadows nearly vanish, so elevation there is carried mainly by
     lighter surface fills, with shadows reduced rather than copied from
     light mode (see `dark-mode-craft`).
-11. [Enhancement] **Pressed states go inset.** A pressed/active control can
+12. [Enhancement] **Pressed states go inset.** A pressed/active control can
     swap its drop shadow for an inset shadow to read as pushed into the
     surface; keep the same light direction so the scene stays coherent.
-12. [Enhancement] **Respect small screens and user settings.** A dialog
+13. [Enhancement] **Respect small screens and user settings.** A dialog
     that fills most of a phone screen needs less shadow than a floating
     desktop dialog; under forced-colours or reduced-transparency settings,
     elevation must still read through borders/outlines when shadows are
@@ -89,14 +90,15 @@ with reasons and examples — read
 1. One light source chosen; every shadow in the UI falls the same
    direction (straight down unless there is a deliberate reason).
 2. Each elevation level defined by one drop number, blur = 2× drop.
-3. Ladder in place: card `0 4px 8px`, menu `0 12px 24px`, dialog
+3. Each token carries both layers: tight contact + wide soft ambient.
+4. Ladder in place: card `0 4px 8px`, menu `0 12px 24px`, dialog
    `0 24px 48px`, or a documented equivalent scale.
-4. Higher levels have larger drop, softer blur, and lower opacity together.
-5. Exact opacities chosen, recorded in tokens, and not attributed to the
+5. Higher levels have larger drop, softer blur, and lower opacity together.
+6. Exact opacities chosen, recorded in tokens, and not attributed to the
    source, which did not specify them.
-6. All shadows referenced from named tokens; no component-level shadow
+7. All shadows referenced from named tokens; no component-level shadow
    values invented inline.
-7. [Enhancement] Spread, shadow tint, dark-mode treatment, inset pressed
+8. [Enhancement] Spread, shadow tint, dark-mode treatment, inset pressed
    states, small-screen dialogs, and forced-colours/reduced-transparency
    fallbacks decided at token level.
 
@@ -136,4 +138,6 @@ Design Motion, Facebook reel
 https://www.facebook.com/reel/1499501438916518/ posted 2026-12-23; caption
 and transcript read complete. Exact shadow opacities were not specified in
 the source and are not attributed to it. Additions beyond the source
-lesson are marked [Enhancement].
+lesson are marked [Enhancement]. Layered contact+ambient shadow
+composition merged from NextGOC reel https://www.facebook.com/reel/1152977117654116/
+posted 2026-12-25, caption+transcript read.

@@ -85,3 +85,11 @@ Good: one downward light, card `0 4px 8px`, menu `0 12px 24px`, dialog
 2. Each token's blur is double its drop; opacity decreases up the ladder.
 3. No raw shadow values outside the token definitions.
 4. [Enhancement] Dark mode and forced-colours: layers still separable.
+
+## Merged: layered shadows (NextGOC, 2026-12-25)
+
+**Do:** Two shadows per level — tight darker contact + wide soft ambient, both derived from the level's height number and stored in its token.
+
+**Don't:** One single blur per level; it reads fake, like a sticker.
+
+**Why:** Real light makes a sharp contact shadow and a diffuse ambient one at the same time.

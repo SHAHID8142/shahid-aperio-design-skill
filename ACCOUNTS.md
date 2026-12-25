@@ -44,6 +44,8 @@ even when individual links work — that limit is noted per account.
 
 | Artem Techman | Facebook | https://facebook.com/profile.php?id=61592622634077 | AI engineering / vibe-coding process reels | Individual links only so far | 2026-12-25 |
 
+| NextGOC | Facebook | https://facebook.com/profile.php?id=61597597967727 | UI rules / web design reels | Individual links only so far | 2026-12-25 |
+
 ## Owner accounts (saved collections)
 
 - Owner's second Facebook account holds saved reels/collections

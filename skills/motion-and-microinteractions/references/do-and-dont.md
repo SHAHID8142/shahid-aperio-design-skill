@@ -145,3 +145,11 @@ How to design this well, and how not to. Read this with `../SKILL.md`: the skill
 **Don't:** Copy showcase timings into routine UI (500ms flight, 760ms bell), animate pill width, stagger a whole list, or stack all six on one screen.
 
 **Why:** Small moments set perceived quality, but the reel's numbers are demonstration values. Frequent actions need the 100–400ms bands above; reduced motion gets instant badge/tick/state instead of flight, swing, or flip.
+
+## Merged: default ease-out token (NextGOC, 2026-12-25)
+
+**Do:** Enter/respond with `cubic-bezier(0.16, 1, 0.3, 1)` — fast start, gentle settle.
+
+**Don't:** `linear` on UI response; it reads robotic. [Enhancement] Linear stays for constant-rate motion only: spinners, progress, marquees.
+
+**Why:** Objects decelerate into place; constant speed never settles.

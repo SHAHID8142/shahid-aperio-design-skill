@@ -25,7 +25,7 @@ with reasons and examples — read
 
 1. **Compositor properties only.** Animate `transform` and `opacity` (`clip-path`/`filter` sparingly); never layout properties (`width/height/top/left/margin/padding`) that force reflow.
 2. **Duration tokens.** 100–150ms micro state changes (hover, checkbox, switch, press); 150–200ms small overlays (tooltips, popovers, dropdowns); 200–300ms larger surfaces (modals, drawers, panels — see `modals-and-drawers`, `menus-and-popovers`); rarely exceed 400ms for routine UI. Tokens stored per `design-tokens`.
-3. **Easing matches intent.** `ease-out` entering/responding, `ease-in` exiting, `ease-in-out` repositioning; no exaggerated elastic bounce on utility/data interfaces.
+3. **Easing matches intent.** `ease-out` entering/responding, `ease-in` exiting, `ease-in-out` repositioning; no exaggerated elastic bounce on utility/data interfaces. Default enter/respond token: strong ease-out `cubic-bezier(0.16, 1, 0.3, 1)` (fast start, gentle settle; merged from NextGOC reel, posted 2026-12-25). [Enhancement] `linear` is banned for UI response — it reads robotic — but stays correct for constant-rate motion: spinners, progress bars, marquees.
 4. **Exits faster than enters.** Roughly 75–85% of enter duration, so dismissal feels immediate and never delays the next interaction.
 5. **Reduced motion unconditional.** `@media (prefers-reduced-motion: reduce)`: no sliding/zooming/parallax/looping; instant or ≤150ms opacity crossfade; essential loading/progress feedback stays visible.
 6. **Interruptible + tactile.** Hover-off or re-click mid-transition reverses cleanly, never snaps or locks input; subtle `:active` press feedback.
