@@ -199,8 +199,17 @@ no Python:
   approval/Rollback/Live verified) **and checks facts the record cannot
   fake**: git HEAD + working-tree state (`git status --porcelain`),
   lockfile presence when a dependency manifest exists, and the declared
-  check command (`--check-cmd "<cmd>"` or a `Check command:` line in
-  BUILD-STATE) actually run — nonzero exit blocks. Exit 0 = record and
+  check command actually run — but BUILD-STATE is untrusted input, so
+  only allowlisted commands run by default (npm/pnpm/yarn/bun
+  test|build|lint|typecheck, pytest, cargo test, go test, make test);
+  anything else FAILS unrun unless the operator passes the exact
+  command via `--allow-cmd "<cmd>"`. Approval parsing is strict
+  (only `approved` passes; corrections/pending/not-approved FAIL;
+  waived needs scope+risk+approver), Ship requires a structured
+  approval record bound to HEAD, evidence is commit-bound
+  (`Evidence commit:` = HEAD, stale FAILS), preview evidence is
+  checked per archetype, and an optional `.sads/state.json` machine
+  mirror must agree with the human BUILD-STATE. Exit 0 = record and
   facts agree, exit 1 = advance blocked. It never replaces owner
   approval, and the record must never be edited just to make it pass.
 - `node "<sads-skill-dir>/scripts/sads-update-check.mjs"` — 24h timestamp gate in

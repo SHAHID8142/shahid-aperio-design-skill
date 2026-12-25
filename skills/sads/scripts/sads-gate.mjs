@@ -21,7 +21,10 @@
  *     Check command: npm test
  *     Evidence: commit abc123; test output in docs/LOG.md
  *     Owner approval: approved
- *     Preview: approved - preview.html
+ *     Preview evidence: /_preview route screenshot docs/preview.png
+ *     Evidence commit: <full or short HEAD sha the evidence was run on>
+ *     (Ship also: Approval id / Approved by / Approval scope /
+ *      Approved commit / Approved at / Decision / Risk acknowledged)
  *     Rollback: redeploy previous release
  *     Live verified: PASS
  *
@@ -59,9 +62,18 @@
  *   is declared at Gate/Ship but package.json defines test/build
  *   scripts, that warns — the recorded PASS was not fact-checked.
  *
- * SECURITY: a check command is shell code taken from BUILD-STATE or the
- * command line. Only run this gate on projects you trust, exactly as you
- * would run their test suite.
+ * SECURITY: BUILD-STATE is untrusted input (a cloned repo can plant a
+ * 'Check command:' line). Only allowlisted check commands run by
+ * default (npm/pnpm/yarn/bun test|build|lint|typecheck, pytest,
+ * cargo test, go test, make test; no shell metacharacters). Anything
+ * else FAILS without running unless the operator passes the exact
+ * command again via --allow-cmd "<cmd>". Approval parsing is strict:
+ * only 'approved' passes; 'not approved', 'corrections', 'pending',
+ * 'rejected' FAIL; 'waived' needs scope + risk + approver fields.
+ * Ship requires a structured approval record bound to HEAD. Evidence
+ * must name the commit it was produced on (stale evidence FAILS).
+ * Optional .sads/state.json mirrors BUILD-STATE for machines;
+ * BUILD-STATE stays the human record; disagreement FAILS.
  */
 
 import { spawnSync } from "node:child_process";
@@ -87,7 +99,7 @@ const FAIL_WORDS = /\b(fail|failed|blocked|blocker|not run|unverified)\b/i;
 const PASS_WORDS = /\b(pass|passed|approved|verified|done|complete|ok)\b/i;
 
 const USAGE =
-  'Usage: node sads-gate.mjs [--project <dir>] [--state <path>] [--expect-phase <phase>] [--check-cmd "<cmd>"]... [--check-timeout <seconds>] [--json]';
+  'Usage: node sads-gate.mjs [--project <dir>] [--state <path>] [--expect-phase <phase>] [--check-cmd "<cmd>"]... [--allow-cmd "<cmd>"]... [--check-timeout <seconds>] [--json]';
 
 const HELP = `${USAGE}
 
@@ -104,6 +116,10 @@ Options:
   --check-cmd "<cmd>"    Check command to run (repeatable, any phase).
                          Unioned with 'Check command:' lines in
                          BUILD-STATE, which run only at Gate/Ship.
+  --allow-cmd "<cmd>"    Explicitly authorise one exact non-allowlisted
+                         check command (repeatable). Without it, only
+                         allowlisted test/build/lint/typecheck
+                         commands run; anything else FAILS unrun.
   --check-timeout <sec>  Per-command timeout in seconds (default: 600)
   --json                 Emit JSON instead of text
   -h, --help             Show this help
@@ -125,6 +141,7 @@ function parseArgs(argv) {
     state: "docs/BUILD-STATE.md",
     expectPhase: null,
     checkCmds: [],
+    allowCmds: [],
     checkTimeoutSec: 600,
     json: false,
   };
@@ -133,6 +150,7 @@ function parseArgs(argv) {
     "--state",
     "--expect-phase",
     "--check-cmd",
+    "--allow-cmd",
     "--check-timeout",
   ]);
   for (let i = 0; i < argv.length; i++) {
@@ -175,6 +193,10 @@ function parseArgs(argv) {
       case "--check-cmd":
         if (!value.trim()) usageError("--check-cmd must not be empty");
         args.checkCmds.push(value);
+        break;
+      case "--allow-cmd":
+        if (!value.trim()) usageError("--allow-cmd must not be empty");
+        args.allowCmds.push(value.trim());
         break;
       case "--check-timeout": {
         const seconds = Number(value);
@@ -283,6 +305,131 @@ function tail(text, maxLines = 20, maxChars = 2000) {
   let out = lines.join("\n");
   if (out.length > maxChars) out = "[...]" + out.slice(-maxChars);
   return out;
+}
+
+
+// ------------------------------------------------- approval (strict)
+
+/** Strict approval decision. Only an unambiguous 'approved' passes.
+ * 'not approved' / 'corrections' / 'pending' / 'rejected' FAIL — the
+ * old /\b(approved|corrections|waived)\b/ passed all of those.
+ * 'waived' passes only with scope + risk + approver recorded. */
+function approvalDecision(value, fields) {
+  if (!meaningful(value)) return { ok: false, reason: "missing" };
+  const v = value.trim().toLowerCase();
+  if (/\b(not approved|unapproved|corrections?|pending|rejected|denied|awaiting|conditional|changes requested)\b/.test(v)) {
+    return { ok: false, reason: `decision is not an approval: ${value}` };
+  }
+  if (/^waived\b/.test(v) || /\bwaiver\b/.test(v)) {
+    const scope = fields["waiver scope"] || fields["approval scope"] || fields.scope;
+    const risk = fields["waiver risk"] || fields["approval risk"] || fields["risk acknowledged"] || fields.risk;
+    const approver = fields["waiver approver"] || fields["approved by"] || fields.approver;
+    const missing = [
+      !meaningful(scope) && "scope",
+      !meaningful(risk) && "risk",
+      !meaningful(approver) && "approver",
+    ].filter(Boolean);
+    if (missing.length) {
+      return { ok: false, reason: `waiver missing ${missing.join(" + ")} (record 'Waiver scope:', 'Waiver risk:', 'Waiver approver:')` };
+    }
+    return { ok: true, kind: "waived" };
+  }
+  if (/^approved\b/.test(v)) return { ok: true, kind: "approved" };
+  return { ok: false, reason: `decision must start with 'approved' (or 'waived' + scope/risk/approver): ${value}` };
+}
+
+// ------------------------------------------------ check-command allowlist
+
+const ALLOWLIST = [
+  /^(npm|pnpm|yarn|bun)( run)? (test|build|lint|typecheck)([:.-][\w.-]+)?( -- [\w ./:=@-]+)?$/,
+  /^(python3? -m )?pytest( [\w ./:=@-]+)?$/,
+  /^cargo test( -- [\w ./:=@-]+)?$/,
+  /^go test( [\w ./:=@-]+)?$/,
+  /^make test$/,
+];
+const SHELL_META = /[;&|><`$()\\\n\r]/;
+
+function commandAllowed(command, allowCmds) {
+  const cmd = command.trim();
+  if (allowCmds.includes(cmd)) return { ok: true, via: "--allow-cmd" };
+  if (!SHELL_META.test(cmd) && ALLOWLIST.some((re) => re.test(cmd))) {
+    return { ok: true, via: "allowlist" };
+  }
+  return { ok: false };
+}
+
+// ------------------------------------------------ preview evidence
+
+const PREVIEW_RULES = [
+  { archetypes: ["web-site", "web-ui", "full-stack-app", "full-stack", "desktop-webview"],
+    label: "rendered preview (/_preview route, preview file, or screenshot)",
+    test: (t) => /(_preview|preview\.html|screenshot|rendered|\.png|\.jpe?g)/i.test(t) },
+  { archetypes: ["api-backend"],
+    label: "API contract preview (OpenAPI/schema + sample request/response)",
+    test: (t) => /(openapi|schema|contract)/i.test(t) && /(sample|example|request|response)/i.test(t) },
+  { archetypes: ["cli-or-automation", "cli-tool", "automation-script"],
+    label: "command preview (--help output + sample/dry run)",
+    test: (t) => /(help|usage)/i.test(t) && /(sample|dry[- ]run|example run)/i.test(t) },
+  { archetypes: ["desktop-native-plugin", "desktop-plugin"],
+    label: "host-surface preview (host mock/screenshot)",
+    test: (t) => /(host|mock|screenshot|in[- ]host)/i.test(t) },
+  { archetypes: ["mobile-app"],
+    label: "device preview (simulator/device/emulator screens)",
+    test: (t) => /(simulator|device|emulator|story)/i.test(t) },
+  { archetypes: ["print-docs", "printable-docs", "printable"],
+    label: "print preview (exported PDF + preflight)",
+    test: (t) => /pdf/i.test(t) && /preflight/i.test(t) },
+];
+
+function previewEvidenceCheck(fields, phase, out) {
+  const archetype = (fields.archetype || "").trim().toLowerCase();
+  const evidence = fields["preview evidence"] || fields.preview || "";
+  if (!archetype) {
+    out.failures.push(`${phase} requires 'Archetype:' recorded so preview evidence can be checked`);
+    return;
+  }
+  const rule = PREVIEW_RULES.find((r) => r.archetypes.includes(archetype));
+  if (!rule) {
+    out.failures.push(`unknown archetype '${archetype}'; preview evidence rule undefined — reclassify (web-site/full-stack-app/api-backend/desktop-webview/desktop-native-plugin/mobile-app/cli-or-automation)`);
+    return;
+  }
+  if (meaningful(evidence) && rule.test(evidence)) {
+    out.passes.push(`preview evidence recorded for ${archetype}: ${rule.label}`);
+  } else {
+    out.failures.push(`${phase} requires 'Preview evidence:' for ${archetype} — ${rule.label} (got: ${evidence || "none"})`);
+  }
+}
+
+// ------------------------------------------- structured state mirror
+
+/** Optional .sads/state.json machine mirror. BUILD-STATE.md remains
+ * the human record; a mirror that disagrees FAILS (fix the mirror). */
+function structuredState(project, phase, fields, out) {
+  const mirrorPath = path.join(project, ".sads", "state.json");
+  if (!isFile(mirrorPath)) return { present: false, checkCommands: [] };
+  let parsed;
+  try {
+    parsed = JSON.parse(readText(mirrorPath));
+  } catch (err) {
+    out.failures.push(`.sads/state.json is not valid JSON: ${err.message}`);
+    return { present: true, invalid: true, checkCommands: [] };
+  }
+  const fact = { present: true, path: mirrorPath, phase: parsed.phase || null,
+    archetype: parsed.archetype || null, checkCommands: [] };
+  if (parsed.phase && normalisePhase(String(parsed.phase)) !== phase) {
+    out.failures.push(`.sads/state.json phase '${parsed.phase}' disagrees with BUILD-STATE phase '${phase}'`);
+  }
+  const arch = (fields.archetype || "").trim().toLowerCase();
+  if (parsed.archetype && arch && String(parsed.archetype).toLowerCase() !== arch) {
+    out.failures.push(`.sads/state.json archetype '${parsed.archetype}' disagrees with BUILD-STATE '${arch}'`);
+  }
+  if (Array.isArray(parsed.checkCommands)) {
+    fact.checkCommands = parsed.checkCommands.filter((c) => typeof c === "string" && meaningful(c));
+  }
+  if (out.failures.length === 0 || fact.phase) {
+    out.notes.push(".sads/state.json mirror present and consistent with BUILD-STATE");
+  }
+  return fact;
 }
 
 // ------------------------------------------------------------ fact: git
@@ -518,9 +665,18 @@ function readPackageJson(project, out) {
 
 // -------------------------------------------------- fact: check commands
 
-function runCheckCommands(commands, project, timeoutSec, out) {
+function runCheckCommands(commands, project, timeoutSec, allowCmds, out) {
   const facts = [];
   for (const { command, source } of commands) {
+    const verdict = commandAllowed(command, allowCmds);
+    if (!verdict.ok) {
+      facts.push({ command, source, exitCode: null, signal: null,
+        timedOut: false, durationMs: 0, outputTail: "", blocked: true });
+      out.failures.push(
+        `check command blocked (not allowlisted, not run): ${command} — BUILD-STATE is untrusted input; allowlisted: npm/pnpm/yarn/bun test|build|lint|typecheck, pytest, cargo test, go test, make test. To authorise this exact command, the operator re-runs with --allow-cmd "${command}"`,
+      );
+      continue;
+    }
     const started = Date.now();
     const result = spawnSync(command, {
       shell: true,
@@ -592,6 +748,9 @@ function main() {
     lockfiles: [],
     checkCommands: [],
     packageScripts: [],
+    structuredState: null,
+    evidence: null,
+    gateRun: { timestamp: new Date().toISOString(), headSha: null },
   };
   let fields = {};
   let phase = null;
@@ -635,21 +794,28 @@ function main() {
       }
     }
 
-    const archetype = (fields.archetype || "").toLowerCase();
-    if (
-      phase === "Preview" &&
-      ["web-ui", "web ui", "full-stack", "full stack"].includes(archetype)
-    ) {
-      const preview = fields.preview || "";
-      if (meaningful(preview) && PASS_WORDS.test(preview)) {
-        out.passes.push("web-ui preview recorded approved");
+    if (phase === "Preview") {
+      previewEvidenceCheck(fields, phase, out);
+      const decision = approvalDecision(
+        fields["owner approval"] || fields.approval || fields.preview,
+        fields,
+      );
+      // Preview line may carry evidence only; approval then comes from
+      // Owner approval. If neither approves strictly, block.
+      const ownerDecision = approvalDecision(
+        fields["owner approval"] || fields.approval,
+        fields,
+      );
+      if (decision.ok || ownerDecision.ok) {
+        out.passes.push("preview approval recorded (strict)");
       } else {
         out.failures.push(
-          "web-ui Preview phase requires 'Preview: approved - <file>'",
+          "Preview phase requires strict owner approval ('Owner approval: approved'; not approved/corrections/pending FAIL)",
         );
       }
-    } else if (phase === "Preview" && archetype) {
-      out.passes.push(`HTML preview not required for archetype: ${archetype}`);
+    }
+    if (phase === "Gate" || phase === "Ship") {
+      previewEvidenceCheck(fields, phase, out);
     }
 
     if (phase === "Gate" || phase === "Ship") {
@@ -674,20 +840,52 @@ function main() {
     }
 
     if (phase === "Gate") {
-      const approval = fields["owner approval"] || fields.approval;
-      if (
-        meaningful(approval) &&
-        /\b(approved|corrections|waived)\b/i.test(approval || "")
-      ) {
-        out.passes.push("owner gate decision recorded");
+      const decision = approvalDecision(
+        fields["owner approval"] || fields.approval,
+        fields,
+      );
+      if (decision.ok) {
+        out.passes.push(`owner gate decision recorded (${decision.kind})`);
       } else {
         out.failures.push(
-          "Gate requires 'Owner approval: approved|corrections|waived + risk'",
+          `Gate approval invalid: ${decision.reason}. Only 'Owner approval: approved' passes; corrections/pending/rejected/not approved FAIL; waived needs Waiver scope/risk/approver`,
         );
       }
     }
 
     if (phase === "Ship") {
+      const decision = approvalDecision(
+        fields.decision || fields["owner approval"] || fields.approval,
+        fields,
+      );
+      const required = [
+        ["approval id", "Approval id"],
+        ["approved by", "Approved by"],
+        ["approval scope", "Approval scope"],
+        ["approved commit", "Approved commit"],
+        ["approved at", "Approved at"],
+        ["decision", "Decision"],
+        ["risk acknowledged", "Risk acknowledged"],
+      ];
+      const missingFields = required
+        .filter(([key]) => !meaningful(fields[key]))
+        .map(([, label]) => label);
+      if (missingFields.length) {
+        out.failures.push(
+          `Ship requires structured approval record; missing: ${missingFields.join(", ")}`,
+        );
+      }
+      if (!decision.ok) {
+        out.failures.push(
+          `Ship approval invalid: ${decision.reason}. Builder never self-approves; only a structured owner 'Decision: approved' record passes`,
+        );
+      } else if (!missingFields.length) {
+        out.passes.push(`ship approval record present (${decision.kind}, by ${fields["approved by"]})`);
+      }
+      if (meaningful(fields["approved at"]) &&
+          Number.isNaN(Date.parse(fields["approved at"]))) {
+        out.failures.push(`Ship 'Approved at:' is not a parseable date/time: ${fields["approved at"]}`);
+      }
       if (meaningful(fields.rollback)) {
         out.passes.push("rollback recorded");
       } else {
@@ -722,7 +920,53 @@ function main() {
 
     if (atGateOrShip) {
       facts.git = gitFact(project, statePath, phase, out);
+      facts.gateRun.headSha = facts.git.head || null;
       facts.lockfiles = lockfileFacts(project, packageJson, out);
+      facts.structuredState = structuredState(project, phase, fields, out);
+
+      // Evidence commit binding: evidence produced on another commit
+      // is stale for this HEAD (replay protection).
+      const evidenceCommitRaw =
+        fields["evidence commit"] ||
+        ((fields.evidence || "").match(/\bcommit[: ]+([0-9a-f]{7,40})\b/i) || [])[1] ||
+        "";
+      const evidenceCommit = evidenceCommitRaw.trim().toLowerCase();
+      facts.evidence = {
+        commit: evidenceCommit || null,
+        headSha: facts.git.head || null,
+        recordedAt: facts.gateRun.timestamp,
+      };
+      if (!evidenceCommit) {
+        out.failures.push(
+          "Gate/Ship requires 'Evidence commit: <HEAD sha the checks/evidence were run on>' (evidence is commit-bound; unbound evidence can be replayed)",
+        );
+      } else if (facts.git.head) {
+        if (facts.git.head.toLowerCase().startsWith(evidenceCommit)) {
+          out.passes.push(
+            `evidence bound to HEAD ${facts.git.headShort} at ${facts.gateRun.timestamp}`,
+          );
+        } else {
+          out.failures.push(
+            `stale evidence: evidence commit ${evidenceCommit} != HEAD ${facts.git.headShort}; re-run checks on current HEAD and update 'Evidence commit:'`,
+          );
+        }
+      } else if (phase === "Ship") {
+        out.failures.push("cannot bind evidence: no git HEAD at Ship");
+      } else {
+        out.warnings.push("cannot bind evidence to HEAD: no git HEAD yet");
+      }
+
+      // Ship approval must approve the commit that ships.
+      if (phase === "Ship" && meaningful(fields["approved commit"]) && facts.git.head) {
+        const approvedCommit = fields["approved commit"].trim().toLowerCase();
+        if (facts.git.head.toLowerCase().startsWith(approvedCommit)) {
+          out.passes.push(`approved commit matches HEAD ${facts.git.headShort}`);
+        } else {
+          out.failures.push(
+            `approved commit ${approvedCommit} != HEAD ${facts.git.headShort}; owner approved a different commit — re-approval required`,
+          );
+        }
+      }
     }
 
     const commands = [];
@@ -734,6 +978,16 @@ function main() {
       }
     }
     if (atGateOrShip) {
+      const mirrorCmds =
+        facts.structuredState && facts.structuredState.checkCommands
+          ? facts.structuredState.checkCommands
+          : [];
+      for (const command of mirrorCmds) {
+        if (!seen.has(command)) {
+          seen.add(command);
+          commands.push({ command, source: "state-json" });
+        }
+      }
       for (const command of stateCheckCommands) {
         if (!seen.has(command)) {
           seen.add(command);
@@ -751,6 +1005,7 @@ function main() {
         commands,
         project,
         args.checkTimeoutSec,
+        args.allowCmds,
         out,
       );
     } else if (atGateOrShip) {
