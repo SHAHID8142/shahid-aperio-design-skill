@@ -117,3 +117,16 @@ Risk left: a broken receipt email would reach users unnoticed.
 4. Pick a skipped/quarantined test: it has an owner and a date.
 5. Read the last report aloud: a non-coder can say what is proven
    and what risk remains.
+
+## Calculation and reliability tests
+
+**Do:** independently prepared expected values; reliability cases picked by risk.
+
+**Don't:** assert the code's own output back at itself, or run the whole matrix as ceremony.
+
+**Why:** totals/tax/rounding bugs pass self-referential tests and fail customers.
+
+```text
+Bad:  expect(total()).toBe(total())
+Good: fixture cart + known tax/discount -> expected 1,240.00 prepared by hand
+```

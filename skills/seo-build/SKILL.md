@@ -163,6 +163,12 @@ traffic numbers, or AI citations — nobody can.
     rules change — re-verify current guidance per
     `verification-gates` before repeating any rule here as fact.
 
+17. **Audit mechanics, not scores (owner files 2026-12-25, sanitised).** Inventory every route and classify it (indexable / noindex / auth / admin / API / internal-search / parameterised) before touching indexation; never blind-noindex. Canonical/OG/sitemap/ robots URLs derive from one configured production origin (e.g. `SITE_URL`) — never invent or hard-code a fake domain; production build warns/fails when unset.
+One metadata/schema/ breadcrumb/sitemap generator, framework convention first, no per-template SEO logic. Schema entities reuse stable `@id`s (Organization/WebSite/WebPage/Article/Product/breadcrumb graph), no duplicate conflicting blocks. Important content/links exist in initial/server HTML, not only after interaction or delayed API calls.
+Invalid routes return real 404 (no soft-404 200), error pages unindexable, trailing-slash/case normalised, query/ pagination/facet duplicates handled deliberately (page 2 never canonicalises to page 1), redirect chains/loops audited. Orphan indexable pages and broken internal links found and fixed; important pages reachable by links, not sitemap only. LCP/hero image priority-loaded, never lazy; below-fold lazy.
+Correct `<html lang>`/viewport matching visible content. Cannibalisation diagnosed from Search Console alternating-URL evidence, then consolidate or differentiate intent; competitor comparison is intent/coverage/proof only, never invented keyword/backlink data. Business facts cross-checked across pages, header/footer, metadata, JSON-LD, OG, config/CMS, alt and ARIA text (normalise phone/format variants first);
+conflicting stats are an owner decision, never a guess. Validate locally on rendered output (generated HTML/sitemap/ robots/schema, not source alone) with P0 indexing/canonical/ robots before P1–P3 polish; report PASS/FAIL/N/A plus blockers needing domain, facts, or owner decision. No 0–100 score, no per-fix ranking estimate, no fix-without-approval.
+
 ## Checklist
 
 - [ ] Consulted first; goal/audience/geography recorded; changes approved
@@ -180,6 +186,7 @@ traffic numbers, or AI citations — nobody can.
 - [ ] Titles/meta/OG unique + preview verified; alt text correct
 - [ ] Migration redirect map + monitoring (if URLs changed)
 - [ ] Baseline + dated plain report; rules re-verified live
+- [ ] Route inventory classified; origin configured; orphans/soft-404s/chains audited; rendered output validated P0-first
 
 ## Anti-patterns
 
@@ -189,6 +196,7 @@ traffic numbers, or AI citations — nobody can.
 - Redesign with no URL inventory and guessed redirects; a traffic drop blamed on the algorithm before diagnosis.
 - Lab Core Web Vitals score celebrated while field data at the 75th percentile fails; duplicated or clickbait titles.
 - Bought, farmed, or free-dofollow links instead of links the content earns.
+- Invented SEO score, 90-second "full crawl", keyword/backlink gaps or ranking gains claimed from one URL with no data source.
 
 ## Verify
 
@@ -206,6 +214,8 @@ traffic numbers, or AI citations — nobody can.
 5. Honesty test: report contains no ranking/traffic/citation
    guarantee, no density target, no llms.txt compliance claim,
    no invented score; every heuristic labelled [Enhancement].
+
+6. Mechanics test: route table classified, generated HTML/sitemap/robots/schema inspected, orphan/soft-404/redirect-chain checks shown, hero image not lazy, no score or ranking estimate in report.
 
 ## Source
 
@@ -225,3 +235,4 @@ GBP/local citations and earned local links; free-dofollow-list
 reel merged as anti-pattern only; 3 HeyTony reels unreadable/
 partial, no rule taken. Reel claims flagged where unverified;
 thresholds/heuristic workflows marked [Enhancement].
+ Owner files audited 2026-12-25 (`SEO_5`, Dainik guide): audit mechanics merged as rule 17; score/90-second-crawl/keyword-backlink/ranking-estimate claims rejected as unverifiable.

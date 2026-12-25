@@ -184,6 +184,19 @@ building the CMS itself (`cms-build`); sign-in screen design
     + fixes as chunks. Then monthly: restore test, dependency/
     update check, cost review, alert test.
 
+22. **Headers and database network floor, scoped not blanket.**
+    `X-Content-Type-Options: nosniff`; framing via CSP
+    `frame-ancestors` scoped per route (blanket `X-Frame-Options:
+    DENY` breaks legitimate embeds/payment/OAuth); CSP rolled out
+    report-only first with nonces/hashes as the framework needs,
+    never "own domain only" by default; HSTS only when every
+    subdomain is HTTPS-ready (long max-age is near-irreversible);
+    add Referrer-Policy and Permissions-Policy; verify emitted
+    headers, a middleware default is not proof. Database: TLS in
+    production, no default credentials, DB port never public or
+    unauthenticated. Missing secret/config fails fast — a fallback
+    secret is a known default credential, never a convenience.
+
 ## Checklist
 
 - [ ] Unknown decisions surfaced with recommendation + default + cost

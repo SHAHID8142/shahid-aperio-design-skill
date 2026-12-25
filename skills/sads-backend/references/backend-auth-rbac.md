@@ -158,6 +158,11 @@ dialog promises); endpoint naming/response shape
     language: who can do what, what was tested, what remains
     unproven.
 
+15. **Password-reset tokens are single-use secrets.** Cryptographically
+    random, short expiry, bound to one account, stored hashed,
+    invalidated on use and on password change; requesting a new one
+    kills the old. Reset responses stay enumeration-safe (rule 10).
+
 ## Anti-patterns
 
 - Permission checks only in the frontend; hidden button = security.

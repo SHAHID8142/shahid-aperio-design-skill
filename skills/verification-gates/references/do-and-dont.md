@@ -128,3 +128,16 @@ git commit -m "fix: stop double charge on retry (idempotency key)"
    gate checklist filled, owner approval separate from builder.
 5. Read last 10 commit messages: each one logical change, plain
    what/why, no `update`.
+
+## Never mask errors
+
+**Do:** fix the cause, or record a reasoned exception; mark unchecked lines UNVERIFIED/BLOCKED.
+
+**Don't:** suppress, disable typecheck/tests, or weaken validation to go green.
+
+**Why:** a green gate over a masked error is theatre compliance with extra steps.
+
+```text
+Bad:  // eslint-disable-next-line  (gate PASS)
+Good: root cause fixed; line PASS with test output, or BLOCKED: <blocker>
+```

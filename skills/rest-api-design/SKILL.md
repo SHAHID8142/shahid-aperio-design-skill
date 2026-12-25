@@ -118,6 +118,12 @@ choice (polling/SSE/WebSocket) is rule 14 here; chat/presence UX is
     or your own internal traffic into an outage. Login throttling is
     `login-bot-defence`; abuse caps are `app-security-hardening`.
 
+17. **[Enhancement] Responses are allowlisted; errors leak nothing.**
+    Serializers return only fields the client needs — never password
+    hashes, internal IDs/flags, or other users' data. Client errors
+    carry a generic message plus correlation ID; stack traces, SQL,
+    and file paths stay server-side (itself redacted).
+
 ## Checklist
 
 1. URLs name resources; methods supply the verbs; no action-named routes.

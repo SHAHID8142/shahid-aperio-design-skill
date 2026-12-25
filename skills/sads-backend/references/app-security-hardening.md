@@ -59,6 +59,31 @@ with reasons and examples — read
   reachable that way blocks launch. The reel's gated checklist/prompt
   offer was not taken; a prompt is not a substitute for these checks.
 
+- **Key classification and public prefixes (owner security file,
+  2026-12-25, corrected).** Anything under `NEXT_PUBLIC_`/
+  `REACT_APP_`/`VITE_`/`EXPO_PUBLIC_` is public by design. Supabase
+  service-role, Stripe secret, DB URL, OAuth/JWT secrets: server
+  only. Anon/publishable keys client-side only with tested row-level
+  policies (enabled ≠ correct; test as anon). A committed or bundled
+  secret is burned: rotate it, moving to env vars alone fixes
+  nothing; report secret names/locations only, never values.
+- **Injection is a launch blocker.** Parameterised queries only
+  (including search/filter/login and ORM raw fragments; identifiers
+  allowlisted, never interpolated). Context output-encoding
+  everywhere; sanitiser allowlist only for rich HTML. Test injection
+  in usernames, bios, comments, filenames, search.
+- **Business-logic abuse cases.** Tampered price/quantity/discount
+  in the request body, negative amounts, discount stacking,
+  promo/referral reuse, self-referral, trial restart — server
+  recomputes and refuses. Cap feature abuse beyond auth: messaging
+  spam, upload storage-fill quota, promo/referral limits.
+- **Internal-exposure probes + re-review.** Probe `/.env`, `/.git`,
+  DB admin panels, internal Swagger/OpenAPI; health endpoints return
+  minimal payload (no versions/system info) without breaking
+  monitoring. Re-run the attacker review after any major feature;
+  report vulnerability / location / exploit path / fix, data-theft
+  first.
+
 ## Checklist
 
 - [ ] Paid/entitlement checks verified server-side with a tampered client
@@ -66,6 +91,7 @@ with reasons and examples — read
 - [ ] Every API route authenticated or on the public allowlist
 - [ ] Rate limits and response caps enforced server-side
 - [ ] Terms, copyright notice, dated commit history in place
+- [ ] Public-prefix/key classification checked; injection tested; abuse cases refused; internal probes 404/minimal
 
 ## Anti-patterns
 
@@ -80,6 +106,7 @@ with reasons and examples — read
 2. Call a paid-feature API as a free account: server refuses.
 3. Hammer an API endpoint: rate limit engages; oversized page request is capped.
 4. Fetch the source-map URL directly: 404.
+5. Probe `/.env`, `/.git`, admin/OpenAPI paths unauthenticated: refused; tampered price/discount and injection payloads refused server-side.
 
 ## Source
 

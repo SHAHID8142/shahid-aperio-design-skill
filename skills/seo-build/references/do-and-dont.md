@@ -97,3 +97,16 @@ chosen canonical the intended URL, which queries sit at
 positions 4–20 with real impressions, and does the page answer
 them better than the pages above it? If any answer is unknown,
 SEO work starts there — not with schema, llms.txt, or keywords.
+
+## Audit mechanics, not scores
+
+**Do:** classify routes, configure one origin, validate rendered output P0-first, diagnose cannibalisation from Search Console evidence.
+
+**Don't:** invent a 0–100 score, keyword/backlink gaps, or per-fix ranking gains from one URL.
+
+**Why:** web search is not a crawl and a score without data is model variance dressed as measurement.
+
+```text
+Bad:  SEO Score 62/100, fix titles for +3 rankings in 30 days
+Good: P0: 4 indexable orphans, 2 soft-404s; P1: duplicate titles; blockers: origin unset
+```

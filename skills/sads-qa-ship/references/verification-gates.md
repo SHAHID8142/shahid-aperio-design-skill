@@ -166,7 +166,10 @@ this skill.
     check. Project **Do-Not-Repeat rules (max 10 bullets)** in
     memory are read before the chunk and updated only from real
     failures/autopsy — a repeated proven mistake is a gate FAIL.
-14. **Anti-patterns — refuse these shapes.** See `## Anti-patterns` below.
+14. **Never mask errors; smallest validation first; no blind mass edits.** Never suppress errors, add `eslint-disable`, disable typecheck/tests, or weaken validation to go green — fix the cause or record a reasoned exception. Validate smallest-first by change type (types→typecheck, route→route/build, SEO→ rendered metadata, asset→reference check, dependency→ install+build), then broader checks.
+Mass edits only when the pattern is unambiguous, scope understood, diff inspectable, and validation possible. Gate lines may also be `UNVERIFIED` (not checked — never reported as PASS) or `BLOCKED` (cannot check, blocker named); PASS requires evidence.
+
+15. **Anti-patterns — refuse these shapes.** See `## Anti-patterns` below.
 ## Gate checklist (copy into every chunk report)
 
 ```text
@@ -207,6 +210,7 @@ report. A shared change with only local checks is a FAIL line.
 - [ ] Checkpoint tagged before chunk/pivot/risky change; panic undo preserves current work
 - [ ] Plain sign-off summary + click-test given; no raw-diff approval asked
 - [ ] Gate checklist filled pass/fail; owner approved, not self
+- [ ] No error masked to go green; smallest validation first; UNVERIFIED/BLOCKED never shown as PASS
 
 ## Anti-patterns
 
@@ -238,6 +242,8 @@ report. A shared change with only local checks is a FAIL line.
 7. Gate test: a chunk report exists with every checklist line
    PASS/FAIL/N/A and owner approval recorded separately from
    the builder's own verdict.
+
+8. Masking test: diff contains no new suppression/disable/weakened validation without a recorded reasoned exception; unchecked lines read UNVERIFIED or BLOCKED.
 
 ## Source
 

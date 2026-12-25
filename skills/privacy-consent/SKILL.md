@@ -129,6 +129,14 @@ notification switches inside settings (`settings-admin-crud`).
     and recommend qualified local review when money, health,
     children, or large-scale tracking are involved.
 
+15. **Logs and third-party payloads are minimised, not just
+    secret-free.** Emails, phones, tokens, and PII never enter logs
+    or error handlers; analytics/error-tracking/AI SDK payloads are
+    field-stripped to what the processor needs. No PII or tokens in
+    `localStorage` (any script on the page can read it); session
+    material lives in `HttpOnly` cookies or memory per
+    `backend-auth-rbac`.
+
 ## Checklist
 
 - [ ] Data inventory: what, purpose, basis, retention, processors

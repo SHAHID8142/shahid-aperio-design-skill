@@ -127,6 +127,25 @@ attacking the product as an adversary (`red-team`).
     refund paths proven; email delivery not tested — a broken
     receipt email would not be caught" is.
 
+16. **Business-logic and reliability tests by risk.** Calculations
+    tested against independently prepared examples: totals,
+    discounts, tax, rounding, zero/negative/boundary values,
+    invalid status transitions, reports reconciled to source
+    records, historical/opening balances preserved. Pick from the
+    reliability matrix by risk, not all of it: concurrent edit,
+    duplicate retry, connection loss mid-payment/upload, refresh
+    or tab-close mid-operation, auth expiry mid-submit, malformed
+    or out-of-order API data, huge/empty datasets, partial-batch
+    safe resumption, clock skew. Console/hydration/failed-request/
+    missing-asset errors checked, real defects separated from
+    harmless third-party warnings; links checked for empty `href`,
+    dead buttons, wrong anchors — never auto-edit external URLs
+    unverified. Supported browser/OS matrix documented, then
+    tested to it. QA issues recorded with stable ID (never
+    renumbered), location, severity, root cause, action,
+    validation, status — one register in the project record, not
+    seven mandatory QA files.
+
 ## Anti-patterns
 
 - Tests written after shipping, only for the happy path.
@@ -169,6 +188,8 @@ attacking the product as an adversary (`red-team`).
    and date, or it is removed.
 5. Report test: last chunk report states tested/passed/failed/
    not-tested/risk in plain words with command output attached.
+
+6. Logic test: a calculation/workflow case with independently prepared expected values passes; reliability cases chosen by risk are named with results.
 
 ## Source
 

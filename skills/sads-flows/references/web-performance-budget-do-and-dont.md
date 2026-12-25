@@ -70,3 +70,16 @@ Bundle analyser shows initial JS equals first-screen code. If that cannot be sho
 **Don't:** Count only direct dependencies; blind auto-fix on a release branch; floating versions with no lockfile.
 
 **Why:** Transitive dependencies are shipped code you did not choose; unreviewed, they carry both weight and vulnerabilities.
+
+## Asset deletion safety
+
+**Do:** inventory first, search every reference kind, keep-and-flag when uncertain.
+
+**Don't:** delete by filename search alone or blind-convert formats for a lab score.
+
+**Why:** CMS/runtime references are invisible to import search; a deleted live asset is a production break.
+
+```text
+Bad:  rm hero-old.png  (no import found)
+Good: referenced-by: CMS field + OG template -> keep, flag for owner
+```

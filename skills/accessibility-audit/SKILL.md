@@ -34,7 +34,8 @@ with reasons and examples — read
 9. **Help sits in the same place.** Contact, chat, and FAQ help keep a consistent position across pages (WCAG 3.2.6, see `footer-and-site-chrome`).
 10. **Colour is never the only signal.** Status, errors, and required fields also use icon, text, or shape (see `status-badges`, `form-inputs`).
 11. **Test the extremes.** 320px width, 200% zoom, long translated strings, empty and huge data, slow network, RTL; layout survives all of them.
-12. **Automate, then go manual.** axe or Lighthouse catches the mechanical third; keyboard walk and a screen-reader pass catch the rest. Report findings by user impact with the WCAG criterion named.
+12. **Audio/video carries text.** Captions for video, transcripts for audio/podcasts, audio description or text alternative where visuals carry meaning; auto-captions reviewed for names/numbers before shipping.
+13. **Automate, then go manual.** axe or Lighthouse catches the mechanical third; keyboard walk and a screen-reader pass catch the rest. Report findings by user impact with the WCAG criterion named.
 
 - [Enhancement] Keep an audit log per release: criterion, screen, severity, fix, retest date; regressions reopen the same line.
 - [Enhancement] Seed an accessibility test page with every component in every state so audits start from one place.

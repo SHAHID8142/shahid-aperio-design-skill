@@ -67,3 +67,16 @@ or a checklist prompt said it was fine.
 
 **Why:** Vibe-coded defaults fail open; the five holes are exactly where
 generated apps leak data or money before anyone notices.
+
+## Key classification and injection
+
+**Do:** public prefixes hold only publishable keys with tested policies; parameterise every query; rotate burned secrets.
+
+**Don't:** move a leaked secret to env vars and call it fixed, or print secret values in a report.
+
+**Why:** env vars are not a vault and history/bundles keep the old value alive.
+
+```text
+Bad:  NEXT_PUBLIC_STRIPE_SECRET=... moved to .env, done
+Good: secret rotated, server-only, bundle searched clean, report names only
+```
