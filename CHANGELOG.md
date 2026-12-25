@@ -10,8 +10,9 @@ SHAHID8142/shahid-aperio-design-skill -g -y` is safe by construction
 and cannot register 139 headers or duplicate triggers. Generated
 pack copies embed canonical sha256; checker verifies byte sync +
 hash parity and fails if `skills/` holds anything but the 8.
-HANDOFF/PENDING moved to `docs/internal/`; ACCOUNTS.md stays public
-root by owner decision (checker secret guard). Live Steer hardened:
+HANDOFF/PENDING moved to `docs/internal/`; creator registry renamed
+to `CREATORS.md` and stays public root by owner decision (public
+creator handles only, no emails; checker secret guard). Live Steer hardened:
 Origin + Host checks, token on queue reads, timing-safe compare,
 `.sads/` auto-added to target `.gitignore`; Ship gate fails overlay
 leaks in built output, unguarded overlay in source, and journal
@@ -109,7 +110,7 @@ Say `SADS` (or `/SADS`) in your coding agent to invoke the `sads` umbrella route
 
 * **63 distilled short-form lessons** rewritten from educational reels and shorts across nine creators (Design Motion, ReUI, Strategy Fox, Denny Kurien, Html Css Js Developers, Memorisely, Devpulseco, Ania Kubow, and Zander), including `ux-laws` and `human-texture`, with creator attribution logged in `SOURCES.md`.
 * **22 owner-curated web-standards skills** grounded in WAI-ARIA APG, WCAG 2.2 AA, CSS Paged Media, Core Web Vitals, and production UI engineering across core app shells, overlays, forms, data workflows, marketing sites, auth, e-commerce, print views, dark mode, microcopy, and keyboard focus.
-* **Automated validation & intake:** Every skill folder, cross-reference, and catalog entry is checked by `python3 scripts/check-skills.py`, with pending reels tracked in `PENDING.md` and release history tracked in `CHANGELOG.md`.
+* **Automated validation & intake:** Every skill folder, cross-reference, and catalog entry is checked by `python3 scripts/check-skills.py`, with pending reels tracked in `docs/internal/PENDING.md` and release history tracked in `CHANGELOG.md`.
 
 ### Install
 

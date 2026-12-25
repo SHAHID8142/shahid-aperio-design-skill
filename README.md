@@ -177,7 +177,7 @@ project's `.gitignore`.
 Docs: [docs/internal/HANDOFF.md](docs/internal/HANDOFF.md) ·
 [SOURCES.md](SOURCES.md) ·
 [docs/internal/PENDING.md](docs/internal/PENDING.md) ·
-[CHANGELOG.md](CHANGELOG.md) · [AGENTS.md](AGENTS.md).
+[CREATORS.md](CREATORS.md) · [CHANGELOG.md](CHANGELOG.md) · [AGENTS.md](AGENTS.md).
 Validate: `python3 scripts/check-skills.py --strict` → 0 errors, 0 warnings.
 
 ## Licence

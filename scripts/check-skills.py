@@ -483,7 +483,7 @@ def main():
                 f"umbrella sync check failed to run: {exc}")
 
     # ---- [SECURITY] public registry files must never carry secrets.
-    # ACCOUNTS.md stays public by owner decision (creator registry only);
+    # CREATORS.md stays public by owner decision (creator registry only);
     # this guard is the compensating control. Never echo the matched value.
     secret_patterns = [
         ("email address", re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")),
@@ -497,7 +497,7 @@ def main():
             r"(?i)\b(password|passwd|api[_-]?key|access[_-]?token|auth[_-]?token|"
             r"client[_-]?secret)\s*[:=]\s*\S+")),
     ]
-    for label in ("ACCOUNTS.md", "docs/internal/PENDING.md",
+    for label in ("CREATORS.md", "docs/internal/PENDING.md",
                   "docs/internal/HANDOFF.md"):
         path = ROOT / label
         if not path.exists():
