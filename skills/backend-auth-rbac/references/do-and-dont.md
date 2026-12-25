@@ -31,6 +31,18 @@ flows from memory.
 **Why:** Auth crypto fails silently and completely; the owner
 cannot review it, so it must come from people who do this daily.
 
+**Do:** Store passwords only as the auth library's slow salted
+hash (Argon2id/bcrypt class): unique random salt per account,
+verify by re-hashing the attempt, upgrade parameters by
+re-hashing on next successful login.
+**Don't:** Store plain text, a fast SHA/MD5 hash, or one shared
+salt — and never invent your own salting scheme around a fast
+hash to make it "look" safe.
+**Why:** A leaked database is a when, not an if. Identical
+passwords must store different values or one cracked hash opens
+every account sharing it, and the hash must be slow enough that
+guessing billions of candidates costs real time and money.
+
 **Do:** Sessions with `HttpOnly`/`Secure`/`SameSite` cookies,
 regenerated on login and privilege change, with idle + absolute
 expiry; logout invalidates server-side.
@@ -140,3 +152,5 @@ delivery. Removing a staff member ends their access immediately.
 4. Logout, replay the old cookie/token: rejected.
 5. Unknown-email vs wrong-password login: same generic message.
 6. Grant a role, then find it in the audit log with actor/time.
+7. Two accounts, same password: stored values differ, no plain
+   text in database, logs, or backups.

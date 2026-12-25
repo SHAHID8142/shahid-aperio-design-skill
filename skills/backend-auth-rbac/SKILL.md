@@ -65,10 +65,21 @@ dialog promises); endpoint naming/response shape
    framework/platform's vetted auth library or an identity
    provider; passwords hashed with a modern password hash
    (Argon2id/bcrypt class) via that library, never stored or
-   logged in plain text, never emailed. [Enhancement] Check the
-   library/provider's current official docs at build time —
-   auth APIs and defaults change, and memory is not a source
-   (see `verification-gates`).
+   logged in plain text, never emailed. The stored value is a
+   one-way, deliberately slow password hash with a unique random
+   salt per account (the library generates and stores it), so two
+   users with the same password store different values and a leaked
+   database cannot be cracked against precomputed tables; login
+   re-hashes the attempt through the library's verify function —
+   never decrypts, never compares plain text. Fast general hashes
+   (SHA/MD5 class) are not password storage, however strong they
+   sound. [Enhancement] Check the library/provider's current
+   official docs at build time — auth APIs, parameters, and
+   defaults change, and memory is not a source (see
+   `verification-gates`); when parameters or algorithm are
+   upgraded, re-hash transparently on next successful login, and
+   tune the work factor against measured login latency (pair with
+   `login-bot-defence`, which owns the cost-under-attack side).
 5. **Sessions: boring, revocable, cookie-safe.** Prefer
    server-side sessions or equivalent revocable tokens for web
    apps. Cookies: `HttpOnly`, `Secure`, `SameSite` set
@@ -155,6 +166,8 @@ dialog promises); endpoint naming/response shape
 - Any signed-in user can fetch any record by changing the id.
 - One all-powerful admin/API key shared everywhere, never rotated.
 - Home-grown password hashing, plain-text passwords, secrets in logs.
+- Fast hash (SHA/MD5) or one shared/no salt for password storage;
+  identical passwords storing identical values.
 - JWT accepted without issuer/audience/expiry/algorithm checks.
 - Logout that only clears the cookie; sessions that never expire.
 - Role grant that lets users promote themselves or exceed the granter.
@@ -166,7 +179,8 @@ dialog promises); endpoint naming/response shape
 - [ ] Deny by default; permission matrix reviewed and complete
 - [ ] Server checks identity + permission + tenant on every request
 - [ ] Least-privilege roles; no self-promotion or grant-above-own
-- [ ] Vetted auth library/provider; modern password hashing
+- [ ] Vetted auth library/provider; slow salted password hashing
+      (Argon2id/bcrypt class), no plain text anywhere
 - [ ] Cookies HttpOnly/Secure/SameSite; session regenerated, expirable
 - [ ] Tokens short-lived, validated fully; revocation story stated
 - [ ] API keys hashed, scoped, expirable, revocable, owned
@@ -190,6 +204,10 @@ dialog promises); endpoint naming/response shape
    indistinguishable in wording and timing class.
 5. Audit test: perform a role grant and a denied sensitive action;
    both appear in the audit log with actor, target, time, result.
+6. Password-storage test: create two accounts with the same
+   password — stored values differ, neither contains the password,
+   and logs/backups hold no plain text; wrong password fails,
+   right password passes through the library verify path.
 
 ## Source
 
@@ -199,4 +217,8 @@ Permission-matrix, IDOR-scoping, token-revocation, account-linking,
 and impersonation specifics marked [Enhancement] follow standard
 auth guidance (OWASP/NIST class); verify exact library/provider
 behaviour in current official docs before building. No source
-creator is quoted.
+creator is quoted. Password-storage specifics (one-way slow hash,
+unique per-account salt, identical passwords storing different
+values, fast hashes banned) merged from a KodeKloud reel,
+2026-12-25; caption read, no transcript returned; rehash-on-login
+and work-factor tuning marked [Enhancement] in rule 4.
