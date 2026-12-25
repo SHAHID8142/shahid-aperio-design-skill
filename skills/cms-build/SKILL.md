@@ -1,17 +1,11 @@
 ---
 name: cms-build
-description: Build a client-editable CMS on the owner's own hosting — collections, in-context page editing, global settings, inquiries inbox, media library with real uploads (never URL-only image fields), auth/roles, drafts, SEO, i18n, backups. Use when a non-technical owner must edit site content, products, or pages without code or SaaS fees.
+description: Build a client-editable CMS on the owner's own hosting — collections, real media uploads (never URL-only fields), global company settings single source of truth, AI copy-prompt copy button, inquiries, auth/roles, drafts, SEO, i18n, backups. Use when a non-technical owner must edit content/products without code or SaaS fees.
 ---
 
 # CMS build
 
-Tier 3 screen/flow skill. The failure this prevents: agent ships a
-"CMS" where the owner cannot actually do the job — image fields ask
-for a URL link the owner does not have, uploads are unauthenticated or
-missing, security is claimed in docs but absent in code, and every
-framework/database is promised while only one path works. A CMS is
-done when a non-technical owner, alone, on a phone, can add a product
-with a photo, publish it, see it live, and undo a mistake.
+Tier 3 screen/flow skill. Failure prevented: a "CMS" the owner cannot use — URL-only image fields, unauthenticated/missing uploads, claimed-but-absent security, every-stack promises. Done = non-technical owner, alone, on a phone, adds a product with photo, publishes, sees it live, undoes a mistake.
 
 For the explained do / don't version — how to design it and how not to,
 with reasons and examples — read
@@ -99,9 +93,19 @@ admin UX, media, publishing, and proof.
    "instant" or "zero cache clearing" without the roundtrip proof.
    Structured columns for queried/sorted fields; JSON blob only for
    truly free-form extras, never as an excuse to skip indexes.
-8. **Global settings and tracking, safely.** Company name, logo
-   (upload, rule 2), phone/WhatsApp/email/address, social links,
-   announcement bar edited once, propagated everywhere. Analytics/
+8. **Global company settings: single source of truth.** Company
+   name, logo (upload, rule 2), email, phone, WhatsApp, address,
+   social links, opening hours, currency, tax rate/label, invoice
+   footer, announcement bar live in ONE settings record. Change once
+   in Settings, reflect everywhere: storefront header/footer, contact
+   page, product pages, invoices/receipts, email templates, SEO
+   schema (LocalBusiness/Organization JSON-LD), sitemap, social
+   previews. No hardcoded copies in templates, components, emails, or
+   PDFs — grep for the old value after a change and prove zero stale
+   copies. Saving settings invalidates caches/revalidates every
+   surface (rule 7 proof). [Enhancement] "Used in" preview in
+   Settings listing where each value appears, and a live preview of
+   header/footer/invoice before saving. Analytics/
    pixel IDs are fields, not a raw script injector: arbitrary
    header-script injection by an editor account is stored XSS by
    design; if custom code is truly needed, admin-only, warned, and
@@ -147,6 +151,53 @@ admin UX, media, publishing, and proof.
     Record evidence (URLs, status, screenshots); list what was not
     tested. Code-reading is not verification.
 
+15. **AI copy-prompt copy button (owner request).** Product/content
+    forms carry a Copy button beside description fields. One click
+    copies a ready-made prompt built from details already entered —
+    name, type/category, colour, size/specs, price, audience, tone,
+    language, target length, SEO keywords — plus the instruction
+    itself, so the owner pastes into ChatGPT/Claude/any chatbot and
+    gets finished copy back without writing any instruction.
+    Variants as separate copy buttons or a small menu: full
+    description, short description, SEO title + meta description,
+    image alt text, social caption. Prompt templates live in
+    Settings, editable per variant, with placeholders
+    ({name} {colour} {price}...) and sensible defaults; missing
+    fields are omitted from the prompt, never sent as blank labels.
+    Paste-back field with live preview and character count; pasted
+    text is cleaned (strip markdown fences/extra blank lines) but
+    never silently rewritten. Privacy: copy only — the CMS never
+    auto-sends product data to any AI service; owner chooses where
+    to paste. Warn in the UI if fields contain sensitive data
+    (cost price, supplier, customer names) before copying.
+    [Enhancement] Remember last-used tone/language/length per collection.
+16. **Never make the owner type the same thing twice.** Hunt duplicate
+    entry everywhere and remove it: clone/duplicate product (copy
+    everything, new slug, draft status), templates/presets per
+    collection (new item starts pre-filled), defaults inheritance
+    (category defaults for tax/shipping/attributes, settings defaults
+    for currency/language), slug + SEO title/meta auto-filled from
+    name/description (editable, never overwriting manual edits),
+    image auto-resize/compress/variants on upload (rule 3), alt
+    text suggested from filename/product name. Bulk edit
+    (price/stock/status/category) with preview of affected count;
+    quick inline edit for stock/price/status in list view; CSV
+    import/export with column mapping, dry-run validation, and
+    error report before committing. Admin search/filter that
+    actually finds items by name/SKU/status; keyboard shortcuts for
+    save/publish/search with a visible hint list; undo (toast +
+    version restore) for delete/bulk/publish mistakes.
+17. **Simplify ruthlessly, measure in owner minutes.** Every admin
+    screen judged by: can the owner add a product with photo,
+    description (rule 15), price, stock, publish — on a phone, in
+    under two minutes, without asking anyone? Fields grouped by
+    job, advanced/rare fields collapsed, plain-word labels in the
+    owner's language, required fields minimal (name + price + photo
+    is enough to save a draft). [Enhancement] "Missing essentials"
+    checklist per item (no photo, no description, no SEO, zero
+    stock) so incompleteness is visible, not discovered by
+    customers.
+
 ## Checklist
 
 - [ ] Host/database/storage confirmed; storage survives redeploy (proven)
@@ -157,7 +208,7 @@ admin UX, media, publishing, and proof.
 - [ ] CRUD complete: search/filter/sort, validation, duplicate, soft delete
 - [ ] Slug uniqueness + redirects on rename
 - [ ] Draft/preview/publish/rollback; no direct-to-live editing
-- [ ] Global settings propagate; no raw script injector for editors
+- [ ] Global settings single source (grep-proven); AI copy-prompt button (copy-only); no duplicate entry (clone/templates/bulk/CSV/undo)
 - [ ] SEO fields + sitemap/robots on publish
 - [ ] Inquiries: spam defence, inbox, notification, export, retention
 - [ ] i18n fallback marked; AI translation draft-only, key server-side
@@ -177,6 +228,13 @@ admin UX, media, publishing, and proof.
    server, not just hidden; audit log shows the attempts/changes.
 5. [Enhancement] Restore the latest backup (DB + media) into a
    scratch environment and render three pages from it.
+6. Change company phone/logo in Settings once: header, footer,
+   contact, invoice, email template, and schema all show the new
+   value; grep finds no old value anywhere.
+7. Fill only name/colour/price, click Copy prompt, paste into a
+   chatbot: usable description returns with no extra instruction;
+   paste back, preview, publish. Confirm no network call sent the
+   data anywhere from the CMS.
 
 ## Source
 
@@ -192,5 +250,7 @@ drag-drop claimed but not implemented, no progress/error/alt/media
 library, hardcoded admin role, non-expiring sessions, fallback
 secret, raw tracking-script injector, missing SEO UI, untested
 backup/restore and sync/translation claims, every-stack promises,
-self-locking project directives. Rewritten in own words; added
-specifics marked [Enhancement].
+self-locking project directives. Owner additions 2026-12-25:
+AI copy-prompt copy button, global company settings single source
+of truth, no-duplicate-entry simplification. Rewritten in own
+words; added specifics marked [Enhancement].

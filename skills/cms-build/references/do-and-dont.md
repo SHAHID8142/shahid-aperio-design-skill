@@ -79,6 +79,31 @@ into project agent files, or claim 100%/bulletproof/zero-bug.
 **Why:** Overclaiming is how owners discover limits in production;
 lock-in tooling serves the tool, not the owner.
 
+**Do:** One Copy button that copies a complete prompt (entered
+details + instruction) for description/SEO/alt/social variants;
+templates editable in Settings; paste-back with preview.
+**Don't:** Auto-send product data to an AI API, or make the owner
+write the instruction themselves each time.
+**Why:** Owner already entered the facts; re-typing them into a
+chatbot is duplicate work, and silent sending leaks business data
+(cost price, supplier) to a third party they never chose.
+
+**Do:** Company name/logo/email/phone/WhatsApp/address/hours/
+currency/tax in one settings record, consumed by storefront,
+invoice, email, and schema; prove with grep after a change.
+**Don't:** Hardcode company info in footer, invoice template, and
+contact page separately.
+**Why:** Three copies means two stale phone numbers after the next
+change; customers call the dead one.
+
+**Do:** Clone product, templates/presets, category/settings
+defaults, auto slug/SEO, bulk and quick inline edit, CSV with
+dry-run, undo.
+**Don't:** Make the owner re-enter identical attributes, prices,
+and descriptions item by item.
+**Why:** Duplicate entry is where CMS time and typos come from;
+the machine should remember, the owner should decide.
+
 ## Bad vs Good
 
 Bad: product form whose photo field is a text box.
@@ -116,6 +141,18 @@ if (file.size > MAX) return error(413, 'Photo is over 10MB');
 if (!sniffImage(await file.arrayBuffer())) return error(415, 'Not an image');
 const key = `media/${crypto.randomUUID()}.webp`;
 await storage.put(key, variants); await db.media.insert({ key, alt, by: user.id });
+```
+
+Bad: description field with no help; owner opens chatbot, retypes
+name/colour/price, writes instruction, copies back.
+
+Good: one click copies the whole prompt.
+
+```text
+Write a product description in Bengali, friendly tone, 80-100 words.
+Product: {name}, Type: {type}, Colour: {colour}, Size: {size},
+Price: {price}. Audience: {audience}. Include keywords: {keywords}.
+No markdown, plain paragraphs only.
 ```
 
 ## Quick test
