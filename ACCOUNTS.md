@@ -32,10 +32,10 @@ even when individual links work — that limit is noted per account.
 | Hamza Jilani | Facebook | (via individual reel links) | UI/UX design reels (Arabic) | Individual links only so far | 2026-12-24 |
 | Professor Glitch | Facebook | (via individual reel links) | AI app-building tutorials | Individual links only so far | 2026-12-24 |
 | CodeCupps | Facebook | (via individual reel links) | Backend/architecture reels (BFF, saga, sharding, realtime transport) | Individual links only; UI/UX+development filter applies | 2026-12-25 |
-| KodeKloud | Facebook | (via individual reel links) | System design/backend reels (payment gateway, JWT/session, password hashing, background jobs/outbox, API rate limiting/token bucket) | Individual links only; UI/UX+development filter applies | 2026-12-25 |
+| KodeKloud | Facebook | (via individual reel links) | System design/backend reels (payment gateway, JWT/session, password hashing, background jobs/outbox, API rate limiting/token bucket, MCP Code Mode/agent cost) | Individual links only; UI/UX+development filter applies | 2026-12-25 |
 | Cloud X Berry | Facebook | (via individual reel links) | App/API security + spec-driven development reels | Individual links only so far | 2026-12-24 |
 | The Faction Group LLC | Facebook | (via individual reel links) | Production/dev engineering reels | QUEUED for full account sweep (Shahidul, 2026-12-24) | 2026-12-24 |
-| Harun R. Rayhan | Facebook | (via individual reel links) | Vibe-coding app security reels (Bengali) | QUEUED for full account sweep (Shahidul, 2026-12-24) | 2026-12-24 |
+| Harun R. Rayhan | Facebook | (via individual reel links) | Vibe-coding app security + web speed reels (Bengali) | QUEUED for full account sweep (Shahidul, 2026-12-24) | 2026-12-24 |
 | Edward Sturm | Facebook | (via individual reel links) | SEO reels | Individual links only so far | 2026-12-25 |
 | Borja Obeso | Facebook | (via individual reel links) | SEO reels | Individual links only so far | 2026-12-25 |
 | ChitChat Marketing LLC | Facebook | (via individual reel links) | SEO reels | Individual links only so far | 2026-12-25 |
@@ -46,6 +46,8 @@ even when individual links work — that limit is noted per account.
 | hayder.developer | Facebook | https://facebook.com/profile.php?id=61594963897275 | Vibe-coding app security reels | Individual links only so far | 2026-12-25 |
 | Artem Techman | Facebook | https://facebook.com/profile.php?id=61592622634077 | AI engineering / vibe-coding process reels | Individual links only so far | 2026-12-25 |
 | NextGOC | Facebook | https://facebook.com/profile.php?id=61597597967727 | UI rules / web design reels | Individual links only so far | 2026-12-25 |
+
+| Deploy Skool | Facebook | https://facebook.com/profile.php?id=61594916625323 | DevOps/CI-CD/system-design reels | Individual links only so far | 2026-12-25 |
 
 ## Owner accounts (saved collections)
 

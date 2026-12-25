@@ -28,7 +28,7 @@ with reasons and examples — read
 3. **Easing matches intent.** `ease-out` entering/responding, `ease-in` exiting, `ease-in-out` repositioning; no exaggerated elastic bounce on utility/data interfaces. Default enter/respond token: strong ease-out `cubic-bezier(0.16, 1, 0.3, 1)` (fast start, gentle settle; merged from NextGOC reel, posted 2026-12-25). [Enhancement] `linear` is banned for UI response — it reads robotic — but stays correct for constant-rate motion: spinners, progress bars, marquees.
 4. **Exits faster than enters.** Roughly 75–85% of enter duration, so dismissal feels immediate and never delays the next interaction.
 5. **Reduced motion unconditional.** `@media (prefers-reduced-motion: reduce)`: no sliding/zooming/parallax/looping; instant or ≤150ms opacity crossfade; essential loading/progress feedback stays visible.
-6. **Interruptible + tactile.** Hover-off or re-click mid-transition reverses cleanly, never snaps or locks input; subtle `:active` press feedback.
+6. **Interruptible + tactile; no layout shift (emil merge).** Hover-off or re-click mid-transition reverses cleanly from its current position, never snaps, restarts, or locks input; subtle `:active` press feedback. Animation never moves surrounding layout: reserve space for entering content, animate transform/opacity over layout properties, and treat motion-caused shift as a defect measured like CLS.
 7. **Never gate function behind entrance theatre.** No slow staggered page-load animations blocking reading/navigation on functional app screens.
 8. [Enhancement] Motion tokens named by purpose (`--motion-micro`, `--motion-overlay`, `--motion-surface`) with easing tokens paired.
 
@@ -56,7 +56,7 @@ with reasons and examples — read
 - [ ] Durations within token bands, ≤400ms routine UI
 - [ ] Easing by intent; exits 75–85% of enters
 - [ ] Reduced-motion: no slide/zoom/parallax/loop, ≤150ms fades
-- [ ] Interruptible transitions; :active feedback present
+- [ ] Interruptible transitions reverse from current position; :active feedback present; motion causes zero layout shift (space reserved)
 - [ ] No staggered entrance gating app screens
 
 ## Anti-patterns
@@ -71,8 +71,10 @@ with reasons and examples — read
 1. DevTools Performance: transitions show no layout thrash; frame rate holds during overlay enter/exit
 2. Measure durations: micro 100–150ms, overlay 150–200ms, surface 200–300ms, exits faster
 3. Enable reduced-motion: sliding/zoom/loop gone, fades ≤150ms, progress still visible
-4. Interrupt mid-transition (hover off, re-click): reverses cleanly, input never locked
+4. Interrupt mid-transition (hover off, re-click): reverses cleanly from current position, input never locked
+5. Layout-shift test: trigger every animation with content around it; surrounding elements do not move (shift measured, not eyeballed)
 
 ## Source
 
 Owner-curated (Web Standards: WAI-ARIA APG, WCAG 2.2 AA, Core Web Vitals, Production UI), added 2026-12-20. Not sourced from a reel or short; no creator credit applies. Rules grounded in the WAI-ARIA Authoring Practices Guide, WCAG 2.2 AA, Core Web Vitals, and production frontend practice; additions beyond those standards are marked `[Enhancement]`.
+Starred-repo audit merge 2026-12-25, own words: emil interrupt/layout-shift discipline folded into rule 6 (test side in `testing-qa-automation`). Licence not stated in audit brief; no text/code copied.

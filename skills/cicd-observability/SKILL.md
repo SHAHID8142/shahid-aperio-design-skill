@@ -156,6 +156,18 @@ queries (`database-indexing-and-query-performance`).
     retry. [Enhancement] Relay publishes outbox rows and
     marks them sent; duplicate publish is expected and safe.
 
+20. **Pipeline shape scales, stages do not disappear.**
+    Trunk-based: small PRs to main often, never week-long
+    branches. Parallel CI with build/dependency caching;
+    red required check blocks merge. Promoted artifact
+    signed + signature verified where supported
+    [Enhancement]; staging runs integration checks.
+    Larger blast radius: staged canary (e.g. 1→10→50→100%)
+    with predeclared thresholds that halt/auto-roll-back;
+    percentages illustrative, thresholds not. GitOps only
+    when already on Kubernetes/multi-service — never adopt
+    that machinery to copy this shape (rule 7 wins).
+
 ## Checklist
 
 - [ ] Protected main; PR checks: lint, types, tests, build
@@ -175,6 +187,8 @@ queries (`database-indexing-and-query-performance`).
 - [ ] Deploy markers + release version on all telemetry
 - [ ] One plain-words health dashboard; spend alerts set
 - [ ] Incident → new check/alert/runbook, written postmortem
+- [ ] Small frequent PRs; parallel cached CI; red check blocks
+- [ ] Signed artifact verified; staged rollout thresholds predeclared
 
 ## Anti-patterns
 
@@ -190,6 +204,8 @@ queries (`database-indexing-and-query-performance`).
   nobody reads; first alert is a customer complaint.
 - Big-bang monthly release with an unrehearsed rollback and a
   destructive migration in the same deploy.
+- Copying a big-company Kubernetes/GitOps/canary stack onto a
+  small product; tool names treated as requirements.
 
 ## Verify
 
@@ -206,6 +222,10 @@ queries (`database-indexing-and-query-performance`).
 5. Alert test: force an error-rate breach in staging; the
    alert reaches a person with its runbook, and the deploy
    marker shows which release introduced it.
+
+7. Pipeline test: a red required check blocks merge; staging
+   and production run the same signed artifact; canary halt
+   threshold is written before rollout, not invented mid-incident.
 
 6. Job test: kill the worker mid-job and crash between
    state save and enqueue — job still runs exactly once in
@@ -226,3 +246,13 @@ Merge 2026-12-25: KodeKloud background job-processing reel
 (caption + media summary read, no transcript returned) —
 transactional outbox, visibility timeout, at-least-once
 idempotent workers, DLQ; relay/lease specifics [Enhancement].
+
+Merge 2026-12-25: Deploy Skool CI/CD pipeline reel
+(caption+transcript read) — trunk-based small PRs, parallel
+cached CI, signed immutable artifact, staging integration,
+staged canary with auto-rollback. Most stages already in
+rules 1/2/6/7/9/12/14; net-new merged as rule 20.
+Flagged: 20-minute/millions framing is marketing scale, tool
+names (Jenkins/SonarQube/Trivy/Argo/Kubernetes/Prometheus)
+are examples not mandates, and the CrowdStrike line is an
+oversimplification not copied as fact.

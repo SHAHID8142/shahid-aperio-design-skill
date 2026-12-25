@@ -147,3 +147,17 @@ Resume gate (all must be true before editing):
    preview; new value in token source + docs + DECISIONS.
 7. Hot tier (INDEX+STATE+HANDOFF+latest LOG) ≈ ≤2k tokens; closed
    periods archived verbatim and linked; nothing deleted.
+
+## Decision inbox and guided review (plannotator merge)
+
+**Do:** keep every pending owner decision in one inbox with options, a recommended default, and what it blocks; split large reviews into chapters (changed / why / risk / verify) approved one by one.
+
+**Don't:** scatter decisions through chat threads, or hand over one giant diff/report for a single yes.
+
+**Why:** a non-coder owner can decide chapter by chapter; a blob approval is a rubber stamp, and scattered questions get lost.
+
+```text
+Bad:  "Big update done, approve?" (40 files, 3 decisions buried inside)
+Good: "Chapter 2 of 4: pricing change. Why… Risk… Verify: click X.
+       Decision inbox: 2 open, defaults named, 1 blocks Ship."
+```

@@ -3,7 +3,7 @@
 
 # Orchestrator first run
 
-Tier 3 screen/flow skill. Prevents fifty-questions-at-once, guessing and building the wrong thing in one leap, and overwriting working code in an old project. One entry point, fixed phases, defaults that never block, checkable exits.
+Tier 0 process skill. Prevents fifty-questions-at-once, guessing and building the wrong thing in one leap, and overwriting working code in an old project. One entry point, fixed phases, defaults that never block, checkable exits.
 
 Explained do/don't version: [references/do-and-dont.md](orchestrator-first-run-do-and-dont.md).
 
@@ -124,42 +124,31 @@ another agent's chunk (read record per `agent-handoff-and-logs` first).
     (`verification-gates`). Chunk briefs: context, task, constraints, expected proof. Destructive
     actions need explicit owner approval naming the target, every time. Ship needs CI + review and
     error monitoring; monitoring may open a fix PR, never auto-merge — re-enters at Gate. [Enhancement]
-13. **Anti-patterns — refuse these shapes.** See `## Anti-patterns` below.
+13. **Grill one decision at a time; glossary + ADR 3-test (mattpocock merge).** When a plan has open decisions, grill them singly: one decision, options, recommendation, owner picks, record — never a bundle of unresolved choices waved through. Domain terms go in a project `CONTEXT` glossary (one canonical term per concept, used everywhere). A full ADR only when all three hold: hard to reverse, surprising without context, real trade-off weighed; otherwise a DECISIONS line suffices.
+14. **Anti-patterns — refuse these shapes.** See `## Anti-patterns` below.
 ## Phase table
 
 Interview (no PROJECT) → PROJECT.md confirmed. Roadmap → chunk list + deploy named. Contract Lock (where required) → contract approved, version recorded. Preview → archetype preview approved. Pivot (any chunk) → records + impact approved. Chunk → renders, states, audit/break-test logged. Gate → owner approval/corrections recorded. Ship → live verified, rollback named, sign-off + autopsy logged.
 
 ## Checklist
 
-- [ ] Detected new vs old vs recorded-phase before asking anything
-- [ ] Interview: one question at a time, default offered each time
-- [ ] Unknowns defaulted + recorded; nothing invented; no blocking
-- [ ] Old project scanned and reported; nothing broken/overwritten
-- [ ] `docs/PROJECT.md` written and owner-confirmed
+- [ ] Detected new/old/recorded-phase before asking; interview one question at a time, default each time
+- [ ] Unknowns defaulted + recorded, nothing invented; old project scanned, nothing broken; `docs/PROJECT.md` owner-confirmed
 - [ ] Archetype + track recorded; Contract Lock done where required; preview form per archetype (/_preview framework, HTML static only)
 - [ ] Phase recorded in BUILD-STATE; no phase skipped unwaived; sads-gate.mjs exit 0 at Gate/Ship
 - [ ] Every sign-off opened with plain summary (see/do · data · why · breaks); UI approval had URL + 3–5 click-test; no raw-diff approval asked
 - [ ] Checkpoint tag recorded before each chunk/pivot; Do-Not-Repeat list read, ≤10 bullets
-- [ ] Only current phase's skills loaded (3–6, max 8)
-- [ ] Exit check passed with evidence before advancing
-- [ ] Stack written before code; chunk brief structured; destructive actions owner-approved; CI + monitoring named
+- [ ] Only current phase's skills loaded (3–6, max 8); exit check evidenced before advancing
+- [ ] Stack written before code; chunk brief structured; destructive actions owner-approved; CI + monitoring named; decisions grilled one at a time, `CONTEXT` glossary current, ADRs pass the 3-test
 
 ## Anti-patterns
 
-- Fifty questions in one message; an interview with no defaults, so the owner must know everything.
-- Building during the interview; `PROJECT.md` living only in the chat.
-- An old project "scanned" by rewriting it; answered questions re-asked on resume.
-- Phase claimed done with no exit-check evidence, or a phase skipped outright.
-- "Build me an app, make no mistakes" briefs; stack = the AI tool's name; destructive action taken on a
-  vague "clean up"; auto-fix merged without gate.
-- Jargon spec the owner rubber-stamps; approval asked on a raw diff; "build passes" offered as proof with
-  no URL/click-test; chunk/pivot started with no checkpoint; panic undo destroying current work or
-  silently reverting live data; Do-Not-Repeat list bloated past 10 or filled with generic advice.
-- All skills loaded "for the whole project"; vague "make it premium" instructions a weak model cannot
-  check; defaults taken silently.
-- HTML preview / web UI ceremony forced on API, CLI, desktop-native, mobile, or automation work; CRM
-  classified as plain web-site with no Contract Lock; requirement changed in code while records describe
-  the old plan; full ceremony on a one-line fix (or Fast track used to skip floors).
+- Fifty questions at once; interview with no defaults; building during interview; `PROJECT.md` only in chat.
+- Old project "scanned" by rewriting it; answered questions re-asked; phase done/skipped without exit evidence.
+- "Make no mistakes" briefs; stack = AI tool's name; destructive action on vague "clean up"; auto-fix merged ungated.
+- Jargon/rubber-stamp approvals, raw-diff approval, "build passes" with no URL/click-test; no checkpoint; panic undo destroying work/live data; Do-Not-Repeat >10 or generic.
+- All skills loaded; uncheckable "make it premium" instructions; silent defaults.
+- Web ceremony forced on API/CLI/desktop/mobile work; CRM as plain web-site (no Contract Lock); code changed, records stale; full ceremony on a one-line fix, or Fast track skipping floors.
 
 ## Verify
 
@@ -173,23 +162,17 @@ Interview (no PROJECT) → PROJECT.md confirmed. Roadmap → chunk list + deploy
 5. Weak-model test: each phase instruction is one line, one job, with a checkable condition and a named
    recovery step.
 6. Resume test: stop at a gate, new session enters at recorded phase without re-interviewing.
-7. Archetype test: a CLI/API request produces no HTML preview step, a CRM request enters Contract Lock
-   before UI, a mobile request loads no web CSS/SEO rules, and BUILD-STATE records archetype + track;
-   `sads-gate.mjs` fails a Gate record with FAIL checks and passes an evidenced one.
+7. Archetype test: CLI/API gets no HTML preview, CRM enters Contract Lock before UI, mobile loads no web CSS/SEO; BUILD-STATE records archetype + track; `sads-gate.mjs` fails FAIL records, passes evidenced ones.
 8. Pivot test: change a role/state mid-build in a fixture project; records + impact list update and
    owner approval precede any code change; shared-token change triggers full tests + earlier-chunk smoke
    before the gate.
-9. Non-coder test: PROJECT.md/contract/gate report opens with see/do · data · why · breaks in plain
-   words; UI chunk approval includes exact URL + 3–5 click-test bullets and zero console/build errors;
-   a checkpoint tag exists before the chunk/pivot, and "আগের অবস্থায় ফেরত নাও" in a fixture restores it
-   while preserving current work on a rescue branch; Do-Not-Repeat list is ≤10 project-proven bullets.
-10. Ladder test: ask "what stack is this on, where does it run, what breaks first?" — answers come from
+9. Non-coder test: reports open see/do · data · why · breaks; UI approval has URL + 3–5 click-test, zero console/build errors; checkpoint exists and "আগের অবস্থায় ফেরত নাও" restores it preserving current work; Do-Not-Repeat ≤10.
+10. Grill test: open decisions are taken one at a time with a recommendation each; glossary terms match code/docs; a reversible unsurprising choice has a DECISIONS line, not an ADR.
+11. Ladder test: ask "what stack is this on, where does it run, what breaks first?" — answers come from
    PROJECT/DECISIONS files, not the agent's memory; a vague "clean up unused tables" stops for named-target
    approval, drops nothing.
 
 ## Source
 
-Owner request (2026-12-25): interview first, old projects, low-end-robust Orchestrator; [Enhancement]
-specifics marked. Archetypes/Contract Lock/Pivot/regression/framework preview + Non-Coder Director
-Protocol (plain sign-off, click-test, auto-checkpoint/panic undo, Do-Not-Repeat ≤10) added 2026-12-25
-after audits (owner-approved). Engineer ladder: Artem Techman reel, 2026-12-25.
+Owner request (2026-12-25): interview first, old projects, low-end-robust Orchestrator; [Enhancement] specifics marked. Archetypes/Contract Lock/Pivot/regression/framework preview + Non-Coder Protocol added 2026-12-25 after audits (owner-approved). Engineer ladder: Artem Techman reel, 2026-12-25.
+Starred-repo audit merge 2026-12-25, own words: mattpocock grill-one-decision, `CONTEXT` glossary, ADR 3-test as rule 13. Licence not stated in audit brief; no text/code copied.

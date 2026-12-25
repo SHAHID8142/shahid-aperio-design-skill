@@ -41,6 +41,28 @@ with reasons and examples — read
    then optimise and re-measure; watch memory leaks/unbounded
    listeners; network calls carry timeouts and cancellation.
 
+8. **Speed audit in measured order, before/after same
+   conditions.** Time the page first (same connection/
+   device profile both runs) and write the number down.
+   Then work the stack in order, only where measurement
+   shows cost: images right-sized + modern format
+   (WebP/AVIF where supported), below-fold lazy, space
+   reserved (rule 7/`media-and-file-upload`); CDN +
+   compression (brotli/gzip) + cache headers so returning
+   visitors reuse downloads [Enhancement: cache rules
+   must not serve stale HTML/private data]; per-route
+   code only (rule 1), unused packages/fonts dropped,
+   heavy third-party widgets (chat etc.) deferred until
+   after first paint/interaction; database side via
+   `database-indexing-and-query-performance` (indexes,
+   N+1 → one query, select only shown fields, paginate,
+   connection pooling, cache expensive answers); search
+   input debounced, layout skeleton while data loads
+   (`perceived-performance`). Re-time under the same
+   conditions and show both numbers side by side; not
+   faster on the measured profile = not done, whatever
+   was changed.
+
 ## Checklist
 
 - [ ] Split by route
@@ -49,17 +71,25 @@ with reasons and examples — read
 - [ ] Budget with a number
 - [ ] Measure on throttled profiles
 - [ ] Asset/font inventory done; deletions reference-checked; baseline recorded
+- [ ] Before/after timed same profile; both numbers shown
+- [ ] Images sized/format/lazy/reserved; CDN+compression+cache checked
+- [ ] Widgets deferred; DB/search/skeleton costs measured, not guessed
 
 ## Anti-patterns
 
 - Admin-only code shipped to marketing visitors.
 - Budget claimed with no measured number.
+- Applying a fixed fix list blindly; demo before/after numbers
+  copied as expected results; caching private/stale HTML.
 
 ## Verify
 
 1. Bundle analyser shows initial JS equals first-screen code.
 2. Throttled load meets the stated ceiling.
 3. Handoff names the measured result for each check above.
+5. Speed test: before/after timings on the same throttled profile
+   are recorded side by side; each applied fix names the cost it
+   removed; no improvement means the audit is not done.
 4. Deletion test: every removed asset/font shows a reference search (imports/CSS/config/CMS/runtime) with zero live references.
 
 ## Source
@@ -67,3 +97,8 @@ with reasons and examples — read
 Gap-audit adoption 2026-12-20, inspired by Impeccable (Apache-2.0) — gap-audit inspiration, rewritten; no endorsement. Rules rewritten in
 SADS measurable format; no external text copied.
  Owner QA/checklist files audited 2026-12-25: asset/font audit + baseline/timeout rules merged; Lighthouse-score gates rejected.
+ Merge 2026-12-25: hayder.developer speed-fix reel
+(caption+transcript read) — ordered measured audit merged as
+rule 8. Flagged: 26s→1.2s and image-size figures are a
+deliberately slowed demo on one connection, not expected
+results; fix list applied only where measurement shows cost.

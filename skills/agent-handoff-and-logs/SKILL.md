@@ -5,20 +5,14 @@ description: Append-only work logs, handoff packets, decisions, claim/locking an
 
 # Agent handoff and logs
 
-Tier 3 screen/flow skill. The failure this prevents: agent A works,
-stops or becomes unavailable, agent B starts cold — re-asks answered
-questions, redoes finished work, contradicts recorded decisions, or
-worse, trusts a stale summary and builds on a state that no longer
-exists. Chat memory dies with the session; files in the repo survive.
-Continuity is a file discipline, not a memory feature. Two sibling
-failures ride along: a change lands in code but not docs (accent
-blue → red, design-system page still blue), and the record grows
-until reading it burns tokens. Fixed below: propagate every change
-same chunk; archive by tier so the hot record stays small.
+Tier 0 process skill. Prevents agent B starting cold when agent A
+stops — re-asking, redoing, contradicting decisions, or trusting a
+stale summary. Chat memory dies with the session; repo files survive:
+continuity is a file discipline. Sibling failures: changes landing in
+code but not docs, and records growing until reading burns tokens —
+fixed by same-chunk propagation and tiered archiving below.
 
-For the explained do / don't version — how to design it and how not to,
-with reasons and examples — read
-[references/do-and-dont.md](references/do-and-dont.md) alongside this skill.
+Explained do/don't version: [references/do-and-dont.md](references/do-and-dont.md).
 
 ## When to use
 
@@ -179,7 +173,8 @@ multiplayer product features for end users (use
     Never bulk-read `docs/archive/` "for context"; that re-creates the token burn
     archiving exists to prevent. Same discipline as SADS loading: metadata/index first,
     detail on need.
-16. **Anti-patterns — refuse these shapes.** See `## Anti-patterns` below.
+16. **Decision inbox + guided review chapters (plannotator merge).** Pending owner decisions live in one decision inbox (in HANDOFF/BUILD-STATE): each with options, recommendation/default, and what blocks on it — never scattered through chat. Large reviews are split into guided chapters (what changed / why / risk / how to verify), approved chapter by chapter, so the owner never faces one giant undifferentiated diff or report.
+17. **Anti-patterns — refuse these shapes.** See `## Anti-patterns` below.
 ## Handoff packet format
 
 ```text
@@ -213,6 +208,7 @@ Sign-off: <agent, date, verdict good/not good/why, untested list>
       log/decisions); old-value grep = 0 current, proof in LOG
 - [ ] Hot tier in budget; compaction on threshold; archive verbatim
 - [ ] Resume read hot only; archive opened on demand, named, justified
+- [ ] Decision inbox current (options/default/blocker each); large reviews split into guided chapters
 
 ## Anti-patterns
 
@@ -224,33 +220,16 @@ Sign-off: <agent, date, verdict good/not good/why, untested list>
 
 ## Verify
 
-1. Fresh-agent test: from BUILD-STATE + HANDOFF alone, the exact next
-   step, its chunk status, and pending approvals are unambiguous.
-2. Pick a signed-off chunk: its evidence (commit, check, render)
-   reproduces; owner approval for it is on record with date.
-3. Compare log against git: latest entry is not older than latest
-   commit; no entry was edited after the fact (corrections appended).
-4. Simulate a switch: stop mid-chunk, hand over, resume — no redone
-   work, no re-asked answered question, claim transferred openly.
-5. [Enhancement] Grep the record files for secret shapes (keys,
-   tokens, passwords): zero values, only locations named.
-6. Propagation test: pick the last value change (accent/name/price);
-   grep old value across code + current docs + preview: zero hits
-   outside dated history; new value present in token source, docs,
-   and preview; DECISIONS records old → new.
-7. Budget test: INDEX + BUILD-STATE + HANDOFF + latest LOG entries
-   read in one sitting (~2k tokens); archives exist for closed
-   periods, linked from INDEX, verbatim; nothing deleted.
+1. Fresh-agent test: from BUILD-STATE + HANDOFF alone, the exact next step, its chunk status, and pending approvals are unambiguous.
+2. Pick a signed-off chunk: its evidence (commit, check, render) reproduces; owner approval for it is on record with date.
+3. Compare log against git: latest entry is not older than latest commit; no entry was edited after the fact (corrections appended).
+4. Simulate a switch: stop mid-chunk, hand over, resume — no redone work, no re-asked answered question, claim transferred openly.
+5. [Enhancement] Grep the record files for secret shapes (keys, tokens, passwords): zero values, only locations named.
+6. Propagation test: pick the last value change (accent/name/price); grep old value across code + current docs + preview: zero hits outside dated history; new value present in token source, docs, and preview; DECISIONS records old → new.
+7. Inbox test: every pending owner decision is in the inbox with options/default/blocker; last large review was chaptered, not one blob.
+8. Budget test: INDEX + BUILD-STATE + HANDOFF + latest LOG entries read in one sitting (~2k tokens); archives exist for closed periods, linked from INDEX, verbatim; nothing deleted.
 
 ## Source
 
-Owner request (Shahidul, 2026-12-25): log/handoff/sign-off/multi-agent
-continuity so the next agent resumes where the previous ended; research
-applied: freeze/transfer/thaw, verify-before-write, structured packet,
-state/log/decisions separation, progress-file + git resume. Owner
-follow-up (2026-12-25): accent blue → red changed in code, docs never
-updated; long-term LOG/DECISIONS grow until reading burns tokens.
-Applied: single-source tokens + generated docs + grep drift checks;
-hot/warm/cold tiers, index-first reading, threshold compaction keeping
-load-bearing facts, verbatim cold archive. Added specifics and all
-thresholds/budgets marked [Enhancement].
+Owner request (Shahidul, 2026-12-25): log/handoff/sign-off/multi-agent continuity; freeze/transfer/thaw, verify-before-write, structured packet, state/log/decisions separation. Follow-ups: code/docs drift (accent blue→red) and record token growth — single-source tokens, grep drift checks, hot/warm/cold tiers, threshold compaction, verbatim archive. Specifics/thresholds [Enhancement].
+Starred-repo audit merge 2026-12-25, own words: plannotator decision inbox + guided review chapters as rule 16. Licence not stated in audit brief; no text/code copied.

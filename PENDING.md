@@ -30,6 +30,8 @@ Example: youtube shorts link format
 
 ## Processed (Agent-Managed Log)
 
+- https://www.facebook.com/share/v/1ECL7w2aSg/ | MERGE agent-cost-control (KodeKloud MCP Code Mode batching, 2026-12-25)
+
 - https://www.facebook.com/share/v/1KszhWAHJJ/ | MERGE cicd-observability (KodeKloud background jobs/outbox, 2026-12-25)
 
 - https://www.facebook.com/share/v/1AGZLkfH7Y/ | MERGE backend-auth-rbac (KodeKloud password hashing/salting, 2026-12-25)
@@ -137,3 +139,5 @@ Example: youtube shorts link format
 | 2026-12-25 | `MERGE` | `chunked-build-workflow` | https://www.facebook.com/reel/1461302836155997/ | Cloud X Berry spec-driven development; caption+transcript; study stats flagged, not merged as rules. |
 | 2026-12-25 | `MERGE` | `rest-api-design` | https://www.facebook.com/reel/1610796600814132/ | CodeCupps polling/long-polling/SSE/WebSockets; caption+transcript; simplification flagged. |
 | 2026-12-25 | `MERGE` | `rest-api-design` | https://www.facebook.com/reel/2103763950521967/ | KodeKloud API rate limiter token bucket; caption+media summary, no transcript; provider claim flagged. |
+| 2026-12-25 | `MERGE` | `cicd-observability` | https://www.facebook.com/reel/2137103976979640/ | Deploy Skool CI/CD pipeline; caption+transcript; scale/tool/CrowdStrike claims flagged. |
+| 2026-12-25 | `MERGE` | `web-performance-budget` | https://www.facebook.com/reel/29481025701566038/ | hayder.developer speed fixes; caption+transcript; demo numbers flagged. |

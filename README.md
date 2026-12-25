@@ -2,7 +2,7 @@
 
 [![Validate skills](https://github.com/SHAHID8142/shahid-aperio-design-skill/actions/workflows/validate-skills.yml/badge.svg)](https://github.com/SHAHID8142/shahid-aperio-design-skill/actions/workflows/validate-skills.yml)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](./LICENSE)
-![Skills](https://img.shields.io/badge/skills-135-111111)
+![Skills](https://img.shields.io/badge/skills-139-111111)
 ![Node](https://img.shields.io/badge/node-%E2%89%A522.20-339933)
 
 ### Say what you want. SADS runs the build.
@@ -12,8 +12,8 @@ in plain words; SADS classifies the project, routes the right skills,
 locks the contract, builds in approved chunks, attacks its own work,
 and proves the result before calling it done.
 
-127 UI/UX and development agent sub-skills behind one router —
-**135 skill folders = 1 router + 127 sub-skills + 7 umbrella packs**.
+131 UI/UX and development agent sub-skills behind one router —
+**139 skill folders = 1 router + 131 sub-skills + 7 umbrella packs**.
 Full catalog: [skills/sads/references/catalog.md](skills/sads/references/catalog.md).
 
 ```text
@@ -116,7 +116,7 @@ SADS   Chunk 1 built. You will see: … Data saved: …
 | List, no install | `npx skills add SHAHID8142/shahid-aperio-design-skill -l` |
 
 Requires Node.js 22.20+. Never add a no-filter `-g -y` install on top:
-it registers all 135 folders and duplicates triggers.
+it registers all 139 folders and duplicates triggers.
 
 ## Commands
 
@@ -136,14 +136,14 @@ it registers all 135 folders and duplicates triggers.
 
 ```text
 skills/sads/       router: routing, commands, modes, scripts, catalog
-skills/<name>/     127 canonical sub-skills, tiers 0–4, each with
+skills/<name>/     131 canonical sub-skills, tiers 0–4, each with
                    rules, checklist, anti-patterns, verify, reference
 skills/sads-*/     7 generated umbrella packs (do not hand-edit)
 scripts/           repo checker + umbrella builder
 templates/         project AGENTS.md dispatcher template
 ```
 
-Tiers: Process 10 · Foundations 35 · Components & Interactions 26 ·
+Tiers: Process 12 · Foundations 37 · Components & Interactions 26 ·
 Screens, States & Flows 37 · Whole-Builds & Backend Systems 19.
 UI/UX depth is web-first; non-web archetypes get process, gates,
 backend/ship, and dedicated platform skills. Loading is progressive:

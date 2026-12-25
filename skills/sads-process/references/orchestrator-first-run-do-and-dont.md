@@ -147,3 +147,17 @@ Agent: "Found: Astro site, 6 pages, no CMS, last commit 3 weeks
    risk recorded.
 5. Stop at a gate, new session: enters at recorded phase, no
    re-interview.
+
+## Grill, glossary, ADR 3-test (mattpocock merge)
+
+**Do:** take open decisions one at a time — options, recommendation, owner picks, record. Keep one canonical domain term per concept in the project `CONTEXT` glossary. Write a full ADR only when the choice is hard to reverse, surprising without context, and a real trade-off was weighed.
+
+**Don't:** bundle five unresolved decisions into one approval, let synonyms drift across code/docs, or ADR every reversible preference.
+
+**Why:** single decisions get real answers; glossary drift and ADR theatre both tax every future session.
+
+```text
+Bad:  "Approve the plan?" (auth, billing, hosting all undecided inside)
+Good: "Decision 1 of 3: who edits prices? Recommend CMS (you, no code).
+       Pick, then we take hosting." Glossary: 'press job' everywhere.
+```

@@ -7,8 +7,8 @@ description: SADS foundations pack. Use for tokens, colour, type, layout, motion
 
 # SADS Foundations Pack
 
-Generated umbrella pack covering the global visual language and cross-cutting craft systems. It bundles
-34 canonical SADS sub-skills as references so an
+Generated umbrella pack covering the global visual language, cross-cutting craft systems, platform choice, and diagrams. It bundles
+36 canonical SADS sub-skills as references so an
 umbrella-mode install (`sads` router + seven packs = 8 Level 0
 headers) is self-contained without registering every sub-skill.
 The canonical sub-skills under `skills/<name>/` remain the source of
@@ -19,7 +19,7 @@ no rule in this pack overrides a member rule.
 
 ## When to use
 
-**Use when:** setting or fixing the visual system itself: tokens, colour, gradients, fonts, type scale, icons, spacing, alignment, grid, mobile layout, shell frame, motion, UX laws, texture, slop audit, dark mode, microcopy, keyboard/focus, RTL/CJK/Bangla, accessibility, information architecture, i18n, content, governance, research, or existing-project token sync.
+**Use when:** setting or fixing the visual system itself: tokens, colour, gradients, fonts, type scale, icons, spacing, alignment, grid, mobile layout, shell frame, motion, UX laws, texture, slop audit, dark mode, microcopy, keyboard/focus, RTL/CJK/Bangla, accessibility, information architecture, i18n, content, governance, research, or existing-project token sync, modern web platform feature choice, or diagram design.
 
 **Do NOT use when:** building one named component (use `sads-components`), a whole screen/flow (use `sads-flows`), or press-ready print files (use `sads-nonweb`).
 
@@ -51,7 +51,7 @@ no rule in this pack overrides a member rule.
    sub-skill, then `python3 scripts/build-umbrellas.py` regenerates
    this pack; `scripts/check-skills.py --strict` verifies the sync.
 
-## Member index (34 sub-skills)
+## Member index (36 sub-skills)
 
 | Sub-skill | Reference | Trigger summary |
 |---|---|---|
@@ -89,6 +89,8 @@ no rule in this pack overrides a member rule.
 | `research-and-testing` | [rules](references/research-and-testing.md) · [do/don't](references/research-and-testing-do-and-dont.md) | Plan usability tests and UX analytics so decisions rest on evidence. Use when validating a design or deciding what to measure. |
 | `existing-project-token-sync` | [rules](references/existing-project-token-sync.md) · [do/don't](references/existing-project-token-sync-do-and-dont.md) | Extract an existing project's tokens and components before adding sections. Use when working inside a site or app that already exists. |
 | `bangla-typography` | [rules](references/bangla-typography.md) · [do/don't](references/bangla-typography-do-and-dont.md) | Set Bengali text correctly — font loading, matra-safe leading, conjuncts, numerals, subsetting. Use when shipping Bangla UI or print. |
+| `modern-web-platform` | [rules](references/modern-web-platform.md) · [do/don't](references/modern-web-platform-do-and-dont.md) | Choose current browser platform features over legacy workarounds — Baseline status, feature detection, small fallbacks, origin-trial gates. |
+| `diagram-design` | [rules](references/diagram-design.md) · [do/don't](references/diagram-design-do-and-dont.md) | Design clear diagrams — one question, capped nodes and arrows, paragraph test, snapped geometry, text equivalent. |
 
 ## Checklist
 
@@ -104,7 +106,7 @@ no rule in this pack overrides a member rule.
 - Editing a generated copy here instead of the canonical sub-skill
   (next regeneration silently reverts it; checker flags the drift).
 - Installing granular sub-skills **and** all packs, then claiming
-  the low-tax mode (135 headers is the highest-tax install).
+  the low-tax mode (139 headers is the highest-tax install).
 - Treating the pack index summary as the rule and never opening the
   member reference that carries the checkable detail.
 

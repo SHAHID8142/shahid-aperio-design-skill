@@ -4,9 +4,9 @@ Level 3 reference for the `sads` router. Load only when Step 0 pools and
 bundles do not settle a selection, two candidate skills overlap, or a
 trigger/skip boundary must be checked. Never load by default.
 
-## 1. Complete 127-Skill Routing Map
+## 1. Complete 131-Skill Routing Map
 
-### Tier 0: Process (10 Skills)
+### Tier 0: Process (12 Skills)
 How work is run: challenge, workflow, gates, continuity, review, testing. Always-on behaviour lives here; load the full text only when the phase or a finding needs it.
 
 | Skill | Use when (Triggers) | Do NOT use when (Skip) |
@@ -21,8 +21,10 @@ How work is run: challenge, workflow, gates, continuity, review, testing. Always
 | `orchestrator-first-run` | First SADS use / `/SADS start`: new-project interview, old-project scan, phase state machine | Project already phased (`chunked-build-workflow`); end-user onboarding (`first-run-onboarding`) |
 | `testing-qa-automation` | Test strategy/automation: unit/integration/e2e pyramid, fixtures, flaky control, coverage honesty, CI gates | Manual usability research (`research-and-testing`); AI PR review (`ai-code-review-pipeline`) |
 | `live-steer` | `/SADS live`: owner clicks element/section in dev browser, writes Bangla/plain instruction (fix/add-above/add-below/remove/replace/style), agent claims exact target from `.sads/steer.jsonl` | Variant generation (`comp-before-build`); unambiguous chat fix; production sites (dev/localhost only) |
+| `security-audit-workflow` | Repeatable security audit: scope/baseline, diff vs last audit, independent verifier disproves findings, disposable read-only sandbox, stable finding IDs | Attack planning (`red-team`); building controls (`app-security-hardening`) |
+| `agent-cost-control` | Agent running cost: micro-skills on demand, tool pruning, loop guards/budgets, billed-cost tracking, 3-session optimisation trial, fail-open metering | Skill selection budget (router); billing screens (`billing-page`) |
 
-### Tier 1: Foundations (35 Skills)
+### Tier 1: Foundations (37 Skills)
 Global visual language, layout geometry, navigation frame, motion physics, and cross-cutting craft systems.
 
 | Skill | Use when (Triggers) | Do NOT use when (Skip) |
@@ -62,6 +64,8 @@ Global visual language, layout geometry, navigation frame, motion physics, and c
 | `print-design` | Press-ready print design: CMYK, bleed/trim/safe area, resolution, fonts, PDF/X, proof, paper/finishing | Web @media print invoices (`print-and-invoice-views`) |
 | `existing-project-token-sync` | Adding sections to an existing project: extract tokens/components first, canonical vs drift, seam check, no stealth restyle | Greenfield tokens (`design-tokens`); third-party brand (`brand-truth-verification`) |
 | `bangla-typography` | Bangla text: real family proven loaded, matra-safe leading, conjuncts, mixed script/digits, subsetting | CJK (`cjk-typography`); RTL (`rtl-bidi-layout`); locale system (`internationalization`) |
+| `modern-web-platform` | Platform-feature choice: search current guidance before legacy workaround, Baseline status, native semantics, feature detection, fallback <50 lines, origin-trial gate (`.mwgrc`) | Component patterns (`component-reference`); weight budget (`web-performance-budget`) |
+| `diagram-design` | Node-arrow diagrams: one question, paragraph test, ≤9 nodes/≤12 arrows, snapped geometry, labelled exits, text equivalent | Quantitative charts (`honest-charts`); IA (`information-architecture`) |
 
 ### Tier 2: Components & Interactions (26 Skills)
 Reusable UI controls, overlays, data widgets, and direct manipulation mechanics.
@@ -214,21 +218,26 @@ Whole products and backend systems: scope, data, auth, release. They do not repl
 - **`existing-project-token-sync` vs `design-tokens` / `redesign-preservation`:** Extract and build inside an existing system vs define a new token architecture vs preserve content/wiring during redesign. Old-project section work starts with extraction.
 - **`bangla-typography` vs `cjk-typography` / `internationalization`:** Bengali script craft (matra, conjuncts) vs CJK script rules vs locale system. Bangla + English product loads bangla + internationalization only if locales multiply.
 
+- **`security-audit-workflow` vs `red-team` / `app-security-hardening` / `verification-gates`:** Repeatable audit process (baseline/diff, disproof, stable IDs) vs attack the plan vs build controls vs chunk-close evidence.
+- **`agent-cost-control` vs router budget:** Running cost of agent work (tools, loops, billed tokens) vs which design skills load for a task; both apply, neither replaces the other.
+- **`modern-web-platform` vs `component-reference` / `web-performance-budget`:** Whether the browser now does it natively (Baseline/fallback/trial gate) vs component pattern study vs weight budget.
+- **`diagram-design` vs `honest-charts` / `data-visualization-deep`:** Node-arrow relationships vs quantitative data display.
+
 ## 3. Umbrella Packs (generated, umbrella-mode install)
 
 Umbrella mode registers only the router + these seven packs (8 Level 0
 headers); each pack index lists its members and its `references/`
-carry their full rules. Membership partitions the 127 sub-skills
+carry their full rules. Membership partitions the 131 sub-skills
 above exactly once and is generated by `scripts/build-umbrellas.py`
 (catalog tier + explicit overrides); the checker verifies every copy
 against its canonical sub-skill. Granular mode registers the router +
-127 sub-skills instead. Never install both modes together (135
+131 sub-skills instead. Never install both modes together (139
 headers, duplicate triggers).
 
 | Pack | Members | Covers |
 |---|---|---|
-| `sads-process` | 7 | Challenge, workflow, handoff, review, orchestrator |
-| `sads-foundations` | 33 | Tokens, colour, type, layout, motion, accessibility, content |
+| `sads-process` | 10 | Challenge, workflow, handoff, review, orchestrator, security audit, agent cost |
+| `sads-foundations` | 36 | Tokens, colour, type, layout, motion, accessibility, content, platform, diagrams |
 | `sads-components` | 26 | Buttons, forms, menus, tables, overlays, search, media |
 | `sads-flows` | 39 | Screens, states, dashboards, auth, commerce, CMS, SEO, booking |
 | `sads-backend` | 11 | APIs, auth, data, payments, security, distributed systems |

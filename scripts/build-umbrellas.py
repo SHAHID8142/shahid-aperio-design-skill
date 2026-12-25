@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Generate the seven SADS umbrella packs from the canonical sub-skills.
 
-The 127 sub-skills under skills/<name>/ remain the source of truth and
+The 131 sub-skills under skills/<name>/ remain the source of truth and
 stay installable on their own (granular mode). Each umbrella pack is a
 generated index skill whose references/ folder carries a verbatim copy
 of every member sub-skill's SKILL.md body and do-and-dont reference, so
 installing only `sads` + the seven umbrellas (8 Level 0 headers) is
 self-contained: the agent reads the selected member rules from the
-umbrella's references instead of needing 127 separate skill installs.
+umbrella's references instead of needing 131 separate skill installs.
 
 Never edit generated umbrella files by hand. Edit the canonical
 sub-skill, then run:
@@ -17,7 +17,7 @@ sub-skill, then run:
 
 scripts/check-skills.py imports expected_files() from this module and
 fails when any generated file is missing, stale, or extra, and when the
-seven packs do not partition the 127 sub-skills exactly once.
+seven packs do not partition the 131 sub-skills exactly once.
 
 Membership is derived from the catalog tier tables
 (skills/sads/references/catalog.md, the tier source of truth) with the
@@ -39,17 +39,17 @@ CATALOG = SKILLS / "sads" / "references" / "catalog.md"
 UMBRELLAS = {
     "sads-process": {
         "title": "SADS Process Pack",
-        "description": "SADS process pack. Use for challenge, workflow, handoff, review, and orchestrator rules before or during a build.",
-        "use_when": "the task is about how work is run: challenging a request, attacking a plan, dissecting a failure, chunking a build, handing off between sessions/agents, first-run interview/scan, or AI review of a change.",
+        "description": "SADS process pack. Use for challenge, workflow, handoff, review, orchestrator, security-audit, and agent-cost rules.",
+        "use_when": "the task is about how work is run: challenging a request, attacking a plan, dissecting a failure, chunking a build, handing off between sessions/agents, first-run interview/scan, AI review of a change, a repeatable security audit, or controlling agent token/tool cost.",
         "do_not": "the task needs a screen/component/backend rule itself (use the owning pack), or closing-gate/launch proof (use `sads-qa-ship`).",
-        "covers": "how work is challenged, sequenced, reviewed, and handed off",
+        "covers": "how work is challenged, sequenced, reviewed, handed off, security-audited, and cost-controlled",
     },
     "sads-foundations": {
         "title": "SADS Foundations Pack",
         "description": "SADS foundations pack. Use for tokens, colour, type, layout, motion, accessibility, content, and visual system rules.",
-        "use_when": "setting or fixing the visual system itself: tokens, colour, gradients, fonts, type scale, icons, spacing, alignment, grid, mobile layout, shell frame, motion, UX laws, texture, slop audit, dark mode, microcopy, keyboard/focus, RTL/CJK/Bangla, accessibility, information architecture, i18n, content, governance, research, or existing-project token sync.",
+        "use_when": "setting or fixing the visual system itself: tokens, colour, gradients, fonts, type scale, icons, spacing, alignment, grid, mobile layout, shell frame, motion, UX laws, texture, slop audit, dark mode, microcopy, keyboard/focus, RTL/CJK/Bangla, accessibility, information architecture, i18n, content, governance, research, or existing-project token sync, modern web platform feature choice, or diagram design.",
         "do_not": "building one named component (use `sads-components`), a whole screen/flow (use `sads-flows`), or press-ready print files (use `sads-nonweb`).",
-        "covers": "the global visual language and cross-cutting craft systems",
+        "covers": "the global visual language, cross-cutting craft systems, platform choice, and diagrams",
     },
     "sads-components": {
         "title": "SADS Components Pack",
@@ -288,7 +288,7 @@ no rule in this pack overrides a member rule.
 - Editing a generated copy here instead of the canonical sub-skill
   (next regeneration silently reverts it; checker flags the drift).
 - Installing granular sub-skills **and** all packs, then claiming
-  the low-tax mode (135 headers is the highest-tax install).
+  the low-tax mode (139 headers is the highest-tax install).
 - Treating the pack index summary as the rule and never opening the
   member reference that carries the checkable detail.
 
@@ -325,7 +325,7 @@ pack-level handling. [Enhancement] packaging guidance, SADS's own.
 open only those references, and name them in the audit block.
 **Don't:** bulk-read `references/`, or cite the pack name as if it
 were the applied rule.
-**Why:** umbrella mode trades 128 Level 0 headers for one index;
+**Why:** umbrella mode trades 132 Level 0 headers for one index;
 bulk-reading references spends the saved context anyway and buries
 the owning rule.
 
@@ -338,7 +338,7 @@ is either reverted on regeneration or flagged stale by the checker.
 **Do:** install one mode — umbrella (router + seven packs, 8
 headers) or granular (router + sub-skills) — and say which.
 **Don't:** install everything and claim low context tax.
-**Why:** both modes together register 135 headers, more than either
+**Why:** both modes together register 139 headers, more than either
 mode alone, with duplicate triggers for the same rules.
 
 ## Bad vs Good

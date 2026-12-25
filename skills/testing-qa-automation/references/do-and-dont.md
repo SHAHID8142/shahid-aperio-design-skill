@@ -130,3 +130,17 @@ Risk left: a broken receipt email would reach users unnoticed.
 Bad:  expect(total()).toBe(total())
 Good: fixture cart + known tax/discount -> expected 1,240.00 prepared by hand
 ```
+
+## Break the UI, persona matrix, browser evidence (starred-repo merges)
+
+**Do:** abuse the UI on purpose — interrupt motion, resize mid-transition, oversized/empty input, double-submit — and assert layout shift and state stay sane. Explore each mobile persona cell once, compile it to an automated replay, run the matrix in CI. Attach trace/console/network evidence with tokens/PII redacted.
+
+**Don't:** test only the happy path at desktop size, claim mobile coverage from one device, or share raw HAR/traces carrying credentials.
+
+**Why:** real users interrupt, rotate, and paste chaos; unredacted evidence turns a bug report into a credential leak.
+
+```text
+Bad:  "Tested on my phone, works." + raw HAR with session cookie attached.
+Good: "Persona matrix 12 cells replayed in CI (2 untested, named);
+       interrupt/resize pass clean; trace attached, tokens redacted."
+```

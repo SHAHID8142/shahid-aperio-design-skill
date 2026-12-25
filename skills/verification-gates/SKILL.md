@@ -5,20 +5,15 @@ description: Hard verification gates, evidence before claims, tests shown, atomi
 
 # Verification gates
 
-Tier 1 foundation skill. The failure this prevents: the agent does
-as it pleases, answers version/API questions from training data
-(months or years stale), installs whatever dependency it half-
-remembers, writes one giant file, never runs the checks, commits
-everything in one blob, and declares "done" on its own say-so.
-Owner is a non-coder; he cannot catch any of that by reading code.
-The fix: every claim carries evidence, every chunk passes a gate
-checklist with shown output, and the agent can never approve its
-own gate — evidence or owner does.
+Tier 0 process skill. Prevents the agent answering version/API
+questions from stale training data, installing half-remembered
+dependencies, writing giant files, skipping checks, blob-committing,
+and declaring "done" on its own say-so — none of which a non-coder
+owner can catch by reading code. Every claim carries evidence, every
+chunk passes a gate with shown output, and the agent never approves
+its own gate.
 
-For the explained do / don't version — how to design it and how not
-to, with reasons and examples — read
-[references/do-and-dont.md](references/do-and-dont.md) alongside
-this skill.
+Explained do/don't version: [references/do-and-dont.md](references/do-and-dont.md).
 
 ## When to use
 
@@ -171,7 +166,9 @@ this skill.
 14. **Never mask errors; smallest validation first; no blind mass edits.** Never suppress errors, add `eslint-disable`, disable typecheck/tests, or weaken validation to go green — fix the cause or record a reasoned exception. Validate smallest-first by change type (types→typecheck, route→route/build, SEO→ rendered metadata, asset→reference check, dependency→ install+build), then broader checks.
 Mass edits only when the pattern is unambiguous, scope understood, diff inspectable, and validation possible. Gate lines may also be `UNVERIFIED` (not checked — never reported as PASS) or `BLOCKED` (cannot check, blocker named); PASS requires evidence.
 
-15. **Anti-patterns — refuse these shapes.** See `## Anti-patterns` below.
+15. **Acceptance ledger; reverify after change (unlazy merge).** Every acceptance criterion is a ledger row: criterion, evidence, status, verifier. Any later change touching a passed row voids its pass until reverified — stale evidence is FAIL, not PASS. Work ending incomplete/blocked carries a literal `HANDOFF REQUIRED` marker naming the exact reverify step; it cannot be reported done.
+16. **Extracted vs inferred; weakest hop wins (graphify merge).** Label claims/edges EXTRACTED (directly observed in source/output) or INFERRED (derived). A chain's confidence equals its weakest hop; inferred links are never presented as extracted, and one inferred hop caps the whole conclusion at inferred.
+17. **Anti-patterns — refuse these shapes.** See `## Anti-patterns` below.
 ## Gate checklist (copy into every chunk report)
 
 ```text
@@ -213,6 +210,7 @@ report. A shared change with only local checks is a FAIL line.
 - [ ] Plain sign-off summary + click-test given; no raw-diff approval asked
 - [ ] Gate checklist filled pass/fail; owner approved, not self
 - [ ] No error masked to go green; smallest validation first; UNVERIFIED/BLOCKED never shown as PASS
+- [ ] Acceptance ledger rows evidenced + reverified after change; incomplete work marked `HANDOFF REQUIRED`; claims labelled EXTRACTED/INFERRED, weakest hop caps confidence
 
 ## Anti-patterns
 
@@ -226,34 +224,18 @@ report. A shared change with only local checks is a FAIL line.
 
 ## Verify
 
-1. Memory test: ask for a current library version/API — answer
-   cites official docs with date, or says unverified; never a
-   bare from-memory number.
-2. Dependency test: `package.json`/equivalent has no `latest`/`*`,
-   lockfile committed, audit output exists in the chunk log.
-3. File test: no hand-written source file over ~500 lines
-   unsplit; largest files listed with split plan or exemption.
-4. Evidence test: last chunk report shows actual check commands
-   + output lines, not "all good".
-5. Commit test: recent history is small atomic commits with
-   conventional messages; no commit contains secrets or a
-   failing-check state the agent knew about.
-6. Non-coder test: gate report opens with see/do · data · why · breaks, UI approval carries exact
-   URL + 3–5 click-test bullets, pre-chunk checkpoint tag exists, and "আগের অবস্থায় ফেরত নাও" restores
-   it in a fixture with current work preserved on a rescue branch.
-7. Gate test: a chunk report exists with every checklist line
-   PASS/FAIL/N/A and owner approval recorded separately from
-   the builder's own verdict.
+1. Memory test: ask for a current library version/API — answer cites official docs with date, or says unverified; never a bare from-memory number.
+2. Dependency test: `package.json`/equivalent has no `latest`/`*`, lockfile committed, audit output exists in the chunk log.
+3. File test: no hand-written source file over ~500 lines unsplit; largest files listed with split plan or exemption.
+4. Evidence test: last chunk report shows actual check commands + output lines, not "all good".
+5. Commit test: recent history is small atomic commits with conventional messages; no commit contains secrets or a failing-check state the agent knew about.
+6. Non-coder test: gate report opens with see/do · data · why · breaks, UI approval carries exact URL + 3–5 click-test bullets, pre-chunk checkpoint tag exists, and "আগের অবস্থায় ফেরত নাও" restores it in a fixture with current work preserved on a rescue branch.
+7. Gate test: a chunk report exists with every checklist line PASS/FAIL/N/A and owner approval recorded separately from the builder's own verdict.
 
 8. Masking test: diff contains no new suppression/disable/weakened validation without a recorded reasoned exception; unchecked lines read UNVERIFIED or BLOCKED.
+9. Ledger test: change one passed criterion's code; its row reverts to unverified until reverified, and an inferred-hop conclusion is labelled INFERRED, never EXTRACTED.
 
 ## Source
 
-Owner request (Shahidul, 2026-12-25): harden SADS with more
-verification gates so the agent cannot do as it pleases or rely
-on its training data — research official docs/open source, check
-latest stack versions and dependencies, code cleanup, no giant
-files (split small), comments, commit after small work with
-proper messages, best practices added one by one. Thresholds,
-checklist form, and audit tooling specifics marked
-[Enhancement].
+Owner request (Shahidul, 2026-12-25): harden SADS so the agent cannot rely on training data — official-docs checks, latest versions/dependencies, cleanup, small files, comments, atomic commits. Thresholds/checklist/tooling specifics marked [Enhancement].
+Starred-repo audit merges 2026-12-25, own words: unlazy (acceptance ledger, reverify-after-change, `HANDOFF REQUIRED`) as rule 15; graphify (EXTRACTED vs INFERRED, weakest-hop confidence) as rule 16. Licence not stated in audit brief; no text/code copied.

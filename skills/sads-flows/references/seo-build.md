@@ -167,6 +167,8 @@ Invalid routes return real 404 (no soft-404 200), error pages unindexable, trail
 Correct `<html lang>`/viewport matching visible content. Cannibalisation diagnosed from Search Console alternating-URL evidence, then consolidate or differentiate intent; competitor comparison is intent/coverage/proof only, never invented keyword/backlink data. Business facts cross-checked across pages, header/footer, metadata, JSON-LD, OG, config/CMS, alt and ARIA text (normalise phone/format variants first);
 conflicting stats are an owner decision, never a guess. Validate locally on rendered output (generated HTML/sitemap/ robots/schema, not source alone) with P0 indexing/canonical/ robots before P1–P3 polish; report PASS/FAIL/N/A plus blockers needing domain, facts, or owner decision. No 0–100 score, no per-fix ranking estimate, no fix-without-approval.
 
+18. **INP, GEO honesty, programmatic safeguards (claude-seo merge, sanitised).** Responsiveness is INP, not FID (FID is retired — any audit still gating on FID is stale). Generative-engine visibility (GEO) is earned the honest way: citable, entity-clear, people-first content with supported structured data; no citation/ranking guarantee is ever sold, and `llms.txt` is not a ranking factor (rule 13) — adding one is at most a cheap experiment, never reported as SEO progress. Programmatic pages ship only with unique value per page, an indexation threshold (thin/near-duplicate variants noindexed or unpublished), internal-link support, and a prune rule for pages earning no impressions.
+
 ## Checklist
 
 - [ ] Consulted first; goal/audience/geography recorded; changes approved
@@ -185,6 +187,7 @@ conflicting stats are an owner decision, never a guess. Validate locally on rend
 - [ ] Migration redirect map + monitoring (if URLs changed)
 - [ ] Baseline + dated plain report; rules re-verified live
 - [ ] Route inventory classified; origin configured; orphans/soft-404s/chains audited; rendered output validated P0-first
+- [ ] INP (not FID) gated; GEO claims honest, llms.txt never sold as ranking factor; programmatic pages pass unique-value + indexation threshold + prune rule
 
 ## Anti-patterns
 
@@ -213,7 +216,8 @@ conflicting stats are an owner decision, never a guess. Validate locally on rend
    guarantee, no density target, no llms.txt compliance claim,
    no invented score; every heuristic labelled [Enhancement].
 
-6. Mechanics test: route table classified, generated HTML/sitemap/robots/schema inspected, orphan/soft-404/redirect-chain checks shown, hero image not lazy, no score or ranking estimate in report.
+6. Currency test: no FID gate anywhere in the audit; programmatic set shows per-page unique value and prune list; report makes no GEO/llms.txt ranking claim.
+7. Mechanics test: route table classified, generated HTML/sitemap/robots/schema inspected, orphan/soft-404/redirect-chain checks shown, hero image not lazy, no score or ranking estimate in report.
 
 ## Source
 
@@ -234,3 +238,4 @@ reel merged as anti-pattern only; 3 HeyTony reels unreadable/
 partial, no rule taken. Reel claims flagged where unverified;
 thresholds/heuristic workflows marked [Enhancement].
  Owner files audited 2026-12-25 (`SEO_5`, Dainik guide): audit mechanics merged as rule 17; score/90-second-crawl/keyword-backlink/ranking-estimate claims rejected as unverifiable.
+Starred-repo audit merge 2026-12-25, own words: claude-seo INP-not-FID, honest GEO, programmatic safeguards as rule 18; llms.txt ranking claims rejected (not a ranking factor). Licence not stated in audit brief; no text/code copied.

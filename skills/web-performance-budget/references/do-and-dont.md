@@ -80,3 +80,22 @@ Bundle analyser shows initial JS equals first-screen code. If that cannot be sho
 Bad:  rm hero-old.png  (no import found)
 Good: referenced-by: CMS field + OG template -> keep, flag for owner
 ```
+
+## Ordered speed audit
+
+**Do:** time first on a fixed profile, fix in stack order
+(images → delivery/cache → code/fonts/widgets → database →
+search/skeleton) only where measured cost exists, re-time
+the same way, show both numbers.
+
+**Don't:** paste a generic fix prompt and declare victory,
+compare timings across different connections, or cache
+private/stale pages for speed.
+
+**Why:** unmeasured optimisation moves cost around; the
+before/after pair on identical conditions is the proof.
+
+```text
+Bad:  applied 19 fixes -> feels faster
+Good: 8.4s -> 2.1s, same throttled profile, fixes listed by cost removed
+```

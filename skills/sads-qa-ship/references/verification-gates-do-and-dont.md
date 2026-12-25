@@ -144,3 +144,18 @@ git commit -m "fix: stop double charge on retry (idempotency key)"
 Bad:  // eslint-disable-next-line  (gate PASS)
 Good: root cause fixed; line PASS with test output, or BLOCKED: <blocker>
 ```
+
+## Acceptance ledger and provenance (unlazy + graphify merges)
+
+**Do:** one ledger row per acceptance criterion (evidence, status, verifier); void and reverify rows after touching changes; mark unfinished work `HANDOFF REQUIRED` with the exact next check. Label every claim EXTRACTED or INFERRED; a chain is only as strong as its weakest hop.
+
+**Don't:** carry yesterday's PASS over today's change, report blocked work as done, or present a derived conclusion as directly observed.
+
+**Why:** stale passes and laundered inference are how "verified" work ships broken while the record looks clean.
+
+```text
+Bad:  "All criteria passed last week; probably still fine."
+Good: "Row 3 reverified after change (test output attached);
+       Row 5 HANDOFF REQUIRED: reverify export on staging;
+       conclusion INFERRED (hop 2 inferred, caps the chain)."
+```

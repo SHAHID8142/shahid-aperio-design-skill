@@ -154,3 +154,17 @@ delivery. Removing a staff member ends their access immediately.
 6. Grant a role, then find it in the audit log with actor/time.
 7. Two accounts, same password: stored values differ, no plain
    text in database, logs, or backups.
+
+## Scoped keys and the non-REST fence (OpenWA merge)
+
+**Do:** scope every key to resource+action, deny outside scope by default, and re-check scope on each transport (REST, websocket, GraphQL, CLI, webhook-admin).
+
+**Don't:** issue full-access keys, or assume a REST-checked key is safe on a socket/CLI surface that skips the check.
+
+**Why:** attackers use the surface you forgot to fence; scope that only exists on one transport is decoration.
+
+```text
+Bad:  key "integration" = full access; websocket handler trusts it.
+Good: key scopes [orders:read]; write via REST denied, same attempt
+      over websocket denied and logged.
+```

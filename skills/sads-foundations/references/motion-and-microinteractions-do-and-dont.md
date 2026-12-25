@@ -156,3 +156,11 @@ How to design this well, and how not to. Read this with `../SKILL.md`: the skill
 **Don't:** `linear` on UI response; it reads robotic. [Enhancement] Linear stays for constant-rate motion only: spinners, progress, marquees.
 
 **Why:** Objects decelerate into place; constant speed never settles.
+
+## Merged: interrupt and layout shift (emil, starred-repo audit 2026-12-25)
+
+**Do:** reverse interrupted transitions from their current position; reserve space so entering content never pushes neighbours; measure shift instead of eyeballing it.
+
+**Don't:** restart from the beginning on re-click, lock input until motion ends, or animate size/position in ways that shove surrounding layout.
+
+**Why:** users interrupt constantly; a snap, lock, or jump reads as broken even when the animation itself is pretty.

@@ -110,3 +110,17 @@ SEO work starts there — not with schema, llms.txt, or keywords.
 Bad:  SEO Score 62/100, fix titles for +3 rankings in 30 days
 Good: P0: 4 indexable orphans, 2 soft-404s; P1: duplicate titles; blockers: origin unset
 ```
+
+## INP, GEO honesty, programmatic safeguards (claude-seo merge)
+
+**Do:** gate responsiveness on INP; earn generative-engine citations with citable, entity-clear, people-first content; ship programmatic pages only with unique value, an indexation threshold, and a prune rule.
+
+**Don't:** audit against retired FID, sell GEO/llms.txt as ranking levers (`llms.txt` is not a ranking factor), or publish thousands of thin templated pages.
+
+**Why:** stale metrics and myth levers waste the budget that eligibility and content quality actually spend well.
+
+```text
+Bad:  "FID pass, llms.txt added, 5,000 city pages live — GEO ready."
+Good: "INP p75 in field data; 120 programmatic pages with unique
+       local data indexed, rest noindexed; prune review dated."
+```

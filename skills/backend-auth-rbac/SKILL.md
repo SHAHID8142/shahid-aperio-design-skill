@@ -165,6 +165,8 @@ dialog promises); endpoint naming/response shape
     invalidated on use and on password change; requesting a new one
     kills the old. Reset responses stay enumeration-safe (rule 10).
 
+16. **Scoped keys, default-deny, non-REST fence (OpenWA merge).** API keys carry explicit scopes (resource + action, e.g. `orders:read`) and deny everything outside them by default — a key is never "full access unless restricted". Scope is fenced per transport: a key granted for REST does not silently work over websocket, GraphQL, CLI, webhook-admin, or any non-REST surface; each surface re-checks the same scope server-side before acting.
+
 ## Anti-patterns
 
 - Permission checks only in the frontend; hidden button = security.
@@ -196,6 +198,7 @@ dialog promises); endpoint naming/response shape
 - [ ] Append-only audit log; impersonation time-boxed and visible
 - [ ] Owner lockout/takeover guards; last owner cannot be removed
 - [ ] Allow/deny/tenant/escalation tests pass; plain-language report
+- [ ] Keys scoped (resource+action), default-deny outside scope, scope re-checked on every non-REST surface
 
 ## Verify
 
@@ -209,7 +212,8 @@ dialog promises); endpoint naming/response shape
    indistinguishable in wording and timing class.
 5. Audit test: perform a role grant and a denied sensitive action;
    both appear in the audit log with actor, target, time, result.
-6. Password-storage test: create two accounts with the same
+6. Scope-fence test: a read-only REST key attempts a write and the same action over websocket/GraphQL/CLI — all denied server-side, attempts logged.
+7. Password-storage test: create two accounts with the same
    password — stored values differ, neither contains the password,
    and logs/backups hold no plain text; wrong password fails,
    right password passes through the library verify path.
@@ -227,3 +231,4 @@ unique per-account salt, identical passwords storing different
 values, fast hashes banned) merged from a KodeKloud reel,
 2026-12-25; caption read, no transcript returned; rehash-on-login
 and work-factor tuning marked [Enhancement] in rule 4.
+Starred-repo audit merge 2026-12-25, own words: OpenWA scoped keys, default-deny, non-REST fence as rule 16. Licence not stated in audit brief; no text/code copied.

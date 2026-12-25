@@ -146,6 +146,10 @@ attacking the product as an adversary (`red-team`).
     validation, status — one register in the project record, not
     seven mandatory QA files.
 
+17. **Break-the-UI pass (emil merge).** Beyond happy paths, deliberately abuse interactive UI: rapid double-clicks, interrupt animations mid-flight, resize/rotate during transitions, paste oversized/empty/RTL text, throttle network mid-submit. Assert no layout shift beyond budget, no stuck states, no duplicate submits; each break found becomes a regression test.
+18. **Mobile persona matrix: explore, compile, replay.** Define personas (device class, network, permissions, accessibility settings, account state) as a matrix; explore each cell manually once, compile the path into an automated replay, and replay the matrix in CI. Cells never explored are named as untested, not assumed covered.
+19. **Browser evidence with privacy (chrome-devtools merge).** For web defects capture trace/console/network evidence (performance trace, console errors, failed requests) attached to the report — after redacting tokens, cookies, PII, and payload secrets from traces/HAR. Evidence captured with production credentials is never shared raw.
+
 ## Anti-patterns
 
 - Tests written after shipping, only for the happy path.
@@ -174,6 +178,7 @@ attacking the product as an adversary (`red-team`).
 - [ ] Flaky tests quarantined with owner + deadline, not retried away
 - [ ] CI runs the suite and blocks on red; output shown
 - [ ] Plain-language report: tested / passed / failed / not tested / risk
+- [ ] Break-UI pass done (interrupt/resize/oversized input/layout shift); mobile persona matrix explored→compiled→replayed; trace/console/network evidence redacted before sharing
 
 ## Verify
 
@@ -190,6 +195,7 @@ attacking the product as an adversary (`red-team`).
    not-tested/risk in plain words with command output attached.
 
 6. Logic test: a calculation/workflow case with independently prepared expected values passes; reliability cases chosen by risk are named with results.
+7. Abuse test: interrupt an animation, resize mid-transition, double-submit — no stuck state, duplicate, or layout-shift breach; persona-matrix replay green in CI; attached trace/HAR greps clean of tokens/PII.
 
 ## Source
 
@@ -199,3 +205,4 @@ determinism, contract, selector, coverage, and flaky-test specifics
 marked [Enhancement] follow widely used testing standards and
 practice (test pyramid/trophy, behaviour-over-implementation,
 condition-based waiting); no source creator is quoted.
+Starred-repo audit merges 2026-12-25, own words: emil break-UI/interrupt/layout-shift as rule 17 (motion side in `motion-and-microinteractions`); mobile persona matrix explore-compile-replay as rule 18; chrome-devtools trace/console/network/privacy as rule 19. Licences not stated in audit brief; no text/code copied.

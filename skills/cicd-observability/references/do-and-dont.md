@@ -175,3 +175,23 @@ Bad:  save account -> crash -> enqueue never happens
 Good: BEGIN; save account; insert outbox(job_id); COMMIT
       relay -> queue -> worker(job_id, idempotent) -> DLQ on poison
 ```
+
+## Pipeline shape, scaled
+
+**Do:** small PRs to main often; parallel cached CI; red
+required check blocks merge; one signed artifact promoted;
+staging integration checks; staged rollout with thresholds
+declared before it starts.
+
+**Don't:** adopt Kubernetes/GitOps/canary machinery because a
+reel showed it, or treat named tools as requirements.
+
+**Why:** the stages protect users; the machinery must match
+blast radius, or a small product pays big-company cost for
+no extra safety.
+
+```text
+Bad:  monthly branch -> manual deploy -> everyone at once
+Good: small PR -> parallel CI -> signed artifact -> staging
+      -> staged rollout, halt on threshold -> monitor
+```
