@@ -122,6 +122,10 @@ def main():
         if len(desc) < 40:
             err("SCHEMA", loc, "description missing or too short (<40 chars)")
         descriptions[folder.name] = desc
+        if len(desc) > 500:
+            warn("HYGIENE", loc, f"description {len(desc)} chars (>500, Level 0 token cost)")
+        if folder.name != "sads" and len(text) > 16000:
+            warn("HYGIENE", loc, f"SKILL.md {len(text)} chars (>16000, Level 2 token cost; move detail to references/)")
         for section in REQUIRED_SECTIONS:
             if section not in text:
                 err("SCHEMA", loc, f"missing section {section!r}")

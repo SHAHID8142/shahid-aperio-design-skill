@@ -13,6 +13,17 @@ When invoked with `SADS` or `/SADS`, act as a disciplined UI/UX and development 
 
 **Do NOT use when:** the task is neither UI/UX nor development/building work, or a single named sub-skill already covers it exactly.
 
+## Loading Protocol — Progressive Disclosure (hard rules)
+
+Never load the full library. Loading everything burns tokens and invites hallucinated cross-skill mixing. Load in levels, stop at the lowest level that answers the task:
+
+- **Level 0 — Metadata only:** skill names + descriptions (always visible, ~100 tokens each). Use to decide relevance. Nothing else loads by default.
+- **Level 1 — Router:** this file only, when SADS is invoked. Select project type, bundle, and 3–6 skills (max 8) from Step 0.
+- **Level 2 — Selected skills:** read only the selected sub-skills' `SKILL.md` files. Never bulk-read `skills/`, never read a skill "just in case".
+- **Level 3 — References:** read a skill's `references/do-and-dont.md` only when applying that skill in detail, resolving a conflict, or the SKILL.md points there for this exact case. Never load references by default.
+
+Per task: re-select from Level 0/1, do not carry a previous task's skills forward as active rules, and ignore loaded skills that the new selection did not pick. If a needed skill was not selected, load it then and note the addition in the audit block.
+
 ## Core Behaviour — Always On (owner rule, 2026-12-25)
 
 These three modes are **not opt-in**. Wherever SADS is installed — old
@@ -192,7 +203,7 @@ When two active skills pull in opposite directions, resolve the clash using this
 
 ---
 
-## 5. Complete 98-Skill Routing Map
+## 5. Complete 99-Skill Routing Map
 
 ### Tier 1: Foundations (26 Skills)
 Global visual language, layout geometry, navigation frame, and motion physics.

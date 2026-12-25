@@ -57,6 +57,8 @@ Skills use the open Agent Skills format (`skills/<name>/SKILL.md` with
 that supports skills — Claude Code, Codex, Cursor, Gemini CLI, Copilot,
 Windsurf, OpenCode, Hermes, and others — with no harness-specific code.
 
+**Loading protocol (progressive disclosure):** never load the full SADS library. Level 0 names/descriptions only → Level 1 router → Level 2 selected 3–6 sub-skill `SKILL.md` files → Level 3 `references/` only when applying in detail or resolving a conflict. Never bulk-read `skills/`; re-select per task.
+
 ## Install (one command)
 
 Requires Node.js 22.20 or later.

@@ -4,6 +4,8 @@ This repository is a collection of Agent Skills distilled from reels and
 shorts, for use in vibe-coded projects. It is harness-agnostic: skills live
 in `skills/<name>/SKILL.md` and contain no agent-specific tooling.
 
+**Loading protocol (progressive disclosure):** never load the full SADS library. Level 0 names/descriptions only → Level 1 router → Level 2 selected 3–6 sub-skill `SKILL.md` files → Level 3 `references/` only when applying in detail or resolving a conflict. Never bulk-read `skills/`; re-select per task.
+
 ## How to use SADS
 
 When the user says `SADS` or `/SADS`, open `skills/sads/SKILL.md` first
