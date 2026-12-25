@@ -53,3 +53,14 @@ Search the production bundle for a known secret string and call one paid API as 
 **Don't:** Hide the admin button and call it security; trust a payment/auth provider's word unchecked; fetch arbitrary user-supplied URLs server-side.
 
 **Why:** Attackers skip your UI and talk to the API; the API is the real perimeter.
+
+## Merged: five-hole pre-launch test (hayder.developer, 2026-10-31, caption only)
+
+**Do:** As an unauthenticated outsider, probe the database, storage bucket,
+protected routes, bundle, and AI endpoint; each must refuse or cap you.
+
+**Don't:** Ship because the UI looks locked, storage defaults stayed public,
+or a checklist prompt said it was fine.
+
+**Why:** Vibe-coded defaults fail open; the five holes are exactly where
+generated apps leak data or money before anyone notices.

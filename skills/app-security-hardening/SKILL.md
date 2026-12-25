@@ -46,6 +46,21 @@ with reasons and examples — read
 
 - **Signup abuse defence (merged from Harun R. Rayhan reel, posted 2026-09-02, Bengali caption only).** Rate-limit signup and auth endpoints — in the source case it contained a fake-signup attack's damage — and audit your own app for the controls before an attack, not after. Flagged gap: the source's IP banning is incomplete as stated; shared NAT/carrier IPs, dynamic addresses, and IPv6 rotation make permanent bans cause collateral lockouts while remaining easy to evade. [Enhancement] Frame bans as temporary and escalating, layered with CAPTCHA (with an accessible alternative), email verification, and device/behaviour signals; see `login-bot-defence` and `auth-and-login-screens`.
 
+- **Five-hole pre-launch test (merged from hayder.developer reel, posted
+  2026-10-31, caption only — no transcript returned).** Before shipping a
+  vibe-coded app, prove each hole closed, not assumed: (1) database not
+  open — anonymous/anon-key access reads nothing private, row-level rules
+  deny by default (`database-schema-migrations`, `backend-auth-rbac`);
+  (2) file storage not public — private buckets, signed/expiring URLs,
+  listing disabled; (3) login cannot be skipped — protected routes and
+  APIs refuse unauthenticated calls server-side, not just hidden UI
+  (rule 4); (4) no secret keys in the frontend (rule 2); (5) AI/spend
+  endpoints rate-limited and capped per account, so one abuser cannot
+  burn the provider bill (rule 5). [Enhancement] Run it as an
+  unauthenticated outsider with only the public URL and bundle; any hole
+  reachable that way blocks launch. The reel's gated checklist/prompt
+  offer was not taken; a prompt is not a substitute for these checks.
+
 ## Checklist
 
 - [ ] Paid/entitlement checks verified server-side with a tampered client
