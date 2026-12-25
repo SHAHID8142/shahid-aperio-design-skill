@@ -39,6 +39,7 @@ even when individual links work — that limit is noted per account.
 | HeyTony | Facebook | (via individual reel links) | SEO reels | Individual links only so far | 2026-12-25 |
 | Tony Does Local SEO | Facebook | (via individual reel links) | SEO reels | Individual links only so far | 2026-12-25 |
 | Den Kravchu | Facebook | https://facebook.com/deniskravchu | Web design / AI copy / showcase effects reels | Individual links only so far | 2026-12-25 |
+| Motion Ui Interface | Facebook | https://facebook.com/profile.php?id=61594927554160 | Micro-interaction / motion design reels | Individual links only so far | 2026-12-25 |
 
 ## Owner accounts (saved collections)
 

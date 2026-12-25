@@ -119,3 +119,4 @@ Example: youtube shorts link format
 | 2026-12-25 | `MERGE` | `seo-build` | https://www.facebook.com/reel/2006837933324472/ | Ghulam Ali - GM: competitor citation mining + NAP consistency; absolutist claims flagged. |
 | 2026-12-25 | `MERGE` | `seo-build` | https://www.facebook.com/reel/1176103201782512/ | HeyTony: earned local links/trust; anecdotes and authority-score claims flagged. |
 | 2026-12-25 | `MERGE` | `auth-and-login-screens` | https://www.facebook.com/reel/2277165312845803/ | Mindset Affiliates login bouncer; caption+transcript; duplicate of existing rules, merged as bouncer test. |
+| 2026-12-25 | `MERGE` | `motion-and-microinteractions` | https://www.facebook.com/reel/1458912596365958/ | Motion Ui Interface six micro-interactions; caption only; showcase numbers scoped by guardrails. |

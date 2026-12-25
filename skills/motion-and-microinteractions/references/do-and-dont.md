@@ -137,3 +137,11 @@ How to design this well, and how not to. Read this with `../SKILL.md`: the skill
 **Don't:** Refresh on any small tug; frozen list; jump cut from stretched to spinner.
 
 **Why:** The gesture must feel like a commitment the app then honours.
+
+## Merged: six confirmation micro-interactions (Motion Ui Interface, 2026-11-04)
+
+**Do:** One signature confirmation per surface — cart flight + badge bump, pill→spinner→tick morph, staggered rows, finger-following swipe tilt, card flip with midpoint lift, bell swing that settles. Transform/opacity only; success cues fire on confirmed success.
+
+**Don't:** Copy showcase timings into routine UI (500ms flight, 760ms bell), animate pill width, stagger a whole list, or stack all six on one screen.
+
+**Why:** Small moments set perceived quality, but the reel's numbers are demonstration values. Frequent actions need the 100–400ms bands above; reduced motion gets instant badge/tick/state instead of flight, swing, or flip.
