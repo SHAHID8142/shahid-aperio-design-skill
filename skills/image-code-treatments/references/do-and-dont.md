@@ -67,3 +67,15 @@ Profiler shows no per-frame pixel reads. If that cannot be shown, the rule is no
 **Don't:** Effect over the text; glass as generic decoration on cards and panels; distortion so strong the subject is lost.
 
 **Why:** The strips create material and depth while the untouched type keeps the poster readable.
+
+## Merged: showcase effects catalogue (Den Kravchu, 2026-12-16)
+
+**Do:** Pick one mechanism (curl noise, holographic shader, magnetic label, ASCII preloader, canvas texture, god rays, spotlight hover, letter parallax, domain warping) as the page's single treated visual, with a static poster/end-state for reduced-motion, touch, and keyboard.
+
+**Don't:** Stack several effects; gate content behind a preloader; make magnetic/spotlight the only way to use a control; parallax body copy; run shaders off-screen.
+
+**Why:** One named mechanism reads as craft; a stack reads as a demo reel and costs performance, legibility, and input parity.
+
+```text
+check: effects on page = 1; reduced-motion end-state legible; focus never dimmed
+```
