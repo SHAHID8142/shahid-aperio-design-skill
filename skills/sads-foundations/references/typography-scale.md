@@ -57,6 +57,20 @@ with reasons and examples — read
 
 **Typography as a system (merged from Design Motion reel, posted 2026-09-19, caption + browser watch 2026-12-24; narration complete, specimen panels unreadable and not used).** Same font, seven decisions. Five sizes maximum on one ratio (the source uses 1.25), never hand-picked pixels. Three text colours — primary, secondary, muted — do more than ten sizes: colour ranks inside a line, size ranks between blocks. Two weights, 400 and 600: regular for reading, semibold for scanning; when everything is bold nothing is. Line height moves opposite to size (about 1.1 on headings, 1.5 on body); one value everywhere is an AI tell. Tracking tightens above 24px (about −2%) and small uppercase labels open up (about +5%). Body measure 45–75 characters; cap the measure, not the container. Numbers in tables, prices, and timers use tabular figures so columns do not wobble. Most of this reinforces the rules above; the net-new framing is colour-ranks-within-line vs size-ranks-between-blocks and the explicit tracking values.
 
+- **Non-breaking pairs (Vercel `web-design-guidelines` audit,
+  2026-12-25).** Number + unit, shortcut keys, and brand names
+  use non-breaking spaces (`10&nbsp;MB`) so they never split
+  across lines; loading labels end with a true ellipsis
+  ("Saving…").
+
+- **Long tokens and heading balance (ui-ux-pro-max merge).**
+  URLs, IDs, and user content reflow with
+  `overflow-wrap: anywhere` inside a shrinkable flex/grid child
+  (`min-width: 0`); never `word-break: break-all` on normal prose.
+  Balanced wrapping on short headings is a progressive heuristic:
+  keep natural wrapping readable and never force final words
+  together with blanket non-breaking spaces.
+
 ## Checklist
 
 - [ ] Sizes from one ratio; four or five per screen at most
@@ -88,3 +102,5 @@ standing merge rule, extracted 2026-12-19 and rewritten in our own words;
 see `SOURCES.md` in the repo root. Type scale (posted 2026-11-25) and
 line length (posted 2026-11-28). Relative units, zoom, and
 weight-hierarchy guidance added as enhancements.
+Audit merge 2026-12-25: Vercel `web-design-guidelines` (MIT, repo README), attributed in `SOURCES.md`; own words, nothing copied.
+nextlevelbuilder `ui-ux-pro-max-skill` audit 2026-12-25 @ec6f956 (MIT, attributed; own words, nothing copied): merged rule above.

@@ -46,6 +46,16 @@ with reasons and examples — read
 
 **Grey scale construction (merged from Design Motion reel, posted 2026-12-23, caption + transcript read 2026-12-24).** Build 9–11 grey steps (50–900); every grey in the UI comes from the scale, no one-off hex values. Space steps by perceived lightness (OKLCH), not equal hex jumps: mid-scale neighbours 6–10 lightness points apart, and any grey within 3 points of an existing step merges into it. Tint greys with 2–4% of the brand/accent hue (rule 4). One job per step: 50/100 surfaces, 200/300 borders, 500 secondary text, 800/900 primary text — but secondary text must still pass 4.5:1 on the darkest surface it sits on; if 500 fails there, use 600. Dark mode does not flip the scale: page 900, cards 800, text 100 (not pure white; see `dark-mode-craft`). Borders over photos/coloured banners use alpha black/white — the scoped exception in rule 7. [Enhancement] Assign disabled and placeholder steps explicitly; the source leaves them unnamed and placeholder text still owes 4.5:1.
 
+- **Colour from the material, weighted by area (taste-skill
+  merge).** When palette comes from a photo/product, group sampled
+  colours perceptually (Oklab-style) and weight by how much of the
+  picture each colour covers: a small stamp in one corner must not
+  become the page background. A repeating colour inside the subject
+  can supply a solid ground only as a tested fill+ink pair;
+  neutral/transparent-only material yields no swatch — say so
+  instead of inventing one. Contrast is checked on final sRGB
+  values on the solid surface, and rechecked after any crop.
+
 ## Checklist
 
 - [ ] Screen proportions near 60-30-10; accent on ~3 elements max
@@ -71,3 +81,4 @@ with reasons and examples — read
 ## Source
 
 Two Design Motion reels merged as one skill under the owner's standing merge rule, extracted 2026-12-19 and rewritten in our own words; see `SOURCES.md` in the repo root. Colour ratio (posted 2026-11-20) and contrast ratios (posted 2026-11-14); WCAG thresholds checked correct.
+Leonxlnx `taste-skill` audit 2026-12-25 @bada7b7 (MIT, attributed; own words, nothing copied): merged rule above.

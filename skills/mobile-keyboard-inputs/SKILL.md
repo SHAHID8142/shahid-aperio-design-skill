@@ -38,6 +38,14 @@ with reasons and examples — read
 
 - [Enhancement] Suppress autocapitalize/autocorrect on email, username, code, and URL fields (`autocapitalize="none" autocorrect="off" spellcheck="false"`).
 
+- **IME composition Enter is not submit (ui-ux-pro-max merge).**
+  For custom Enter shortcuts, guard composition first
+  (`isComposing`/keyCode 229): the Enter that confirms a composed
+  character (Bangla, CJK, accented input) must never submit, send,
+  or advance the form. Keep newline/modifier policy explicit and
+  always provide a visible submit button so composition users are
+  not trapped.
+
 ## Anti-patterns
 
 - `type="number"` for OTP, phone, or money: spinners, letter E, leading zeros lost.
@@ -65,3 +73,4 @@ Owner request from Shahidul, 2026-12-24: the phone keyboard should adapt to the 
 4. Enter key label matches the action (next/done/search/send).
 5. No `type="number"` on codes, phone, or money; leading zeros preserved.
 6. Focused field, error, and primary action visible above the keyboard on iOS and Android.
+nextlevelbuilder `ui-ux-pro-max-skill` audit 2026-12-25 @ec6f956 (MIT, attributed; own words, nothing copied): merged rule above.

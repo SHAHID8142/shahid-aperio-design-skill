@@ -37,6 +37,19 @@ with reasons and examples — read
 - [Enhancement] Add a chart-choice table to the design system: question, form, scale rule, example.
 - [Enhancement] Test charts with the five-second rule: a new reader states the takeaway unprompted.
 
+- **Maps are charts with geography (ui-ux-pro-max merge).** Keep
+  tile/data attribution visible on load, never hidden by CSS.
+  Name the map region and pair it with a text summary plus a
+  feature list/table that follows the same filters. Keyboard
+  operation needs no drag: arrows pan, +/- zoom, markers
+  focusable, zoom buttons and search/coordinate input present.
+  Choropleth fills encode rates/densities, never raw counts (raw
+  totals get proportional symbols); sequential/perceptually
+  uniform ramps, no rainbow; categories carry label/shape as well
+  as hue. Popup attributes render as text, never interpolated
+  HTML. Cluster dense points at low zoom with counts; camera
+  flights are non-essential and off under reduced motion.
+
 ## Anti-patterns
 
 - A pie chart for a trend, or twelve overlapping lines instead of small multiples.
@@ -63,3 +76,4 @@ Owner-curated gap research, 2026-12-24 (SADS gap analysis): no existing skill co
 2. Annotation and takeaway titles on every chart.
 3. Colour encodes meaning, accessible palettes.
 4. Table pairing and sparse-data states designed.
+nextlevelbuilder `ui-ux-pro-max-skill` audit 2026-12-25 @ec6f956 (MIT, attributed; own words, nothing copied): merged rule above.

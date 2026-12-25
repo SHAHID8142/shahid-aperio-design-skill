@@ -168,3 +168,19 @@ Bad:  key "integration" = full access; websocket handler trusts it.
 Good: key scopes [orders:read]; write via REST denied, same attempt
       over websocket denied and logged.
 ```
+
+## RLS traps (Supabase audit, MIT)
+
+**Do:** grant + RLS as two locks, `TO authenticated` plus ownership
+predicate, UPDATE with SELECT+`USING`+`WITH CHECK`,
+`security_invoker` views, definer functions private and revoked.
+**Don't:** `auth.role()` checks, authz data in `user_metadata`,
+`SECURITY DEFINER` to silence a permission error.
+**Why:** each trap fails silently — empty results, or another
+tenant's rows — with no error to alert anyone.
+
+```text
+Bad:  create policy p on orders for select using (auth.role() = 'authenticated');
+Good: create policy p on orders for select to authenticated
+      using ((select auth.uid()) = user_id);
+```

@@ -57,6 +57,22 @@ with reasons and examples — read
   on the track (stuck children cannot self-drive). JS fallback is
   reveal-once IntersectionObserver, never a scroll listener/polyfill.
 
+- **Name transitioned properties; origin is meaning (Vercel
+  `web-design-guidelines` audit, 2026-12-25).** Never
+  `transition: all` — list properties explicitly, or unrelated
+  changes animate by accident. Set `transform-origin` from
+  where the element grows (popover from its trigger corner);
+  SVG transforms go on a `<g>` wrapper with
+  `transform-box: fill-box; transform-origin: center`.
+
+- **Preview the actual difference (taste-skill merge).** For a
+  visual choice, each labelled option previews its real effect
+  (not an icon of it); choosing restores prior choice, focus, and
+  scroll position on cancel/return. Animate the affected object,
+  keep a carried subject recognisable between sections, and check
+  the transition halfway and in reverse — resting states alone
+  hide the break. Native scroll, keys, and touch stay native.
+
 ## Checklist
 
 - [ ] Only transform/opacity animated (clip/filter sparing)
@@ -85,3 +101,5 @@ with reasons and examples — read
 
 Owner-curated (Web Standards: WAI-ARIA APG, WCAG 2.2 AA, Core Web Vitals, Production UI), added 2026-12-20. Not sourced from a reel or short; no creator credit applies. Rules grounded in the WAI-ARIA Authoring Practices Guide, WCAG 2.2 AA, Core Web Vitals, and production frontend practice; additions beyond those standards are marked `[Enhancement]`.
 Starred-repo audit merge 2026-12-25, own words: emil interrupt/layout-shift discipline folded into rule 6 (test side in `testing-qa-automation`). Licence not stated in audit brief; no text/code copied.
+Audit merge 2026-12-25: Vercel `web-design-guidelines` (MIT, repo README), attributed in `SOURCES.md`; own words, nothing copied.
+Leonxlnx `taste-skill` audit 2026-12-25 @bada7b7 (MIT, attributed; own words, nothing copied): merged rule above.

@@ -35,6 +35,14 @@ with reasons and examples — read
   body leading 1.6-1.8 and headings 1.3-1.4, hype/greeting copy
   cut like any filler.
 
+- **Grade RTL compatibility before recommending a style
+  (ui-ux-pro-max merge).** Classify each candidate style/product
+  pattern full (mirrors cleanly), partial (mirrors but icons,
+  carousels, motion paths, and charts need per-component checks),
+  or caveats (the pattern encodes reading direction). State the
+  grade before recommending; for a strict RTL build propose a
+  mirrorable alternative instead of discovering breakage late.
+
 ## Checklist
 
 - [ ] Logical properties only
@@ -59,3 +67,4 @@ with reasons and examples — read
 
 Gap-audit adoption 2026-12-20, inspired by Unslop by Damir Sokolovsky (CC BY 4.0), Impeccable (Apache-2.0), Hallmark (MIT) — gap-audit inspiration, rewritten; no endorsement. Rules rewritten in
 SADS measurable format; no external text copied.
+nextlevelbuilder `ui-ux-pro-max-skill` audit 2026-12-25 @ec6f956 (MIT, attributed; own words, nothing copied): merged rule above.

@@ -129,6 +129,36 @@ evidence gates (`verification-gates`).
     what changed, how many rows were touched, how long it took,
     what was verified, and what the way back still is.
 
+14. **Postgres naming, keys, and types (Supabase audit).** Lowercase
+    `snake_case` identifiers only: Postgres folds unquoted names to
+    lowercase, so a quoted `"userId"` column needs quotes in every
+    query forever and breaks ORMs/tools/agents that guess the fold —
+    configure the ORM to emit snake_case, never accept quoted
+    camelCase from a generator. Keys: `bigint GENERATED ALWAYS AS
+    IDENTITY` over legacy `serial`; where ids must be distributed or
+    unguessable, time-ordered UUIDv7/ULID over random UUIDv4, whose
+    scattered inserts fragment the primary-key index on large tables
+    (check current platform support before adopting an extension).
+    Types: `bigint` not `int` for ids, `text` not arbitrary
+    `varchar(255)`, `timestamptz` not bare `timestamp`, real `boolean`
+    not string flags, exact `numeric` for money (rule 2).
+15. **Idempotent constraint DDL (Supabase audit).** Postgres has no
+    `ADD CONSTRAINT IF NOT EXISTS` — that syntax errors. Guard with a
+    `DO` block checking `pg_constraint` (name + table) before adding,
+    so a re-run migration is a no-op instead of a failure; verify
+    afterwards by querying `pg_constraint`, not by trusting the script.
+16. **Know which schema workflow the project uses (Supabase audit).**
+    Declarative project (desired-state schema files): edit the state
+    files, generate the migration, review the generated SQL (rule 9) —
+    never hand-write the migration first. Imperative project: iterate
+    with direct SQL on the local/dev database, then generate one clean
+    migration from the diff; recording a migration-history entry on
+    every experiment makes the eventual diff empty or conflicting.
+    Either way, run the platform's schema/security advisors (or the
+    equivalent lint) and fix findings before committing the migration,
+    and discover CLI commands via `--help` at the installed version
+    instead of guessing flags from memory.
+
 ## Anti-patterns
 
 - Editing an already-applied migration; hand-editing live schema.
@@ -155,6 +185,9 @@ evidence gates (`verification-gates`).
 - [ ] Rehearsed on restored/anonymised production-shaped data
 - [ ] Rollback or honest roll-forward plan named in plain words
 - [ ] Row counts, errors, and key journeys checked after landing
+- [ ] Lowercase snake_case identifiers; identity/time-ordered keys; `bigint`/`text`/`timestamptz`/`boolean` types
+- [ ] Constraint DDL idempotent (guarded, no `IF NOT EXISTS` fiction); advisors clean before commit
+- [ ] Workflow matched: declarative state edited + migration generated, or imperative diff generated once
 
 ## Verify
 
@@ -170,6 +203,9 @@ evidence gates (`verification-gates`).
 5. Rollback test: the named way back was actually exercised on
    staging (restore or reverse), or the report states plainly
    that it is forward-fix only and why.
+6. Re-run test: applying the migration twice succeeds (second run a
+   no-op); schema advisors report no new findings; no quoted
+   mixed-case identifier exists in the new DDL.
 
 ## Source
 
@@ -180,3 +216,6 @@ row-level-security specifics marked [Enhancement] follow standard
 database migration practice; check the chosen database's current
 official docs for its exact online-DDL syntax before use. No
 source creator is quoted.
+Starred-repo audit merge 2026-12-25, own words: rules 14–16 from
+supabase/agent-skills (`supabase` + `supabase-postgres-best-practices`,
+MIT, Copyright 2026 Supabase; attributed, nothing copied verbatim).

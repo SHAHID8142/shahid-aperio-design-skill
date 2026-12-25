@@ -49,6 +49,18 @@ with reasons and examples — read
 
 - **Optimism has a boundary (merged from Design Motion reel, posted 2026-07-31):** "fast apps cheat" with optimistic UI only where rule 2 allows — safe, reversible actions. Orders and payments confirm from the server response, never from local assumption; see `app-security-hardening`.
 
+- **Stream and transition, don't block (Vercel
+  `vercel-react-best-practices` audit, 2026-12-25; React
+  projects only).** Suspense boundaries wrap slow regions so
+  the shell and fast content stream first, with skeletons per
+  rules 6–9 — one boundary around the whole page is a spinner
+  with extra steps. Non-urgent updates (filtering, tab
+  switches, search results) run as transitions
+  (`startTransition`/`useTransition`) or deferred values
+  (`useDeferredValue`) so typing and tapping stay responsive;
+  the pending state is shown on the stale content, never by
+  blanking it.
+
 ## Checklist
 
 - [ ] Safe actions update on tap; payments/deletes show real pending
@@ -78,3 +90,4 @@ with reasons and examples — read
 Two Design Motion reels merged as one skill under the owner's standing merge rule, extracted 2026-12-19 and rewritten in our own words; see `SOURCES.md` in the repo root. Optimistic UI (posted 2026-11-22) and skeleton loading (posted 2026-11-06). Reduced-motion guidance added as an enhancement.
 
 Skeleton-rows rule merged from a ReUI reel (posted 2026-12-15) under the owner's standing merge rule.
+Audit merge 2026-12-25: Vercel `vercel-react-best-practices` (MIT), attributed in `SOURCES.md`; own words, nothing copied.

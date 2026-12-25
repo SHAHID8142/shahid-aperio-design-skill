@@ -37,6 +37,17 @@ with reasons and examples — read
 - [Enhancement] Keep a research repository: study, tasks, findings, decisions, retest results, searchable by flow.
 - [Enhancement] Add a five-user test to the definition of done for major flows, budgeted like QA.
 
+- **Catalogue/guidance search discipline (ui-ux-pro-max merge).**
+  Querying any design catalogue, guidance base, or component
+  library: one dominant intent per query (2-5 meaningful terms
+  plus one constraint — product, platform, or interaction),
+  verify the top result's identity and fit for this product and
+  platform before applying it, retry once narrower/explicit when
+  empty or off-topic, then stop. No verified match = say so and
+  label general guidance as fallback; never persist or present
+  unverified catalogue output as a match, and never put private
+  project data in the query.
+
 ## Anti-patterns
 
 - "Do you like it?" opinion tours instead of participants attempting realistic tasks.
@@ -63,3 +74,4 @@ Owner-curated gap research, 2026-12-24 (SADS gap analysis): no existing skill co
 2. Behaviour measured before opinion collected.
 3. Heuristics and analytics combined, neither alone.
 4. Findings owned, fixed, and retested.
+nextlevelbuilder `ui-ux-pro-max-skill` audit 2026-12-25 @ec6f956 (MIT, attributed; own words, nothing copied): merged rule above.

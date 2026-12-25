@@ -134,10 +134,11 @@ another agent's chunk (read record per `agent-handoff-and-logs` first).
    assumption never substitutes for an owed answer. Grill open
    decisions singly; one term per concept in `CONTEXT`; ADR only
    if hard-to-reverse + surprising + trade-off. Ref detail.
+13b. **Decision frontier + domain sharpening (mattpocock audit).** Dependency-order owed questions, recompute per answer (rule 2/13 caps win); facts looked up, decisions owner's, build after confirmed shared understanding. Sharpen terms live (glossary conflicts, canonical/qualified terms, edge scenario, stated-vs-code asked); glossary updated immediately, domain-only, lazy files; load-bearing rejections recorded. Detail: reference.
 14. **Anti-patterns — refuse these shapes.** See `## Anti-patterns` below.
 ## Phase table
 
-Interview (no PROJECT) → PROJECT.md confirmed. Roadmap → chunk list + deploy named. Contract Lock (where required) → contract approved, version recorded. Preview → archetype preview approved. Pivot (any chunk) → records + impact approved. Chunk → renders, states, audit/break-test logged. Gate → owner approval/corrections recorded. Ship → live verified, rollback named, sign-off + autopsy logged.
+Interview → Roadmap → Contract Lock (where required) → Preview → Chunk → Gate → Ship; Pivot any chunk. Exits per rule 8.
 
 ## Checklist
 
@@ -145,10 +146,11 @@ Interview (no PROJECT) → PROJECT.md confirmed. Roadmap → chunk list + deploy
 - [ ] Unknowns defaulted + recorded, nothing invented; old project scanned, nothing broken; `docs/PROJECT.md` owner-confirmed
 - [ ] Archetype + track recorded; Contract Lock done where required; preview form per archetype (/_preview framework, HTML static only)
 - [ ] Phase recorded in BUILD-STATE; no phase skipped unwaived; sads-gate.mjs exit 0 at Gate/Ship
-- [ ] Every sign-off opened with plain summary (see/do · data · why · breaks); UI approval had URL + 3–5 click-test; no raw-diff approval asked
+- [ ] Plain summary + URL/click-test at sign-off; no raw-diff approval
 - [ ] Checkpoint tag recorded before each chunk/pivot; Do-Not-Repeat list read, ≤10 bullets
 - [ ] Only current phase's skills loaded (3–6, max 8); exit check evidenced before advancing
-- [ ] Stack before code; destructive actions owner-approved; gap check passed (4 tests) before asking; decisions grilled singly, glossary/ADR 3-test
+- [ ] Stack before code; destructive actions approved; gap check passed; grill singly, ADR 3-test
+- [ ] Frontier ordered; terms sharpened, glossary inline
 
 ## Anti-patterns
 
@@ -157,7 +159,7 @@ Interview (no PROJECT) → PROJECT.md confirmed. Roadmap → chunk list + deploy
 - "Make no mistakes" briefs; stack = AI tool's name; destructive action on vague "clean up"; auto-fix merged ungated.
 - Jargon/rubber-stamp approvals, raw-diff approval, "build passes" with no URL/click-test; no checkpoint; panic undo destroying work/live data; Do-Not-Repeat >10 or generic.
 - All skills loaded; uncheckable "make it premium" instructions; silent defaults.
-- Web ceremony forced on API/CLI/desktop/mobile work; CRM as plain web-site (no Contract Lock); code changed, records stale; full ceremony on a one-line fix, or Fast track skipping floors.
+- Web ceremony on API/CLI/mobile; CRM as web-site; stale records; full ceremony on one-line fix; Fast skipping floors.
 
 ## Verify
 
@@ -175,14 +177,16 @@ Interview (no PROJECT) → PROJECT.md confirmed. Roadmap → chunk list + deploy
 8. Pivot test: change a role/state mid-build in a fixture project; records + impact list update and
    owner approval precede any code change; shared-token change triggers full tests + earlier-chunk smoke
    before the gate.
-9. Non-coder test: reports open see/do · data · why · breaks; UI approval has URL + 3–5 click-test, zero console/build errors; checkpoint exists and "আগের অবস্থায় ফেরত নাও" restores it preserving current work; Do-Not-Repeat ≤10.
-10. Grill/gap test: a repo-answerable or delegated choice is never asked; an outcome-changing unsettled choice gets ≤3 questions with recommendations and dependent work waits; decisions grill singly; reversible unsurprising choice = DECISIONS line, not ADR.
+9. Non-coder test: plain summary + URL/click-test, zero console errors; rollback phrase restores checkpoint preserving work; Do-Not-Repeat ≤10.
+10. Grill/gap test: repo-answerable choice never asked; outcome-changing choice ≤3 questions + recommendations, dependent work waits; reversible choice = DECISIONS line, not ADR.
+10b. Frontier test: dependent question deferred; fuzzy term split same round; contradiction asked.
 11. Ladder test: ask "what stack is this on, where does it run, what breaks first?" — answers come from
    PROJECT/DECISIONS files, not the agent's memory; a vague "clean up unused tables" stops for named-target
    approval, drops nothing.
 
 ## Source
 
-Owner request 2026-12-25; audits added archetypes/Contract Lock/Pivot/Non-Coder Protocol. Engineer ladder: Artem Techman reel.
-mattpocock merge 2026-12-25, own words: grill/glossary/ADR rule 13; licence unstated in brief, nothing copied.
-Karpathy audit 2026-12-25, own words: anshuxinha/karpathy-skills-extended @8fe0d8d (MIT, Anshuman Sinha) four-test gap check merged into rule 13 — sharper than interview-only questioning; its four coding rules duplicate verification-gates.
+Owner request 2026-12-25; archetypes/Contract Lock/Pivot/Non-Coder Protocol; ladder: Artem Techman reel.
+mattpocock merge 2026-12-25, own words: grill/glossary/ADR rule 13.
+mattpocock/skills re-audit 2026-12-25 @688f28b (MIT, Matt Pocock; attributed, own words): rule 13b; ask-whole-frontier rejected, SADS caps win.
+Karpathy audit 2026-12-25: anshuxinha/karpathy-skills-extended @8fe0d8d (MIT) four-test gap check, rule 13; coding rules duplicate verification-gates.

@@ -38,6 +38,17 @@ with reasons and examples — read
   decorative link to it. Name-covered check: reads as its category,
   job doable, cleaner and more distinctive than category standard.
 
+- **Section sequence answers questions (taste-skill merge).**
+  Plan the page as a sequence where each section answers one new
+  visitor question with evidence; the offer is explained on first
+  scroll, prices stay with their terms where people choose, and
+  scale/composition changes midway so the page does not repeat one
+  split. Portfolio: change viewing distance by the second project
+  (close detail after overview, or reverse). Section count follows
+  the questions — a fixed quota padded with filler sections fails
+  rule 3. [Enhancement] Write the question list before sections;
+  a section with no question is cut.
+
 ## Checklist
 
 - [ ] Name the job first
@@ -60,3 +71,4 @@ with reasons and examples — read
 
 Gap-audit adoption 2026-12-20, inspired by Hallmark (MIT) — gap-audit inspiration, rewritten; no endorsement. Rules rewritten in
 SADS measurable format; no external text copied.
+Leonxlnx `taste-skill` audit 2026-12-25 @bada7b7 (MIT, attributed; own words, nothing copied): merged rule above.

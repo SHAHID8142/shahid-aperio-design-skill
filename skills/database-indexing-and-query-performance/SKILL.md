@@ -83,6 +83,43 @@ server (use `state-management`).
     test key queries against row counts resembling production — a query
     that is instant on 100 demo rows can scan for seconds on real data.
 
+13. **Postgres index shapes beyond plain B-tree (Supabase audit).**
+    Partial index when queries always carry the same filter
+    (`WHERE deleted_at IS NULL`, `WHERE status='pending'` — smaller,
+    cheaper writes); covering index `INCLUDE (cols)` for columns only
+    selected, enabling index-only scans; GIN for JSONB containment
+    (`@>`, `?` — `jsonb_path_ops` if only `@>`, expression index for one
+    hot key `((attrs->>'brand'))`), arrays and full-text; GiST for
+    ranges/geometry/nearest-neighbour; BRIN for huge append-only
+    time-series. Full-text: generated `tsvector` column + GIN +
+    `@@`/`ts_rank`, never `LIKE '%term%'` (no index can serve it).
+    Foreign keys are not auto-indexed in Postgres — a missing FK index
+    also makes parent `DELETE`/`CASCADE` scan the child table; audit
+    `pg_constraint` for FKs with no covering index.
+14. **Keyset (cursor) pagination for deep lists (Supabase audit).**
+    `OFFSET n` scans and discards n rows, so deep pages degrade
+    linearly and rows shift under inserts. Page by last-seen sort key
+    instead: `WHERE (created_at, id) > ($1, $2) ORDER BY created_at, id
+    LIMIT 20` — cursor carries every sort column plus a unique
+    tiebreaker, served by the matching composite index at any depth.
+    OFFSET stays acceptable only for small, shallow, jump-to-page-N
+    admin lists.
+15. **Atomic write patterns, not check-then-act (Supabase audit).**
+    Insert-or-update is one `INSERT ... ON CONFLICT (key) DO UPDATE
+    SET col = EXCLUDED.col` (or `DO NOTHING` for insert-or-ignore) —
+    SELECT-then-INSERT races and one writer gets a duplicate-key error.
+    Bulk loads are multi-row `INSERT` batches (~hundreds–1000 rows) or
+    `COPY` for imports, never one round trip per row.
+16. **Measure by total time; keep planner statistics honest (Supabase
+    audit).** Rank queries by total time (`pg_stat_statements`:
+    calls × mean), not slowest single run — a 5ms query called 100k
+    times outranks a rare 500ms one. Read `EXPLAIN (ANALYZE, BUFFERS)`:
+    rows removed by filter = poor selectivity, buffers read ≫ hit =
+    not cached, external-merge sort = `work_mem` too low. Stale
+    statistics make the planner choose scans: `ANALYZE` after bulk
+    loads, and tune autovacuum scale factors down on high-churn tables
+    instead of disabling it.
+
 ## Checklist
 
 1. Schema audited: indexes exist for filtered, joined, and sorted columns
@@ -96,6 +133,9 @@ server (use `state-management`).
 8. List endpoints paginate with a capped page size; no N+1 patterns.
 9. p95 query time monitored; key queries tested at production-like row
    counts.
+10. Partial/covering/GIN/GiST/BRIN shapes considered; FKs indexed;
+    deep lists keyset-paginated; upserts atomic; bulk writes batched.
+11. Top queries ranked by total time; statistics fresh after bulk loads.
 
 ## Anti-patterns
 
@@ -129,6 +169,9 @@ server (use `state-management`).
    no per-row query fan-out on list screens.
 5. Check p95 query time is dashboarded or alertable, and unused-index
    reporting has been reviewed.
+6. Page to a deep cursor (e.g. page 1000 equivalent) and time it
+   against page 1 — keyset cost stays flat; run two concurrent upserts
+   of the same key — both succeed, one row results.
 
 ## Source
 
@@ -140,3 +183,7 @@ Rule 3 flags an ambiguous caption phrase and marks its interpretation.
 The caption's row-count scare line is flagged as unverified hyperbole in
 Anti-patterns and is not repeated as fact. Rules marked [Enhancement] are
 standards-based additions beyond the source.
+Starred-repo audit merge 2026-12-25, own words: rules 13–16 from
+supabase/agent-skills `supabase-postgres-best-practices` (MIT, Copyright
+2026 Supabase; attributed, nothing copied verbatim). Its multiplier
+claims (100–1000x etc.) are not repeated as fact — measure per rule 7.

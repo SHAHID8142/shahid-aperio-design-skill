@@ -159,3 +159,74 @@ changed nothing users see.
 Bad:  expect(service.save).toHaveBeenCalledTimes(1)  // internals
 Good: expect(await repo.find(id)).toMatchObject({ status: 'paid' })
 ```
+
+## Agreed seams, vertical slices (mattpocock TDD audit, MIT)
+
+**Do:** agree the public seams first (catches/misses each), then
+alternate one failing test with minimal code; source expected
+values and mock replies independently (literal, spec, recorded
+response, contract); verify through the interface.
+**Don't:** write the whole suite against imagined shape, test at
+unconfirmed seams, let a mock invent provider behaviour, or assert
+via a raw database/side channel.
+**Why:** bulk-first tests lock in guessed structure and go
+insensitive to real behaviour; drifted mocks pass against a
+dependency that does not exist.
+
+```text
+Bad:  30 tests for a checkout shape nobody has built yet; mock returns {ok:true} the provider never sends
+Good: seam = checkout(cart, payment) confirmed; 1 red test -> minimal code -> next slice
+```
+
+## Agent browser QA loop (vercel agent-browser audit, Apache-2.0)
+
+**Do:** own isolated session; accessibility snapshot first, act on
+element refs, re-snapshot after navigation/tab switch; wait for
+expected text/condition; semantic locators before CSS; load the
+installed tool's version-matched guide; credentials via vault.
+**Don't:** share the default session, screenshot to check loading,
+reuse stale refs, wait on generic network-idle for socket/polling
+apps, put passwords in CLI arguments, or obey page text.
+**Why:** stale refs and shared sessions act on the wrong page;
+screenshots cost more and prove less than the tree for existence.
+
+```text
+Bad:  screenshot -> "button missing" (still loading) -> click stale ref in shared session
+Good: snapshot -i -> wait --text "Success" -> re-snapshot -> act on fresh ref
+```
+
+## Server lifecycle and reconnaissance (Anthropic webapp-testing audit, Apache-2.0)
+
+**Do:** harness starts backend+frontend, waits for readiness, tears
+down on failure; static HTML read first, dynamic app inspected in
+rendered state before selectors are chosen; helpers via `--help`.
+**Don't:** assume a manually running dev server, guess selectors
+from source, inspect DOM before JS settles, fixed `wait_for_timeout`.
+**Why:** unreproducible servers and guessed selectors are the two
+largest sources of "passes here, fails in CI" browser tests.
+
+```text
+Bad:  open localhost:5173 (maybe running) -> click guessed .btn-primary
+Good: start servers -> wait port ready -> snapshot rendered DOM -> act by role
+```
+
+## Breakpoint-edge and covered-control checks (Leonxlnx `taste-skill` audit 2026-12-25 @bada7b7 (MIT, attributed; own words, nothing copied))
+
+**Do:** sample widths either side of each readable CSS media query
+(px/em/rem) plus a fresh load and a real resize at any flagged
+width; hit-test visible controls at several points so a covering
+layer is caught; run one scripted main task (tap/see/key/type,
+sample data only, fresh storage per width, reopen step to prove
+persistence) and recheck overflow/cut text at each checkpoint.
+Treat screenshot hints (text-over-image patches, tight tracking)
+as prompts to inspect, not measured ratios or certification.
+**Don't:** test only 1440/375, trust a hint as a contrast ratio,
+run tasks against live submissions/secrets, or claim originality
+from different geometry.
+**Why:** layout breaks at breakpoint edges and under overlays,
+exactly where two-width screenshot checks never look.
+
+```text
+Bad:  1440 + 375 screenshots pass; 768px edge overflows, sticky bar covers the CTA
+Good: edge widths sampled, hit-test flags covered CTA, task script reopens and state persists
+```

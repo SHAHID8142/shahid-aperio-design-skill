@@ -37,6 +37,18 @@ with reasons and examples — read
   named angle; straight-on device with HTML overlay rotated together
   so text stays real; same-story data across elements.
 
+- **Inspect supplied material before layout (taste-skill merge).**
+  Contact-sheet the actual assets uncropped, with filename and
+  dimensions: check extremes of shape/scale, choose sequence, mark
+  details worth a closer crop. For film, sample start, end, and
+  picture-change frames before picking a poster; play the clip to
+  verify the moment. Mark the keep-rectangle (subject that must
+  survive) as percentages of the original, then test that crop at
+  every shipped size: frame size and `object-position` are chosen
+  together, and empty grey in the test means the frame shape is
+  wrong, not that the photo needs stretching. Private/client
+  previews stay local, never uploaded for inspection.
+
 ## Checklist
 
 - [ ] Slots always render
@@ -60,3 +72,4 @@ with reasons and examples — read
 
 Gap-audit adoption 2026-12-20, inspired by Hallmark (MIT) — gap-audit inspiration, rewritten; no endorsement. Rules rewritten in
 SADS measurable format; no external text copied.
+Leonxlnx `taste-skill` audit 2026-12-25 @bada7b7 (MIT, attributed; own words, nothing copied): merged rule above.

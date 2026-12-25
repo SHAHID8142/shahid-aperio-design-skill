@@ -81,3 +81,18 @@ on a schedule, p95 monitored.
 3. List endpoints cap page size; no per-row query fan-out on list screens.
 4. Unused indexes identified and dropped; unique invariants enforced by
    constraints, not only app code.
+
+## Postgres shapes, keyset, upsert (Supabase audit, MIT)
+
+**Do:** partial index for the always-on filter, `INCLUDE` for
+select-only columns, GIN for JSONB/full-text, keyset cursor carrying
+all sort columns + tiebreaker, `ON CONFLICT` upsert, batched inserts.
+**Don't:** `LIKE '%term%'` search, deep `OFFSET`, SELECT-then-INSERT,
+one insert per row, B-tree on a JSONB containment query.
+**Why:** each wrong shape silently falls back to scanning or racing;
+the right shape makes the database do the work once, atomically.
+
+```text
+Bad:  ... ORDER BY created_at LIMIT 20 OFFSET 199980  -- scans 200k rows
+Good: WHERE (created_at, id) > ($1, $2) ORDER BY created_at, id LIMIT 20
+```

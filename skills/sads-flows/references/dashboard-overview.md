@@ -38,6 +38,13 @@ with reasons and examples — read
 
 **AI-dashboard tells (merged from Design Motion reel, posted 2026-09-08, caption + browser watch 2026-12-24; narration complete, tell cards 02–05 not frozen cleanly).** Five tells, five fixes. Gradient on header, button, and chart fill: generated UI paints gradients where it has nothing to say — one flat accent so colour means something (see `gradient-color`, `color-system`). Icons in pastel tiles, a colour per card: decoration, not information — drop the tiles, the number is the hero. Four identical cards, same size and badge: no hierarchy is a spreadsheet with padding — one primary metric big, the rest secondary, the eye lands once. Large corners and drop shadow on everything: when every card floats, nothing does — hairline borders, tighter radius on smaller parts, shadow only on what opens above the page (see `elevation-shadow-system`). Placeholder copy and shapeless numbers: name the period, use tabular digits, a sparkline instead of a percentage badge (see `honest-charts`). Flagged: the source's auto-fix plugin claim is promotional and unverified, not repeated.
 
+- **Reconcile after filtering (taste-skill merge).** Pair every
+  answer with its evidence and every edit with its visible effect;
+  group label, value, and unit at reading size. After any filter,
+  totals reconcile with the visible rows (or the difference is
+  labelled), and count-vs-share views state which denominator
+  each uses — a share can fall while the count rises.
+
 ## Checklist
 
 - [ ] Status dot + word, no alarm-coloured cards
@@ -62,3 +69,4 @@ with reasons and examples — read
 ## Source
 
 Design Motion reel, posted 2026-11-01, extracted 2026-12-19/20 from on-screen text in the browser (no transcript exists); see `SOURCES.md`. The source used one vendor's dashboard as example; rules generalised, no endorsement.
+Leonxlnx `taste-skill` audit 2026-12-25 @bada7b7 (MIT, attributed; own words, nothing copied): merged rule above.

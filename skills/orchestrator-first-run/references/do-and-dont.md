@@ -171,3 +171,27 @@ Good: "Hide, mark inactive, or remove? Recommend inactive
        (matches this table). Waiting on that; reading code meanwhile."
        Rename with one reading -> just rename, no question.
 ```
+
+## Decision frontier, live domain sharpening (mattpocock audit, MIT)
+
+**Do:** keep owed questions dependency-ordered — ask only what
+settled answers already unblock, recompute after each answer, and
+confirm shared understanding before acting. Sharpen terms as they
+surface: conflict with the glossary is called out, fuzzy words get
+one canonical term, generic nouns are qualified by their owner
+("Message Action", not "Action") inside one context, edge scenarios
+probe concept boundaries, and stated behaviour is checked against
+the code. Glossary edits land immediately; the glossary stays
+implementation-free; files are created lazily at first entry.
+**Don't:** dump the whole decision tree in one round, batch glossary
+updates for later, turn the glossary into a spec/scratchpad, or
+record an ADR for an ephemeral rejection.
+**Why:** dependent questions asked early collect guesses that the
+parent answer then invalidates; fuzzy terms silently fork the model
+across code, docs and tests.
+
+```text
+Bad:  Q1 hosting? Q2 database? Q3 auth? (Q2/Q3 depend on Q1) + "account" everywhere
+Good: "First: who edits content — you or me? Recommend you (CMS)."
+      -> settles hosting/auth branches; "Customer" vs "Login" split in glossary now
+```

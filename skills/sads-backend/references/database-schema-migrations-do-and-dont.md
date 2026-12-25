@@ -123,3 +123,19 @@ you approve. Way back until then: previous code + old column.
 4. Time the migration on a restored backup copy, not empty dev.
 5. State the way back in one plain sentence — or admit
    forward-fix only, with the guard named.
+
+## Naming and idempotent DDL (Supabase audit, MIT)
+
+**Do:** lowercase `snake_case`, `bigint ... identity` or time-ordered
+UUID, guarded `DO`-block constraint adds, generate migrations from
+declared state/diff and review them.
+**Don't:** quoted `"userId"`, random UUIDv4 primary keys on hot
+tables, `ADD CONSTRAINT IF NOT EXISTS` (syntax error in Postgres),
+a migration-history entry per experiment.
+**Why:** each is a small naming/syntax choice that taxes every later
+query, insert, and migration run.
+
+```text
+Bad:  CREATE TABLE "Users" ("userId" bigint PRIMARY KEY);
+Good: CREATE TABLE users (user_id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY);
+```

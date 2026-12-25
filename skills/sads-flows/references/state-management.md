@@ -54,6 +54,21 @@ with reasons and examples — read
 23. **Race conditions are states too.** Double-tap submit, slow response overwriting newer data, out-of-order replies: disable or dedupe in-flight actions, ignore stale responses, last-write-wins only where harmless.
 24. **Announce state changes.** Screen readers hear loading finished, error appeared, item saved (`aria-live` politeness matched to urgency); visual-only state excludes people.
 
+- **React render discipline (Vercel `vercel-react-best-practices`
+  audit, 2026-12-25; React projects only).** Derive state
+  during render, never mirror props/state into state via an
+  effect; interaction logic lives in event handlers, not
+  effects watching a flag. Effect dependencies are primitives
+  where possible; expensive initial state uses lazy init;
+  updates from previous value use functional setState;
+  components are never defined inside components (remount
+  destroys state/focus). Subscribe to the derived boolean the
+  UI needs, not the raw changing value, and do not subscribe
+  to state only read inside callbacks. Client data fetching
+  dedupes identical in-flight requests; global listeners are
+  registered once (passive for scroll/touch); persisted
+  client storage is versioned, minimised, and migratable
+  (rule 14).
 - [Enhancement] Keep a written state inventory per screen (state × trigger × UI × recovery) in the project docs; unlisted states are untested states.
 - [Enhancement] Seed demo/test data for every state (empty, partial, stale, conflict, permission) so reviewers can see them without engineering tricks.
 
@@ -85,3 +100,4 @@ Owner request from Shahidul, 2026-12-24: a comprehensive, powerful state-managem
 3. Optimistic only where safe; pending visible per item; undo over confirm.
 4. Work survives refresh, crash, offline, and back navigation.
 5. Races handled; state changes announced to assistive technology.
+Audit merge 2026-12-25: Vercel `vercel-react-best-practices` (MIT), attributed in `SOURCES.md`; own words, nothing copied.

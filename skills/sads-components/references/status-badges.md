@@ -30,6 +30,16 @@ with reasons and examples — read
 
 - [Enhancement] Status is text, not colour alone; where status changes live, updates use `aria-live="polite"` sparingly.
 
+- **Live counts and chip overflow (ui-ux-pro-max merge).** A
+  changed badge count announces as one complete contextual phrase
+  ("3 unread messages") in a single polite live region, without
+  moving focus; atomic updates only when the phrase needs it.
+  Choose badge vs chip vs tag by semantics (state vs removable
+  value vs category); wrap a chip collection before shrinking
+  labels, and a `+n` overflow is an operable disclosure naming
+  what it hides, reachable by pointer and keyboard — essential
+  labels are never silently truncated away.
+
 ## Checklist
 
 - [ ] Exactly four status meanings mapped to four colours
@@ -56,3 +66,4 @@ with reasons and examples — read
 ## Source
 
 Design Motion reel, posted 2026-11-23, extracted 2026-12-19 and rewritten in our own words; see `SOURCES.md` in the repo root. Contrast verification and consistent-mapping guidance added as enhancements under the owner's standing enhanced-version rule.
+nextlevelbuilder `ui-ux-pro-max-skill` audit 2026-12-25 @ec6f956 (MIT, attributed; own words, nothing copied): merged rule above.

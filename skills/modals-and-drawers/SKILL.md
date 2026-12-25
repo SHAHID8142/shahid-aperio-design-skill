@@ -32,6 +32,10 @@ with reasons and examples — read
 7. **No stacked modals.** Steps transition inside one dialog; complex workflows move to a dedicated page.
 8. [Enhancement] `prefers-reduced-motion`: overlay enter/exit becomes instant or fade-only.
 
+- **Contain scroll chaining (Vercel `web-design-guidelines`
+  audit, 2026-12-25).** Modal/drawer/sheet scroll containers
+  use `overscroll-behavior: contain` so reaching the end does
+  not scroll or rubber-band the page behind (rule 5).
 - [Enhancement] Global focus system outside dialogs follows `keyboard-and-focus-system`.
 
 
@@ -62,3 +66,4 @@ with reasons and examples — read
 ## Source
 
 Owner-curated (Web Standards: WAI-ARIA APG, WCAG 2.2 AA, Production UI), added 2026-12-20. Not sourced from a reel or short; no creator credit applies. Rules grounded in the WAI-ARIA Authoring Practices Guide patterns, WCAG 2.2 AA criteria, and production frontend practice; additions beyond those standards are marked `[Enhancement]`.
+Audit merge 2026-12-25: Vercel `web-design-guidelines` (MIT, repo README), attributed in `SOURCES.md`; own words, nothing copied.

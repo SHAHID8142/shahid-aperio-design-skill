@@ -72,3 +72,19 @@ Query speed first: `database-indexing-and-query-performance`. Schema and
 migrations: `database-schema-migrations`. Multi-shard writes:
 `saga-distributed-workflows`. Tenancy isolation: `backend-auth-rbac`.
 Backup/restore proof: `ship-safely`.
+
+## Pooling and locks (Supabase audit, MIT)
+
+**Do:** pooler in transaction mode, short transactions with external
+calls outside, one lock order, `SKIP LOCKED` job claims, advisory
+lock for singletons.
+**Don't:** connection per request, payment HTTP call inside `BEGIN`,
+named prepared statements behind transaction pooling, workers
+queueing on one row lock.
+**Why:** connection and lock exhaustion look like "the database is
+slow" but no index or shard fixes them.
+
+```text
+Bad:  BEGIN; SELECT ... FOR UPDATE; call payment API (3s); UPDATE; COMMIT;
+Good: call payment API; UPDATE ... WHERE status='pending' RETURNING *;
+```

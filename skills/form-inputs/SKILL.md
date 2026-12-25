@@ -47,6 +47,13 @@ with reasons and examples — read
 
 - **Dropdown is not the default choice control.** AI defaults to dropdowns because they compress any option count; choose by count and comparison need instead. [Enhancement] 2 options = toggle/segmented, 3–5 visible options = radio/segmented, 6+ or space-constrained = dropdown, long searchable lists = combobox (merged from Memorisely reel, 2026-11-02, caption-extracted).
 
+- **One hit target for choice controls (Vercel
+  `web-design-guidelines` audit, 2026-12-25).** Checkbox/radio
+  label + control share a single clickable target with no dead
+  zone between box and text; every input also carries a
+  meaningful `name` (rule 6) so submission, autofill, and
+  password managers can identify it.
+
 ## Checklist
 
 - [ ] Visible label outside every field
@@ -73,3 +80,4 @@ with reasons and examples — read
 ## Source
 
 Design Motion reel, posted 2026-11-18, extracted 2026-12-19 and rewritten in our own words; see `SOURCES.md` in the repo root. Error-text, assistive-linking, and help-text guidance added as enhancements under the owner's standing enhanced-version rule.
+Audit merge 2026-12-25: Vercel `web-design-guidelines` (MIT, repo README), attributed in `SOURCES.md`; own words, nothing copied.

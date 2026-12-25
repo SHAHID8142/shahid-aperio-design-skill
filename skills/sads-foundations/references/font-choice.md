@@ -33,6 +33,16 @@ with reasons and examples — read
 **External audit additions (2026-12-20):**
 - [U39/U59] Subset fonts, preload critical faces only, ship used weights only, `font-synthesis:none`, banned-default list enforced; mono never used as a label costume. Dense app surfaces may use a deliberate system stack (C13 split); marketing surfaces may not.
 
+- **Test the face on the real words (taste-skill merge).** Judge a
+  candidate on the product's actual names, labels, numbers, and
+  writing system, not a Latin sample: check accents/diacritics,
+  touching ascenders/descenders at tight leading, and names kept
+  with their quantities on short headings. For a variable font,
+  compare each axis used at minimum, default, and maximum
+  separately; a width/weight extreme that breaks line breaks is
+  ruled out before tokens are set. Adjust width and breaks before
+  tightening tracking.
+
 ## Checklist
 
 - [ ] Font chosen for product character, not default habit
@@ -57,3 +67,4 @@ with reasons and examples — read
 ## Source
 
 Two Design Motion reels merged as one skill under the owner's standing merge rule, extracted 2026-12-19/20 from on-screen text in the browser (no transcript exists); see `SOURCES.md`. App-voice reel posted 2026-11-02 and font-swap reel posted 2026-10-30. Font examples are the source's; licence terms must be re-verified.
+Leonxlnx `taste-skill` audit 2026-12-25 @bada7b7 (MIT, attributed; own words, nothing copied): merged rule above.

@@ -94,3 +94,29 @@ Bad:  "This loop is O(n^2), consider optimising" (list max 12 items)
 Good: "Load assumed: 1 user. Finding 1 Must fix: limit 100,
        input 101 accepted (rule says reject) -> wrong total."
 ```
+
+## Deep modules, seams, design-it-twice (mattpocock audit, MIT)
+
+**Do:** measure depth as leverage at the interface (behaviour per
+unit a caller must learn, interface = types + invariants + ordering
++ errors + config + performance). Run the deletion test, treat the
+interface as the test surface, demand two adapters before a seam
+exists, classify dependencies (in-process / local-substitutable /
+remote-owned port / true-external mock), replace old shallow tests
+with interface tests after deepening, scope candidates by recent
+change history, present files/problem/solution/locality+leverage
+benefit/strength with one top pick, and only then design the picked
+interface 2-3 radically different ways under different constraints
+and recommend one (or a hybrid).
+**Don't:** keep pass-through wrappers, add one-adapter ports, expose
+internal seams for tests, layer new tests over obsolete shallow
+ones, propose interfaces before the owner picks a candidate, or
+re-litigate an ADR without real friction (mark it when you do).
+**Why:** shallow modules tax every caller and test with interface
+complexity while hiding nothing; depth concentrates change, bugs
+and verification in one place.
+
+```text
+Bad:  OrderService -> OrderManager -> OrderHelper, each forwarding one call; port with one adapter
+Good: checkout(cart, payment) hides pricing/tax/ledger; tests cross that seam only
+```

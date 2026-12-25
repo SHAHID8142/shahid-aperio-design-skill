@@ -123,6 +123,45 @@ Also use pre-commit on one in-progress diff (rule 11).
    exist, and `Not checked:` for unread parts. Report only;
    fixes wait for approval (rule 11).
 
+14. **Deep-module architecture review (mattpocock audit).** Judge
+   a module by depth: behaviour exercised per unit of interface
+   a caller must learn. Interface means everything a caller must
+   know — types plus invariants, ordering, error modes, required
+   config, performance character — not just signatures. Shallow
+   signal: interface nearly as complex as the implementation,
+   pass-through wrappers, understanding one concept requires
+   bouncing across many small modules, pure functions extracted
+   for testability while bugs hide in how they are called.
+   Apply the deletion test: deleting it makes complexity vanish
+   (pass-through, delete) or reappear across N callers (earning
+   its keep). The interface is the test surface — wanting to
+   test past it means the shape is wrong. One adapter = a
+   hypothetical seam; two adapters = a real one — no port/
+   indirection unless something actually varies across it, and
+   internal seams stay private, never exposed for tests.
+   Classify dependencies before deepening: in-process (merge,
+   test through new interface); local-substitutable (test
+   stand-in exists, seam stays internal); remote-but-owned
+   (port at the seam, production + in-memory adapters);
+   true external (injected port, mock adapter). When deepening,
+   replace don't layer: new tests at the deepened interface,
+   old shallow-module tests deleted once covered. Scope by
+   change history first (hot spots pay back; cold code is
+   `chunked-build-workflow` Do-Not-Refactor territory), present
+   candidates as files/problem/solution/benefit-in-locality-
+   and-leverage/strength (Strong/Worth exploring/Speculative)
+   with a top recommendation, and propose no interface until
+   the owner picks a candidate. A candidate contradicting an
+   ADR surfaces only when friction is real enough to reopen it,
+   marked as such. For a picked candidate, design it twice:
+   2–3 radically different interfaces under different
+   constraints (minimise entry points / maximise flexibility /
+   optimise the common caller), compared on depth, locality
+   and seam placement, ending in one recommendation or hybrid —
+   not a menu. Naming uses the project glossary; a new domain
+   term is added to it when the module is named. Detail:
+   reference.
+
 ## Checklist
 
 - [ ] Every PR auto-triggers AI review with inline comments
@@ -136,6 +175,7 @@ Also use pre-commit on one in-progress diff (rule 11).
 
 - Five-axis order, change size, guard-the-bar diff scan, dependency-upgrade discipline checked
 - [ ] Expected load stated; every finding has a concrete case; lean tags + Not checked line present
+- [ ] Architecture candidates: depth/deletion test applied, dependency category named, one-adapter seams refused, strength + top pick, no interface before owner picks
 
 ## Anti-patterns
 
@@ -145,6 +185,9 @@ Also use pre-commit on one in-progress diff (rule 11).
 - Treating a clean AI review as proof of correctness or security.
 - Accepting a diff unread: collateral files, reformatting, unexplained deletions hiding inside the real change.
 - Ignoring every finding because most are noise, instead of tuning.
+- Shallow pass-through modules kept, one-adapter ports added as
+  indirection, internal seams exposed for tests, old shallow
+  tests layered under new interface tests after deepening.
 
 ## Verify
 
@@ -163,7 +206,11 @@ Also use pre-commit on one in-progress diff (rule 11).
 6. Size/bar test: seed a 1,000-line mixed change plus a lowered
    threshold and a skipped test; review demands a split and blocks
    the bar-lowering until owner approval is recorded.
-7. Load/case test: seed a per-item query in a single-user script
+7. Depth test: seed a pass-through wrapper and a one-adapter
+   port; review flags both via deletion/one-adapter tests, names
+   the dependency category for a real candidate, and proposes
+   no interface until the owner picks it.
+8. Load/case test: seed a per-item query in a single-user script
    and a boundary bug at a limit; review states assumed load,
    does not flag scale the load never reaches, and proves the
    boundary bug with just-below/just-above cases.
@@ -184,3 +231,7 @@ attributed; own words, nothing copied): merged rule above.
 Ponytail audit 2026-12-25, DietrichGebert/ponytail @c018488
 (MIT, Dietrich Gebert; attributed, own words, nothing copied):
 merged rule 13 load/case/lean review discipline.
+mattpocock/skills audit 2026-12-25 @688f28b (MIT, Matt Pocock;
+attributed, own words, nothing copied): rule 14 deep-module
+architecture (codebase-design/improve-codebase-architecture);
+its HTML-report/Tailwind-CDN machinery not adopted.

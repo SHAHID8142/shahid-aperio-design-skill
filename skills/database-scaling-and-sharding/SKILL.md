@@ -86,6 +86,42 @@ product does not need this skill's answer yet, only its ladder.
     `database-schema-migrations`, `cicd-observability`). Budget that
     operational cost in the decision, in plain words the owner can weigh.
 
+11. **Pool connections before scaling anything (Supabase audit).**
+    Postgres connections are heavyweight processes; one connection per
+    request exhausts the server long before query load does. Put a
+    pooler (PgBouncer class, or the platform's) between app and
+    database: transaction mode for most apps, session mode only where
+    prepared statements/temp tables/session state require it — named
+    prepared statements break under transaction pooling (next request
+    may land on another connection), so disable them in the driver or
+    use session mode. Size the pool from CPU, not user count, and
+    budget memory honestly: `max_connections` and `work_mem` multiply
+    (their product must stay a sane fraction of RAM); raising
+    `max_connections` blindly trades a queue for OOM. Set
+    `idle_in_transaction_session_timeout` so abandoned transactions
+    stop holding locks and slots.
+12. **Locking discipline under concurrency (Supabase audit).**
+    Transactions stay short and never wrap external calls (payment
+    HTTP inside `BEGIN` holds row locks for seconds) — validate/call
+    outside, lock only for the write, guard with a status predicate
+    (`WHERE status='pending'`) where possible; `statement_timeout`
+    caps runaways. Multi-row updates lock rows in one consistent
+    order (e.g. ascending id, `SELECT ... ORDER BY id FOR UPDATE`) or
+    as a single statement — inconsistent order is how deadlocks are
+    manufactured. Worker queues claim with `FOR UPDATE SKIP LOCKED`
+    (atomic claim-and-update in one statement) so workers take
+    different jobs instead of queueing behind one lock; advisory
+    locks (`pg_advisory_xact_lock`) coordinate app-level singletons
+    (report generator, cron) without dummy lock rows — try-lock and
+    skip when another instance already runs it.
+13. **Partitioning mechanics (Supabase audit).** Range-partition by
+    time when a table is huge, queries are date-bounded, and old data
+    is dropped by period: dropping a partition is instant where
+    `DELETE` of the same rows is hours of bloat. Queries must carry
+    the partition key or they scan every partition; create future
+    partitions ahead (job/alert), never by hand at midnight. This is
+    still one database — it precedes sharding on the ladder (rule 1).
+
 ## Checklist
 
 - [ ] Saturation measured, not assumed; cheaper rungs tried and recorded [Enhancement]
@@ -97,6 +133,9 @@ product does not need this skill's answer yet, only its ladder.
 - [ ] Growth scheme leaves room: resharding path planned before launch
 - [ ] Managed platform option checked against hand-rolled routing [Enhancement]
 - [ ] Per-shard backup/restore, migrations, and alerts budgeted [Enhancement]
+- [ ] Connections pooled (mode matches prepared-statement use); pool/`max_connections`/`work_mem` budgeted; idle-in-transaction timeout set
+- [ ] No external call inside a transaction; consistent lock order; queues claim via SKIP LOCKED; singletons via advisory lock
+- [ ] If partitioned: queries carry partition key; future partitions created ahead; retention = partition drop
 
 ## Anti-patterns
 
@@ -123,6 +162,10 @@ product does not need this skill's answer yet, only its ladder.
    contained to that shard's users, with an alert firing [Enhancement].
 5. Restore one shard's backup into scratch and time it, as with any
    database (see `ship-safely`) [Enhancement].
+6. Load test past pool size: requests queue at the pooler, database
+   connection count stays at pool size; two workers claim jobs
+   concurrently and never receive the same job; no transaction in
+   `pg_stat_activity` sits idle-in-transaction holding locks.
 
 ## Source
 
@@ -134,3 +177,6 @@ caption and transcript. Rewritten in own words; standards additions
 scheme, managed-platform preference, tenant-per-database rung, per-shard
 operations cost) marked [Enhancement]. The reel teaches the pattern; it
 does not argue for sharding early, and that guardrail is SADS's.
+Starred-repo audit merge 2026-12-25, own words: rules 11–13 from
+supabase/agent-skills `supabase-postgres-best-practices` (MIT, Copyright
+2026 Supabase; attributed, nothing copied verbatim).

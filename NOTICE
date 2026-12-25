@@ -12,4 +12,7 @@ or endorsement is implied.
 
 Starred-repo audit sources (2026-12-25) are credited with their
 licences in SOURCES.md (incl. Apache-2.0/CC-BY and MIT sources);
-all rules here are rewritten in SADS's own words.
+all rules here are rewritten in SADS's own words. Among them:
+supabase/agent-skills (MIT, Copyright 2026 Supabase) and
+anthropics/skills webapp-testing (Apache-2.0, Copyright 2026
+Anthropic, PBC) — rules rewritten, no code or text copied.

@@ -41,6 +41,32 @@ with reasons and examples — read
   flat ink + hard offset + condensed display. Reflex display faces
   need a reason no other face satisfies; subject association is
   never that reason. Owner-pinned aesthetics win over slop warnings.
+- **Plan-then-counterfactual check (Anthropic `frontend-design`
+  audit, 2026-12-25).** Before code, write the compact plan:
+  subject/audience/job named (proposed + confirmed if the brief
+  omits them), 4–6 named palette hexes, typeface roles, layout
+  in one-sentence prose + ASCII wireframe with alignment named,
+  and the principles making it specific to this subject's
+  materials/vernacular. Then run the counterfactual: would a
+  similar prompt for a different subject produce the same plan?
+  Any axis that would, revise before building and state what
+  changed and why. Two more saturated clusters to name: the
+  SaaS-card kit (identical rounded cards, one radius regardless
+  of hierarchy, same soft shadow, gradient wash as decoration)
+  and template chrome (tracked ALL-CAPS eyebrow over every
+  heading, middle-dot meta strings, `WORD — fragment` labels,
+  tinted near-black standing in for black, mono for small data
+  labels, `→` appended to buttons). Spend boldness in one
+  memorable place; everything around it stays quiet.
+
+- **Peer study protocol (taste-skill merge).** Before direction,
+  study three peers past their opening and on a phone where
+  possible; borrow a relationship (subject-to-type, evidence-to-
+  action, distance change), never a surface, then close them
+  before designing. Credit licensed work actually used. Compare
+  the weakest finished view against a peer and fix that view
+  first. Peer screenshots in the project folder with no recorded
+  borrowed relationship = copying risk, not research.
 
 ## Checklist
 
@@ -64,3 +90,5 @@ with reasons and examples — read
 
 Gap-audit adoption 2026-12-20, inspired by Hallmark (MIT) — gap-audit inspiration, rewritten; no endorsement. Rules rewritten in
 SADS measurable format; no external text copied.
+Audit merge 2026-12-25: Anthropic `frontend-design` (Apache-2.0), attributed in `SOURCES.md`; own words, nothing copied.
+Leonxlnx `taste-skill` audit 2026-12-25 @bada7b7 (MIT, attributed; own words, nothing copied): merged rule above.

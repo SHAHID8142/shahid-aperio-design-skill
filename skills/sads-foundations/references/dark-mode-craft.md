@@ -36,6 +36,12 @@ with reasons and examples — read
 
 - **Grey steps in dark mode (merged from Design Motion grey-scale reel, posted 2026-12-23):** do not flip the light scale — page takes the 900 step, cards 800, text 100 rather than pure white. The full ramp construction lives in `color-system`.
 
+- **Browser chrome matches (Vercel `web-design-guidelines`
+  audit, 2026-12-25).** `<meta name="theme-color">` matches
+  the page background per theme, and native `<select>` gets
+  explicit `background-color` + `color` so Windows dark mode
+  does not render unreadable options.
+
 ## Checklist
 
 - [ ] Tinted canvas + off-white text, no pure pairing
@@ -62,3 +68,4 @@ with reasons and examples — read
 ## Source
 
 Owner-curated (Web Standards: WAI-ARIA APG, WCAG 2.2 AA, Production UI), added 2026-12-20. Not sourced from a reel or short; no creator credit applies. Additions beyond those standards are marked `[Enhancement]`.
+Audit merge 2026-12-25: Vercel `web-design-guidelines` (MIT, repo README), attributed in `SOURCES.md`; own words, nothing copied.

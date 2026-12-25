@@ -35,6 +35,14 @@ with reasons and examples — read
 10. **Translation workflow is designed.** Source strings frozen per release, context screenshots for translators, pseudo-localisation in CI to catch expansion and concatenation early.
 11. **Language choice is visible and persistent.** A labelled picker in a consistent place, choice remembered, never forced by IP alone (see `footer-and-site-chrome`).
 
+- **Protect untranslatables, detect honestly (Vercel
+  `web-design-guidelines` audit, 2026-12-25).** Brand names,
+  code tokens, and identifiers carry `translate="no"` so
+  browser auto-translation cannot garble them; dates/numbers
+  go through `Intl.DateTimeFormat`/`Intl.NumberFormat`
+  (rule 1 named); initial language comes from
+  `Accept-Language`/`navigator.languages`, never IP geolocation
+  (rule 11).
 - [Enhancement] Pseudo-localise every build: accented, lengthened strings expose layout and hard-coding before real translation starts.
 - [Enhancement] Keep a locale test matrix: one RTL, one CJK, one long-word language, one different date/number format.
 
@@ -64,3 +72,4 @@ Owner-curated gap research, 2026-12-24 (SADS gap analysis): no existing skill co
 2. Expansion, pluralisation, and whole-sentence strings handled.
 3. Global names, addresses, currencies, and time zones respected.
 4. Pseudo-localisation and locale matrix in the release process.
+Audit merge 2026-12-25: Vercel `web-design-guidelines` (MIT, repo README), attributed in `SOURCES.md`; own words, nothing copied.

@@ -77,6 +77,27 @@ with reasons and examples — read
    stale-cache tricks). Log every attempt including reverted ones,
    so the next agent does not re-try a measured dead end.
 
+10. **React/Next waterfalls, bundle, server (Vercel
+    `vercel-react-best-practices` audit, 2026-12-25; React/Next
+    projects only).** Independent fetches run in parallel
+    (`Promise.all`), never sequential `await` chains; start
+    promises early and await late (incl. API routes), check
+    cheap sync conditions before awaiting remote values, and
+    move `await` into the branch that uses it. Import directly,
+    not through barrel files; keep import/file paths statically
+    analysable so bundlers/tracers do not pull broad trees;
+    load feature modules only on activation and preload heavy
+    routes/widgets on hover/focus intent. Server: per-request
+    dedup (`React.cache()`), no module-level mutable request
+    state, hoist static I/O (fonts, logos) to module level,
+    minimise/dedupe data serialised into client components,
+    non-blocking work after the response (`after()`), and
+    authenticate Server Actions exactly like API routes
+    (see `app-security-hardening`). Cross-request LRU caching
+    only with a stated invalidation/tenancy rule — a shared
+    cache serving another user's data is a security defect,
+    not a performance win.
+
 ## Checklist
 
 - [ ] Split by route
@@ -124,3 +145,4 @@ deliberately slowed demo on one connection, not expected
 results; fix list applied only where measurement shows cost.
 Addy Osmani `agent-skills` re-audit 2026-12-25 @702dac3 (MIT,
 attributed; own words, nothing copied): merged rule above.
+Audit merge 2026-12-25: Vercel `vercel-react-best-practices` (MIT), attributed in `SOURCES.md`; own words, nothing copied.

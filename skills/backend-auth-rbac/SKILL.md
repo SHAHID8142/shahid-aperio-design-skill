@@ -182,6 +182,8 @@ dialog promises); endpoint naming/response shape
   queued work, retries, exports; restore re-authorizes and reapplies
   post-snapshot revocations; cursors bind principal and filter.
 
+17. **Postgres/Supabase RLS traps (Supabase audit).** `GRANT` (reachability via data API) and RLS (which rows) are separate locks — a table can be unreachable or wide open; RLS on every exposed-schema table, `FORCE` where owners must not bypass, index policy columns. `TO authenticated` alone is authentication without authorisation — pair with ownership predicate; UPDATE needs SELECT policy + `USING` + `WITH CHECK`, else 0 rows silently or `user_id` reassigned to another user; deprecated `auth.role()` also passes anonymous sign-ins — use `TO`. `(select auth.uid())` evaluates once per query, not per row. Views bypass RLS: `security_invoker=true` (PG15+) or revoke/unexpose. `SECURITY DEFINER` bypasses RLS and defaults to `PUBLIC` execute — never to silence a permission error; if needed: private schema, identity check inside, `EXECUTE` revoked, `search_path` pinned. Authorisation data never in user-editable `user_metadata` (can reach JWT) — app metadata, stale until refresh; deleting a user does not kill live tokens (revoke sessions, short expiry). DB role least-privilege (per-table grants, no superuser/`GRANT ALL`); storage upsert needs INSERT+SELECT+UPDATE; vendor/CI tokens scoped, never classic full-account.
+
 ## Anti-patterns
 
 - Permission checks only in the frontend; hidden button = security.
@@ -214,6 +216,7 @@ dialog promises); endpoint naming/response shape
 - [ ] Owner lockout/takeover guards; last owner cannot be removed
 - [ ] Allow/deny/tenant/escalation tests pass; plain-language report
 - [ ] Keys scoped (resource+action), default-deny outside scope, scope re-checked on every non-REST surface
+- [ ] RLS on every exposed table (+grants reviewed separately); UPDATE has SELECT+USING+WITH CHECK; views security-invoker; no public SECURITY DEFINER; authz data not in user metadata
 
 ## Verify
 
@@ -228,7 +231,8 @@ dialog promises); endpoint naming/response shape
 5. Audit test: perform a role grant and a denied sensitive action;
    both appear in the audit log with actor, target, time, result.
 6. Scope-fence test: a read-only REST key attempts a write and the same action over websocket/GraphQL/CLI — all denied server-side, attempts logged.
-7. Password-storage test: create two accounts with the same
+7. RLS test: as anon and as user A, read/update/reassign user B's row and call any definer function/view directly via the data API — all denied or empty; own-row update succeeds (proves SELECT+WITH CHECK present).
+8. Password-storage test: create two accounts with the same
    password — stored values differ, neither contains the password,
    and logs/backups hold no plain text; wrong password fails,
    right password passes through the library verify path.
@@ -246,4 +250,4 @@ unique per-account salt, identical passwords storing different
 values, fast hashes banned) merged from a KodeKloud reel,
 2026-12-25; caption read, no transcript returned; rehash-on-login
 and work-factor tuning marked [Enhancement] in rule 4.
-Starred-repo audit merge 2026-12-25, own words: OpenWA scoped keys, default-deny, non-REST fence as rule 16. Licence not stated in audit brief; no text/code copied.
+Starred-repo audit merge 2026-12-25, own words: OpenWA scoped keys, default-deny, non-REST fence as rule 16. Licence not stated in audit brief; no text/code copied. Rule 17: supabase/agent-skills (MIT, © 2026 Supabase), attributed, own words.

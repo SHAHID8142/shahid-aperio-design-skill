@@ -36,6 +36,15 @@ with reasons and examples — read
 - [Enhancement] Maintain a copy pattern library with approved examples per pattern; new screens compose, not invent.
 - [Enhancement] Audit quarterly: search for banned terms, duplicate concepts, and reading-level drift.
 
+- **Copy precision checks (taste-copywriting merge).** Read each
+  label alone: it must name its action and object truthfully. A
+  verb with two objects must fit both. Retry/error copy names the
+  affected items and the smallest fix; when cause or result is
+  unknown, say unknown — never assume success. Numbers: state the
+  main finding, check the denominator, round once from raw counts,
+  and explain when counts and rates move in opposite directions
+  instead of showing only the flattering one.
+
 ## Anti-patterns
 
 - One concept, three terms — workspace, project, space — across UI, help, and email.
@@ -65,3 +74,4 @@ Owner-curated gap research, 2026-12-24 (SADS gap analysis): no existing skill co
 3. Plain language at the agreed reading level.
 4. Copy owned, reviewed, and audited like code.
 5. AI-copy tells pass before marketing copy ships.
+Leonxlnx `taste-skill` audit 2026-12-25 @bada7b7 (MIT, attributed; own words, nothing copied): merged rule above.
