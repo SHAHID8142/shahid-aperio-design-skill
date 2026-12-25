@@ -75,7 +75,8 @@ choice (polling/SSE/WebSocket) is rule 14 here; chat/presence UX is
     (see `payment-idempotency-and-ledger`).
 12. **[Enhancement] Rate-limit and say so.** Enforce per-client limits and
     return the limit state in headers plus a clear too-many-requests
-    response, so well-behaved clients can back off instead of hammering.
+    response (429 with retry guidance), so well-behaved clients can back
+    off instead of hammering. Algorithm choice is rule 16.
 13. **[Enhancement] Publish a versioning and deprecation policy.** State how
     versions are named, how long old versions live, and how deprecation is
     announced, before the first breaking change forces the question.
@@ -100,6 +101,23 @@ choice (polling/SSE/WebSocket) is rule 14 here; chat/presence UX is
     kill the connection mid-stream, reconnect, and prove no lost or
     duplicated update and no cross-tenant event.
 
+16. **Limit by behaviour, not by the clock.** A fixed-window counter
+    (N requests per clock minute) lets a client spend the full allowance
+    at the end of one window and again at the start of the next — double
+    the intended burst in seconds. Prefer a token bucket per client:
+    tokens refill continuously at the sustained rate, each request spends
+    one, an empty bucket is throttled, and bucket size is the deliberate
+    burst allowance. Store bucket state (token count + last-refill time)
+    in shared storage (for example Redis), never per-instance memory, or
+    every backend node grants its own allowance. [Enhancement] Key the
+    bucket by the right identity (account/API key first, IP as a coarse
+    outer layer — shared NATs punish IP-only limits), make refill/consume
+    atomic so concurrent requests cannot double-spend, decide fail-open vs
+    fail-closed when the store is down (fail closed for expensive/abusable
+    endpoints, named in the contract), and never rate-limit health checks
+    or your own internal traffic into an outage. Login throttling is
+    `login-bot-defence`; abuse caps are `app-security-hardening`.
+
 ## Checklist
 
 1. URLs name resources; methods supply the verbs; no action-named routes.
@@ -112,7 +130,8 @@ choice (polling/SSE/WebSocket) is rule 14 here; chat/presence UX is
 7. Formats (names, dates, IDs, envelope) consistent everywhere.
 8. Every endpoint authenticates and authorises server-side.
 9. Lists paginate with a capped size; unsafe retries accept idempotency
-   keys; rate limits are enforced and communicated.
+   keys; rate limits use a token bucket (not fixed-window counters) in
+   shared storage and are communicated with 429 + retry guidance.
 10. Versioning/deprecation policy written down before a breaking change.
 11. Live transport matches direction/frequency (poll/long-poll/SSE/
     WebSocket); connection auth, reconnect+resume, dedupe proven.
@@ -135,6 +154,10 @@ choice (polling/SSE/WebSocket) is rule 14 here; chat/presence UX is
   grows.
 - **WebSocket for one-way updates:** socket state, scaling, and reconnect
   complexity bought for data SSE or polling already serves.
+- **Fixed-window rate counters:** full allowance at window end plus full
+  allowance at window start doubles the burst the limit was meant to stop.
+- **Per-instance limiter memory:** N backend nodes silently multiply every
+  client's allowance by N.
 - **Polling every second for live data:** empty requests at scale, updates
   still late; the timer is not a transport design.
 - **Unauthenticated channels:** anyone who guesses a topic name receives
@@ -155,6 +178,10 @@ choice (polling/SSE/WebSocket) is rule 14 here; chat/presence UX is
    and a retried create with the same idempotency key creates one record.
 5. Confirm rate-limit headers/response appear when limits are exceeded, and
    the versioning/deprecation policy is documented where clients look.
+   Burst test: spend the full allowance, confirm the next request is 429
+   with retry guidance, wait for refill, confirm requests pass again; run
+   the same client against two backend instances and confirm one shared
+   allowance, not one per instance.
 6. Live transport: state direction/frequency and why this transport;
    disconnect mid-stream, reconnect, and confirm resume with no lost or
    duplicated events; attempt another tenant's channel and confirm refusal.
@@ -175,3 +202,10 @@ words. Flagged simplification: the reel recommends long polling for
 "simple updates" without its per-update request cost at scale, and does
 not cover reconnect, auth, or fan-out — rule 15 [Enhancement] adds those;
 long polling is scoped here to fallback/simple cases, not a default.
+Rule 16 merged 2026-12-25 from KodeKloud reel, posted 2026-08-05:
+https://www.facebook.com/reel/2103763950521967/ — caption and media
+summary read, no transcript returned; fixed-window boundary spike and
+token-bucket refill restated in own words. Flagged: the caption's claim
+that named large providers use this exact algorithm was not verified and
+is not repeated as fact; bucket keying, atomicity, and fail-open/closed
+choices are [Enhancement].

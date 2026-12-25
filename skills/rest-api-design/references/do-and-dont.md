@@ -84,6 +84,22 @@ connection state, scaling, and failure modes. Pay only for the direction
 and frequency the feature actually has; an unauthenticated live channel
 is a data leak with good latency.
 
+## Rate limiting
+
+**Do:** Token bucket per client — continuous refill at the sustained
+rate, bucket size as the named burst allowance, state (count +
+last-refill) in shared storage so all backend instances enforce one
+allowance. Answer excess with 429 + retry guidance and limit headers.
+
+**Don't:** Fixed-window clock counters (full spend at window end + full
+spend at window start = double burst), per-instance in-memory counters
+(allowance multiplies by node count), or IP-only keys that punish shared
+networks. [Enhancement keying/failure choices]
+
+**Why:** Limits exist to bound burst and sustained load. Clock windows
+bound neither at the boundary, and local memory bounds nothing once the
+service scales past one instance.
+
 ## Bad vs Good
 
 Bad: `/getUserOrders`, deletes via GET, 200-with-error-body, three error
@@ -101,5 +117,7 @@ versioned breaking changes — guessable without docs.
 3. Errors from several endpoints share identical shape.
 4. GET mutates nothing; page size is capped; retried create with the same
    idempotency key makes one record; rate-limit response is clear.
-5. Live transport disconnect/reconnect resumes with no lost/duplicated
+5. Burst past the allowance: 429 with retry guidance; after refill,
+   requests pass; two instances share one allowance.
+6. Live transport disconnect/reconnect resumes with no lost/duplicated
    events; another tenant's channel is refused.
