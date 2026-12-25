@@ -11,6 +11,25 @@ installed, say `SADS` (or `/SADS`) and the agent applies the sub-skills in
 this collection that match your task, together, naming which ones it used.
 That routing lives in [skills/sads/SKILL.md](skills/sads/SKILL.md).
 
+### Commands
+
+`/SADS [command] [target]` — optional shortcuts into the same router.
+They pre-set the mode and starter skills; routing, conflict rules, and
+the audit report still apply.
+
+| Command | What it does |
+| --- | --- |
+| `/SADS audit <screen>` | Find problems, ranked. No edits. |
+| `/SADS polish <element>` | Visual refinement only; structure untouched. |
+| `/SADS redesign <section>` | Restructure allowed; content preserved. |
+| `/SADS fix <problem>` | One named issue, smallest change (e.g. `/SADS fix card-in-card`). |
+| `/SADS build <thing>` | New screen, component, or flow from scratch. |
+| `/SADS check [target]` | Verify current output, pass/fail per check. No edits. |
+| `/SADS explain <skill>` | Why a rule exists, in plain words. |
+
+No command means normal routing; an unknown command falls back to
+normal routing and says so.
+
 Skills come from two sources. Some distill concrete UI/UX lessons from
 short-form reels and shorts: the instruction is extracted, rewritten in our
 own words as a reusable rule with a checklist and verification steps, and

@@ -23,6 +23,16 @@ only that type's pool in
 `skills/sads/SKILL.md` Step 0 and skip non-matching domain skills unless
 explicitly asked. Hybrid screens: one primary type + 1–2 cross-type skills.
 
+Commands: `/SADS [command] [target]` — `audit <screen>` (read-only, ranked
+findings), `polish <element>` (visual only, no structure change),
+`redesign <section>` (restructure, content preserved), `fix <problem>`
+(smallest change, one issue), `build <thing>` (new from scratch),
+`check [target]` (pass/fail, no edits), `explain <skill>` (plain-words
+why, no edits). Commands pre-set mode and starter bundle only; Step 0,
+skill budget, conflict hierarchy, and the audit block still apply.
+Unknown command = normal routing, stated in one line. Full table:
+`skills/sads/SKILL.md` Commands.
+
 ## Catalog
 
 - `sads` — umbrella router, skills/sads/SKILL.md. Say `SADS` or `/SADS` to route.

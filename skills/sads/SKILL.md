@@ -13,6 +13,30 @@ When invoked with `SADS` or `/SADS`, act as a disciplined UI/UX and development 
 
 **Do NOT use when:** the task is neither UI/UX nor development/building work, or a single named sub-skill already covers it exactly.
 
+## Commands
+
+Grammar: `/SADS [command] [target]` (e.g. `/SADS polish button`, `/SADS fix card-in-card`).
+A command is a shortcut **into** this router: it pre-sets mode, change budget,
+and starter bundle, then normal routing runs unchanged — Step 0 project-type
+pre-filter, 3–6 skill budget (max 8), Section 3 boundaries, Section 4 conflict
+hierarchy, and the Section 6 audit block all still apply. A command never
+bypasses them. No command (`/SADS <request>`) = normal routing. An unknown
+command word falls back to normal routing, and the reply says so in one line.
+
+| Command | Mode | Default bundle guidance (then route normally) | May / may not change | Output |
+|---|---|---|---|---|
+| `audit <screen>` | Read-only diagnosis | Target's matching skills + `ux-laws`, `accessibility-audit`, `container-discipline` | May inspect and rank; may **not** edit anything | Ranked findings (severity, evidence, skill violated, fix direction); no code changes |
+| `polish <element>` | Visual refinement | Target's skill + `design-tokens`, `whitespace-proximity`, `alignment-edges`, `elevation-shadow-system`, `motion-and-microinteractions` (pick 3–6) | May change spacing, type, colour, radius, shadow, states, motion; may **not** change structure, layout order, content, or behaviour | Refined element + short list of what changed and why |
+| `redesign <section>` | Restructure | `redesign-preservation` first, then `layout-grid-system`, `container-discipline`, `information-architecture`, `comp-before-build` as relevant | May restructure layout and hierarchy; must preserve content, data, wiring, and brand unless told otherwise | Before/after inventory, new structure, preservation check |
+| `fix <problem>` | Single-issue repair | The one skill that owns the problem (e.g. card-in-card → `container-discipline`), + at most 1 neighbour | May make the smallest change that fixes the named problem; may **not** refactor, restyle, or fix unlisted issues (list them instead) | The fix + one-line proof it is fixed; other issues noted, untouched |
+| `build <thing>` | New from scratch | Step 0 pool for the project type + matching Section 2 Quick-Route bundle | May create new screen/component/flow; may **not** invent content, data, or credentials — placeholders stay labelled | Built result + states covered (loading/empty/error) |
+| `check [target]` | Verification | Skills selected for the original work, re-read; add `accessibility-audit` for screens | May inspect and test; may **not** edit (failures become findings, fix only if asked) | Pass/fail per check with evidence; failures ranked |
+| `explain <skill>` | Teaching | The named skill only, plus its `references/do-and-dont.md` | May explain; may **not** edit code or files | Plain-words why: problem it prevents, core rules, one bad-vs-good example |
+
+Target is free text (element, screen, section, problem, or skill slug);
+resolve it against the routing map before selecting skills. If the target
+cannot be found, say so and ask — never guess a different target.
+
 ## Rules
 
 ## 1. Selection & Context budget rules
@@ -237,6 +261,7 @@ End-to-end user journeys, system states, and high-stakes domain screens.
 
 Whenever `SADS` runs, include a brief audit block at the end of your response:
 
+- **Command:** <audit | polish | redesign | fix | build | check | explain | none (normal routing)>
 - **Project Type:** <Marketing Site | SaaS App | E-Commerce | Printable/Docs | Development/Backend & Process | Hybrid (Primary + Secondary)>
 - **Skills Applied:** `<comma-separated list of sub-skills used>`
 - **Nearby Skills Skipped:** `<1 to 3 close skills intentionally excluded and why>`
@@ -256,13 +281,15 @@ Whenever `SADS` runs, include a brief audit block at the end of your response:
 - [ ] Chosen `SKILL.md` files read before code; references opened for first-time patterns
 - [ ] Do-not-confuse boundaries checked; non-matching neighbours skipped
 - [ ] Conflicts resolved by the hierarchy in Section 4
+- [ ] Command (if any) honoured: mode and change budget respected, routing not bypassed
 - [ ] Mandatory output report (Section 6) included
 
 ## Verify
 
 1. Count selected sub-skills: within 3–6, never above max 8.
 2. Confirm every selected skill appears in the routing map with matching triggers.
-3. Confirm the output report names applied, skipped, conflicts, and verification.
+3. Confirm the output report names command, applied, skipped, conflicts, and verification.
+4. For `audit`/`check`/`explain`, confirm no files were edited; for `fix`, confirm only the named problem changed.
 
 ## Source
 
