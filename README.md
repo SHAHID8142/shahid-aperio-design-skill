@@ -5,15 +5,90 @@
 ![Skills](https://img.shields.io/badge/skills-135-111111)
 ![Node](https://img.shields.io/badge/node-%E2%89%A522.20-339933)
 
-An agent orchestrator for vibe-coded projects: say `SADS`, the agent
-routes your task to the right skills, builds in approved chunks, and
-proves the result before calling it done.
+### Say what you want. SADS runs the build.
 
-127 UI/UX and development agent sub-skills, one router, seven
-generated umbrella packs — **135 skill folders = 1 router + 127 sub-skills + 7 umbrella packs**.
+An agent orchestrator for vibe-coded projects. You direct the product
+in plain words; SADS classifies the project, routes the right skills,
+locks the contract, builds in approved chunks, attacks its own work,
+and proves the result before calling it done.
+
+127 UI/UX and development agent sub-skills behind one router —
+**135 skill folders = 1 router + 127 sub-skills + 7 umbrella packs**.
 Full catalog: [skills/sads/references/catalog.md](skills/sads/references/catalog.md).
 
-## Install
+```text
+/SADS start     →  interview, roadmap, contract, preview, chunked build
+/SADS live      →  click an element, instruct in plain words
+/SADS unslop    →  "this looks AI-made" → audit, fix, before/after proof
+```
+
+## The problem
+
+AI coding agents are fast and confident — and that is the risk.
+Generic AI-slop design, invented facts, skipped states, broken
+accessibility, insecure defaults, and "done" claims with no evidence.
+A non-coder owner cannot catch any of it by reading diffs.
+
+## The fix
+
+| Failure | SADS control |
+| --- | --- |
+| Wrong skills, bloated context | Project-type routing, 3–6 skills per task (max 8), loaded on need |
+| Building the wrong thing | Interview → roadmap → Contract Lock before UI/endpoint code |
+| AI-slop design | Tell-count audit, direction previews you pick, before/after gate |
+| Theatre compliance | Deterministic gate script: git, lockfile, real checks, evidence |
+| Irreversible mistakes | Auto-checkpoint per chunk; "rollback" restores the last verified state |
+| Jargon approvals | Plain sign-off: you see/do · data saved · why · what could break |
+| "That button, no, the other one" | Live Steer: click the exact element, instruct in Bangla or plain words |
+| Flattery and blind obedience | Devil's advocate, red team, autopsy — always on, scaled by track |
+
+## Workflow
+
+```text
+  You: plain words
+        │
+        ▼
+  Classify ──► Route ──► Challenge ──► Contract ──► Preview
+  archetype    3–6 skills  devil's      Lock*       framework-
+  + track      named       advocate     schema/RBAC  native
+        │                                            │
+        ▼                                            ▼
+  Ship ◄── Gate ◄── Red team ◄── Chunk build ◄── You approve
+  evidence  script   attack      one section     plain summary
+  + approval checks  own work    at a time       + click-test
+        ▲
+        └── Pivot / Re-baseline from any chunk (records first, then code)
+```
+
+\* Contract Lock is mandatory for full-stack, API, desktop-webview,
+and mobile archetypes. Floors never waived: accessibility, security,
+law, data safety.
+
+## Features
+
+| | |
+| --- | --- |
+| **Router** | Project type first, then a named skill bundle with an audit block: applied, skipped, conflicts resolved |
+| **8 archetypes** | `web-site` · `full-stack-app` · `api-backend` · `desktop-webview` · `desktop-native-plugin` · `mobile-app` · `cli-or-automation` · `print-docs` |
+| **Ceremony tracks** | Fast (fix/polish) · Standard (build/redesign) · Full (start/ship) — small fixes stay small |
+| **Live Steer** | `/SADS live`: point-and-instruct overlay on your dev app, queue in `.sads/steer.jsonl`, dev/localhost only |
+| **Non-Coder Protocol** | Approval on plain summary + visual proof + 3–5 step click-test, never on a raw diff |
+| **Deterministic gates** | Zero-dependency Node scripts; exit codes are the contract, not the agent's opinion |
+| **Memory that persists** | Canonical `AGENTS.md` SADS block, one-line pointers for other harnesses, max 10 Do-Not-Repeat rules |
+| **Self-update** | Daily check, summary of what changed, your permission first — never auto, never mid-task |
+| **Harness-agnostic** | Plain `SKILL.md` folders; Claude Code, Codex, Gemini CLI, Antigravity, OpenCode, any skills host |
+
+## Who it's for
+
+- **Non-coder founders / vibe coders** shipping real products with AI agents.
+- **Designers** who want editorial, human, anti-slop output by default.
+- **Developers** who want process discipline: contracts, gates, evidence.
+
+Not for: one-off throwaway prototypes where process costs more than
+the result, or anyone wanting an autonomous runtime — SADS is the
+instruction and verification layer; your agent executes.
+
+## Quickstart
 
 One command. Router + 7 packs = 8 headers (~250 tokens/turn),
 self-contained: each pack carries its member rules in `references/`.
@@ -22,17 +97,26 @@ self-contained: each pack carries its member rules in `references/`.
 npx skills add SHAHID8142/shahid-aperio-design-skill --skill sads --skill sads-process --skill sads-foundations --skill sads-components --skill sads-flows --skill sads-backend --skill sads-nonweb --skill sads-qa-ship -g -y
 ```
 
+Then, in your agent:
+
+```text
+You    /SADS start — a booking app for my print shop
+SADS   Interview (one question at a time) → PROJECT.md → roadmap
+       → Contract Lock (schema, roles, states) → preview → approve?
+You    Approved
+SADS   Chunk 1 built. You will see: … Data saved: …
+       Try it: open <url>, click X → you should see Y.
+```
+
 | Action | Command |
 | --- | --- |
-| Project-local install | Same command, drop `-g` |
+| Project-local install | Same install command, drop `-g` |
 | Update | `npx skills update -g --source SHAHID8142/shahid-aperio-design-skill -y` |
 | Check for updates | `npx skills check` |
 | List, no install | `npx skills add SHAHID8142/shahid-aperio-design-skill -l` |
 
 Requires Node.js 22.20+. Never add a no-filter `-g -y` install on top:
-it registers all 135 folders and duplicates triggers. Manual install:
-copy any `skills/<name>/` folder into `~/.agents/skills/`,
-`~/.claude/skills/`, or a project's `.agents/skills/`.
+it registers all 135 folders and duplicates triggers.
 
 ## Commands
 
@@ -40,97 +124,41 @@ copy any `skills/<name>/` folder into `~/.agents/skills/`,
 
 | Command | Does |
 | --- | --- |
-| `/SADS start` | First run: interview (new) or scan (existing), then phased build |
-| `/SADS workflow` | Chunked build, one section per approval gate |
-| `/SADS build <thing>` | New screen, component, or flow |
-| `/SADS fix <problem>` | One named issue, smallest change |
-| `/SADS audit <screen>` | Problems ranked, no edits |
-| `/SADS polish <element>` | Visual refinement, structure untouched |
-| `/SADS redesign <section>` | Restructure, content preserved, before/after proof |
-| `/SADS unslop <section>` | AI-slop audit; tell count must drop, S1 = 0 |
-| `/SADS live` | Click an element in the dev browser, instruct in plain words |
-| `/SADS check` | Verify output, pass/fail per check, no edits |
-| `/SADS challenge` | Devil's-advocate pass, intensified |
-| `/SADS redteam` | Adversarial pass before shipping |
-| `/SADS autopsy` | Root-cause pass after failure or completion |
-| `/SADS explain <skill>` | Why a rule exists, in plain words |
+| `start` · `workflow` | First run / chunked build, one section per approval gate |
+| `build <thing>` · `fix <problem>` | New screen or flow / one named issue, smallest change |
+| `audit` · `check` | Ranked problems / pass-fail verification — no edits |
+| `polish` · `redesign` · `unslop` | Refine / restructure with preservation / slop audit with proof |
+| `live` | Click an element in the dev browser, instruct in plain words |
+| `challenge` · `redteam` · `autopsy` | Intensify the always-on modes |
+| `explain <skill>` | Why a rule exists, in plain words |
 
-## How it works
+## Architecture
 
-| Layer | Rule |
-| --- | --- |
-| Routing | Project type first, then 3–6 skills (max 8), named in an audit block |
-| Loading | Router first; sub-skills and references only on need, never bulk |
-| Modes | Devil's advocate, red team, autopsy — always on, scaled by track |
-| Tracks | Fast (fix/polish) · Standard (build/redesign) · Full (start/ship) |
-| Floors | Accessibility, security, law, data safety — never waived |
-| Conflicts | Accessibility/security > mobile usability > clarity > polish |
-| Authority | Standards/docs > project conventions > architecture > reel tips |
-
-Phases: Interview → Roadmap → Contract Lock (where required) →
-Preview → Chunk build → Gate → Ship. Pivot/Re-baseline from any chunk.
-
-Archetypes (8): `web-site` · `full-stack-app` · `api-backend` ·
-`desktop-webview` · `desktop-native-plugin` · `mobile-app` ·
-`cli-or-automation` · `print-docs`. The archetype sets the phases,
-preview evidence, and whether Contract Lock is mandatory.
+```text
+skills/sads/       router: routing, commands, modes, scripts, catalog
+skills/<name>/     127 canonical sub-skills, tiers 0–4, each with
+                   rules, checklist, anti-patterns, verify, reference
+skills/sads-*/     7 generated umbrella packs (do not hand-edit)
+scripts/           repo checker + umbrella builder
+templates/         project AGENTS.md dispatcher template
+```
 
 Tiers: Process 10 · Foundations 35 · Components & Interactions 26 ·
 Screens, States & Flows 37 · Whole-Builds & Backend Systems 19.
 UI/UX depth is web-first; non-web archetypes get process, gates,
-backend/ship, and dedicated platform skills.
+backend/ship, and dedicated platform skills. Loading is progressive:
+router first, sub-skills and references only on need, never bulk.
 
-## Live Steer
+Scripts ship inside the router skill (`sads-gate.mjs`,
+`sads-steer.mjs`, `sads-update-check.mjs`) — zero-dependency Node,
+fact checks over agent-written claims, strict approval parsing,
+commit-bound evidence, preview-leak failure at Ship.
 
-`/SADS live` opens the dev app with a point-and-instruct overlay.
-Click the exact element or section, pick fix / add-above / add-below /
-remove / replace / style, write the instruction in Bangla or plain
-words. No component names needed. Instructions queue in
-`.sads/steer.jsonl` (open → claimed → replied → resolved).
-Dev/localhost only, token-guarded, CSP never weakened.
-Plain HTML + Vite dev claimed; other frameworks are later chunks.
-
-## Non-Coder Director Protocol
-
-The owner directs product, not code. Every spec, preview, and gate
-opens with four plain lines: **You will see/do · Data saved · Why
-this way · What could break**. UI approval comes with a running URL
-and a 3–5 step click-test. Each chunk starts from an auto-checkpoint;
-"rollback" / "আগের অবস্থায় ফেরত নাও" restores it, current work
-preserved first. Project memory holds max 10 Do-Not-Repeat rules.
-
-## Deterministic scripts
-
-Ship inside the router skill; zero-dependency Node, exit codes are
-the contract. `<sads-skill-dir>` is resolved by the router's snippet.
-
-| Script | Checks |
-| --- | --- |
-| `sads-gate.mjs` | BUILD-STATE facts: git, lockfile, real check commands, approval, evidence, preview guard |
-| `sads-steer.mjs` | Live Steer overlay server + instruction queue |
-| `sads-update-check.mjs` | 24h update-check timestamp; agent asks before updating |
-
-## Structure
-
-```text
-skills/sads/            router, catalog, scripts
-skills/<name>/          127 canonical sub-skills + references
-skills/sads-*/          7 generated umbrella packs (do not hand-edit)
-scripts/                repo checker + umbrella builder
-templates/              project AGENTS.md dispatcher template
-```
-
-State and sources: [HANDOFF.md](HANDOFF.md) ·
-[SOURCES.md](SOURCES.md) · [PENDING.md](PENDING.md) ·
-[CHANGELOG.md](CHANGELOG.md) · [AGENTS.md](AGENTS.md).
+Docs: [HANDOFF.md](HANDOFF.md) · [SOURCES.md](SOURCES.md) ·
+[PENDING.md](PENDING.md) · [CHANGELOG.md](CHANGELOG.md) ·
+[AGENTS.md](AGENTS.md).
 Validate: `python3 scripts/check-skills.py --strict` → 0 errors, 0 warnings.
 
-## Licence & credits
+## Licence
 
-Apache License 2.0 — see [LICENSE](./LICENSE) and [NOTICE](./NOTICE).
-Rules are rewritten in our own words from public reels/shorts, web
-standards (WCAG 2.2 AA, WAI-ARIA APG, Core Web Vitals), and owner
-requests; [SOURCES.md](./SOURCES.md) credits every source, including
-Unslop (CC BY 4.0, Damir Sokolovsky). No verbatim transcripts, creator
-media, or endorsement claimed. Credited creators: open an issue for
-attribution changes or removal.
+Apache License 2.0 — see [LICENSE](./LICENSE).
