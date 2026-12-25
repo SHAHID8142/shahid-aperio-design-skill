@@ -3,7 +3,7 @@
 You are taking over SADS (`SHAHID8142/shahid-aperio-design-skill`, public, Apache-2.0) for Shahidul Islam, Sr. Graphic Designer (15+ years), Asia/Dhaka. He sends Facebook/YouTube reel or short links; each becomes a checked design skill in this repo. Say SADS or /SADS invokes the router in `skills/sads/SKILL.md`.
 
 ## Current state (2026-12-25)
-- 117 skills = 1 router (`sads`) + 116 sub-skills. Tiers: 9/31/26/36/14 (Tier 0/1/2/3/4) = Process / Foundations / Components & Interactions / Screens, States & Flows / Whole-Builds & Backend Systems (re-tiered 2026-12-25, owner-approved big fixes).
+- 118 skills = 1 router (`sads`) + 117 sub-skills. Tiers: 9/31/26/36/15 (Tier 0/1/2/3/4) = Process / Foundations / Components & Interactions / Screens, States & Flows / Whole-Builds & Backend Systems (re-tiered 2026-12-25, owner-approved big fixes).
 - `python3 scripts/check-skills.py --strict` must pass 0 errors, 0 warnings before any push.
 - PENDING.md Inbox at handoff: check live before trusting this line (2026-12-25). New links Shahidul sends go in as plain bullets and are processed by the nightly run or on his "Process inbox".
 - Nightly routine was set on the old account (process full inbox every night ~23:30 Dhaka, report commit); recreate it on the new account.
@@ -35,7 +35,7 @@ Sweep all tracked accounts' reels/shorts without him sharing links manually. Ext
 - His saved-reels collection lives on his second Facebook account; the connector holds one account at a time.
 
 ## Open items (do not re-ask unprompted)
-- CHANGELOG.md v1.0.0 notes still describe 59 skills vs current 117; update-vs-v1.1.0 choice is his.
+- CHANGELOG.md v1.0.0 notes still describe 59 skills vs current 118; update-vs-v1.1.0 choice is his.
 - `.github/workflows/validate-skills.yml` cannot be pushed by the GitHub integration (403, no workflow scope); he commits it via Actions tab, then verify first CI run green. README badge already points at it.
 - GitHub Release v1.0.0 publish and About description/topics are his manual UI steps.
 - `templates/workspace-agents-dispatcher.md` placeholders: backend/SEO/security slugs now exist in SADS (`backend-auth-rbac`, `seo-build`, `app-security-hardening`); fill on next dispatcher edit if owner confirms.

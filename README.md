@@ -3,7 +3,7 @@
 [![Validate skills](https://github.com/SHAHID8142/shahid-aperio-design-skill/actions/workflows/validate-skills.yml/badge.svg)](https://github.com/SHAHID8142/shahid-aperio-design-skill/actions/workflows/validate-skills.yml)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](./LICENSE)
 
-Shahid Aperio Design Skill — 116 UI/UX and development agent sub-skills plus the `sads`
+Shahid Aperio Design Skill — 117 UI/UX and development agent sub-skills plus the `sads`
 umbrella router, for vibe-coded projects.
 
 **The command is `SADS`.** In any agent or harness where these skills are
@@ -125,7 +125,7 @@ and open the linked `SKILL.md` when a task matches.
 
 ## Skills
 
-1 umbrella router + 116 sub-skills.
+1 umbrella router + 117 sub-skills.
 
 > **`sads` — the umbrella command.** Say `SADS` or `/SADS` and the agent
 > routes to the matching sub-skills below and applies them together.
@@ -271,6 +271,7 @@ and open the linked `SKILL.md` when a task matches.
 | [database-schema-migrations](skills/database-schema-migrations/SKILL.md) | Database schema and safe migrations: constraints, expand-contract, backfill, rollback. | Owner request, 2026-12-25 |
 | [backend-auth-rbac](skills/backend-auth-rbac/SKILL.md) | Backend authentication and authorisation: sessions, RBAC, multi-tenant isolation, audit. | Owner request, 2026-12-25 |
 | [cicd-observability](skills/cicd-observability/SKILL.md) | CI/CD and observability: pipelines, environments, logs, metrics, alerts. | Owner request, 2026-12-25 |
+| [saga-distributed-workflows](skills/saga-distributed-workflows/SKILL.md) | Multi-service consistency: local steps with compensating actions run in reverse on failure; compensation is not rollback. | CodeCupps reel, 2026-12-17 |
 
 ## How a new skill is added
 
