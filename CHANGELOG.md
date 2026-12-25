@@ -2,6 +2,12 @@
 
 ## Unreleased — current state 2026-12-26 (8 installable + 131 source)
 
+OpenScreen reference 2026-12-26 (getopenscreen/openscreen @8ac7801,
+MIT, verified live): product-demo-media merged into
+imagery-and-proof-slots — demo video as proof slot, clean recording,
+zoom/captions/poster/export discipline, agent-demo concept gated by
+owner permission. Counts unchanged (merge only).
+
 Packaging footgun fix (Gemini audit 2026-12-26): 131 canonical
 sub-skills moved `skills/<name>/` → `src/skills/<name>/`; `skills/`
 now holds only the 8 installable skills (router + 7 packs), so the
