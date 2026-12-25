@@ -68,7 +68,7 @@ Reusable UI controls, overlays, data widgets, and direct manipulation mechanics.
 | `gesture-and-drag-controls` | Custom sliders/drag surviving interrupted gestures | Standard inputs (`form-inputs`) |
 | `image-code-treatments` | Canvas glyph/halftone/dither on one main visual | Ordinary images (`media-and-file-upload`) |
 
-### Tier 3: Screens, States & Flows (52 Skills)
+### Tier 3: Screens, States & Flows (53 Skills)
 End-to-end user journeys, system states, and high-stakes domain screens.
 
 | Skill | Use when (Triggers) | Do NOT use when (Skip) |
@@ -125,6 +125,7 @@ End-to-end user journeys, system states, and high-stakes domain screens.
 | `chunked-build-workflow` | Multi-section build sequence: roadmap, questions, component preview, one section per approval gate | Single fix/polish; one component alone |
 | `agent-handoff-and-logs` | Multi-session/multi-agent continuity: log/decisions/state/handoff, sign-off, verified resume, same-chunk change propagation to docs (old-value grep proof), hot/warm/cold log archiving | Single-session fix; build sequence (`chunked-build-workflow`) |
 | `cms-build` | Client-editable CMS: collections, real uploads, global settings, AI copy-prompt button, auth/roles, draft/publish, inquiries, SEO, backups | Hosted SaaS CMS chosen; upload widget alone (`media-and-file-upload`) |
+| `orchestrator-first-run` | First SADS use / `/SADS start`: new-project interview, old-project scan, phase state machine | Project already phased (`chunked-build-workflow`); end-user onboarding (`first-run-onboarding`) |
 
 ## 3. Do-Not-Confuse Boundaries (Disambiguation)
 

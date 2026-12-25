@@ -34,7 +34,8 @@ findings), `polish <element>` (visual only, no structure change),
 dissection after failure), `redteam <thing>` (adversarial attack),
 `explain <skill>` (plain-words why, no edits), `workflow <project>`
 (chunked build: roadmap, questions, component preview, one section per
-approval gate). Commands pre-set mode and starter bundle only; Step 0,
+approval gate), `start [project]` (orchestrator first run: new-project
+interview / old-project scan, phase state machine, no skipping). Commands pre-set mode and starter bundle only; Step 0,
 skill budget, conflict hierarchy, and the audit block still apply.
 Unknown command = normal routing, stated in one line. Full table:
 `skills/sads/SKILL.md` Commands.
@@ -189,6 +190,7 @@ auto-update without permission.
 | `chunked-build-workflow` | skills/chunked-build-workflow/SKILL.md | Multi-section build: roadmap, questions, component preview, one section per approval gate | Single fix/polish |
 | `cms-build` | skills/cms-build/SKILL.md | Client-editable CMS: collections, real uploads, auth/roles, draft/publish, settings, inquiries, SEO, backups | Hosted SaaS CMS; upload widget alone |
 | `agent-handoff-and-logs` | skills/agent-handoff-and-logs/SKILL.md | Multi-session/multi-agent continuity: log, decisions, handoff, sign-off, verified resume, change propagation to docs, log archiving | Single-session fix |
+| `orchestrator-first-run` | skills/orchestrator-first-run/SKILL.md | First SADS use: interview new / scan old project, PROJECT.md, phase state machine | Already-phased project; end-user onboarding |
 
 ## Rules for agents working in this repo
 

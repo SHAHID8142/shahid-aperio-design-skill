@@ -3,7 +3,7 @@
 [![Validate skills](https://github.com/SHAHID8142/shahid-aperio-design-skill/actions/workflows/validate-skills.yml/badge.svg)](https://github.com/SHAHID8142/shahid-aperio-design-skill/actions/workflows/validate-skills.yml)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](./LICENSE)
 
-Shahid Aperio Design Skill — 101 UI/UX and development agent sub-skills plus the `sads`
+Shahid Aperio Design Skill — 103 UI/UX and development agent sub-skills plus the `sads`
 umbrella router, for vibe-coded projects.
 
 **The command is `SADS`.** In any agent or harness where these skills are
@@ -53,6 +53,7 @@ the audit report still apply.
 | `/SADS redteam <thing>` | Full red-team pass (always on before shipping; this intensifies it). |
 | `/SADS explain <skill>` | Why a rule exists, in plain words. |
 | `/SADS workflow <project>` | Chunked build: roadmap, questions, component preview, one section per approval gate. |
+| `/SADS start [project]` | Orchestrator first run: new project = one-question-at-a-time interview with defaults, output `docs/PROJECT.md`; old project = scan first, ask only missing, break nothing. Then phases Interview, Roadmap, Preview, Chunk, Gate, Ship — no skipping. |
 
 No command means normal routing; an unknown command falls back to
 normal routing and says so.
@@ -124,7 +125,7 @@ and open the linked `SKILL.md` when a task matches.
 
 ## Skills
 
-1 umbrella router + 102 sub-skills.
+1 umbrella router + 103 sub-skills.
 
 > **`sads` — the umbrella command.** Say `SADS` or `/SADS` and the agent
 > routes to the matching sub-skills below and applies them together.
@@ -246,6 +247,7 @@ and open the linked `SKILL.md` when a task matches.
 | [chunked-build-workflow](skills/chunked-build-workflow/SKILL.md) | Build in approved chunks, never one leap: roadmap, questions, component HTML preview reused as-is, one section finished + audited + break-tested per approval gate. | Owner request, 2026-12-25 |
 | [cms-build](skills/cms-build/SKILL.md) | Client-editable CMS on own hosting: collections, real uploads (never URL-only image fields), media library, auth/roles, draft/preview/publish/rollback, settings, inquiries, SEO, tested backups. | Owner repo sps-cms, merged+fixed 2026-12-25 |
 | [agent-handoff-and-logs](skills/agent-handoff-and-logs/SKILL.md) | Multi-agent continuity: append-only log, decisions, build-state, handoff packet, sign-off, verified resume, same-chunk change propagation to docs, hot/warm/cold log archiving — next agent starts exactly where the last stopped, cheaply. | Owner request, 2026-12-25 |
+| [orchestrator-first-run](skills/orchestrator-first-run/SKILL.md) | SADS Orchestrator entry: first-run interview (one question, defaults, never blocks) or old-project scan (report found, ask missing, overwrite nothing), then a no-skip phase state machine with checkable exit checks a low-end model can follow. | Owner request, 2026-12-25 |
 
 ## How a new skill is added
 

@@ -1,0 +1,204 @@
+---
+name: orchestrator-first-run
+description: SADS Orchestrator entry point — first-run interview for new projects, scan-first onboarding for old projects, and a no-skip phase state machine (Interview, Roadmap, Preview, Chunk, Gate, Ship) with per-phase checklists a low-end model can follow. Use on /SADS start or first SADS use in any project.
+---
+
+# Orchestrator first run
+
+Tier 3 screen/flow skill. The failure this prevents: owner installs
+SADS, says "make me an app", and the agent either interrogates him
+with fifty questions at once or guesses everything and builds the
+wrong thing in one leap. Second failure: SADS lands in an old
+project and the agent overwrites working code, ignores existing
+docs, or re-asks what the repo already answers. Third failure: a
+weak model loads vague advice ("design it well") and drifts. The
+fix is one entry point with a fixed phase order, one question at a
+time, defaults that never block, and checkable conditions per phase.
+
+For the explained do / don't version — how to design it and how not
+to, with reasons and examples — read
+[references/do-and-dont.md](references/do-and-dont.md) alongside
+this skill.
+
+## When to use
+
+**Use when:**
+
+- `/SADS start`, or the first SADS use in any project, new or old.
+- Owner says what he wants in one line ("a cleaning shop site",
+  "an app for my shop") with no brief yet.
+- A project has no `docs/PROJECT.md`, or no phase recorded in
+  `docs/BUILD-STATE.md`, so nobody knows which phase it is in.
+- Resuming and the phase is unclear: re-enter at the recorded
+  phase, never restart the interview.
+
+**Do NOT use when:** a project already has `docs/PROJECT.md` and a
+recorded phase (continue that phase; sequence/gates belong to
+`chunked-build-workflow`); end-user signup/activation screens
+(`first-run-onboarding`); a single fix/polish (`/SADS fix`,
+`/SADS polish`); resuming another agent's chunk (read the record
+per `agent-handoff-and-logs` first, then enter at its phase).
+
+## Rules
+
+1. **One entry point, detect before asking.** `/SADS start` (or
+   first use) first checks, silently: does `docs/PROJECT.md`
+   exist? Does `docs/BUILD-STATE.md` record a phase? Is there
+   existing code/docs/git history? Empty or near-empty project =
+   new-project interview (rule 2). Existing code/docs = old-
+   project scan (rule 4). Recorded phase = go straight there.
+   [Enhancement] Detection is file checks, not a question: never
+   ask the owner what the folder already answers.
+2. **New project: interview, one question at a time.** Plain
+   language, owner's language where known, exactly one question
+   per message, each with a recommended default he can accept
+   with "ok" / "your choice". Order: (a) what do you want to
+   make? (b) why — what should it do for you? (c) who uses it?
+   (d) where will it live / deploy? (e) budget and time?
+   (f) content ready (text, photos, prices) or placeholders?
+   (g) design taste — any site/app you like, colours you hate?
+   (h) backend/CMS — who edits content after launch, you or me?
+   Stop when all eight are answered or defaulted; do not add
+   questions the roadmap can settle later.
+3. **Unknown never blocks.** "Don't know" takes the recommended
+   default, recorded as `default taken, owner can change` in
+   `docs/PROJECT.md` and `docs/DECISIONS.md`. Never invent facts
+   to fill a gap: no fake prices, testimonials, credentials, or
+   content — placeholders stay labelled. [Enhancement] Defaults
+   must be the boring safe choice (static hosting, no CMS until
+   editing is needed, placeholder content labelled), priced in
+   plain words when money is involved.
+4. **Old project: scan first, ask only what is missing.** Read
+   before asking: file tree, README/docs, `package.json` or
+   equivalent, git log/status, existing design tokens/components,
+   deploy config. Report found facts in plain words (stack, what
+   exists, what looks unfinished, risks). Then ask only the
+   interview questions the scan could not answer. **Break
+   nothing, overwrite nothing:** no renames, no reformatting, no
+   "cleanup" during onboarding. Create `docs/INDEX.md`,
+   `docs/BUILD-STATE.md`, `docs/LOG.md`, `docs/DECISIONS.md`
+   only if absent (formats per `agent-handoff-and-logs`), seeded
+   from scan facts, marked `inferred from scan — owner to
+   confirm` where unsure.
+5. **Interview output is a file, not a chat.** Write
+   `docs/PROJECT.md`: what, why, who, deploy target, budget/time,
+   content state, design taste, backend/CMS decision, defaults
+   taken, open questions. Owner confirms or corrects it in one
+   read. Every later phase reads this file instead of re-asking.
+   Changes to it follow change propagation (old → new recorded,
+   per `agent-handoff-and-logs`).
+6. **State machine, no phase skipping.** Phases in order:
+   **Interview → Roadmap → Component preview → Chunk build →
+   Gate → (next chunk | Ship)**. Current phase + chunk live in
+   `docs/BUILD-STATE.md`, updated at every transition. A phase
+   starts only when the previous phase's exit check passes
+   (rule 8). Owner may waive a phase explicitly; waiver +
+   risk recorded in `docs/DECISIONS.md`. Floors never waived:
+   accessibility, security, law. [Enhancement] If the recorded
+   phase and the files disagree, trust verified files, fix the
+   record, tell the owner — never silently jump.
+7. **Per-phase skills, loaded per phase only.** Interview:
+   `orchestrator-first-run`, `devils-advocate`. Roadmap:
+   `chunked-build-workflow`, `information-architecture`,
+   `devils-advocate`. Preview: `comp-before-build`,
+   `design-tokens`, `container-discipline`, `button-rules`.
+   Chunk build: `chunked-build-workflow` + the chunk's owning
+   skills (Step 0 pool, 3–6 total). Gate: `red-team`,
+   `accessibility-audit`, `agent-handoff-and-logs`. Ship:
+   `red-team`, `web-performance-budget` or `mobile-app-build`
+   release rules, `autopsy` as completion review. Never load a
+   later phase's skills early "to prepare".
+8. **Exit checks are checkable, one line each.** Interview done
+   = `docs/PROJECT.md` exists, eight answers/defaults recorded,
+   owner confirmed. Roadmap done = pages/sections in build
+   order, chunk list, deploy target named. Preview done = one
+   HTML preview file exists, owner approved components.
+   Chunk done = section renders, states covered, audit +
+   break-test evidence logged. Gate done = owner approval or
+   corrections recorded. Ship done = deploy verified live,
+   rollback path named, sign-off logged. A phase with no
+   passing exit check is not done, whatever the chat said.
+9. **Low-end model proofing.** Every instruction the agent gives
+   itself or the owner: one line, one job, checkable condition
+   ("button text ≥16px", not "make it premium"). Number steps.
+   Name the file to open, the thing to change, the proof to
+   show. Vague quality words are banned unless followed by the
+   measurable condition that satisfies them.
+10. **Recovery step per phase.** Interview stuck (owner silent
+    or unsure): take defaults, write PROJECT.md, ask confirm.
+    Roadmap disputed: `devils-advocate` pass, owner decides,
+    record. Preview rejected twice: show 2–3 rendered options
+    on one axis, owner picks. Chunk fails audit/break-test:
+    fix inside the chunk, re-verify, never advance broken.
+    Gate corrections: loop inside the chunk; component changes
+    propagate to preview + approved uses. Ship fails: roll
+    back first, `autopsy` second, fix third. A failed phase
+    returns to its own start, never skips forward.
+11. **Pause is a state, not a failure.** Owner can stop at any
+    gate; agent freezes per `agent-handoff-and-logs` (state,
+    log, handoff, next action) so any agent/model resumes at
+    the exact phase. Resuming never re-runs the interview or
+    re-asks answered questions.
+12. **Anti-patterns — refuse these shapes.** Fifty questions in
+    one message; interview with no defaults (owner must know
+    everything); building during interview; scanning an old
+    project by rewriting it; phase claimed done with no exit-
+    check evidence; loading all skills "for the whole project";
+    vague instructions a weak model cannot check; defaults
+    taken silently; PROJECT.md living only in chat.
+
+## Phase table
+
+```text
+Phase      Entry condition          Exit check (all must pass)
+Interview  /SADS start, no PROJECT  PROJECT.md written, 8 answers/
+                                    defaults, owner confirmed
+Roadmap    PROJECT.md confirmed     Chunk list in order, deploy
+                                    named, v1 refusals listed
+Preview    Roadmap approved         1 HTML preview, components
+                                    owner-approved
+Chunk      Preview approved         Section renders, states done,
+                                    audit + break-test logged
+Gate       Chunk evidence shown     Owner approval/corrections
+                                    recorded in LOG + STATE
+Ship       All chunks gated         Live verified, rollback named,
+                                    sign-off + autopsy logged
+```
+
+## Checklist
+
+- [ ] Detected new vs old vs recorded-phase before asking anything
+- [ ] Interview: one question at a time, default offered each time
+- [ ] Unknowns defaulted + recorded; nothing invented; no blocking
+- [ ] Old project scanned and reported; nothing broken/overwritten
+- [ ] Missing record files created only if absent, seeded from scan
+- [ ] `docs/PROJECT.md` written and owner-confirmed
+- [ ] Phase recorded in BUILD-STATE; no phase skipped unwaived
+- [ ] Only current phase's skills loaded (3–6, max 8)
+- [ ] Exit check passed with evidence before advancing
+- [ ] Instructions one line / one job / checkable; recovery named
+
+## Verify
+
+1. Fresh-folder test: `/SADS start` asks question (a) only, with
+   a default, and builds nothing.
+2. "Don't know" test: every answer unknown still produces a
+   complete PROJECT.md with defaults recorded, zero invented facts.
+3. Old-project test: scan report matches files/git; diff after
+   onboarding shows only new `docs/` record files, no code edits.
+4. Phase test: BUILD-STATE phase matches reality; trying to
+   build before preview approval is refused or waiver-recorded.
+5. Weak-model test: each phase instruction is one line, one job,
+   with a checkable condition and a named recovery step.
+6. Resume test: stop at a gate, new session enters at recorded
+   phase without re-interviewing.
+
+## Source
+
+Owner request (Shahidul, 2026-12-25): SADS installed anywhere
+should interview him first (what/why/where/how), handle old
+projects on first `/SADS`, and act as one Orchestrator tool —
+workflow, design, when to pause, what to follow or drop — robust
+enough that even a low-end model works well. Plan approved by
+owner 2026-12-25. Added specifics (detection checks, defaults,
+exit checks, recovery steps) marked [Enhancement].
