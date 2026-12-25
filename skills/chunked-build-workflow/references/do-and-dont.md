@@ -95,6 +95,18 @@ Chunk gate (all must be true before reporting):
 [ ] State file updated; gate report sent; STOPPED for approval
 ```
 
+## Spec before code (SDD)
+
+**Do:** Write the chunk spec first: user, normal case, invalid
+input, constraints, out-of-scope, verification. Pause between
+specify → plan → tasks → implement for owner review.
+**Don't:** Start coding from "make a product filter" and let the
+agent guess URL sync, empty state, server vs client, invalid
+input handling.
+**Why:** Guesses made silently in code cost rework; decisions made
+visibly in a spec cost one review. Prototype/disposable work is
+the exception, not the product path.
+
 ## Quick test
 
 1. Ask "what is the current chunk and its status?" — roadmap/state file

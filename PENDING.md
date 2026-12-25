@@ -132,3 +132,4 @@ Example: youtube shorts link format
 | 2026-12-25 | `MERGE` | `auth-and-login-screens` | https://www.facebook.com/reel/2277165312845803/ | Mindset Affiliates login bouncer; caption+transcript; duplicate of existing rules, merged as bouncer test. |
 | 2026-12-25 | `MERGE` | `motion-and-microinteractions` | https://www.facebook.com/reel/1458912596365958/ | Motion Ui Interface six micro-interactions; caption only; showcase numbers scoped by guardrails. |
 | 2026-12-25 | `MERGE` | `app-security-hardening` | https://www.facebook.com/reel/2477721082759309/ | hayder.developer five security holes; caption only; duplicate of existing rules, merged as five-hole pre-launch test. |
+| 2026-12-25 | `MERGE` | `chunked-build-workflow` | https://www.facebook.com/reel/1461302836155997/ | Cloud X Berry spec-driven development; caption+transcript; study stats flagged, not merged as rules. |

@@ -44,6 +44,17 @@ other skills own each slice's craft.
    challenge them — never silently contradict recorded decisions.
    [Enhancement] Keep the roadmap in the repo (e.g. `docs/ROADMAP.md`)
    so any agent/session resumes from the same plan.
+   Spec before code (spec-driven development): each feature/chunk
+   gets a concise spec first — who it is for, normal behaviour,
+   missing/invalid input, constraints, explicit out-of-scope, and
+   how completion is verified; then plan fit, break into reviewable
+   tasks, implement against the spec. Unanswered questions become
+   agent guesses (bugs, security gaps, rework), so surface them in
+   the spec, not in code review. Structure scales with risk:
+   disposable prototype = conversational prompt is fine; payments,
+   private data, security, shared codebase = spec mandatory, but
+   concise decisions, never a 30-page unread document. "Looks
+   right" is not a completion rule; verifiable behaviour is.
 2. **Ask the missing-info questions before building.** Batch them once,
    plain words, grouped: audience/users, target/conversion goal,
    content (real text/images or placeholders?), deploy where, domain,

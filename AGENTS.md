@@ -45,7 +45,7 @@ folder, resolved by the deterministic Node resolver in
 `~/.agents/skills/sads`, `~/.claude/skills/sads`, `skills/sads` —
 never pass the literal placeholder or hunt the disk;
 zero-dependency Node `.mjs`, no Python):
-`node "<sads-skill-dir>/scripts/sads-gate.mjs" --project <project>`
+`node "<sads-skill-dir>/scripts/sads-gate.mjs" --project <project> --trust-project` (own project only; omit for untrusted repos)
 (BUILD-STATE record + fact checks — git HEAD/working tree, lockfile,
 declared check command actually run; strict approval parsing —
 only `approved` passes, corrections/pending/not-approved FAIL,

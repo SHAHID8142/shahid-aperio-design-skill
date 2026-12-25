@@ -39,9 +39,9 @@ be bypassed by the harness. Umbrella mode registers only this router
 member sub-skills and its `references/<name>.md` files carry their
 full rules, so read the selected members' references exactly as
 Level 2 above (3–6, max 8 across packs; never bulk-read a pack).
-Installing both modes registers 133 headers — the highest-tax,
-duplicate-trigger option; pick one mode and say which in the audit
-block when it matters.
+The one supported install is router + seven packs (8 headers).
+Granular install is advanced/optional only; never install both
+(133 headers, duplicate triggers, highest tax).
 
 ## Core Behaviour — Always On (owner rule, 2026-12-25)
 
@@ -71,6 +71,18 @@ owner's; floors (law/accessibility/security) are non-negotiable.
 **Verdict duty:** good / not good / why in audit block; "it works" is not
 a verdict. Commands below only intensify modes; ceremony depth scales by
 track (below), floors never do.
+
+**Core Mode Protocol (light, always in router — full mode skills load
+only on trigger, so modes never eat the 3–6/max-8 budget):**
+devil's advocate = always-on light check before building (wrong
+assumption? risk? better alternative? — max 3 on Standard, full
+`devils-advocate` skill on Full/`challenge`/high-stakes); red team =
+risk-triggered (auth, payment, data, permissions, deployment,
+public abuse surface, Ship — full `red-team` then, light abuse
+question otherwise); autopsy = failure/completion-triggered (full
+`autopsy` on failure, regression, incident, or Full-track
+completion; one-line root-cause note otherwise). Behaviour is
+always on; loading the three full skills every task is not.
 
 **Safe memory write (never overwrite, no split-brain):** `AGENTS.md`
 is the single canonical memory file holding the
@@ -144,6 +156,7 @@ a phone app is `mobile-app` even if built with web tech.
 | `desktop-native-plugin` (native binary, IDE/Adobe/host plugin) | Interview → Roadmap → Host-surface preview (mock/screenshot in host terms) → Chunk → Gate → Ship; Tier 0/4, `desktop-plugin-design`, host UI rules | HTML/`/_preview`, web SEO, web-only patterns |
 | `mobile-app` (React Native, Flutter, Expo, native) | Interview → Roadmap → **Contract Lock** (API/sync/auth contract) → Preview (real screens in simulator/device or story route) → Chunk → Gate → Ship; `mobile-app-build` + `mobile-ux-navigation-offline`, store rules | Web CSS/hover/SEO/Core Web Vitals, HTML preview, desktop grids |
 | `cli-or-automation` (CLI tool, bot, script, job) | Interview (short) → Roadmap → Command/dry-run preview (`--help` text, sample runs, sample input/output, idempotency, rollback) → Chunk → Gate → Ship; Tier 0, `cli-tool-design`, testing, packaging | HTML/`/_preview`, UI tiers, SEO |
+| `print-docs` (print design, invoice/document, PDF deliverable) | Interview → Roadmap → Preview (exported PDF + preflight report) → Chunk → Gate → Ship; `print-design`, `print-and-invoice-views`, typography/colour foundations | HTML/`/_preview`, motion, app-shell/mobile rules, SEO |
 
 **Contract Lock (after Roadmap, before Preview/Chunk)** is mandatory
 for `full-stack-app`, `api-backend`, `desktop-webview`, and
@@ -200,7 +213,7 @@ and output is still shown. Escalate a track the moment risk appears;
 de-escalate only with owner agreement recorded.
 
 **Deterministic gate:** before advancing a phase or closing a Gate/Ship
-chunk, run `node "<sads-skill-dir>/scripts/sads-gate.mjs" --project <project>`.
+chunk, run `node "<sads-skill-dir>/scripts/sads-gate.mjs" --project <project> --trust-project` (owner's own project; omit the flag for an untrusted/cloned repo — state-sourced check commands then fail unrun, because even allowlisted `npm test` executes project lifecycle scripts; sandbox those).
 It reads `docs/BUILD-STATE.md` (human record; optional machine mirror
 `.sads/state.json` must agree or it FAILS) **and checks facts the
 record cannot fake**: git HEAD + working-tree state, lockfile presence,
@@ -484,7 +497,7 @@ End every SADS response with:
 - **Command:** <audit | polish | redesign | unslop | fix | build | check | challenge | autopsy | redteam | explain | workflow | start | none>
 - **Phase:** <Interview | Roadmap | Contract Lock | Preview | Chunk N | Gate | Pivot | Ship | n/a single task>
 - **Project Type:** <Marketing Site | SaaS App | E-Commerce | Printable/Docs | Development/Backend & Process | Hybrid (Primary + Secondary)>
-- **Archetype / Track:** <web-site | full-stack-app | api-backend | desktop-webview | desktop-native-plugin | mobile-app | cli-or-automation> / <Fast | Standard | Full>
+- **Archetype / Track:** <web-site | full-stack-app | api-backend | desktop-webview | desktop-native-plugin | mobile-app | cli-or-automation | print-docs> / <Fast | Standard | Full>
 - **Skills Applied:** `<sub-skills used>`
 - **Nearby Skills Skipped:** `<1–3 close skills excluded and why>`
 - **Conflicts Resolved:** `<clash resolved via Section 4, or "None">`

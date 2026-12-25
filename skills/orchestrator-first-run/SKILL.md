@@ -109,7 +109,7 @@ chunk (read the record per `agent-handoff-and-logs` first, then enter at its pha
    web/desktop-webview: `/_preview` route with real components; static site: one HTML preview file; api:
    contract examples; cli/automation: help/sample runs; desktop-native: host-surface mock; mobile: real
    screens on simulator/device). Contract Lock done (where required) = contract document approved, version
-   recorded in BUILD-STATE. Before Gate/Ship, run `node "<sads-skill-dir>/scripts/sads-gate.mjs" --project <project>`; exit 1 blocks advance (never edit the record just to pass). Chunk done = section renders, states covered, audit +
+   recorded in BUILD-STATE. Before Gate/Ship, run `node "<sads-skill-dir>/scripts/sads-gate.mjs" --project <project> --trust-project` (own project only; omit for untrusted repos); exit 1 blocks advance (never edit the record just to pass). Chunk done = section renders, states covered, audit +
    break-test evidence logged. Gate done = owner approval or corrections recorded. Ship done = deploy
    verified live, rollback path named, sign-off logged. A phase with no passing exit check is not done,
    whatever the chat said.

@@ -22,7 +22,7 @@
  *     Evidence: commit abc123; test output in docs/LOG.md
  *     Owner approval: approved
  *     Preview evidence: /_preview route screenshot docs/preview.png
- *     Evidence commit: <full or short HEAD sha the evidence was run on>
+ *     Evidence commit: <7-40 char HEAD sha the evidence was run on>
  *     (Ship also: Approval id / Approved by / Approval scope /
  *      Approved commit / Approved at / Decision / Risk acknowledged)
  *     Rollback: redeploy previous release
@@ -31,7 +31,7 @@
  * Usage:
  *     node sads-gate.mjs [--project <dir>] [--state <path>]
  *         [--expect-phase <phase>] [--check-cmd "<cmd>"]...
- *         [--check-timeout <seconds>] [--json]
+ *         [--trust-project] [--check-timeout <seconds>] [--json]
  *
  * Exit 0 = gate passes. Exit 1 = blocked / invalid record / failed fact
  * check. Exit 2 = usage error. Warnings and notes never fail the gate.
@@ -72,8 +72,12 @@
  * 'rejected' FAIL; 'waived' needs scope + risk + approver fields.
  * Ship requires a structured approval record bound to HEAD. Evidence
  * must name the commit it was produced on (stale evidence FAILS).
- * Optional .sads/state.json mirrors BUILD-STATE for machines;
- * BUILD-STATE stays the human record; disagreement FAILS.
+ * Optional .sads/state.json is a GENERATED mirror of BUILD-STATE
+ * (canonical human record; never hand-edit the mirror, regenerate
+ * it); disagreement FAILS. Approval fields in BUILD-STATE are a
+ * record, not proof of owner identity — the operator/owner
+ * confirmation in chat/tool/CI is the approval event; the gate
+ * only checks the record is complete and commit-bound.
  * Preview guard (Ship only): a framework /_preview route must 404 in
  * production (NODE_ENV/env guard) and carry noindex; an unguarded
  * preview route in source, or a preview page in built output, FAILS.
@@ -123,6 +127,12 @@ Options:
                          check command (repeatable). Without it, only
                          allowlisted test/build/lint/typecheck
                          commands run; anything else FAILS unrun.
+  --trust-project        Operator confirms this is their own trusted
+                         project: BUILD-STATE check commands may run
+                         (allowlist still applies). Without it, state-
+                         sourced commands FAIL unrun — an allowlisted
+                         'npm test' still executes project lifecycle
+                         scripts, so untrusted repos need a sandbox.
   --check-timeout <sec>  Per-command timeout in seconds (default: 600)
   --json                 Emit JSON instead of text
   -h, --help             Show this help
@@ -147,6 +157,7 @@ function parseArgs(argv) {
     allowCmds: [],
     checkTimeoutSec: 600,
     json: false,
+    trustProject: false,
   };
   const valueFlags = new Set([
     "--project",
@@ -167,6 +178,11 @@ function parseArgs(argv) {
     if (flag === "-h" || flag === "--help") {
       console.log(HELP);
       process.exit(0);
+    }
+    if (flag === "--trust-project") {
+      if (inlineValue !== null) usageError("--trust-project takes no value");
+      args.trustProject = true;
+      continue;
     }
     if (flag === "--json") {
       if (inlineValue !== null) usageError("--json takes no value");
@@ -384,20 +400,31 @@ const PREVIEW_RULES = [
     test: (t) => /pdf/i.test(t) && /preflight/i.test(t) },
 ];
 
-function previewEvidenceCheck(fields, phase, out) {
+function previewEvidenceCheck(fields, phase, out, project) {
   const archetype = (fields.archetype || "").trim().toLowerCase();
-  const evidence = fields["preview evidence"] || fields.preview || "";
+  // Separate fields: 'Preview:' never doubles as evidence or approval.
+  const evidence = fields["preview evidence"] || "";
   if (!archetype) {
     out.failures.push(`${phase} requires 'Archetype:' recorded so preview evidence can be checked`);
     return;
   }
   const rule = PREVIEW_RULES.find((r) => r.archetypes.includes(archetype));
   if (!rule) {
-    out.failures.push(`unknown archetype '${archetype}'; preview evidence rule undefined — reclassify (web-site/full-stack-app/api-backend/desktop-webview/desktop-native-plugin/mobile-app/cli-or-automation)`);
+    out.failures.push(`unknown archetype '${archetype}'; preview evidence rule undefined — reclassify (web-site/full-stack-app/api-backend/desktop-webview/desktop-native-plugin/mobile-app/cli-or-automation/print-docs)`);
     return;
   }
   if (meaningful(evidence) && rule.test(evidence)) {
-    out.passes.push(`preview evidence recorded for ${archetype}: ${rule.label}`);
+    // Evidence itself, not its description: named artifact must exist.
+    const refs = (evidence.match(/[\w@./-]+\.(?:png|jpe?g|webp|pdf|json|ya?ml|md|txt|log|html)/gi) || [])
+      .map((r) => r.replace(/^[.(]+|[).,;]+$/g, ""));
+    const missing = refs.filter((r) => !isFile(path.join(project, r)));
+    if (!refs.length) {
+      out.failures.push(`${phase} preview evidence names no artifact file — record the screenshot/PDF/schema/sample file path (e.g. 'Preview evidence: screenshot docs/preview.png'); text alone is not evidence`);
+    } else if (missing.length) {
+      out.failures.push(`${phase} preview artifact missing on disk: ${missing.join(", ")} (evidence text without the artifact does not pass)`);
+    } else {
+      out.passes.push(`preview evidence artifact verified for ${archetype}: ${refs.join(", ")}`);
+    }
   } else {
     out.failures.push(`${phase} requires 'Preview evidence:' for ${archetype} — ${rule.label} (got: ${evidence || "none"})`);
   }
@@ -811,10 +838,18 @@ function readPackageJson(project, out) {
 
 // -------------------------------------------------- fact: check commands
 
-function runCheckCommands(commands, project, timeoutSec, allowCmds, out) {
+function runCheckCommands(commands, project, timeoutSec, allowCmds, out, trustProject) {
   const facts = [];
   for (const { command, source } of commands) {
     const verdict = commandAllowed(command, allowCmds);
+    if (source !== "cli" && !trustProject && verdict.via !== "--allow-cmd") {
+      facts.push({ command, source, exitCode: null, signal: null,
+        timedOut: false, durationMs: 0, outputTail: "", blocked: true });
+      out.failures.push(
+        `check command not run (untrusted project): ${command} — state-sourced commands execute project code (e.g. npm lifecycle scripts) even when allowlisted. Operator: confirm this is your own project and re-run with --trust-project, authorise the exact command with --allow-cmd "${command}", or run it in a disposable sandbox`,
+      );
+      continue;
+    }
     if (!verdict.ok) {
       facts.push({ command, source, exitCode: null, signal: null,
         timedOut: false, durationMs: 0, outputTail: "", blocked: true });
@@ -824,9 +859,15 @@ function runCheckCommands(commands, project, timeoutSec, allowCmds, out) {
       continue;
     }
     const started = Date.now();
+    const scrubbedEnv = Object.fromEntries(
+      Object.entries(process.env).filter(
+        ([k]) => !/(KEY|TOKEN|SECRET|PASSWORD|PASSWD|AUTH|CREDENTIAL|PRIVATE)/i.test(k),
+      ),
+    );
     const result = spawnSync(command, {
       shell: true,
       cwd: project,
+      env: scrubbedEnv,
       encoding: "utf8",
       timeout: timeoutSec * 1000,
       maxBuffer: 16 * 1024 * 1024,
@@ -942,18 +983,12 @@ function main() {
     }
 
     if (phase === "Preview") {
-      previewEvidenceCheck(fields, phase, out);
-      const decision = approvalDecision(
-        fields["owner approval"] || fields.approval || fields.preview,
-        fields,
-      );
-      // Preview line may carry evidence only; approval then comes from
-      // Owner approval. If neither approves strictly, block.
+      previewEvidenceCheck(fields, phase, out, project);
       const ownerDecision = approvalDecision(
         fields["owner approval"] || fields.approval,
         fields,
       );
-      if (decision.ok || ownerDecision.ok) {
+      if (ownerDecision.ok) {
         out.passes.push("preview approval recorded (strict)");
       } else {
         out.failures.push(
@@ -962,7 +997,7 @@ function main() {
       }
     }
     if (phase === "Gate" || phase === "Ship") {
-      previewEvidenceCheck(fields, phase, out);
+      previewEvidenceCheck(fields, phase, out, project);
     }
 
     if (phase === "Gate" || phase === "Ship") {
@@ -1090,6 +1125,10 @@ function main() {
         out.failures.push(
           "Gate/Ship requires 'Evidence commit: <HEAD sha the checks/evidence were run on>' (evidence is commit-bound; unbound evidence can be replayed)",
         );
+      } else if (!/^[0-9a-f]{7,40}$/.test(evidenceCommit)) {
+        out.failures.push(
+          `evidence commit '${evidenceCommit}' is not a 7-40 char hex SHA prefix — short/ambiguous prefixes do not bind evidence`,
+        );
       } else if (facts.git.head) {
         if (facts.git.head.toLowerCase().startsWith(evidenceCommit)) {
           out.passes.push(
@@ -1109,7 +1148,11 @@ function main() {
       // Ship approval must approve the commit that ships.
       if (phase === "Ship" && meaningful(fields["approved commit"]) && facts.git.head) {
         const approvedCommit = fields["approved commit"].trim().toLowerCase();
-        if (facts.git.head.toLowerCase().startsWith(approvedCommit)) {
+        if (!/^[0-9a-f]{40}$/.test(approvedCommit)) {
+          out.failures.push(
+            `approved commit '${approvedCommit}' is not a full 40-char SHA — Ship approval must bind to the exact commit`,
+          );
+        } else if (facts.git.head.toLowerCase() === approvedCommit) {
           out.passes.push(`approved commit matches HEAD ${facts.git.headShort}`);
         } else {
           out.failures.push(
@@ -1157,6 +1200,7 @@ function main() {
         args.checkTimeoutSec,
         args.allowCmds,
         out,
+        args.trustProject,
       );
     } else if (atGateOrShip) {
       const scripts = packageJson

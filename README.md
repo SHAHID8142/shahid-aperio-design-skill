@@ -4,8 +4,9 @@
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](./LICENSE)
 
 Shahid Aperio Design Skill — 125 UI/UX and development agent sub-skills plus the `sads`
-router and seven generated umbrella packs (133 skill folders total;
-install granular **or** umbrella mode, not both), for vibe-coded projects.
+router and seven generated umbrella packs (133 skill folders total),
+for vibe-coded projects. One install command below installs the
+router + packs (8 headers); that is the only supported default.
 
 **The command is `SADS`.** In any agent or harness where these skills are
 installed, say `SADS` (or `/SADS`) and the agent applies the sub-skills in
@@ -17,15 +18,14 @@ tiers 0–4 (Process 9 / Foundations 34 / Components & Interactions 26 /
 Screens, States & Flows 37 / Whole-Builds & Backend Systems 19). The
 orchestrator runs Interview → Roadmap → Contract Lock (where the
 archetype requires) → Preview → Chunk build → Gate → Ship, with
-Pivot/Re-baseline enterable from any chunk; phases set by the seven
-project archetypes below, preview framework-native (`/_preview`
+Pivot/Re-baseline enterable from any chunk; phases set by the eight
+project archetypes below (incl. `print-docs`), preview framework-native (`/_preview`
 route; static HTML only for static sites); every chunk closes
 through `verification-gates`, and Ship runs `ship-safely`. Umbrella
 packs (`sads-process`, `sads-foundations`, `sads-components`,
 `sads-flows`, `sads-backend`, `sads-nonweb`, `sads-qa-ship`) are
 generated indexes whose references carry full copies of their member
-sub-skills, so router + packs (8 headers) is self-contained; canonical
-sub-skills remain installable individually. See [CHANGELOG.md](CHANGELOG.md) and
+sub-skills, so router + packs (8 headers) is self-contained. See [CHANGELOG.md](CHANGELOG.md) and
 [HANDOFF.md](HANDOFF.md).
 
 
@@ -133,72 +133,33 @@ Windsurf, OpenCode, Hermes, and others — with no harness-specific code.
 
 **Loading protocol (progressive disclosure):** never load the full SADS library. Level 0 names/descriptions only → Level 1 router → Level 2 selected 3–6 sub-skill `SKILL.md` files → Level 3 `references/` only when applying in detail or resolving a conflict. Never bulk-read `skills/`; re-select per task.
 
-## Install (choose one mode)
+## Install (one command)
 
-Requires Node.js 22.20 or later. SADS ships in two install modes with
-identical rules; pick one. Installing both registers 133 headers with
-duplicate triggers — the highest context tax, not the best of both.
-
-### Mode A — Umbrella (recommended, 8 headers, ~250 tokens/turn)
-
-Router + seven generated packs. Each pack index lists its member
-sub-skills and its `references/` carry their full rules, so this mode
-is self-contained: no mid-task sub-skill installs.
+Requires Node.js 22.20 or later. **One installer, one command** —
+router + seven umbrella packs (8 headers, ~250 tokens/turn), each
+pack's `references/` carrying its member sub-skills' full rules, so
+the install is self-contained with no mid-task installs:
 
 ```bash
-npx skills add SHAHID8142/shahid-aperio-design-skill \
-  --skill sads --skill sads-process --skill sads-foundations \
-  --skill sads-components --skill sads-flows --skill sads-backend \
-  --skill sads-nonweb --skill sads-qa-ship -g -y
+npx skills add SHAHID8142/shahid-aperio-design-skill --skill sads --skill sads-process --skill sads-foundations --skill sads-components --skill sads-flows --skill sads-backend --skill sads-nonweb --skill sads-qa-ship -g -y
 ```
 
-Drop `-g` to install into the current project instead. Trade-off: the
-agent reads member rules from pack references (one extra index hop),
-and a single sub-skill cannot be triggered by name unless it is also
-installed granularly. Pack copies are generated from the canonical
-sub-skills by `scripts/build-umbrellas.py`; the checker fails if a
-copy is stale, and updates replace the whole pack.
+Drop `-g` to install into the current project instead. Pack copies
+are generated from the canonical sub-skills by
+`scripts/build-umbrellas.py`; the checker fails if a copy is stale,
+and updates replace the whole pack. Trade-off: the agent reads member
+rules from pack references (one extra index hop) and a single
+sub-skill is not triggered by name.
 
-### Mode B — Granular / full core (126 headers, ~4.5k tokens/turn)
-
-Router + all 125 canonical sub-skills, each registered and
-triggerable by name. Level 0 cost is measured name+description
-(~18.2k chars ≈ 4.5k tokens; harness formatting varies), and a
-harness may auto-trigger a sub-skill directly, bypassing router
-ceremony. Select the router + 125 sub-skills in the interactive
-picker (skip the seven `sads-*` packs):
-
-```bash
-npx skills add SHAHID8142/shahid-aperio-design-skill -g
-```
-
-A no-filter `-y` install takes **all 133 folders** (both modes
-together, ~4.8k tokens) — only do that deliberately:
-
-```bash
-npx skills add SHAHID8142/shahid-aperio-design-skill -g -y
-```
-
-### Router-only / single skill
-
-Router alone (lowest tax, rules named but not bundled — install named
-sub-skills or packs on demand):
-
-```bash
-npx skills add SHAHID8142/shahid-aperio-design-skill --skill sads -g -y
-```
-
-One sub-skill only:
-
-```bash
-npx skills add SHAHID8142/shahid-aperio-design-skill --skill search-bar-obvious -g -y
-```
-
-List what this repo offers without installing:
-
-```bash
-npx skills add SHAHID8142/shahid-aperio-design-skill -l
-```
+Advanced/optional only (not a second supported mode): granular
+install registers router + all 125 sub-skills (~4.5k tokens/turn,
+direct name triggers, router-bypass risk) via the interactive
+picker `npx skills add SHAHID8142/shahid-aperio-design-skill -g`
+(skipping the seven packs), or one skill via `--skill <name>`.
+**Never install both** — a no-filter `-g -y` install takes all 133
+folders (~4.8k tokens, duplicate triggers); if that happened, remove
+one set. List without installing: `npx skills add
+SHAHID8142/shahid-aperio-design-skill -l`.
 
 ## Update (one command)
 
@@ -236,7 +197,7 @@ placeholder). Zero-
 dependency Node (`.mjs`) — the same runtime the install already needs,
 no Python:
 
-- `node "<sads-skill-dir>/scripts/sads-gate.mjs" --project <project>` — reads
+- `node "<sads-skill-dir>/scripts/sads-gate.mjs" --project <project> --trust-project` (own project only; omit for untrusted repos — state check commands then fail unrun) — reads
   `docs/BUILD-STATE.md` (Phase/Archetype/Track/Checks/Evidence/Owner
   approval/Rollback/Live verified) **and checks facts the record cannot
   fake**: git HEAD + working-tree state (`git status --porcelain`),
@@ -248,12 +209,15 @@ no Python:
   command via `--allow-cmd "<cmd>"`. Approval parsing is strict
   (only `approved` passes; corrections/pending/not-approved FAIL;
   waived needs scope+risk+approver), Ship requires a structured
-  approval record bound to HEAD, evidence is commit-bound
-  (`Evidence commit:` = HEAD, stale FAILS), preview evidence is
-  checked per archetype, at Ship an unguarded `/_preview` route
+  approval record bound to full HEAD SHA, evidence is commit-bound
+  (`Evidence commit:` 7–40 char SHA = HEAD, stale/short FAILS),
+  preview evidence per archetype must name an artifact file that
+  exists on disk, at Ship an unguarded `/_preview` route
   (no production 404 + noindex) or a preview page in built output
-  FAILS, and an optional `.sads/state.json` machine
-  mirror must agree with the human BUILD-STATE. Exit 0 = record and
+  FAILS, and an optional generated `.sads/state.json` mirror (BUILD-STATE
+  is canonical; never hand-edit the mirror) must agree with it.
+  Approval fields are a record, not identity proof — the owner's
+  confirmation in chat/tool/CI is the approval event. Exit 0 = record and
   facts agree, exit 1 = advance blocked. It never replaces owner
   approval, and the record must never be edited just to make it pass.
 - `node "<sads-skill-dir>/scripts/sads-update-check.mjs"` — 24h timestamp gate in

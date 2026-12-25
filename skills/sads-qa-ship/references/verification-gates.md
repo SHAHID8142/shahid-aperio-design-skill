@@ -131,7 +131,7 @@ this skill.
     A chunk with a FAIL line is not done and does not advance
     the phase (per `orchestrator-first-run` /
     `chunked-build-workflow` gates). At Gate/Ship also run
-    `node "<sads-skill-dir>/scripts/sads-gate.mjs" --project <project>`; exit 1
+    `node "<sads-skill-dir>/scripts/sads-gate.mjs" --project <project> --trust-project` (own project only; omit for untrusted repos); exit 1
     blocks advance. The script checks the record **and facts it
     cannot fake** (git HEAD/working tree, lockfile presence,
     declared check command actually run; `<sads-skill-dir>` =
