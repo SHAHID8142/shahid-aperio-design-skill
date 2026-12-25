@@ -124,7 +124,7 @@ and open the linked `SKILL.md` when a task matches.
 
 ## Skills
 
-1 umbrella router + 101 sub-skills.
+1 umbrella router + 102 sub-skills.
 
 > **`sads` — the umbrella command.** Say `SADS` or `/SADS` and the agent
 > routes to the matching sub-skills below and applies them together.
@@ -245,6 +245,7 @@ and open the linked `SKILL.md` when a task matches.
 | [ai-code-review-pipeline](skills/ai-code-review-pipeline/SKILL.md) | AI reviewer on every PR, prompted for architecture not syntax, merge gated on review, human decides. | The Faction Group LLC reel, 2026-06-06 |
 | [chunked-build-workflow](skills/chunked-build-workflow/SKILL.md) | Build in approved chunks, never one leap: roadmap, questions, component HTML preview reused as-is, one section finished + audited + break-tested per approval gate. | Owner request, 2026-12-25 |
 | [cms-build](skills/cms-build/SKILL.md) | Client-editable CMS on own hosting: collections, real uploads (never URL-only image fields), media library, auth/roles, draft/preview/publish/rollback, settings, inquiries, SEO, tested backups. | Owner repo sps-cms, merged+fixed 2026-12-25 |
+| [agent-handoff-and-logs](skills/agent-handoff-and-logs/SKILL.md) | Multi-agent continuity: append-only log, decisions, build-state, structured handoff packet, sign-off, chunk claiming, verified resume — next agent starts exactly where the last stopped. | Owner request, 2026-12-25 |
 
 ## How a new skill is added
 
