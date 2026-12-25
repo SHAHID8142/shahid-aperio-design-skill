@@ -37,6 +37,14 @@ with reasons and examples — read
 - [Enhancement] Publish a zero-result query report weekly to content and product owners.
 - [Enhancement] Test search with real user vocabulary from support tickets, not internal names.
 
+## Anti-patterns
+
+- Zero results as a dead end — "No results found." with no spell-check, broadening, or filter removal.
+- Sponsored results unlabelled and ranking boosts kept secret from users.
+- Facet counts that lie, selected filters invisible, search state lost on refresh or share.
+- Synonyms and typos unhandled: the words users type never match the catalogue's words.
+- Scope unstated — this section or everything — and the query lost when switching; recent searches leaking across accounts.
+
 ## Verify
 
 1. Autocomplete offers labelled queries, categories, and items, fully keyboard usable.

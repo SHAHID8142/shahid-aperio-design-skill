@@ -37,6 +37,15 @@ with reasons and examples — read
 - [Enhancement] Show a change feed per document: who, what, when, with jump-to-change.
 - [Enhancement] Test with two accounts on two networks, including one going offline mid-edit.
 
+## Anti-patterns
+
+- Last-write-wins: simultaneous edits silently overwrite each other.
+- Colour-only cursors and unnamed presence; identity unreadable without colour vision.
+- A lock held forever with no owner, expiry, or way to request it.
+- Comments detached from their content after an edit; mentions notifying repeatedly.
+- Viewers shown enabled edit controls that fail on use; my undo reverting your work.
+- Offline edits vanishing on reconnect, with sync state nowhere visible.
+
 ## Verify
 
 1. Two users edit simultaneously without silent data loss.

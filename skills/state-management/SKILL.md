@@ -59,6 +59,15 @@ with reasons and examples — read
 - [Enhancement] Keep a written state inventory per screen (state × trigger × UI × recovery) in the project docs; unlisted states are untested states.
 - [Enhancement] Seed demo/test data for every state (empty, partial, stale, conflict, permission) so reviewers can see them without engineering tricks.
 
+## Anti-patterns
+
+- Spinner-only loading, and refetch flashing empty instead of keeping previous content visible.
+- One failed widget failing the whole screen; stale numbers presented as live truth.
+- Filters, tab, and page kept only in memory: refresh, share, and back all lose the view.
+- Two stored copies of a total or count disagreeing in front of the user instead of deriving it.
+- Optimistic money or permission actions with no rollback; a refresh destroying the draft.
+- Double-tap submitting twice; a slow earlier response overwriting newer data.
+
 ## Verify
 
 1. Walk each screen through initial, loading, empty, partial, stale, offline, error, success, conflict, and permission states; each has designed UI and a next action.

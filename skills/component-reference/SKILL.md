@@ -1,0 +1,167 @@
+---
+name: component-reference
+description: Before building any UI component, study mature open-source references (Radix, shadcn/ui, MUI, Ant Design, Chakra, Headless UI, WAI-ARIA APG) and extract their aspect checklist — states, keyboard, focus, ARIA, loading, disabled, error, responsive, tokens — then adapt the concept to this project's design principles instead of building blind from scratch or blindly copy-pasting. Use when creating buttons, inputs, menus, dialogs, tables, or any interactive component.
+---
+
+# Component reference
+
+Tier 1 foundation. Agents building a component from scratch reliably
+miss aspects: any interactive component is more than its visible shape
+— it has hover, active, focus-visible, disabled, loading, success, and
+error states; keyboard behaviour; actions that must not double-fire;
+touch target size; and theming. Mature libraries have
+already solved these aspects. This skill makes the agent **study a
+reference first, extract the aspect checklist, and adapt the concept**
+to this project's tokens and principles — not copy-paste code whose
+design principles differ, and not invent from zero.
+
+For the explained do / don't version, read
+[references/do-and-dont.md](references/do-and-dont.md) alongside this
+skill.
+
+**Method first, examples last.** This skill is an aspect-discovery
+method for *any* component. Any examples in it or its reference are
+illustrations only — never a priority, default, or the component to
+optimise for. Apply the method to the component actually being built.
+
+## When to use
+
+**Use when:**
+
+- Building any interactive component: button, input, select, combobox,
+  menu, dialog, drawer, tabs, table, toast, upload, date picker.
+- A component keeps coming back with owner corrections for missed
+  states or behaviour.
+- Deciding whether to adopt, copy, or reimplement a library component.
+- Auditing an existing component for missing aspects.
+
+**Do NOT use when:** the project already has this component (reuse it;
+see `design-system-governance`), setting token values (use
+`design-tokens`), button hierarchy/labels specifically (use
+`button-rules` alongside), or page layout (use `layout-grid-system`).
+This skill governs *how a component is sourced and completed*; those
+govern how it looks and where it sits.
+
+## Rules
+
+1. **Reference before scratch.** Before writing a component, check at
+   least one mature reference for that component type: WAI-ARIA APG
+   pattern (behaviour/ARIA authority), Radix or Headless UI
+   (headless behaviour), shadcn/ui (copy-in composition), MUI / Ant
+   Design / Chakra (full-system anatomy). Name the reference checked
+   in the chunk log; "built from memory" is not a reference.
+2. **Extract the aspect checklist, not the code.** From the reference,
+   list every aspect it handles and mark each: needed here / not
+   needed (why). Minimum checklist: default, hover, active/pressed,
+   focus-visible, disabled (with reason shown), loading, success,
+   error; keyboard (Tab order, Enter/Space, arrows, Escape, typeahead
+   where relevant); ARIA role/labels/states; touch target ≥44px;
+   responsive behaviour; long-text/overflow; RTL; reduced motion;
+   theming via project tokens; empty/zero state where relevant.
+3. **Adapt the motive, not the skin.** Take the concept — behaviour,
+   state model, anatomy — and rebuild it in this project's design
+   principles: its tokens, radius, spacing, type, colour, motion.
+   A pasted component carrying another system's principles (its own
+   shadows, radii, spacing scale, font) is a foreign object; every
+   visual value must resolve to a project token.
+4. **Copy vs reimplement is a decision, recorded.** Copy code only
+   when: licence allows (rule 5), stack matches, and the code is
+   small enough to own and maintain. Reimplement the concept when
+   principles/stack differ or the copied code drags dependencies.
+   Either way, record reference + decision + licence in the log.
+5. **Licence check before any copy.** MIT/Apache-2.0/BSD: usable with
+   attribution/notice kept. GPL/AGPL or no licence: do not copy code;
+   learning the concept and reimplementing is the route. Check the
+   actual repository licence this session (see `verification-gates`),
+   never assume from memory.
+6. **Never import a whole library for one button.** Adding MUI/Ant/
+   Chakra as a dependency for a single component imports its design
+   principles, bundle weight, and upgrade burden. Prefer: existing
+   project component → headless primitive (Radix/Headless UI) styled
+   with project tokens → copy-in single component (shadcn-style) →
+   full library only if the project adopts it as its system.
+7. **Behaviour aspects agents miss — check explicitly:**
+   - Action safety: submit/redirect fires once; double-click and
+     Enter-spam cannot double-order/double-charge (loading state
+     disables re-entry; see `state-management`).
+   - Disabled explains itself: tooltip or nearby text says why and
+     what unlocks it; never a dead grey button with no reason.
+   - Loading keeps layout: spinner replaces label without resizing;
+     width does not jump.
+   - Focus returns after dialog/menu close to the trigger; focus is
+     visible and never removed without replacement
+     (`keyboard-and-focus-system`).
+   - Error is announced (aria-live / describedby), not colour alone.
+8. **Consistency with existing components wins over the reference.**
+   If the project already has a button/input/menu pattern, the new
+   component matches its states, sizes, and tokens even where the
+   reference differs. The reference fills gaps; it does not restyle
+   the system. Conflicts are noted, project pattern kept.
+9. **Reference is a floor, not a ceiling.** Mature libraries still
+   ship weak defaults (small targets, poor focus, colour-only error).
+   Where SADS rules are stricter (44px, focus-visible, contrast,
+   container budget), SADS wins; note the deviation.
+   - [Enhancement] Check the reference's own issues/changelog for
+     known accessibility bugs before adopting its behaviour wholesale.
+10. **Cite the reference in the log.** Chunk log records: component,
+    reference(s) checked, aspects adopted, aspects rejected (why),
+    copy/reimplement decision, licence. A component with no reference
+    line is assumed built blind and fails the gate.
+
+## Checklist
+
+1. Reference checked and named before building.
+2. Aspect checklist extracted; each aspect needed/not-needed decided.
+3. All states present: hover/active/focus/disabled/loading/error.
+4. Keyboard + ARIA per APG pattern; focus returns after close.
+5. Visual values all resolve to project tokens; no foreign skin.
+6. Licence verified if any code copied; attribution kept.
+7. No whole-library import for a single component.
+8. Matches existing project components' pattern.
+9. Double-fire impossible on submit/redirect actions.
+10. Reference + decision cited in chunk log.
+
+## Anti-patterns
+
+- Building a button/menu/dialog from scratch and discovering states
+  one owner correction at a time.
+- Copy-pasting a component with another system's radius, shadow,
+  spacing, and font into the project unchanged.
+- Installing a full UI library to get one component.
+- Copying code without checking the licence, or stripping attribution.
+- Treating the reference as perfect: importing its small touch
+  targets, invisible focus, or colour-only errors.
+- Restyling existing components to match a new reference instead of
+  adapting the new one to the project.
+
+## Verify
+
+1. Log shows reference(s) checked, aspects adopted/rejected, and the
+   copy/reimplement + licence decision for the component.
+2. Keyboard-only pass: Tab reaches it, Enter/Space activates, Escape
+   closes overlays, focus-visible is obvious, focus returns to trigger.
+3. State pass: hover, active, disabled-with-reason, loading (no layout
+   jump, no double-fire), error announced beyond colour.
+4. Token pass: grep the component for hard-coded colour/radius/spacing
+   values not resolving to project tokens — zero foreign values.
+5. Dependency pass: no new library added for one component; any copied
+   code carries its licence/attribution.
+
+## Illustrations (examples only, not priorities)
+
+- A menu: aspect discovery surfaces arrow-key navigation, typeahead,
+  Escape-to-close, and focus return — none visible in the closed menu.
+- An upload field: progress, cancel, retry, file-type rejection, and
+  preview aspects appear only after studying a mature uploader.
+- A toggle: pressed state announcement, disabled reason, and label
+  association are aspects a drawn switch does not show.
+
+## Source
+
+Owner request (Shahidul, 2026-12-25): agents building from scratch
+miss component aspects (states, actions, design) and
+need repeated manual correction; use open-source component libraries
+as reference, adopt the concept/motive adapted to the project's own
+design principles rather than blind copy-paste. Library names and
+aspect specifics are the owner's concept developed into rules;
+[Enhancement] marks added specifics.

@@ -37,6 +37,14 @@ with reasons and examples — read
 - [Enhancement] Keep a research repository: study, tasks, findings, decisions, retest results, searchable by flow.
 - [Enhancement] Add a five-user test to the definition of done for major flows, budgeted like QA.
 
+## Anti-patterns
+
+- "Do you like it?" opinion tours instead of participants attempting realistic tasks.
+- Colleagues and friends as participants, on the wrong device, language, or assistive technology.
+- Satisfaction score as the headline while task completion quietly fails.
+- Analytics drop-off answered with a redesign by guesswork, never asking why.
+- Findings listed by screen, unranked, with no owner and no retest; fixes never re-run on the same tasks.
+
 ## Verify
 
 1. Study plan names the decision, tasks, participants, and success measures.

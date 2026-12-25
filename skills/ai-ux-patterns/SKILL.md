@@ -38,6 +38,14 @@ with reasons and examples — read
 - [Enhancement] Keep an AI action log per user: what ran, on what, approved by whom, undo available until when.
 - [Enhancement] Red-team prompts in QA: injection, leakage, and confident wrongness tested like security bugs (see `app-security-hardening`).
 
+## Anti-patterns
+
+- Decorative citations linking to a homepage, not the passage; fake "94% confident" precision.
+- AI sends, deletes, or pays with no exact preview to approve and no undo or before/after.
+- Streaming with no stop control; partial output presented as the final answer.
+- Invisible scope: AI reads everything, permissions granted once and never revocable.
+- Regenerate wiping the user's edits; failures hallucinating success; feedback buttons that vanish into silence.
+
 ## Verify
 
 1. Answer shows sources; citations open the exact passage.

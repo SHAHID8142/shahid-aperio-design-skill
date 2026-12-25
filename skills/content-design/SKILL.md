@@ -37,6 +37,14 @@ with reasons and examples — read
 - [Enhancement] Maintain a copy pattern library with approved examples per pattern; new screens compose, not invent.
 - [Enhancement] Audit quarterly: search for banned terms, duplicate concepts, and reading-level drift.
 
+## Anti-patterns
+
+- One concept, three terms — workspace, project, space — across UI, help, and email.
+- "Something went wrong" with no why and no next step; blame copy like "invalid input!"
+- Copy poured into finished boxes at placeholder length; real strings overflow the layout.
+- Clever headings that scan to nothing; idioms and jargon the audience does not own.
+- Stale help with no owner; strings changed in code without the glossary or pattern library.
+
 ## Verify
 
 1. Same concept uses the same term in UI, help, email, and errors.

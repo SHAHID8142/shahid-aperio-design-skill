@@ -207,6 +207,14 @@ building the CMS itself (`cms-build`); sign-in screen design
 - [ ] Owner owns all accounts; data export tested; exit written
 - [ ] Launch checklist PASS-evidence; first-week watch scheduled
 
+## Anti-patterns
+
+- Launch treated as a deploy button: rollback never practised, backup restore never tested.
+- Secrets committed in code; domain, DNS, and SSL assumed rather than proven, accounts not owned by the owner.
+- Dev, staging, and production sharing one database and env; test-mode payments declared live-ready.
+- Monitoring that alerts nobody, errors found by customers first; no cost ceiling on metered or AI services.
+- Copy-pasted privacy policy and a consent banner that consents to nothing; no exit plan, host holding code and data.
+
 ## Verify
 
 1. Stranger test: fresh browser/phone, real domain — home, sign-up,

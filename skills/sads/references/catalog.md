@@ -4,20 +4,32 @@ Level 3 reference for the `sads` router. Load only when Step 0 pools and
 bundles do not settle a selection, two candidate skills overlap, or a
 trigger/skip boundary must be checked. Never load by default.
 
-## 1. Complete 106-Skill Routing Map
+## 1. Complete 115-Skill Routing Map
 
-### Tier 1: Foundations (27 Skills)
-Global visual language, layout geometry, navigation frame, and motion physics.
+### Tier 0: Process (9 Skills)
+How work is run: challenge, workflow, gates, continuity, review, testing. Always-on behaviour lives here; load the full text only when the phase or a finding needs it.
+
+| Skill | Use when (Triggers) | Do NOT use when (Skip) |
+|---|---|---|
+| `devils-advocate` | Challenging a request/plan before building: steelman opposite, evidence, category of wrong, alternative, owner decides | Post-failure dissection (`autopsy`) or adversarial attack (`red-team`) |
+| `autopsy` | Root-cause dissection of finished/failed work: timeline, cause vs symptom, evidence, fix list with guards | Pre-build challenge (`devils-advocate`) or fresh user research (`research-and-testing`) |
+| `red-team` | Adversarial attack: attacker/abuser/confused-user personas, exploit paths, severity, proof, mitigations | Building the controls (`app-security-hardening`) or conformance audit (`accessibility-audit`) |
+| `verification-gates` | Every chunk close: evidence-before-claims, docs-checked versions, dependency audit, small files, checks output shown, atomic commits, no self-approved gate | Pure design critique, no code/claims (`ux-laws`); attack pass (`red-team`) |
+| `ai-code-review-pipeline` | AI PR review stage, architecture prompts, merge gate, human call | Hand review; tests still required |
+| `chunked-build-workflow` | Multi-section build sequence: roadmap, questions, component preview, one section per approval gate | Single fix/polish; one component alone |
+| `agent-handoff-and-logs` | Multi-session/multi-agent continuity: log/decisions/state/handoff, sign-off, verified resume, same-chunk change propagation to docs (old-value grep proof), hot/warm/cold log archiving | Single-session fix; build sequence (`chunked-build-workflow`) |
+| `orchestrator-first-run` | First SADS use / `/SADS start`: new-project interview, old-project scan, phase state machine | Project already phased (`chunked-build-workflow`); end-user onboarding (`first-run-onboarding`) |
+| `testing-qa-automation` | Test strategy/automation: unit/integration/e2e pyramid, fixtures, flaky control, coverage honesty, CI gates | Manual usability research (`research-and-testing`); AI PR review (`ai-code-review-pipeline`) |
+
+### Tier 1: Foundations (31 Skills)
+Global visual language, layout geometry, navigation frame, motion physics, and cross-cutting craft systems.
 
 | Skill | Use when (Triggers) | Do NOT use when (Skip) |
 |---|---|---|
 | `design-tokens` | Defining CSS variables, color roles, spacing/type scales, nested radius, shadows, or dark surfaces | One-off copy or behavior fixes with existing tokens |
 | `elevation-shadow-system` | Shadow direction, elevation scale, blur/drop tokens | Flat hairline-only surfaces |
 | `container-discipline` | Card-under-card nesting, container budget, flattening with spacing/dividers/type | Page grid/tracks (`layout-grid-system`) or shadow values (`elevation-shadow-system`) |
-| `devils-advocate` | Challenging a request/plan before building: steelman opposite, evidence, category of wrong, alternative, owner decides | Post-failure dissection (`autopsy`) or adversarial attack (`red-team`) |
-| `autopsy` | Root-cause dissection of finished/failed work: timeline, cause vs symptom, evidence, fix list with guards | Pre-build challenge (`devils-advocate`) or fresh user research (`research-and-testing`) |
-| `red-team` | Adversarial attack: attacker/abuser/confused-user personas, exploit paths, severity, proof, mitigations | Building the controls (`app-security-hardening`) or conformance audit (`accessibility-audit`) |
-| `verification-gates` | Every chunk close: evidence-before-claims, docs-checked versions, dependency audit, small files, checks output shown, atomic commits, no self-approved gate | Pure design critique, no code/claims (`ux-laws`); attack pass (`red-team`) |
+| `component-reference` | Study mature library/APG reference before building a component; extract aspect checklist, adapt concept to project tokens, licence check | Existing project component (reuse it); token values (`design-tokens`) |
 | `color-system` | Setting palette proportions (60-30-10), tinted greys, accents, or checking WCAG contrast | Purely structural wireframes without color work |
 | `gradient-color` | Designing or fixing CSS gradients (OKLCH interpolation, hue paths, contrast across stops) | Flat solid surfaces without gradients |
 | `font-choice` | Selecting, loading, or pairing UI typefaces and tabular numerals | Adjusting existing type sizes only (`typography-scale`) |
@@ -38,8 +50,15 @@ Global visual language, layout geometry, navigation frame, and motion physics.
 | `keyboard-and-focus-system` | Focus-visible, tab order, roving tabindex, SPA focus, shortcut safety | Dialog traps (`modals-and-drawers`) |
 | `rtl-bidi-layout` | RTL locales: logical properties, mirroring, bidi isolation | Latin-only pages (`layout-grid-system`) |
 | `cjk-typography` | CJK script families, leading, line-breaking, punctuation | RTL work (`rtl-bidi-layout`) |
+| `accessibility-audit` | Auditing accessibility: WCAG 2.2 AA, keyboard walk, focus, contrast, target size, extremes | Single component styling (use that skill) |
+| `information-architecture` | Planning site/app structure, section labels, breadcrumbs, mega menus, findability | Visual shell (`app-shell-navigation`) |
+| `internationalization` | Adding languages/regions: locale formats, plurals, expansion, translation workflow | RTL mirroring alone (`rtl-bidi-layout`) |
+| `content-design` | Copy system: glossary, voice/tone, reading level, error/empty patterns | Single labels (`ux-microcopy-and-labels`) |
+| `design-system-governance` | Component library governance: API, versioning, deprecation, docs, adoption | Token definitions (`design-tokens`) |
+| `research-and-testing` | Usability testing, heuristic evaluation, UX metrics and instrumentation | Visual critique alone (`ux-laws`) |
+| `print-design` | Press-ready print design: CMYK, bleed/trim/safe area, resolution, fonts, PDF/X, proof, paper/finishing | Web @media print invoices (`print-and-invoice-views`) |
 
-### Tier 2: Components & Interactions (24 Skills)
+### Tier 2: Components & Interactions (25 Skills)
 Reusable UI controls, overlays, data widgets, and direct manipulation mechanics.
 
 | Skill | Use when (Triggers) | Do NOT use when (Skip) |
@@ -68,8 +87,9 @@ Reusable UI controls, overlays, data widgets, and direct manipulation mechanics.
 | `bulk-actions-and-selection` | Multi-row checkboxes, tri-state select-all, cross-page banner, bulk bar | Single-row actions (`table-row-actions`) |
 | `gesture-and-drag-controls` | Custom sliders/drag surviving interrupted gestures | Standard inputs (`form-inputs`) |
 | `image-code-treatments` | Canvas glyph/halftone/dither on one main visual | Ordinary images (`media-and-file-upload`) |
+| `combobox-date-picker` | Combobox/autocomplete + date picker: ARIA pattern, keyboard, async options, date constraints/timezone | Slot booking calendar (`booking-calendar`); plain select (`form-inputs`) |
 
-### Tier 3: Screens, States & Flows (55 Skills)
+### Tier 3: Screens, States & Flows (36 Skills)
 End-to-end user journeys, system states, and high-stakes domain screens.
 
 | Skill | Use when (Triggers) | Do NOT use when (Skip) |
@@ -93,7 +113,6 @@ End-to-end user journeys, system states, and high-stakes domain screens.
 | `product-cards-and-pdp` | Product cards, PDP gallery/variants, sticky add-to-cart | SaaS tier plans (`pricing-tables`) |
 | `cart-and-checkout-flow` | Cart drawer/page, guest checkout, cost transparency, confirmation | SaaS billing (`billing-page`) |
 | `print-and-invoice-views` | @media print invoices/receipts, A4/Letter, break control | On-screen tables (`table-density`) |
-| `app-security-hardening` | Server-side logic/entitlements, bundle hygiene, authenticated rate-limited APIs | Sign-in screens (`auth-and-login-screens`) |
 | `redesign-preservation` | Redesign triage, audit-first, preserve content/wiring/brand | Greenfield builds |
 | `email-design` | HTML email: 600px column, inline CSS, no hover dependence | Web pages |
 | `web-performance-budget` | Route splitting, dependency audit, initial-JS budget | Loading states (`perceived-performance`) |
@@ -103,18 +122,21 @@ End-to-end user journeys, system states, and high-stakes domain screens.
 | `brand-truth-verification` | Theme real brands from fetched values, never memory | Palette invention (`color-system`) |
 | `comp-before-build` | Two comps one axis, approval gate, exact-size check | Full builds |
 | `page-shape-vocabulary` | Named macrostructures, card-deck delta rule | Section execution (`layout-grid-system`) |
-| `accessibility-audit` | Auditing accessibility: WCAG 2.2 AA, keyboard walk, focus, contrast, target size, extremes | Single component styling (use that skill) |
-| `information-architecture` | Planning site/app structure, section labels, breadcrumbs, mega menus, findability | Visual shell (`app-shell-navigation`) |
-| `internationalization` | Adding languages/regions: locale formats, plurals, expansion, translation workflow | RTL mirroring alone (`rtl-bidi-layout`) |
-| `content-design` | Copy system: glossary, voice/tone, reading level, error/empty patterns | Single labels (`ux-microcopy-and-labels`) |
-| `design-system-governance` | Component library governance: API, versioning, deprecation, docs, adoption | Token definitions (`design-tokens`) |
-| `research-and-testing` | Usability testing, heuristic evaluation, UX metrics and instrumentation | Visual critique alone (`ux-laws`) |
 | `data-visualization-deep` | Choosing/building charts by question, annotation, small multiples, table pairing | Basic chart honesty (`honest-charts`) |
 | `search-ux-deep` | Search system: autocomplete, ranking, zero-results, synonyms, facets | Search box alone (`search-bar-obvious`) |
 | `ai-ux-patterns` | AI features: copilots/agents, citations, approval, undo, scope, streaming | Chat input alone (`ai-composer`) |
 | `collaboration-multiplayer` | Multiplayer editing: presence, conflicts, history, comments, offline sync | Single-user states (`state-management`) |
 | `trust-and-ethics` | Dark-pattern audit: consent, cookies, cancel, pricing honesty, compliance | Promotions alone (`honest-promotions`) |
 | `paywall-and-upgrade-flows` | Paywalls, trials, feature gates, usage limits, upgrade/downgrade paths | Pricing page layout (`pricing-tables`) |
+| `settings-admin-crud` | Settings/admin CRUD anatomy: list-detail, dirty state, danger zone, audit, bulk-safe edits | Single form field styling (`form-inputs`); CMS collections (`cms-build`) |
+| `privacy-consent` | Privacy/consent implementation: cookie consent, data rights, retention, deletion/export, tracking gating | Dark-pattern audit (`trust-and-ethics`); legal advice (not a lawyer) |
+
+### Tier 4: Whole-Builds & Backend Systems (14 Skills)
+Whole products and backend systems: scope, data, auth, release. They do not replace the component/flow skills for the screens inside them.
+
+| Skill | Use when (Triggers) | Do NOT use when (Skip) |
+|---|---|---|
+| `app-security-hardening` | Server-side logic/entitlements, bundle hygiene, authenticated rate-limited APIs | Sign-in screens (`auth-and-login-screens`) |
 | `booking-system-build` | Whole booking system: interview spec, DB double-booking guard, sync, reminders, abuse caps | Slot picker UI alone (`booking-calendar`) |
 | `mobile-app-build` | Whole mobile app: scope/platform, auth, offline, push, permissions, store billing/review, privacy labels, release | Responsive web layout alone (`mobile-layout`) |
 | `backend-for-frontend` | Per-client API layer (mobile vs dashboard), response shaping, team decoupling | Single client / simple CRUD |
@@ -122,13 +144,12 @@ End-to-end user journeys, system states, and high-stakes domain screens.
 | `login-bot-defence` | Pre-bcrypt bot filtering, fingerprint/device-trust tiers, login capacity | Sign-in screens (`auth-and-login-screens`) |
 | `database-indexing-and-query-performance` | Missing indexes, EXPLAIN, slow-query log, pagination, N+1 | Bundle weight (`web-performance-budget`) |
 | `rest-api-design` | REST resources, predictable URLs, status codes, error shape, versioning | API security (`app-security-hardening`) |
-| `ai-code-review-pipeline` | AI PR review stage, architecture prompts, merge gate, human call | Hand review; tests still required |
-| `chunked-build-workflow` | Multi-section build sequence: roadmap, questions, component preview, one section per approval gate | Single fix/polish; one component alone |
-| `agent-handoff-and-logs` | Multi-session/multi-agent continuity: log/decisions/state/handoff, sign-off, verified resume, same-chunk change propagation to docs (old-value grep proof), hot/warm/cold log archiving | Single-session fix; build sequence (`chunked-build-workflow`) |
 | `cms-build` | Client-editable CMS: collections, real uploads, global settings, AI copy-prompt button, auth/roles, draft/publish, inquiries, SEO, backups | Hosted SaaS CMS chosen; upload widget alone (`media-and-file-upload`) |
-| `orchestrator-first-run` | First SADS use / `/SADS start`: new-project interview, old-project scan, phase state machine | Project already phased (`chunked-build-workflow`); end-user onboarding (`first-run-onboarding`) |
 | `ship-safely` | Ship phase / any deploy: unknown decisions surfaced, environments, secrets, domain/DNS/SSL, hosting costs, restore-tested backups, migrations, monitoring/alerts, privacy/legal/SEO, payments live switch, email SPF/DKIM/DMARC, storage/jobs, rollback, launch + first-week checks | Chunk code verification (`verification-gates`); store release (`mobile-app-build`) |
 | `seo-build` | SEO setup/audit/content/local: crawl-index eligibility, canonical/hreflang/sitemap/robots, people-first content/E-E-A-T, supported structured data, CWV field data, GBP/local, Search Console striking-distance, AI Overviews eligibility, spam-policy guardrails | Launch/deploy (`ship-safely`); speed engineering (`web-performance-budget`); content voice (`content-design`) |
+| `database-schema-migrations` | Schema design + migrations: keys/constraints, expand-contract, backfill, rollback, zero-downtime | Query speed/indexes (`database-indexing-and-query-performance`) |
+| `backend-auth-rbac` | Server auth: sessions/tokens, RBAC/permissions, multi-tenancy isolation, audit log | Sign-in screen design (`auth-and-login-screens`); bot filtering (`login-bot-defence`) |
+| `cicd-observability` | CI/CD + observability: pipelines, environments, logs/metrics/traces, alerts, error tracking | Launch decisions (`ship-safely`); chunk gates (`verification-gates`) |
 
 ## 2. Do-Not-Confuse Boundaries (Disambiguation)
 

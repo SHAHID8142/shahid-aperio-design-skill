@@ -181,6 +181,15 @@ traffic numbers, or AI citations — nobody can.
 - [ ] Migration redirect map + monitoring (if URLs changed)
 - [ ] Baseline + dated plain report; rules re-verified live
 
+## Anti-patterns
+
+- Keyword-density targets and exact-match anchor schemes; scaled AI pages built for the index, not people.
+- `llms.txt` and structured-data spam sold as ranking levers where they earn nothing.
+- Canonical, hreflang, and sitemap contradicting each other; staging `noindex` left on production.
+- Redesign with no URL inventory and guessed redirects; a traffic drop blamed on the algorithm before diagnosis.
+- Lab Core Web Vitals score celebrated while field data at the 75th percentile fails; duplicated or clickbait titles.
+- Bought, farmed, or free-dofollow links instead of links the content earns.
+
 ## Verify
 
 1. Index test: `site:` checks + Search Console URL Inspection

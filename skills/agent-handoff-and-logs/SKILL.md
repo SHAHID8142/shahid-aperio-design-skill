@@ -179,15 +179,7 @@ multiplayer product features for end users (use
     Never bulk-read `docs/archive/` "for context"; that re-creates the token burn
     archiving exists to prevent. Same discipline as SADS loading: metadata/index first,
     detail on need.
-16. **Anti-patterns — refuse these shapes.** Handoff written from chat narrative without
-    checking git/files; log edited to look cleaner; "done" signed without evidence; two
-    agents editing one chunk; resume by restarting from the brief; decisions living only
-    in chat; approval assumed because nobody objected; packet with no next action;
-    secrets pasted "for convenience"; colour/name/price changed in code with docs
-    updated "later"; old value still greppable in current docs at sign-off; whole
-    archive loaded to answer one question; compaction that deletes instead of archiving.
-    Each one makes the next agent slower or wronger than starting cold.
-
+16. **Anti-patterns — refuse these shapes.** See `## Anti-patterns` below.
 ## Handoff packet format
 
 ```text
@@ -221,6 +213,14 @@ Sign-off: <agent, date, verdict good/not good/why, untested list>
       log/decisions); old-value grep = 0 current, proof in LOG
 - [ ] Hot tier in budget; compaction on threshold; archive verbatim
 - [ ] Resume read hot only; archive opened on demand, named, justified
+
+## Anti-patterns
+
+- Handoff written from chat narrative, git/files unchecked; packet with no next action.
+- Log edited to look cleaner; "done" signed without evidence; approval assumed from silence.
+- Two agents editing one chunk; resume restarting from the brief, re-asking answered questions.
+- Decisions living only in chat; secrets pasted into the record "for convenience".
+- Value changed in code, docs updated "later", old value still greppable; compaction deleting instead of archiving.
 
 ## Verify
 

@@ -115,14 +115,7 @@ other skills own each slice's craft.
     a waiver for one chunk is not a waiver for the project. Floors
     (accessibility, security, law, data safety) are never waived by
     chunking or by hurry.
-12. **Anti-patterns — refuse these shapes.** Whole-site one-leap build;
-    backend for sections not yet approved; preview approved then
-    redesigned in assembly; "done" reported from code-reading without
-    rendering; next section started during the gate; corrections
-    applied silently to approved sections; roadmap written after the
-    build to justify it. Each one recreates the fix-it-piece-by-piece
-    trap this skill exists to prevent.
-
+12. **Anti-patterns — refuse these shapes.** See `## Anti-patterns` below.
 ## Approval gate format
 
 ```text
@@ -147,6 +140,14 @@ Reply: approve / corrections…
 - [ ] Gate report sent; stopped; waiting for approval
 - [ ] Corrections looped inside chunk; component changes propagated
 - [ ] State file current at every gate
+
+## Anti-patterns
+
+- Whole-site one-leap build; backend built for sections not yet approved.
+- Preview approved, then redesigned during assembly; a second button style invented on page three.
+- "Done" reported from reading code, never from rendering or running the section.
+- Next section started "while waiting" at the approval gate, even as mere scaffolding.
+- Corrections applied silently to approved sections; roadmap written after the build to justify it.
 
 ## Verify
 

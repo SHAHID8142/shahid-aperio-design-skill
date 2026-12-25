@@ -38,6 +38,14 @@ with reasons and examples — read
 - [Enhancement] Keep a living sitemap document with owner per section; navigation changes update it in the same commit.
 - [Enhancement] Run a yearly findability audit: top twenty tasks, timed, first-click success recorded.
 
+## Anti-patterns
+
+- Navigation mirroring the org chart, labelled with internal team names.
+- Clever section labels a first-time user cannot predict; five levels of nesting.
+- The same item with two canonical homes whose copies drift apart.
+- Breadcrumbs showing click history instead of hierarchy, current page linking to itself.
+- Empty categories advertised in nav; a mega menu for six links that traps the keyboard.
+
 ## Verify
 
 1. Five first-time users find the top tasks from labels alone, first click correct.

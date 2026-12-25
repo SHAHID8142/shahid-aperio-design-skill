@@ -3,7 +3,7 @@
 [![Validate skills](https://github.com/SHAHID8142/shahid-aperio-design-skill/actions/workflows/validate-skills.yml/badge.svg)](https://github.com/SHAHID8142/shahid-aperio-design-skill/actions/workflows/validate-skills.yml)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](./LICENSE)
 
-Shahid Aperio Design Skill — 106 UI/UX and development agent sub-skills plus the `sads`
+Shahid Aperio Design Skill — 115 UI/UX and development agent sub-skills plus the `sads`
 umbrella router, for vibe-coded projects.
 
 **The command is `SADS`.** In any agent or harness where these skills are
@@ -125,11 +125,25 @@ and open the linked `SKILL.md` when a task matches.
 
 ## Skills
 
-1 umbrella router + 106 sub-skills.
+1 umbrella router + 115 sub-skills.
 
 > **`sads` — the umbrella command.** Say `SADS` or `/SADS` and the agent
 > routes to the matching sub-skills below and applies them together.
 > Router: [skills/sads/SKILL.md](skills/sads/SKILL.md).
+
+### Tier 0: Process
+
+| Skill | What it does | Source |
+| --- | --- | --- |
+| [devils-advocate](skills/devils-advocate/SKILL.md) | Challenge before building: no flattery, no blind obedience; steelman the opposite, evidence, category of wrong, better alternative, owner decides, then commit. | Owner request, 2026-12-25 |
+| [autopsy](skills/autopsy/SKILL.md) | Root-cause dissection after failure: what died, timeline, cause vs symptom, evidence, fix list with recurrence guards; no blame, no comfort blanket. | Owner request, 2026-12-25 |
+| [red-team](skills/red-team/SKILL.md) | Adversarial attack before abusers: attacker/abuser/confused-user personas, replayable exploit paths, severity, proof, mitigations. | Owner request, 2026-12-25 |
+| [verification-gates](skills/verification-gates/SKILL.md) | Hard gates every chunk: evidence before claims (official docs checked, no training-data versions), latest-stable + dependency audit, pinned deps + lockfile, small files, checks run with output shown, atomic commits, rollback named, no self-approved gate. | Owner request, 2026-12-25 |
+| [ai-code-review-pipeline](skills/ai-code-review-pipeline/SKILL.md) | AI reviewer on every PR, prompted for architecture not syntax, merge gated on review, human decides. | The Faction Group LLC reel, 2026-06-06 |
+| [chunked-build-workflow](skills/chunked-build-workflow/SKILL.md) | Build in approved chunks, never one leap: roadmap, questions, component HTML preview reused as-is, one section finished + audited + break-tested per approval gate. | Owner request, 2026-12-25 |
+| [agent-handoff-and-logs](skills/agent-handoff-and-logs/SKILL.md) | Multi-agent continuity: append-only log, decisions, build-state, handoff packet, sign-off, verified resume, same-chunk change propagation to docs, hot/warm/cold log archiving — next agent starts exactly where the last stopped, cheaply. | Owner request, 2026-12-25 |
+| [orchestrator-first-run](skills/orchestrator-first-run/SKILL.md) | SADS Orchestrator entry: first-run interview (one question, defaults, never blocks) or old-project scan (report found, ask missing, overwrite nothing), then a no-skip phase state machine with checkable exit checks a low-end model can follow. | Owner request, 2026-12-25 |
+| [testing-qa-automation](skills/testing-qa-automation/SKILL.md) | Testing that catches regressions: pyramid, fixtures, flaky control, honest coverage, CI gates. | Owner request, 2026-12-25 |
 
 ### Tier 1: Foundations
 
@@ -138,10 +152,7 @@ and open the linked `SKILL.md` when a task matches.
 | [design-tokens](skills/design-tokens/SKILL.md) | Colour roles by job, spacing and type scales, nested radius rule, two-layer tinted shadow elevation, dark-mode surfaces. | Design Motion reels, 2026-11-11 + 2026-11-16 |
 | [elevation-shadow-system](skills/elevation-shadow-system/SKILL.md) | One light source for every shadow: drop/blur elevation scale (card/menu/dialog), lighter as it rises, values in tokens. | Design Motion reel, 2026-12-23 |
 | [container-discipline](skills/container-discipline/SKILL.md) | Stop card-under-card nesting: two-visible-container budget, earn every border/fill/shadow, flatten with spacing, dividers, and type, padding math at 375px. | Owner request, 2026-12-25 |
-| [devils-advocate](skills/devils-advocate/SKILL.md) | Challenge before building: no flattery, no blind obedience; steelman the opposite, evidence, category of wrong, better alternative, owner decides, then commit. | Owner request, 2026-12-25 |
-| [autopsy](skills/autopsy/SKILL.md) | Root-cause dissection after failure: what died, timeline, cause vs symptom, evidence, fix list with recurrence guards; no blame, no comfort blanket. | Owner request, 2026-12-25 |
-| [red-team](skills/red-team/SKILL.md) | Adversarial attack before abusers: attacker/abuser/confused-user personas, replayable exploit paths, severity, proof, mitigations. | Owner request, 2026-12-25 |
-| [verification-gates](skills/verification-gates/SKILL.md) | Hard gates every chunk: evidence before claims (official docs checked, no training-data versions), latest-stable + dependency audit, pinned deps + lockfile, small files, checks run with output shown, atomic commits, rollback named, no self-approved gate. | Owner request, 2026-12-25 |
+| [component-reference](skills/component-reference/SKILL.md) | Reference-first components: study Radix/shadcn/MUI/APG, extract state/keyboard/ARIA aspect checklist, adapt concept to project tokens, licence check, no whole-library import for one button. | Owner request, 2026-12-25 |
 | [color-system](skills/color-system/SKILL.md) | 60-30-10 proportions, accent counted, tinted greys, blur test, WCAG contrast ratios for text, icons, borders, placeholders. | Design Motion reels, 2026-11-20 + 2026-11-14 |
 | [gradient-color](skills/gradient-color/SKILL.md) | Gradients that keep their colour: interpolate in OKLCH, choose the hue path, fall back to sRGB, check contrast throughout. | Design Motion reel, 2026-12-03 |
 | [font-choice](skills/font-choice/SKILL.md) | Choosing UI typefaces. Font from the product's world, actually loaded, one family two weights, tabular numbers. | Design Motion reels, 2026-11-02 + 2026-10-30 |
@@ -162,6 +173,13 @@ and open the linked `SKILL.md` when a task matches.
 | [keyboard-and-focus-system](skills/keyboard-and-focus-system/SKILL.md) | Focus-visible, tab order, roving tabindex, SPA focus, safe shortcuts. | Owner-curated (Web Standards), 2026-12-20 |
 | [rtl-bidi-layout](skills/rtl-bidi-layout/SKILL.md) | Right-to-left mirroring, logical properties, icon flip rules, digit/punctuation discipline. | Unslop (CC BY 4.0) + Impeccable + Hallmark audit, 2026-12-20 |
 | [cjk-typography](skills/cjk-typography/SKILL.md) | Chinese/Japanese/Korean type: loaded script family, leading, line-break and punctuation rules. | Unslop (CC BY 4.0) audit, 2026-12-20 |
+| [accessibility-audit](skills/accessibility-audit/SKILL.md) | WCAG 2.2 AA end-to-end audit: keyboard walk, focus, contrast, targets, dragging alternatives, extremes. | Owner-curated (gap research), 2026-12-24 |
+| [information-architecture](skills/information-architecture/SKILL.md) | Navigation structure: task grouping, predictive labels, wayfinding, breadcrumbs, mega menus, findability testing. | Owner-curated (gap research), 2026-12-24 |
+| [internationalization](skills/internationalization/SKILL.md) | Locale system: formats, pluralisation, text expansion, translation workflow, global names/addresses. | Owner-curated (gap research), 2026-12-24 |
+| [content-design](skills/content-design/SKILL.md) | Words as system: one vocabulary, voice/tone, reading level, copy patterns for error/empty/success. | Owner-curated (gap research), 2026-12-24 |
+| [design-system-governance](skills/design-system-governance/SKILL.md) | System governance: component ownership/API, versioning, deprecation, docs, contribution, adoption. | Owner-curated (gap research), 2026-12-24 |
+| [research-and-testing](skills/research-and-testing/SKILL.md) | Evidence for decisions: usability tests, heuristic evaluation, UX analytics, findings by impact. | Owner-curated (gap research), 2026-12-24 |
+| [print-design](skills/print-design/SKILL.md) | Press-ready print design: CMYK, bleed, safe area, resolution, PDF/X, proofing. | Owner request, 2026-12-25 |
 
 ### Tier 2: Components & Interactions
 
@@ -191,6 +209,7 @@ and open the linked `SKILL.md` when a task matches.
 | [bulk-actions-and-selection](skills/bulk-actions-and-selection/SKILL.md) | Multi-row selection, tri-state select-all, cross-page banner, bulk bar, partial-failure handling. | Owner-curated (Web Standards), 2026-12-20 |
 | [gesture-and-drag-controls](skills/gesture-and-drag-controls/SKILL.md) | Drag/slider robustness: cancellation, second pointer, scroll axis, keyboard parity. | Impeccable audit, 2026-12-20 |
 | [image-code-treatments](skills/image-code-treatments/SKILL.md) | Code-rendered image treatments within a canvas pixel budget. | Unslop (CC BY 4.0) audit, 2026-12-20 |
+| [combobox-date-picker](skills/combobox-date-picker/SKILL.md) | Combobox and date-picker components: ARIA, keyboard, async options, date rules. | Owner request, 2026-12-25 |
 
 ### Tier 3: Screens, States & Flows
 
@@ -215,7 +234,6 @@ and open the linked `SKILL.md` when a task matches.
 | [product-cards-and-pdp](skills/product-cards-and-pdp/SKILL.md) | Product cards/PDP: uniform ratios, labelled variants, keyboard gallery, sticky add-to-cart. | Owner-curated (Web Standards), 2026-12-20 |
 | [cart-and-checkout-flow](skills/cart-and-checkout-flow/SKILL.md) | Cart + guest checkout, early costs, promo disclosure, Pay-total button, confirmation. | Owner-curated (Web Standards), 2026-12-20 |
 | [print-and-invoice-views](skills/print-and-invoice-views/SKILL.md) | Printable invoices/receipts: @page A4/Letter, chrome stripped, break control. | Owner-curated (Web Standards), 2026-12-20 |
-| [app-security-hardening](skills/app-security-hardening/SKILL.md) | Anti-clone hardening: server-side logic, no secrets/source maps in bundle, rate-limited APIs. | Spillin AI reel, 2026-12-20 |
 | [redesign-preservation](skills/redesign-preservation/SKILL.md) | Redesign without loss: scope triage, preservation, before/after inventory diff. | Unslop (CC BY 4.0) + Hallmark audit, 2026-12-20 |
 | [email-design](skills/email-design/SKILL.md) | Email templates that survive mail clients, images-off readable. | Impeccable audit, 2026-12-20 |
 | [web-performance-budget](skills/web-performance-budget/SKILL.md) | Bundle discipline with a measured initial-JavaScript ceiling. | Impeccable audit, 2026-12-20 |
@@ -225,18 +243,20 @@ and open the linked `SKILL.md` when a task matches.
 | [brand-truth-verification](skills/brand-truth-verification/SKILL.md) | Brand truth: safe fetch, mechanical extraction, dated cache. | Hallmark audit, 2026-12-20 |
 | [comp-before-build](skills/comp-before-build/SKILL.md) | Comp-before-build direction approval. | Hallmark audit, 2026-12-20 |
 | [page-shape-vocabulary](skills/page-shape-vocabulary/SKILL.md) | Page-shape vocabulary instead of hero-features-footer reflex. | Hallmark audit, 2026-12-20 |
-| [accessibility-audit](skills/accessibility-audit/SKILL.md) | WCAG 2.2 AA end-to-end audit: keyboard walk, focus, contrast, targets, dragging alternatives, extremes. | Owner-curated (gap research), 2026-12-24 |
-| [information-architecture](skills/information-architecture/SKILL.md) | Navigation structure: task grouping, predictive labels, wayfinding, breadcrumbs, mega menus, findability testing. | Owner-curated (gap research), 2026-12-24 |
-| [internationalization](skills/internationalization/SKILL.md) | Locale system: formats, pluralisation, text expansion, translation workflow, global names/addresses. | Owner-curated (gap research), 2026-12-24 |
-| [content-design](skills/content-design/SKILL.md) | Words as system: one vocabulary, voice/tone, reading level, copy patterns for error/empty/success. | Owner-curated (gap research), 2026-12-24 |
-| [design-system-governance](skills/design-system-governance/SKILL.md) | System governance: component ownership/API, versioning, deprecation, docs, contribution, adoption. | Owner-curated (gap research), 2026-12-24 |
-| [research-and-testing](skills/research-and-testing/SKILL.md) | Evidence for decisions: usability tests, heuristic evaluation, UX analytics, findings by impact. | Owner-curated (gap research), 2026-12-24 |
 | [data-visualization-deep](skills/data-visualization-deep/SKILL.md) | Chart choice by question, honest scales, annotation, small multiples, table pairing. | Owner-curated (gap research), 2026-12-24 |
 | [search-ux-deep](skills/search-ux-deep/SKILL.md) | Search system: autocomplete, ranking, zero-results recovery, synonyms, facets, analytics. | Owner-curated (gap research), 2026-12-24 |
 | [ai-ux-patterns](skills/ai-ux-patterns/SKILL.md) | Trustworthy AI: sources/citations, confidence, streaming, approval, undo, scope, labelling. | Owner-curated (gap research), 2026-12-24 |
 | [collaboration-multiplayer](skills/collaboration-multiplayer/SKILL.md) | Shared work: presence, cursors, conflicts, locking, version history, comments, offline merge. | Owner-curated (gap research), 2026-12-24 |
 | [trust-and-ethics](skills/trust-and-ethics/SKILL.md) | Anti-dark-pattern audit: symmetric consent, easy cancel, honest pricing, data/delete honesty. | Owner-curated (gap research), 2026-12-24 |
 | [paywall-and-upgrade-flows](skills/paywall-and-upgrade-flows/SKILL.md) | Paywalls that convert honestly: value first, plain terms, limits warned, dignified downgrade. | Owner-curated (gap research), 2026-12-24 |
+| [settings-admin-crud](skills/settings-admin-crud/SKILL.md) | Settings and admin CRUD screens: list-detail, dirty state, danger zone, audit. | Owner request, 2026-12-25 |
+| [privacy-consent](skills/privacy-consent/SKILL.md) | Privacy and consent implementation: consent gating, data rights, retention, deletion. | Owner request, 2026-12-25 |
+
+### Tier 4: Whole-Builds & Backend Systems
+
+| Skill | What it does | Source |
+| --- | --- | --- |
+| [app-security-hardening](skills/app-security-hardening/SKILL.md) | Anti-clone hardening: server-side logic, no secrets/source maps in bundle, rate-limited APIs. | Spillin AI reel, 2026-12-20 |
 | [booking-system-build](skills/booking-system-build/SKILL.md) | Build a booking system end to end: owner interview spec, slot flow, database double-booking guard, reminders, abuse caps. | Professor Glitch reel, 2026-12-20 |
 | [mobile-app-build](skills/mobile-app-build/SKILL.md) | Build a mobile app without the usual traps: scope/platform, auth, offline/sync, push, permissions, store billing and review, privacy labels, performance, fragmentation, states, release. | Owner request + store-policy research, 2026-12-25 |
 | [backend-for-frontend](skills/backend-for-frontend/SKILL.md) | One backend per frontend over shared services: shaped responses per client, no over-fetch, teams decoupled. | CodeCupps reel, 2026-12-15 |
@@ -244,13 +264,12 @@ and open the linked `SKILL.md` when a task matches.
 | [login-bot-defence](skills/login-bot-defence/SKILL.md) | Filter credential-stuffing traffic before bcrypt: fingerprint + device trust tiers, CAPTCHA for the borderline. | KodeKloud reel, 2026-10-15 |
 | [database-indexing-and-query-performance](skills/database-indexing-and-query-performance/SKILL.md) | Indexes before full-table scans bite: query-shaped indexes, EXPLAIN checks, slow-query logging, pagination. | The Faction Group LLC reel, 2026-08-30 |
 | [rest-api-design](skills/rest-api-design/SKILL.md) | Predictable REST APIs: resources not actions, honest status codes, consistent errors and formats, careful change. | Cloud X Berry reel, 2026-10-14 |
-| [ai-code-review-pipeline](skills/ai-code-review-pipeline/SKILL.md) | AI reviewer on every PR, prompted for architecture not syntax, merge gated on review, human decides. | The Faction Group LLC reel, 2026-06-06 |
-| [chunked-build-workflow](skills/chunked-build-workflow/SKILL.md) | Build in approved chunks, never one leap: roadmap, questions, component HTML preview reused as-is, one section finished + audited + break-tested per approval gate. | Owner request, 2026-12-25 |
 | [cms-build](skills/cms-build/SKILL.md) | Client-editable CMS on own hosting: collections, real uploads (never URL-only image fields), media library, auth/roles, draft/preview/publish/rollback, settings, inquiries, SEO, tested backups. | Owner repo sps-cms, merged+fixed 2026-12-25 |
-| [agent-handoff-and-logs](skills/agent-handoff-and-logs/SKILL.md) | Multi-agent continuity: append-only log, decisions, build-state, handoff packet, sign-off, verified resume, same-chunk change propagation to docs, hot/warm/cold log archiving — next agent starts exactly where the last stopped, cheaply. | Owner request, 2026-12-25 |
-| [orchestrator-first-run](skills/orchestrator-first-run/SKILL.md) | SADS Orchestrator entry: first-run interview (one question, defaults, never blocks) or old-project scan (report found, ask missing, overwrite nothing), then a no-skip phase state machine with checkable exit checks a low-end model can follow. | Owner request, 2026-12-25 |
 | [ship-safely](skills/ship-safely/SKILL.md) | Unknown-unknowns launch protection: decisions the owner didn't know existed surfaced with defaults+costs, environments/secrets, domain/DNS/SSL, hosting, restore-tested backups, migrations, monitoring/alerts, privacy/legal/SEO, payments test→live proof, email SPF/DKIM/DMARC, storage/jobs, rehearsed rollback, cost caps, exit plan, launch checklist + first-week watch — plain language throughout. | Owner request + launch-readiness research, 2026-12-25 |
 | [seo-build](skills/seo-build/SKILL.md) | SEO to current Google systems: eligibility first, canonical/hreflang/sitemap/robots, people-first content/E-E-A-T, supported structured data only, CWV field data, GBP/local, Search Console striking-distance, AI Overviews honesty, spam-policy guardrails — merged/improved from sps-seo + 21 reels. | Owner sps-seo v1.5.0 + Google guidance + reels, 2026-12-25 |
+| [database-schema-migrations](skills/database-schema-migrations/SKILL.md) | Database schema and safe migrations: constraints, expand-contract, backfill, rollback. | Owner request, 2026-12-25 |
+| [backend-auth-rbac](skills/backend-auth-rbac/SKILL.md) | Backend authentication and authorisation: sessions, RBAC, multi-tenant isolation, audit. | Owner request, 2026-12-25 |
+| [cicd-observability](skills/cicd-observability/SKILL.md) | CI/CD and observability: pipelines, environments, logs, metrics, alerts. | Owner request, 2026-12-25 |
 
 ## How a new skill is added
 

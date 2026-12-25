@@ -37,6 +37,14 @@ with reasons and examples — read
 - [Enhancement] Add a chart-choice table to the design system: question, form, scale rule, example.
 - [Enhancement] Test charts with the five-second rule: a new reader states the takeaway unprompted.
 
+## Anti-patterns
+
+- A pie chart for a trend, or twelve overlapping lines instead of small multiples.
+- Truncated bar axis, unlabelled units, a partial month compared against full months.
+- Rainbow categorical colour as decoration, indistinguishable under colour-vision deficiency.
+- Title says "Revenue by month" with no takeaway; the insight exists only in the meeting.
+- Chart as image only, no data table for screen readers; data gaps drawn down to zero.
+
 ## Verify
 
 1. Each chart form matches its question type from the choice table.

@@ -74,6 +74,20 @@ auto-update without permission.
 
 - `sads` — umbrella router, skills/sads/SKILL.md. Say `SADS` or `/SADS` to route.
 
+### Tier 0: Process
+
+| Skill | Path | Use when | Skip / See instead |
+| --- | --- | --- | --- |
+| `devils-advocate` | skills/devils-advocate/SKILL.md | Challenging a request/plan before building with evidence; no flattery or blind obedience | Post-failure dissection (`autopsy`) or attack (`red-team`) |
+| `autopsy` | skills/autopsy/SKILL.md | Root-cause dissection of finished/failed work, cause vs symptom, fix guards | Pre-build challenge (`devils-advocate`) |
+| `red-team` | skills/red-team/SKILL.md | Adversarial attack: personas, exploit paths, severity, proof, mitigations | Building controls (`app-security-hardening`) |
+| `verification-gates` | skills/verification-gates/SKILL.md | Every chunk close: evidence-before-claims, docs-checked versions, dependency audit, small files, checks output shown, atomic commits, no self-approved gate | Pure design critique (`ux-laws`); attack (`red-team`) |
+| `ai-code-review-pipeline` | skills/ai-code-review-pipeline/SKILL.md | AI review stage on every PR, architecture-focused prompts, merge gates, human final call | Hand-reviewing one change, or tests (review complements, never replaces) |
+| `chunked-build-workflow` | skills/chunked-build-workflow/SKILL.md | Multi-section build: roadmap, questions, component preview, one section per approval gate | Single fix/polish |
+| `agent-handoff-and-logs` | skills/agent-handoff-and-logs/SKILL.md | Multi-session/multi-agent continuity: log, decisions, handoff, sign-off, verified resume, change propagation to docs, log archiving | Single-session fix |
+| `orchestrator-first-run` | skills/orchestrator-first-run/SKILL.md | First SADS use: interview new / scan old project, PROJECT.md, phase state machine | Already-phased project; end-user onboarding |
+| `testing-qa-automation` | skills/testing-qa-automation/SKILL.md | Test pyramid, fixtures/test data, flaky-test control, coverage honesty, CI test gates | Usability research (`research-and-testing`) |
+
 ### Tier 1: Foundations
 
 | Skill | Path | Use when | Skip / See instead |
@@ -81,10 +95,7 @@ auto-update without permission.
 | `design-tokens` | skills/design-tokens/SKILL.md | Defining CSS variables, color roles, spacing/type scales, nested radius, shadows, or dark surfaces | One-off copy or behavior fixes with existing tokens |
 | `elevation-shadow-system` | skills/elevation-shadow-system/SKILL.md | Setting shadow direction, elevation scale (card/menu/dialog), blur/drop tokens | Flat surfaces with hairline borders only (`dashboard-overview`) |
 | `container-discipline` | skills/container-discipline/SKILL.md | Card-under-card nesting, container budget, card vs section vs panel vs row, flattening groups | Page grid/tracks (`layout-grid-system`) or shadow values (`elevation-shadow-system`) |
-| `devils-advocate` | skills/devils-advocate/SKILL.md | Challenging a request/plan before building with evidence; no flattery or blind obedience | Post-failure dissection (`autopsy`) or attack (`red-team`) |
-| `autopsy` | skills/autopsy/SKILL.md | Root-cause dissection of finished/failed work, cause vs symptom, fix guards | Pre-build challenge (`devils-advocate`) |
-| `red-team` | skills/red-team/SKILL.md | Adversarial attack: personas, exploit paths, severity, proof, mitigations | Building controls (`app-security-hardening`) |
-| `verification-gates` | skills/verification-gates/SKILL.md | Every chunk close: evidence-before-claims, docs-checked versions, dependency audit, small files, checks output shown, atomic commits, no self-approved gate | Pure design critique (`ux-laws`); attack (`red-team`) |
+| `component-reference` | skills/component-reference/SKILL.md | Reference-first component building: aspect checklist from Radix/shadcn/MUI/APG, adapt concept to project tokens, licence/copy decision | Existing component reuse; token values (`design-tokens`) |
 | `color-system` | skills/color-system/SKILL.md | Setting palette proportions (60-30-10), tinted greys, accents, or checking WCAG contrast | Purely structural wireframes without color work |
 | `gradient-color` | skills/gradient-color/SKILL.md | Designing or fixing CSS gradients (OKLCH interpolation, hue paths, contrast across stops) | Flat solid surfaces without gradients |
 | `font-choice` | skills/font-choice/SKILL.md | Selecting, loading, or pairing UI typefaces and tabular numerals | Adjusting existing type sizes only (`typography-scale`) |
@@ -105,6 +116,13 @@ auto-update without permission.
 | `keyboard-and-focus-system` | skills/keyboard-and-focus-system/SKILL.md | Focus-visible, tab order, roving tabindex, shortcut safety | Dialog traps (`modals-and-drawers`) |
 | `rtl-bidi-layout` | skills/rtl-bidi-layout/SKILL.md | RTL locales: logical properties, mirroring, bidi isolation | Latin-only pages (`layout-grid-system`) |
 | `cjk-typography` | skills/cjk-typography/SKILL.md | CJK script families, leading, line-breaking, punctuation | RTL work (`rtl-bidi-layout`) |
+| `accessibility-audit` | skills/accessibility-audit/SKILL.md | Auditing accessibility: WCAG 2.2 AA, keyboard walk, focus, contrast, target size, extremes | Single component styling (use that skill) |
+| `information-architecture` | skills/information-architecture/SKILL.md | Planning site/app structure, section labels, breadcrumbs, mega menus, findability | Visual shell (`app-shell-navigation`) |
+| `internationalization` | skills/internationalization/SKILL.md | Adding languages/regions: locale formats, plurals, expansion, translation workflow | RTL mirroring alone (`rtl-bidi-layout`) |
+| `content-design` | skills/content-design/SKILL.md | Copy system: glossary, voice/tone, reading level, error/empty patterns | Single labels (`ux-microcopy-and-labels`) |
+| `design-system-governance` | skills/design-system-governance/SKILL.md | Component library governance: API, versioning, deprecation, docs, adoption | Token definitions (`design-tokens`) |
+| `research-and-testing` | skills/research-and-testing/SKILL.md | Usability testing, heuristic evaluation, UX metrics and instrumentation | Visual critique alone (`ux-laws`) |
+| `print-design` | skills/print-design/SKILL.md | CMYK, bleed/trim/safe area, resolution, PDF/X, proofing, finishing | Web print CSS (`print-and-invoice-views`) |
 
 ### Tier 2: Components & Interactions
 
@@ -134,6 +152,7 @@ auto-update without permission.
 | `bulk-actions-and-selection` | skills/bulk-actions-and-selection/SKILL.md | Multi-row checkboxes, cross-page select, bulk bar | Single-row actions (`table-row-actions`) |
 | `gesture-and-drag-controls` | skills/gesture-and-drag-controls/SKILL.md | Custom sliders/drag surviving interrupted gestures | Standard inputs (`form-inputs`) |
 | `image-code-treatments` | skills/image-code-treatments/SKILL.md | Canvas glyph/halftone/dither on one main visual | Ordinary images (`media-and-file-upload`) |
+| `combobox-date-picker` | skills/combobox-date-picker/SKILL.md | ARIA combobox, async options, date picker constraints/timezone | Booking slots (`booking-calendar`) |
 
 ### Tier 3: Screens, States & Flows
 
@@ -158,7 +177,6 @@ auto-update without permission.
 | `product-cards-and-pdp` | skills/product-cards-and-pdp/SKILL.md | Product cards, variants, PDP gallery, sticky add-to-cart | SaaS tiers (`pricing-tables`) |
 | `cart-and-checkout-flow` | skills/cart-and-checkout-flow/SKILL.md | Cart, guest checkout, cost transparency, confirmation | SaaS billing (`billing-page`) |
 | `print-and-invoice-views` | skills/print-and-invoice-views/SKILL.md | @media print invoices/receipts A4/Letter | On-screen tables (`table-density`) |
-| `app-security-hardening` | skills/app-security-hardening/SKILL.md | Pre-launch hardening, bundle/API exposure audit | Sign-in screen design (`auth-and-login-screens`) |
 | `redesign-preservation` | skills/redesign-preservation/SKILL.md | Redesign triage, audit-first, preserve content/wiring/brand | Greenfield builds |
 | `email-design` | skills/email-design/SKILL.md | HTML email: 600px column, inline CSS, no hover dependence | Web pages |
 | `web-performance-budget` | skills/web-performance-budget/SKILL.md | Route splitting, dependency audit, initial-JS budget | Loading states (`perceived-performance`) |
@@ -168,18 +186,20 @@ auto-update without permission.
 | `brand-truth-verification` | skills/brand-truth-verification/SKILL.md | Theme real brands from fetched values, never memory | Palette invention (`color-system`) |
 | `comp-before-build` | skills/comp-before-build/SKILL.md | Two comps one axis, approval gate, exact-size check | Full builds |
 | `page-shape-vocabulary` | skills/page-shape-vocabulary/SKILL.md | Named macrostructures, card-deck delta rule | Section execution (`layout-grid-system`) |
-| `accessibility-audit` | skills/accessibility-audit/SKILL.md | Auditing accessibility: WCAG 2.2 AA, keyboard walk, focus, contrast, target size, extremes | Single component styling (use that skill) |
-| `information-architecture` | skills/information-architecture/SKILL.md | Planning site/app structure, section labels, breadcrumbs, mega menus, findability | Visual shell (`app-shell-navigation`) |
-| `internationalization` | skills/internationalization/SKILL.md | Adding languages/regions: locale formats, plurals, expansion, translation workflow | RTL mirroring alone (`rtl-bidi-layout`) |
-| `content-design` | skills/content-design/SKILL.md | Copy system: glossary, voice/tone, reading level, error/empty patterns | Single labels (`ux-microcopy-and-labels`) |
-| `design-system-governance` | skills/design-system-governance/SKILL.md | Component library governance: API, versioning, deprecation, docs, adoption | Token definitions (`design-tokens`) |
-| `research-and-testing` | skills/research-and-testing/SKILL.md | Usability testing, heuristic evaluation, UX metrics and instrumentation | Visual critique alone (`ux-laws`) |
 | `data-visualization-deep` | skills/data-visualization-deep/SKILL.md | Choosing/building charts by question, annotation, small multiples, table pairing | Basic chart honesty (`honest-charts`) |
 | `search-ux-deep` | skills/search-ux-deep/SKILL.md | Search system: autocomplete, ranking, zero-results, synonyms, facets | Search box alone (`search-bar-obvious`) |
 | `ai-ux-patterns` | skills/ai-ux-patterns/SKILL.md | AI features: copilots/agents, citations, approval, undo, scope, streaming | Chat input alone (`ai-composer`) |
 | `collaboration-multiplayer` | skills/collaboration-multiplayer/SKILL.md | Multiplayer editing: presence, conflicts, history, comments, offline sync | Single-user states (`state-management`) |
 | `trust-and-ethics` | skills/trust-and-ethics/SKILL.md | Dark-pattern audit: consent, cookies, cancel, pricing honesty, compliance | Promotions alone (`honest-promotions`) |
 | `paywall-and-upgrade-flows` | skills/paywall-and-upgrade-flows/SKILL.md | Paywalls, trials, feature gates, usage limits, upgrade/downgrade paths | Pricing page layout (`pricing-tables`) |
+| `settings-admin-crud` | skills/settings-admin-crud/SKILL.md | Admin list/detail CRUD, settings sections, danger zone, audit trail | CMS build (`cms-build`) |
+| `privacy-consent` | skills/privacy-consent/SKILL.md | Cookie consent, data rights, retention, deletion/export, tracker gating | Trust audit (`trust-and-ethics`) |
+
+### Tier 4: Whole-Builds & Backend Systems
+
+| Skill | Path | Use when | Skip / See instead |
+| --- | --- | --- | --- |
+| `app-security-hardening` | skills/app-security-hardening/SKILL.md | Pre-launch hardening, bundle/API exposure audit | Sign-in screen design (`auth-and-login-screens`) |
 | `booking-system-build` | skills/booking-system-build/SKILL.md | Building a whole booking system: owner interview, slot flow, DB double-booking guard, calendar sync, reminders, abuse caps | Slot picker UI alone (`booking-calendar`) |
 | `mobile-app-build` | skills/mobile-app-build/SKILL.md | Building/shipping a whole mobile app: scope, auth, offline, push, permissions, store rules, privacy, release | Responsive web layout (`mobile-layout`) |
 | `backend-for-frontend` | skills/backend-for-frontend/SKILL.md | Splitting APIs per client (mobile vs dashboard BFF), response shaping, client-team decoupling | Single client or simple CRUD (one API is enough) |
@@ -187,13 +207,12 @@ auto-update without permission.
 | `login-bot-defence` | skills/login-bot-defence/SKILL.md | Credential-stuffing defence: pre-bcrypt filtering, fingerprint/device-trust tiers, login capacity | Sign-in screen design (`auth-and-login-screens`) |
 | `database-indexing-and-query-performance` | skills/database-indexing-and-query-performance/SKILL.md | Slow queries, missing indexes, EXPLAIN checks, slow-query logging, pagination, N+1 | Frontend bundle weight (`web-performance-budget`) |
 | `rest-api-design` | skills/rest-api-design/SKILL.md | Designing REST endpoints: resources, predictable URLs, status codes, error shape, versioning | API security enforcement (`app-security-hardening`) |
-| `ai-code-review-pipeline` | skills/ai-code-review-pipeline/SKILL.md | AI review stage on every PR, architecture-focused prompts, merge gates, human final call | Hand-reviewing one change, or tests (review complements, never replaces) |
-| `chunked-build-workflow` | skills/chunked-build-workflow/SKILL.md | Multi-section build: roadmap, questions, component preview, one section per approval gate | Single fix/polish |
 | `cms-build` | skills/cms-build/SKILL.md | Client-editable CMS: collections, real uploads, auth/roles, draft/publish, settings, inquiries, SEO, backups | Hosted SaaS CMS; upload widget alone |
-| `agent-handoff-and-logs` | skills/agent-handoff-and-logs/SKILL.md | Multi-session/multi-agent continuity: log, decisions, handoff, sign-off, verified resume, change propagation to docs, log archiving | Single-session fix |
-| `orchestrator-first-run` | skills/orchestrator-first-run/SKILL.md | First SADS use: interview new / scan old project, PROJECT.md, phase state machine | Already-phased project; end-user onboarding |
 | `ship-safely` | skills/ship-safely/SKILL.md | Ship/deploy/launch: unknown decisions surfaced with defaults+costs, environments, secrets, domain/DNS/SSL, hosting, restore-tested backups, monitoring/alerts, legal/SEO, payments live, email deliverability, rollback, first-week watch | Chunk verification (`verification-gates`) |
 | `seo-build` | skills/seo-build/SKILL.md | SEO setup/audit/content/local: eligibility, canonical/hreflang/sitemap/robots, people-first content, supported schema, CWV field, GBP, Search Console workflow, AI-search honesty, spam guardrails | Launch (`ship-safely`); speed (`web-performance-budget`) |
+| `database-schema-migrations` | skills/database-schema-migrations/SKILL.md | Schema, keys/constraints, expand-contract migrations, backfill, rollback | Slow queries (`database-indexing-and-query-performance`) |
+| `backend-auth-rbac` | skills/backend-auth-rbac/SKILL.md | Sessions/tokens, roles/permissions, tenant isolation, auth audit log | Sign-in UI (`auth-and-login-screens`) |
+| `cicd-observability` | skills/cicd-observability/SKILL.md | CI/CD pipelines, logs/metrics/traces, alerts, error tracking | Launch checklist (`ship-safely`) |
 
 ## Rules for agents working in this repo
 

@@ -37,6 +37,14 @@ with reasons and examples — read
 - [Enhancement] Publish a plain-language trust page: data, pricing, cancel, delete, accessibility, each one click from settings.
 - [Enhancement] Track complaint keywords (trap, trick, cancel, charged) as a trust metric beside conversion.
 
+## Anti-patterns
+
+- Accept big and bright, decline grey and maze-like; confirm-shaming — "No, I hate saving money".
+- Fake countdowns that reset, invented stock counts and viewer numbers.
+- Pre-ticked consent boxes and privacy-invasive defaults with the opt-out buried.
+- Signup in one click, cancel only by phone call; a delete button that does not delete.
+- Trial conversion, renewal, and fees revealed only after commitment; distress signals used for targeting.
+
 ## Verify
 
 1. Decline and accept consent take equal steps and visual weight.

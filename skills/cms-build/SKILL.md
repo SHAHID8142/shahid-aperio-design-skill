@@ -215,17 +215,20 @@ admin UX, media, publishing, and proof.
 - [ ] Backup includes media; restore tested on scratch
 - [ ] Roundtrip proof recorded; untested list honest
 
+## Anti-patterns
+
+- URL-only image field: owner must paste a link for a photo sitting on their phone.
+- Upload endpoint unauthenticated, or extension-only checks that accept a renamed script.
+- Direct-to-live editing with no draft, preview, or rollback; slug rename leaving a 404, no redirect.
+- Company phone and logo hard-coded into every template instead of one global settings record.
+- Backup of the database only, media missing, restore never tested; owner re-typing the same product data.
+
 ## Verify
 
-1. As the owner (not admin superuser), on a 375px viewport, add a
-   product with a phone photo using only upload (no URL), publish,
-   and see it on homepage, archive, and detail.
-2. Attack the upload: unauthenticated POST, renamed script, oversized
-   file, path-traversal filename — all rejected; legit image gets
-   variants, alt text, and a media-library record.
+1. As the owner (not admin superuser), on a 375px viewport, add a product with a phone photo using only upload (no URL), publish, and see it on homepage, archive, and detail.
+2. Attack the upload: unauthenticated POST, renamed script, oversized file, path-traversal filename — all rejected; legit image gets variants, alt text, and a media-library record.
 3. Rename a published slug: old URL redirects, sitemap updates, no 404.
-4. Edit as editor role: settings/script/backup actions denied by the
-   server, not just hidden; audit log shows the attempts/changes.
+4. Edit as editor role: settings/script/backup actions denied by the server, not just hidden; audit log shows the attempts/changes.
 5. [Enhancement] Restore the latest backup (DB + media) into a
    scratch environment and render three pages from it.
 6. Change company phone/logo in Settings once: header, footer,

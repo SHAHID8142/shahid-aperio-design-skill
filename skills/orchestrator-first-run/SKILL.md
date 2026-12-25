@@ -139,14 +139,7 @@ per `agent-handoff-and-logs` first, then enter at its phase).
     log, handoff, next action) so any agent/model resumes at
     the exact phase. Resuming never re-runs the interview or
     re-asks answered questions.
-12. **Anti-patterns — refuse these shapes.** Fifty questions in
-    one message; interview with no defaults (owner must know
-    everything); building during interview; scanning an old
-    project by rewriting it; phase claimed done with no exit-
-    check evidence; loading all skills "for the whole project";
-    vague instructions a weak model cannot check; defaults
-    taken silently; PROJECT.md living only in chat.
-
+12. **Anti-patterns — refuse these shapes.** See `## Anti-patterns` below.
 ## Phase table
 
 ```text
@@ -177,6 +170,14 @@ Ship       All chunks gated         Live verified, rollback named,
 - [ ] Only current phase's skills loaded (3–6, max 8)
 - [ ] Exit check passed with evidence before advancing
 - [ ] Instructions one line / one job / checkable; recovery named
+
+## Anti-patterns
+
+- Fifty questions in one message; an interview with no defaults, so the owner must know everything.
+- Building during the interview; `PROJECT.md` living only in the chat.
+- An old project "scanned" by rewriting it; answered questions re-asked on resume.
+- Phase claimed done with no exit-check evidence, or a phase skipped outright.
+- All skills loaded "for the whole project"; vague "make it premium" instructions a weak model cannot check; defaults taken silently.
 
 ## Verify
 

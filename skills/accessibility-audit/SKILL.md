@@ -39,6 +39,14 @@ with reasons and examples — read
 - [Enhancement] Keep an audit log per release: criterion, screen, severity, fix, retest date; regressions reopen the same line.
 - [Enhancement] Seed an accessibility test page with every component in every state so audits start from one place.
 
+## Anti-patterns
+
+- Axe/Lighthouse clean declared "accessible" with no keyboard walk or screen-reader pass.
+- `outline: none`, or focus hidden behind a sticky header, banner, or chat button.
+- ARIA labels sprinkled on clickable `div`s instead of native buttons and links.
+- Contrast checked only in the default light state; placeholder, hover, and dark states fail.
+- Drag-only reorder, paste-blocked login, and information re-typed that the flow already has.
+
 ## Verify
 
 1. Complete the primary task keyboard-only with visible, unobscured focus throughout.

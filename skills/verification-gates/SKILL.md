@@ -141,14 +141,7 @@ this skill.
     "I verified it myself" without shown output is not approval.
     Floors (accessibility, security, law, data safety) cannot
     be waived by the agent; owner waiver is recorded with risk.
-14. **Anti-patterns — refuse these shapes.** Version/API answers
-    from memory; `latest` dependencies; lockfile not committed;
-    1,000-line file "for now"; comments restating code; checks
-    claimed but not run; giant end-of-day commit; commit message
-    `update`/`fix stuff`; done declared with no diff review;
-    gate approved by its own builder; risky change with no
-    rollback; cleanup promised for "later".
-
+14. **Anti-patterns — refuse these shapes.** See `## Anti-patterns` below.
 ## Gate checklist (copy into every chunk report)
 
 ```text
@@ -179,6 +172,14 @@ Verdict: PASS / FAIL — <one line why>
 - [ ] Atomic commits, readable messages, diff + secrets reviewed
 - [ ] Rollback named before risky change
 - [ ] Gate checklist filled pass/fail; owner approved, not self
+
+## Anti-patterns
+
+- Version and API answers from memory; `latest` dependencies with the lockfile uncommitted.
+- Checks claimed but not run, output hidden; "done" declared with no diff review.
+- A 1,000-line file kept "for now"; comments restating the code; cleanup promised for later.
+- One giant end-of-day commit messaged `update` or `fix stuff`.
+- Gate approved by its own builder; risky change with no rollback; bug fix with no reproduction.
 
 ## Verify
 

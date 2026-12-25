@@ -40,6 +40,14 @@ with reasons and examples — read
 
 - **The design document is the contract (merged from Design Motion reel, posted 2026-11-04):** identity decisions live as written rules in one document every screen is checked against, in both themes; a supplied existing system keeps its tokens. Token mechanics in `design-tokens`.
 
+## Anti-patterns
+
+- Unnamed variants and one-off overrides forked team by team.
+- Breaking prop change shipped as a patch release with no migration notes.
+- Deprecated component silently deleted, with no replacement named and no removal date.
+- Documentation that is a props table only: no do/do-not usage, no accessibility behaviour.
+- Unowned components rotting in place; adoption unmeasured and low use blamed on product teams.
+
 ## Verify
 
 1. Every component lists owner, version, status, and replacement if deprecated.

@@ -37,6 +37,14 @@ with reasons and examples — read
 - [Enhancement] Instrument gate views, dismissals, conversions, and refunds per placement; kill placements that convert by confusion.
 - [Enhancement] Offer pause as a real alternative to cancel, with resume date and data retention stated.
 
+## Anti-patterns
+
+- Blind wall at first click, before the user has felt the value or seen a real preview.
+- "Free trial" that requires a card undisclosed, then charges with no reminder; renewal price buried.
+- Usage limit biting with no meter or warning; overage charges arriving as a surprise.
+- Downgrade holding data hostage with export blocked; cancel hidden behind guilt copy.
+- Dismissed paywall re-prompting on every screen; per-seat maths hidden until after invites are sent.
+
 ## Verify
 
 1. Gate shows value or preview before asking for payment.

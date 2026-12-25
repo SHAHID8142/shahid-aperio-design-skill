@@ -38,6 +38,14 @@ with reasons and examples — read
 - [Enhancement] Pseudo-localise every build: accented, lengthened strings expose layout and hard-coding before real translation starts.
 - [Enhancement] Keep a locale test matrix: one RTL, one CJK, one long-word language, one different date/number format.
 
+## Anti-patterns
+
+- Sentence fragments concatenated around variables, untranslatable in another word order.
+- Plural by adding "s" ("1 items"); hard-coded `03/04/2026` dates and `$` number formats.
+- Fixed-width buttons truncating longer languages; no pseudo-localisation ever run.
+- Forced first/last name split plus required state and postcode for every country.
+- Language forced by IP with the picker buried; currency silently converted and rounded.
+
 ## Verify
 
 1. Switch locale: dates, numbers, currency, plurals, and sorting all change correctly.

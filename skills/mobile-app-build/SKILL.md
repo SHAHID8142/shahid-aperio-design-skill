@@ -218,12 +218,18 @@ whole-app map; those own their slice.
 - [ ] Release build tested on real low-end + current devices
 - [ ] Store listing truthful; staged rollout with halt criteria
 
+## Anti-patterns
+
+- Permission wall and push prompt on first launch, before any value is proven.
+- API secret shipped in the binary; auth as a hidden button while the server trusts the client.
+- Digital goods sold through own checkout to dodge store billing; no in-app account deletion.
+- Privacy labels omitting SDK data; reviewer demo account broken or backend off during review.
+- Happy-path only: no offline, empty, or error states; app killed mid-upload loses or duplicates work.
+- Dev build tested on a flagship only; the release build on low-end Android never opened.
+
 ## Verify
 
-1. Fresh-install the release build on a real low-end Android and a
-   current iPhone; complete the core job signed-out, signed-in, offline,
-   and with every permission denied — no crash, no dead end, no fake
-   success.
+1. Fresh-install the release build on a real low-end Android and a current iPhone; complete the core job signed-out, signed-in, offline, and with every permission denied — no crash, no dead end, no fake success.
 2. Sign in with the reviewer demo account from a clean device; every
    feature in the listing is reachable, purchases visible/restorable,
    account deletion works end-to-end.

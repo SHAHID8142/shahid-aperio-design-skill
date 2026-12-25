@@ -38,6 +38,14 @@ with reasons and examples — read
 
 - [Enhancement] Suppress autocapitalize/autocorrect on email, username, code, and URL fields (`autocapitalize="none" autocorrect="off" spellcheck="false"`).
 
+## Anti-patterns
+
+- `type="number"` for OTP, phone, or money: spinners, letter E, leading zeros lost.
+- Email field opening the letter keyboard with no @ key; phone field with no tel pad.
+- Missing `autocomplete` tokens, so OTP codes cannot autofill and addresses cannot be offered.
+- Keyboard burying the focused field, its error, or the submit action; dismissing it loses typed data.
+- Autocorrect mangling email, username, and code fields; enter key labelled return when it searches or sends.
+
 ## Verify
 
 1. Tap each field on iOS and Android: email shows @ keys, phone shows phone pad, money shows decimal pad, codes show numeric pad.
