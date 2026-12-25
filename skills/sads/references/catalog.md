@@ -4,7 +4,7 @@ Level 3 reference for the `sads` router. Load only when Step 0 pools and
 bundles do not settle a selection, two candidate skills overlap, or a
 trigger/skip boundary must be checked. Never load by default.
 
-## 1. Complete 126-Skill Routing Map
+## 1. Complete 127-Skill Routing Map
 
 ### Tier 0: Process (10 Skills)
 How work is run: challenge, workflow, gates, continuity, review, testing. Always-on behaviour lives here; load the full text only when the phase or a finding needs it.
@@ -22,7 +22,7 @@ How work is run: challenge, workflow, gates, continuity, review, testing. Always
 | `testing-qa-automation` | Test strategy/automation: unit/integration/e2e pyramid, fixtures, flaky control, coverage honesty, CI gates | Manual usability research (`research-and-testing`); AI PR review (`ai-code-review-pipeline`) |
 | `live-steer` | `/SADS live`: owner clicks element/section in dev browser, writes Bangla/plain instruction (fix/add-above/add-below/remove/replace/style), agent claims exact target from `.sads/steer.jsonl` | Variant generation (`comp-before-build`); unambiguous chat fix; production sites (dev/localhost only) |
 
-### Tier 1: Foundations (34 Skills)
+### Tier 1: Foundations (35 Skills)
 Global visual language, layout geometry, navigation frame, motion physics, and cross-cutting craft systems.
 
 | Skill | Use when (Triggers) | Do NOT use when (Skip) |
@@ -56,6 +56,7 @@ Global visual language, layout geometry, navigation frame, motion physics, and c
 | `information-architecture` | Planning site/app structure, section labels, breadcrumbs, mega menus, findability | Visual shell (`app-shell-navigation`) |
 | `internationalization` | Adding languages/regions: locale formats, plurals, expansion, translation workflow | RTL mirroring alone (`rtl-bidi-layout`) |
 | `content-design` | Copy system: glossary, voice/tone, reading level, error/empty patterns | Single labels (`ux-microcopy-and-labels`) |
+| `human-copywriting-seo` | Page/article copy English+Bangla: human voice, specificity, intent-matched honest SEO, title/meta, anti-slop pass | UI labels (`ux-microcopy-and-labels`); copy system (`content-design`); technical SEO (`seo-build`) |
 | `design-system-governance` | Component library governance: API, versioning, deprecation, docs, adoption | Token definitions (`design-tokens`) |
 | `research-and-testing` | Usability testing, heuristic evaluation, UX metrics and instrumentation | Visual critique alone (`ux-laws`) |
 | `print-design` | Press-ready print design: CMYK, bleed/trim/safe area, resolution, fonts, PDF/X, proof, paper/finishing | Web @media print invoices (`print-and-invoice-views`) |
@@ -200,6 +201,7 @@ Whole products and backend systems: scope, data, auth, release. They do not repl
 - **`cms-build` / `booking-system-build` / `mobile-app-build` vs. component skills:** Whole-system builds own scope, data, auth, and release; they do not replace the component/flow skills for the screens inside them (e.g. `booking-calendar`, `media-and-file-upload`, `mobile-layout`).
 - **`unslop-audit` vs. `redesign-preservation` vs. `anti-template-rotation` vs. `human-texture`:** Detect/count tells + before/after gate vs preserve content/wiring/brand during redesign vs fingerprint variation across consecutive builds vs human-made surface texture. A slop complaint loads the first two together; fixes land in each tell's owning skill.
 - **`content-design` vs. `ux-microcopy-and-labels`:** Copy system (glossary, voice, patterns) vs single labels/errors/formatting. A one-button rename is the second; inconsistent terms across screens is the first.
+- **`human-copywriting-seo` vs. `content-design` / `seo-build`:** Writing/humanising page or article copy (English/Bangla, intent, title/meta) vs copy system across screens vs technical SEO eligibility/audit. A service page rewrite loads the first; ranking setup loads `seo-build` too.
 - **`internationalization` vs. `rtl-bidi-layout` vs. `cjk-typography`:** Locale system (formats, plurals, expansion, workflow) vs mirroring/bidi vs CJK script rules. Adding Arabic/Hebrew needs the first two; adding Japanese needs the first and third.
 - **`accessibility-audit` vs. `keyboard-and-focus-system` / `color-system` / `button-rules` / `mobile-layout`:** Whole-screen WCAG audit vs the single mechanism being fixed. Audit findings are fixed in the mechanism skill; re-audit with `accessibility-audit`.
 - **`media-and-file-upload` vs. `imagery-and-proof-slots` vs. `image-code-treatments` vs. `human-texture`:** Upload/render mechanics vs which marketing images/proof go where vs canvas-treated hero visual vs human-made grain/marks. Grain texture is `human-texture`, not `image-code-treatments`.
@@ -216,11 +218,11 @@ Whole products and backend systems: scope, data, auth, release. They do not repl
 
 Umbrella mode registers only the router + these seven packs (8 Level 0
 headers); each pack index lists its members and its `references/`
-carry their full rules. Membership partitions the 125 sub-skills
+carry their full rules. Membership partitions the 127 sub-skills
 above exactly once and is generated by `scripts/build-umbrellas.py`
 (catalog tier + explicit overrides); the checker verifies every copy
 against its canonical sub-skill. Granular mode registers the router +
-125 sub-skills instead. Never install both modes together (133
+127 sub-skills instead. Never install both modes together (135
 headers, duplicate triggers).
 
 | Pack | Members | Covers |

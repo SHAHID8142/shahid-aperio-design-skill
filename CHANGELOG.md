@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased — current state 2026-12-25 (134 skill folders)
+## Unreleased — current state 2026-12-25 (135 skill folders)
 
 > The v1.0.0 notes below describe the 59-skill state of 2026-12-20 and are
 > **stale** against the current library. They are kept as the historical
@@ -8,8 +8,8 @@
 > is the owner's decision. No new GitHub Release has been published from
 > this entry.
 
-Current library: **134 skill folders = 1 router (`sads`) + 126 sub-skills + 7 umbrella packs**,
-tiers 0–4 (Process 10 / Foundations 34 / Components & Interactions 26 /
+Current library: **135 skill folders = 1 router (`sads`) + 127 sub-skills + 7 umbrella packs**,
+tiers 0–4 (Process 10 / Foundations 35 / Components & Interactions 26 /
 Screens, States & Flows 37 / Whole-Builds & Backend Systems 19),
 re-tiered 2026-12-25. Since v1.0.0, in brief: external gap audit absorbed
 (Impeccable/Hallmark/Unslop concrete rules, credited in SOURCES.md);
@@ -35,12 +35,12 @@ the sub-skills exactly once (126 since live-steer), member rules copied into pac
 references by `scripts/build-umbrellas.py` and sync-verified by the
 checker, so umbrella install (router + packs, 8 headers, ~250
 tokens/turn) is self-contained alongside granular install (router +
-126 sub-skills, 127 headers, ~4.5k tokens/turn); canonical sub-skills
+127 sub-skills, 128 headers, ~4.5k tokens/turn); canonical sub-skills
 unchanged. Also: deterministic `<sads-skill-dir>` resolver snippet in
 the router, `/_preview` production guard (404 + noindex) enforced by
 the Ship gate including built-output leaks, and multi-harness memory
 pointer lines to canonical `AGENTS.md`. Install/update commands: see
-README (choose one mode; no-filter install takes all 134 folders). `/SADS live` live-steer (owner request, explicitly not variant generation): zero-dependency `sads-steer.mjs` localhost overlay for plain HTML + Vite dev — owner clicks element/section, writes Bangla/plain instruction (fix/add-above/add-below/remove/replace/style), append-only `.sads/steer.jsonl` queue open→claimed→replied→resolved; dev-only, token-guarded, CSP never weakened.
+README (choose one mode; no-filter install takes all 135 folders). `/SADS live` live-steer (owner request, explicitly not variant generation): zero-dependency `sads-steer.mjs` localhost overlay for plain HTML + Vite dev — owner clicks element/section, writes Bangla/plain instruction (fix/add-above/add-below/remove/replace/style), append-only `.sads/steer.jsonl` queue open→claimed→replied→resolved; dev-only, token-guarded, CSP never weakened. `human-copywriting-seo` added from owner's audited Natural Human Writing file (English+Bangla, honest SEO layer added).
 
 ## v1.0.0: Initial Public Release (59 Skills + SADS Router) — 2026-12-20
 

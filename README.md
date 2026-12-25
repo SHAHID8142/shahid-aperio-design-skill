@@ -3,8 +3,8 @@
 [![Validate skills](https://github.com/SHAHID8142/shahid-aperio-design-skill/actions/workflows/validate-skills.yml/badge.svg)](https://github.com/SHAHID8142/shahid-aperio-design-skill/actions/workflows/validate-skills.yml)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](./LICENSE)
 
-Shahid Aperio Design Skill — 126 UI/UX and development agent sub-skills plus the `sads`
-router and seven generated umbrella packs (134 skill folders total),
+Shahid Aperio Design Skill — 127 UI/UX and development agent sub-skills plus the `sads`
+router and seven generated umbrella packs (135 skill folders total),
 for vibe-coded projects. One install command below installs the
 router + packs (8 headers); that is the only supported default.
 
@@ -13,7 +13,7 @@ installed, say `SADS` (or `/SADS`) and the agent applies the sub-skills in
 this collection that match your task, together, naming which ones it used.
 That routing lives in [skills/sads/SKILL.md](skills/sads/SKILL.md).
 
-**Current state (2026-12-25):** 134 skill folders = 1 router + 126 sub-skills + 7 umbrella packs,
+**Current state (2026-12-25):** 135 skill folders = 1 router + 127 sub-skills + 7 umbrella packs,
 tiers 0–4 (Process 10 / Foundations 34 / Components & Interactions 26 /
 Screens, States & Flows 37 / Whole-Builds & Backend Systems 19). The
 orchestrator runs Interview → Roadmap → Contract Lock (where the
@@ -170,11 +170,11 @@ rules from pack references (one extra index hop) and a single
 sub-skill is not triggered by name.
 
 Advanced/optional only (not a second supported mode): granular
-install registers router + all 126 sub-skills (~4.5k tokens/turn,
+install registers router + all 127 sub-skills (~4.5k tokens/turn,
 direct name triggers, router-bypass risk) via the interactive
 picker `npx skills add SHAHID8142/shahid-aperio-design-skill -g`
 (skipping the seven packs), or one skill via `--skill <name>`.
-**Never install both** — a no-filter `-g -y` install takes all 134
+**Never install both** — a no-filter `-g -y` install takes all 135
 folders (~4.8k tokens, duplicate triggers); if that happened, remove
 one set. List without installing: `npx skills add
 SHAHID8142/shahid-aperio-design-skill -l`.
@@ -245,7 +245,7 @@ no Python:
 
 ## Skills
 
-1 router + 126 sub-skills + 7 umbrella packs (134 skill folders).
+1 router + 127 sub-skills + 7 umbrella packs (135 skill folders).
 
 > **`sads` — the router command.** Say `SADS` or `/SADS` and the agent
 > routes to the matching sub-skills below and applies them together.
@@ -283,7 +283,7 @@ Canonical sub-skills below remain the source of truth.
 | [testing-qa-automation](skills/testing-qa-automation/SKILL.md) | Testing that catches regressions: pyramid, fixtures, flaky control, honest coverage, CI gates. | Owner request, 2026-12-25 |
 | [live-steer](skills/live-steer/SKILL.md) | `/SADS live` point-and-instruct: owner clicks an element/section in the dev browser and writes the instruction in Bangla/plain words (fix/add-above/add-below/remove/replace/style); agent gets the exact target via append-only `.sads/steer.jsonl` (open→claimed→replied→resolved). Not variant generation. Dev/localhost only, CSP never weakened; plain HTML + Vite dev claimed. | Owner request, 2026-12-25 |
 
-### Tier 1: Foundations (34 skills)
+### Tier 1: Foundations (35 skills)
 
 | Skill | What it does | Source |
 | --- | --- | --- |
@@ -318,6 +318,7 @@ Canonical sub-skills below remain the source of truth.
 | [information-architecture](skills/information-architecture/SKILL.md) | Navigation structure: task grouping, predictive labels, wayfinding, breadcrumbs, mega menus, findability testing. | Owner-curated (gap research), 2026-12-24 |
 | [internationalization](skills/internationalization/SKILL.md) | Locale system: formats, pluralisation, text expansion, translation workflow, global names/addresses. | Owner-curated (gap research), 2026-12-24 |
 | [content-design](skills/content-design/SKILL.md) | Words as system: one vocabulary, voice/tone, reading level, copy patterns for error/empty/success. | Owner-curated (gap research), 2026-12-24 |
+| [human-copywriting-seo](skills/human-copywriting-seo/SKILL.md) | Human page/article copy, English + Bangla: specificity, voice, intent-matched honest SEO, title/meta, anti-slop pass. | Owner file audited/enhanced, 2026-12-25 |
 | [design-system-governance](skills/design-system-governance/SKILL.md) | System governance: component ownership/API, versioning, deprecation, docs, contribution, adoption. | Owner-curated (gap research), 2026-12-24 |
 | [research-and-testing](skills/research-and-testing/SKILL.md) | Evidence for decisions: usability tests, heuristic evaluation, UX analytics, findings by impact. | Owner-curated (gap research), 2026-12-24 |
 | [print-design](skills/print-design/SKILL.md) | Press-ready print design: CMYK, bleed, safe area, resolution, PDF/X, proofing. | Owner request, 2026-12-25 |

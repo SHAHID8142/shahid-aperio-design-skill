@@ -8,7 +8,7 @@ description: SADS foundations pack. Use for tokens, colour, type, layout, motion
 # SADS Foundations Pack
 
 Generated umbrella pack covering the global visual language and cross-cutting craft systems. It bundles
-33 canonical SADS sub-skills as references so an
+34 canonical SADS sub-skills as references so an
 umbrella-mode install (`sads` router + seven packs = 8 Level 0
 headers) is self-contained without registering every sub-skill.
 The canonical sub-skills under `skills/<name>/` remain the source of
@@ -51,7 +51,7 @@ no rule in this pack overrides a member rule.
    sub-skill, then `python3 scripts/build-umbrellas.py` regenerates
    this pack; `scripts/check-skills.py --strict` verifies the sync.
 
-## Member index (33 sub-skills)
+## Member index (34 sub-skills)
 
 | Sub-skill | Reference | Trigger summary |
 |---|---|---|
@@ -84,6 +84,7 @@ no rule in this pack overrides a member rule.
 | `information-architecture` | [rules](references/information-architecture.md) · [do/don't](references/information-architecture-do-and-dont.md) | Organise content and navigation: sitemap, labelling, wayfinding, breadcrumbs, depth trade-offs. Use when planning site structure. |
 | `internationalization` | [rules](references/internationalization.md) · [do/don't](references/internationalization-do-and-dont.md) | Make products work in every locale: formats, pluralisation, text expansion, translation. Use when adding languages or regions. |
 | `content-design` | [rules](references/content-design.md) · [do/don't](references/content-design-do-and-dont.md) | Design words as a system: voice, tone, terminology and patterns for errors, empty states and help. Use when copy is inconsistent. |
+| `human-copywriting-seo` | [rules](references/human-copywriting-seo.md) · [do/don't](references/human-copywriting-seo-do-and-dont.md) | Human copywriting for pages and articles, English and Bangla, SEO-honest. Use when writing or humanising marketing or search copy. |
 | `design-system-governance` | [rules](references/design-system-governance.md) · [do/don't](references/design-system-governance-do-and-dont.md) | Govern a design system: component APIs, versioning, deprecation, docs and adoption. Use when a library drifts or forks. |
 | `research-and-testing` | [rules](references/research-and-testing.md) · [do/don't](references/research-and-testing-do-and-dont.md) | Plan usability tests and UX analytics so decisions rest on evidence. Use when validating a design or deciding what to measure. |
 | `existing-project-token-sync` | [rules](references/existing-project-token-sync.md) · [do/don't](references/existing-project-token-sync-do-and-dont.md) | Extract an existing project's tokens and components before adding sections. Use when working inside a site or app that already exists. |
@@ -103,7 +104,7 @@ no rule in this pack overrides a member rule.
 - Editing a generated copy here instead of the canonical sub-skill
   (next regeneration silently reverts it; checker flags the drift).
 - Installing granular sub-skills **and** all packs, then claiming
-  the low-tax mode (134 headers is the highest-tax install).
+  the low-tax mode (135 headers is the highest-tax install).
 - Treating the pack index summary as the rule and never opening the
   member reference that carries the checkable detail.
 

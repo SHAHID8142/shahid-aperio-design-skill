@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Generate the seven SADS umbrella packs from the canonical sub-skills.
 
-The 126 sub-skills under skills/<name>/ remain the source of truth and
+The 127 sub-skills under skills/<name>/ remain the source of truth and
 stay installable on their own (granular mode). Each umbrella pack is a
 generated index skill whose references/ folder carries a verbatim copy
 of every member sub-skill's SKILL.md body and do-and-dont reference, so
 installing only `sads` + the seven umbrellas (8 Level 0 headers) is
 self-contained: the agent reads the selected member rules from the
-umbrella's references instead of needing 126 separate skill installs.
+umbrella's references instead of needing 127 separate skill installs.
 
 Never edit generated umbrella files by hand. Edit the canonical
 sub-skill, then run:
@@ -17,7 +17,7 @@ sub-skill, then run:
 
 scripts/check-skills.py imports expected_files() from this module and
 fails when any generated file is missing, stale, or extra, and when the
-seven packs do not partition the 126 sub-skills exactly once.
+seven packs do not partition the 127 sub-skills exactly once.
 
 Membership is derived from the catalog tier tables
 (skills/sads/references/catalog.md, the tier source of truth) with the
@@ -288,7 +288,7 @@ no rule in this pack overrides a member rule.
 - Editing a generated copy here instead of the canonical sub-skill
   (next regeneration silently reverts it; checker flags the drift).
 - Installing granular sub-skills **and** all packs, then claiming
-  the low-tax mode (134 headers is the highest-tax install).
+  the low-tax mode (135 headers is the highest-tax install).
 - Treating the pack index summary as the rule and never opening the
   member reference that carries the checkable detail.
 
@@ -325,7 +325,7 @@ pack-level handling. [Enhancement] packaging guidance, SADS's own.
 open only those references, and name them in the audit block.
 **Don't:** bulk-read `references/`, or cite the pack name as if it
 were the applied rule.
-**Why:** umbrella mode trades 126 Level 0 headers for one index;
+**Why:** umbrella mode trades 128 Level 0 headers for one index;
 bulk-reading references spends the saved context anyway and buries
 the owning rule.
 
@@ -338,7 +338,7 @@ is either reverted on regeneration or flagged stale by the checker.
 **Do:** install one mode — umbrella (router + seven packs, 8
 headers) or granular (router + sub-skills) — and say which.
 **Don't:** install everything and claim low context tax.
-**Why:** both modes together register 134 headers, more than either
+**Why:** both modes together register 135 headers, more than either
 mode alone, with duplicate triggers for the same rules.
 
 ## Bad vs Good
