@@ -33,6 +33,7 @@ with reasons and examples — read
 8. **Content is designed with the layout.** Copy length, line breaks, and hierarchy are decided together, never poured into finished boxes (see `whitespace-proximity`).
 9. **Help lives where the question occurs.** Inline hints first, contextual help second, docs last; consistent placement across pages (see `accessibility-audit`).
 10. **Every string has an owner and a review path.** Copy changes go through the same review as code; stale help is a bug with a severity.
+11. **Run the AI-copy tells pass before shipping marketing copy.** Search the page for the tells readers spot instantly: filler verbs (unlock / elevate / seamless), era openers ("in today's fast-paced world"), "not just X, it's Y" framing, adjective triplets with no evidence (fast, secure and scalable), multiplier claims with no source ("10x faster"), em dashes in every paragraph, and the same generic CTA label on every button. Each hit is rewritten to a concrete claim, a sourced number, or deleted; CTA labels name the action and outcome (see `ux-microcopy-and-labels`, `landing-hero-and-conversion`, `honest-promotions`). [Enhancement] Treat the list as a smell test, not a ban list: one em dash or one "seamless" in a page that otherwise says specific things is fine; density of tells is the signal.
 
 - [Enhancement] Maintain a copy pattern library with approved examples per pattern; new screens compose, not invent.
 - [Enhancement] Audit quarterly: search for banned terms, duplicate concepts, and reading-level drift.
@@ -43,6 +44,7 @@ with reasons and examples — read
 - "Something went wrong" with no why and no next step; blame copy like "invalid input!"
 - Copy poured into finished boxes at placeholder length; real strings overflow the layout.
 - Clever headings that scan to nothing; idioms and jargon the audience does not own.
+- Unedited AI copy shipped as-is: filler verbs, era openers, unsourced multipliers, identical generic CTAs.
 - Stale help with no owner; strings changed in code without the glossary or pattern library.
 
 ## Verify
@@ -52,10 +54,11 @@ with reasons and examples — read
 3. Reading level measured and within the agreed band.
 4. Headings alone tell the story when scanned top to bottom.
 5. Glossary and pattern library exist and new copy cites them.
+6. AI-copy tells pass run on marketing pages: no unsourced multiplier, no filler-verb headline, CTA labels differ by action.
 
 ## Source
 
-Owner-curated gap research, 2026-12-24 (SADS gap analysis): no existing skill covered this ground. Rules written from web standards and production UI practice, cross-linked to existing SADS skills.
+Owner-curated gap research, 2026-12-24 (SADS gap analysis): no existing skill covered this ground. Rules written from web standards and production UI practice, cross-linked to existing SADS skills. Rule 11 merged 2026-12-25 from a Den Kravchu Facebook reel (seven AI-copy tells on landing pages; caption+transcript read); density-not-ban framing marked [Enhancement].
 
 ## Checklist
 
@@ -63,3 +66,4 @@ Owner-curated gap research, 2026-12-24 (SADS gap analysis): no existing skill co
 2. Repeatable patterns for error, empty, success, permission.
 3. Plain language at the agreed reading level.
 4. Copy owned, reviewed, and audited like code.
+5. AI-copy tells pass before marketing copy ships.
