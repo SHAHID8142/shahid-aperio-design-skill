@@ -3,7 +3,7 @@
 You are taking over SADS (`SHAHID8142/shahid-aperio-design-skill`, public, Apache-2.0) for Shahidul Islam, Sr. Graphic Designer (15+ years), Asia/Dhaka. He sends Facebook/YouTube reel or short links; each becomes a checked design skill in this repo. Say SADS or /SADS invokes the router in `skills/sads/SKILL.md`.
 
 ## Current state (2026-12-25)
-- 101 skills = 1 router (`sads`) + 100 sub-skills. Tiers: 26 Foundations / 24 Components & Interactions / 50 Screens, States & Flows. Last verified commit `6c77cca8` (first nightly run, 2026-12-25: 33 inbox reels → 8 NEW, 17 MERGE, 8 SKIP).
+- 102 skills = 1 router (`sads`) + 101 sub-skills. Tiers: 26 Foundations / 24 Components & Interactions / 51 Screens, States & Flows. Last verified commit `6c77cca8` (first nightly run, 2026-12-25: 33 inbox reels → 8 NEW, 17 MERGE, 8 SKIP).
 - `python3 scripts/check-skills.py --strict` must pass 0 errors, 0 warnings before any push.
 - PENDING.md Inbox at handoff: empty, nothing on Hold (2026-12-25). New links Shahidul sends go in as plain bullets and are processed by the nightly run or on his "Process inbox".
 - Nightly routine was set on the old account (process full inbox every night ~23:30 Dhaka, report commit); recreate it on the new account.

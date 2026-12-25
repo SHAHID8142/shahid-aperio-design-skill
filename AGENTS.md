@@ -173,6 +173,7 @@ are intensifiers only. Full text: `skills/sads/SKILL.md` Core Behaviour.
 | `rest-api-design` | skills/rest-api-design/SKILL.md | Designing REST endpoints: resources, predictable URLs, status codes, error shape, versioning | API security enforcement (`app-security-hardening`) |
 | `ai-code-review-pipeline` | skills/ai-code-review-pipeline/SKILL.md | AI review stage on every PR, architecture-focused prompts, merge gates, human final call | Hand-reviewing one change, or tests (review complements, never replaces) |
 | `chunked-build-workflow` | skills/chunked-build-workflow/SKILL.md | Multi-section build: roadmap, questions, component preview, one section per approval gate | Single fix/polish |
+| `cms-build` | skills/cms-build/SKILL.md | Client-editable CMS: collections, real uploads, auth/roles, draft/publish, settings, inquiries, SEO, backups | Hosted SaaS CMS; upload widget alone |
 
 ## Rules for agents working in this repo
 
