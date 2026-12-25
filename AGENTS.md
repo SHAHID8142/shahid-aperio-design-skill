@@ -115,7 +115,9 @@ nine animation reference libraries with links + use per library
 (Osmo, OrbUI, Originkit, beUI, Transitions.dev, Bencho, affectUI,
 BoardUI, HorizonX; table in
 `skills/component-reference/references/do-and-dont.md`); verify live
-+ licence/plan before copy.
++ licence/plan before copy. "rollback" / "আগের অবস্থায় ফেরত নাও" →
+panic undo to last verified `sads-checkpoint-*` (rescue-preserve
+current work first, plain-words target, re-check, report).
 
 
 **Core Behaviour — always on, scaled by track (owner rule, 2026-12-25).**
@@ -140,6 +142,28 @@ memory content. Other existing harness files (`CLAUDE.md`,
 line only ("Follow the SADS rules in AGENTS.md (canonical
 `<!-- SADS:START -->` block)"), never a duplicate full block. `/SADS challenge|autopsy|redteam`
 are intensifiers only. Full text: `skills/sads/SKILL.md` Core Behaviour.
+
+**Non-Coder Director Protocol (owner rule, 2026-12-25).** Owner
+directs product, not code: every spec/PROJECT.md/Contract Lock/
+preview/chunk verdict/gate-ship report opens with four plain lines
+— You will see/do · Data saved · Why this way · What could break —
+approval on that summary + visual proof, never a raw diff/schema.
+UI approval requires the agent to run it (zero build/console
+errors), exact local URL/launch step, and a 3–5 bullet manual
+click-test ("Click X → you should see Y; if not, tell me"); non-UI
+gets an owner-runnable sample check. Auto-checkpoint the last
+verified state before each chunk/major refactor/Pivot (commit if
+needed, tag `sads-checkpoint-<phase>-<YYYYMMDD-HHMM>`, recorded in
+BUILD-STATE); "rollback" / "আগের অবস্থায় ফেরত নাও" = panic undo:
+preserve current work on a rescue branch/commit, name target +
+what changes plainly, restore, re-run checks, report (git restores
+code, not live data — data changes need their own tested backup).
+Project memory holds Do-Not-Repeat rules, max 10 bullets, from
+real failures in that project only; read at session start, add/
+prune after autopsy. Full text: `skills/sads/SKILL.md` Non-Coder
+Director Protocol; mechanics in `chunked-build-workflow` rule 5,
+`orchestrator-first-run` rules 6e–6f, `verification-gates` rules
+11/13.
 
 **Self-update — daily check, permission first (owner rule, 2026-12-25).**
 At the first SADS use in a session/project (session start or between

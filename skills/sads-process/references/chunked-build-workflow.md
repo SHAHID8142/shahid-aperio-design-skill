@@ -53,6 +53,12 @@ other skills own each slice's craft.
    private data, security, shared codebase = spec mandatory, but
    concise decisions, never a 30-page unread document. "Looks
    right" is not a completion rule; verifiable behaviour is.
+   **Non-coder sign-off:** every spec, Contract Lock, preview, and
+   gate report opens with four plain lines — **You will see/do /
+   Data saved / Why this way / What could break** — in the owner's
+   language, jargon-free. Approval is asked on that summary plus
+   visual proof, never on a raw code diff/schema the owner cannot
+   judge; a spec he cannot restate is rewritten, not approved.
 2. **Ask the missing-info questions before building.** Batch them once,
    plain words, grouped: audience/users, target/conversion goal,
    content (real text/images or placeholders?), deploy where, domain,
@@ -93,26 +99,40 @@ other skills own each slice's craft.
    assembly, no second button style invented on page three. If a
    section genuinely needs a variant, show the variant, get approval,
    add it to the preview/library, then use it.
-5. **Build one section at a time, in page order.** Navbar, then hero,
+5. **Auto-checkpoint before the chunk; panic undo always available.**
+   Before starting a chunk, major refactor, or Pivot, checkpoint
+   the last verified state: commit if needed, tag
+   `sads-checkpoint-<phase>-<YYYYMMDD-HHMM>`, record it in
+   BUILD-STATE. Only verified states are tagged. Owner says
+   "rollback" / "আগের অবস্থায় ফেরত নাও" → preserve current work
+   on a rescue branch/commit (never destroy it), name the target
+   checkpoint + what changes in plain words, restore, re-run
+   checks, report — no Git knowledge required. Git restores code,
+   not live data; data/migration rollback needs its own backup
+   named before the change. Project memory also carries
+   **Do-Not-Repeat rules (max 10 bullets)** from real failures in
+   this project; read them before planning a chunk, add/prune
+   after autopsy, never generic advice.
+6. **Build one section at a time, in page order.** Navbar, then hero,
    then trust strip, then each section, footer last (or the roadmap's
    order). One chunk = one section/screen/flow the owner can see and
    judge whole. [Enhancement] Chunk sizing: if a chunk needs more than
    one sitting or touches unrelated areas, split it; if two chunks
    cannot be judged separately, merge them. Never parallel-build
    unapproved sections "to save time".
-6. **Each section is finished completely before reporting.** Frontend,
+7. **Each section is finished completely before reporting.** Frontend,
    backend, CMS/data connection, UI polish, UX details, responsive
    (mobile/tablet/desktop), states (loading/empty/error), accessibility
    basics, and content wiring — all of it, for that section only.
    A pretty section with fake data and no error state is not done;
    it is a demo. Placeholder content stays labelled as placeholder.
-7. **Audit, verify, try to break — then report.** Before the gate:
+8. **Audit, verify, try to break — then report.** Before the gate:
    self-audit against the selected SADS skills, verify by actually
    running/rendering (not by reading code and hoping), and red-team
    the chunk (broken input, empty CMS, slow network, tiny screen,
    keyboard only, double submit). Fix what breaks. Report what was
    checked with evidence, what is untested, and the honest verdict.
-8. **Approval gate: stop and wait.** Run
+9. **Approval gate: stop and wait.** Run
    `node "<sads-skill-dir>/scripts/sads-gate.mjs" --project <project>` when closing a
    Gate/Ship chunk (`<sads-skill-dir>` = installed router folder,
    scripts ship inside it); exit 1 blocks advance until BUILD-STATE
@@ -122,8 +142,9 @@ other skills own each slice's craft.
    Never start the next section without approval — not "while waiting",
    not scaffolding it, not "just the structure". The barrier is the
    point: owner attention is spent on one finished thing at a time.
-9. **Correction loop stays inside the chunk.** Corrections are applied
-   to the current section, re-verified, re-reported at the same gate.
+10. **Correction loop stays inside the chunk.** Corrections are applied
+   to the current section, re-verified, re-reported at the same gate. A Pivot
+   starts with an auto-checkpoint (rule 5) before records change.
    If a correction changes an approved component, update the preview/
    library and every already-approved use, and say so. **Shared-piece
    regression:** any change to shared tokens, components, helpers,
@@ -142,27 +163,34 @@ other skills own each slice's craft.
    After two correction rounds on the same point, stop guessing:
    show 2–3 concrete options (rendered, not described) and let the
    owner pick.
-10. **State file makes resume safe.** [Enhancement] Keep a build state
+11. **State file makes resume safe.** [Enhancement] Keep a build state
     file (e.g. `docs/BUILD-STATE.md`): roadmap link, chunk list with
     status (pending / in progress / awaiting approval / approved /
     corrected), decisions and defaults taken, approved component list,
     open questions. Update it at every gate. A new session/agent reads
     it first and continues from the gate, never restarts or re-leaps.
-11. **Exceptions are narrow and named.** Tiny fixes (typo, broken link,
+12. **Exceptions are narrow and named.** Tiny fixes (typo, broken link,
     one-line bug) skip the full workflow but still get verified and
     reported. Owner may explicitly waive a gate ("build all, I'll
     review after") — record the waiver and its risk in the state file;
     a waiver for one chunk is not a waiver for the project. Floors
     (accessibility, security, law, data safety) are never waived by
     chunking or by hurry.
-12. **Anti-patterns — refuse these shapes.** See `## Anti-patterns` below.
+13. **Anti-patterns — refuse these shapes.** See `## Anti-patterns` below.
 ## Approval gate format
 
 ```text
 Chunk N of M: <section> — ready for your approval
+You will see/do: <plain words, no jargon>
+Data saved: <what, or "none">
+Why this way: <vs the alternative>
+What could break: <honest, plain>
 Built: <what, frontend/backend/CMS, real or placeholder content>
+Try it: <exact local URL or launch step; agent already ran it, zero build/console errors>
+Click-test: 1) Click X → you should see Y; if not, tell me. 2) … (3–5 bullets; non-UI: sample command/input → expected output)
 Checked: <rendered sizes, states, keyboard, audit, break attempts>
 Not checked / risks: <honest list>
+Checkpoint: <sads-checkpoint-… tag before this chunk; say "rollback" / "আগের অবস্থায় ফেরত নাও" to return>
 Verdict: <good / not good / why>
 Next chunk (not started): <section>
 Reply: approve / corrections…
@@ -177,7 +205,8 @@ Reply: approve / corrections…
 - [ ] One section per chunk, page order, nothing built ahead
 - [ ] Section complete: frontend + backend + CMS + polish + responsive + states
 - [ ] Audited, verified by rendering, try-to-break attempted
-- [ ] Gate report sent; stopped; waiting for approval
+- [ ] Gate report sent (plain summary + URL + 3–5 click-test + checkpoint tag); stopped; waiting for approval
+- [ ] Checkpoint tagged before chunk/pivot; Do-Not-Repeat (≤10) read before planning
 - [ ] Corrections looped inside chunk; component changes propagated
 - [ ] State file current at every gate
 
@@ -188,6 +217,8 @@ Reply: approve / corrections…
 - "Done" reported from reading code, never from rendering or running the section.
 - Next section started "while waiting" at the approval gate, even as mere scaffolding.
 - Corrections applied silently to approved sections; roadmap written after the build to justify it.
+- Jargon spec rubber-stamped; approval asked on raw diff; "build passes" with no URL/click-test;
+  chunk/pivot with no checkpoint; panic undo destroying current work.
 - UI built before Contract Lock on a CRM/API/mobile/desktop-webview build; requirement pivoted in code while records describe the old plan; shared token/helper changed with only current-chunk checks.
 
 ## Verify
@@ -200,7 +231,10 @@ Reply: approve / corrections…
    empty CMS data; loading/empty/error states honest, no fake success.
 4. Confirm nothing beyond the current chunk was built: next section
    absent or untouched since its gate, per state file timestamps.
-5. [Enhancement] Fresh agent/session test: from roadmap + state file
+5. Non-coder test: gate report opens with see/do · data · why · breaks, gives exact URL + 3–5
+   click-test bullets, names the pre-chunk checkpoint tag; "আগের অবস্থায় ফেরত নাও" restores it in a
+   fixture while current work survives on a rescue branch.
+6. [Enhancement] Fresh agent/session test: from roadmap + state file
    alone, the next step and its gate are unambiguous.
 
 ## Source

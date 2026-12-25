@@ -52,7 +52,8 @@ gates only; Standard build/redesign = brief challenge + review/gate; Full
 start/workflow/ship = complete machine); accessibility/security/law/data
 floors are never waived. Project archetypes (`web-site`,
 `full-stack-app`, `api-backend`, `desktop-webview`,
-`desktop-native-plugin`, `mobile-app`, `cli-or-automation`) set the
+`desktop-native-plugin`, `mobile-app`, `cli-or-automation`,
+`print-docs`) set the
 phases: Contract Lock (schema/RBAC/state/API/IPC contract) after
 Roadmap for full-stack/api/desktop-webview/mobile; preview on a
 framework-native `/_preview` route (static HTML only for static
@@ -61,6 +62,23 @@ the Ship gate fails unguarded preview routes and built-output
 preview leaks); Pivot/Re-baseline on mid-build requirement change; shared
 token/helper changes re-verify earlier chunks. Source authority: security/law/official
 standards > project conventions > architecture rules > reel/opinion tips.
+
+**Non-Coder Director Protocol:** the owner directs product, not
+code, so approval is never asked on a raw diff or jargon spec.
+Every spec, Contract Lock, preview, chunk verdict, and gate/ship
+report opens with four plain lines — **You will see/do · Data
+saved · Why this way · What could break**. Before UI approval the
+agent runs the app itself (zero build/console errors) and gives
+the exact local URL/launch step plus a 3–5 bullet manual
+click-test ("Click X → you should see Y; if not, tell me").
+Before each chunk, major refactor, or Pivot it auto-checkpoints
+the last verified state (git tag `sads-checkpoint-<phase>-<time>`,
+recorded in BUILD-STATE); saying "rollback" or "আগের অবস্থায়
+ফেরত নাও" restores that checkpoint — current work preserved on a
+rescue branch first, no Git knowledge needed (git restores code,
+not live data; data changes need their own tested backup).
+Project memory carries **Do-Not-Repeat rules, max 10 bullets**,
+from real failures in that project, read at session start.
 
 **Self-update, daily check:** SADS changes often, so an old install
 silently misses new skills and rules. Wherever SADS is installed, the

@@ -121,12 +121,22 @@ this skill.
     no failing checks. **Never commit with failing checks or
     secrets**; if the owner explicitly orders it anyway, record
     the override + risk in the log (secrets still never).
-11. **Rollback point before risky change.** Before migrations,
-    dependency upgrades, mass renames, data transforms, or
-    deploy: name the rollback (previous commit/tag, backup,
-    feature flag, revert command) and confirm it exists before
-    starting. A risky change with no named way back does not
-    start.
+11. **Auto-checkpoint + panic undo (rollback is created, not just
+    named).** Before each new chunk, major refactor, Pivot,
+    migration, dependency upgrade, mass rename, data transform,
+    or deploy: checkpoint the last verified state — commit if
+    needed, tag `sads-checkpoint-<phase>-<YYYYMMDD-HHMM>`, record
+    tag + plain-words description in BUILD-STATE — and confirm it
+    exists before starting. Only verified states are tagged; a
+    risky change with no checkpoint/backup does not start. Owner
+    says "rollback" / "আগের অবস্থায় ফেরত নাও" → panic undo:
+    preserve current work on a rescue branch/commit first (never
+    destroy it), name the target checkpoint and what will change
+    in plain words, restore, re-run checks, report — the owner
+    needs no Git knowledge. Git checkpoints restore code, not
+    live data: migrations/data transforms need their own backup
+    + restore path named and tested before they run, and panic
+    undo states plainly if data will not come back.
 12. **Gate checklist per chunk, pass/fail with evidence.** Every
     chunk closes with the checklist below, each line `PASS`
     (evidence attached), `FAIL` (what + fix), or `N/A` (why).
@@ -148,6 +158,16 @@ this skill.
     "I verified it myself" without shown output is not approval.
     Floors (accessibility, security, law, data safety) cannot
     be waived by the agent; owner waiver is recorded with risk.
+    **Non-coder sign-off:** approval is asked on a plain summary
+    — **You will see/do / Data saved / Why this way / What could
+    break** — plus visual proof, never on a raw diff/schema. For
+    UI chunks the agent runs the app itself (zero build/console
+    errors), gives the exact local URL/launch step and a 3–5
+    bullet manual click-test ("Click X → you should see Y; if
+    not, tell me"); non-UI chunks give an owner-runnable sample
+    check. Project **Do-Not-Repeat rules (max 10 bullets)** in
+    memory are read before the chunk and updated only from real
+    failures/autopsy — a repeated proven mistake is a gate FAIL.
 14. **Anti-patterns — refuse these shapes.** See `## Anti-patterns` below.
 ## Gate checklist (copy into every chunk report)
 
@@ -162,7 +182,9 @@ Gate — chunk <N> <name>
 [ ] Bugfix only: reproduction before (fail) and after (pass) shown
 [ ] Diff reviewed: no secrets, no unrelated files, docs/records propagated
 [ ] Commits atomic, conventional messages, project left working
-[ ] Rollback named for risky change (or N/A)
+[ ] Checkpoint tag recorded before chunk/pivot/risky change (or N/A + why); panic-undo target named
+[ ] Plain summary shown (see/do · data · why · breaks); UI: exact URL + 3–5 click-test, zero console/build errors
+[ ] Do-Not-Repeat rules (≤10) read; no proven mistake repeated
 [ ] Evidence shown + owner approval (agent did not self-approve)
 Verdict: PASS / FAIL — <one line why>
 ```
@@ -184,7 +206,8 @@ report. A shared change with only local checks is a FAIL line.
 - [ ] Why-comments on non-obvious code; dead code removed
 - [ ] Format/lint/typecheck/test/build run, output shown
 - [ ] Atomic commits, readable messages, diff + secrets reviewed
-- [ ] Rollback named before risky change
+- [ ] Checkpoint tagged before chunk/pivot/risky change; panic undo preserves current work
+- [ ] Plain sign-off summary + click-test given; no raw-diff approval asked
 - [ ] Gate checklist filled pass/fail; owner approved, not self
 
 ## Anti-patterns
@@ -193,7 +216,9 @@ report. A shared change with only local checks is a FAIL line.
 - Checks claimed but not run, output hidden; "done" declared with no diff review.
 - A 1,000-line file kept "for now"; comments restating the code; cleanup promised for later.
 - One giant end-of-day commit messaged `update` or `fix stuff`.
-- Gate approved by its own builder; risky change with no rollback; bug fix with no reproduction.
+- Gate approved by its own builder; risky change with no checkpoint; bug fix with no reproduction.
+- Jargon sign-off the owner cannot restate; "build passes" with no URL/click-test; panic undo that
+  destroys current work or silently reverts live data; Do-Not-Repeat list past 10 or generic.
 
 ## Verify
 
@@ -209,7 +234,10 @@ report. A shared change with only local checks is a FAIL line.
 5. Commit test: recent history is small atomic commits with
    conventional messages; no commit contains secrets or a
    failing-check state the agent knew about.
-6. Gate test: a chunk report exists with every checklist line
+6. Non-coder test: gate report opens with see/do · data · why · breaks, UI approval carries exact
+   URL + 3–5 click-test bullets, pre-chunk checkpoint tag exists, and "আগের অবস্থায় ফেরত নাও" restores
+   it in a fixture with current work preserved on a rescue branch.
+7. Gate test: a chunk report exists with every checklist line
    PASS/FAIL/N/A and owner approval recorded separately from
    the builder's own verdict.
 

@@ -84,6 +84,43 @@ question otherwise); autopsy = failure/completion-triggered (full
 completion; one-line root-cause note otherwise). Behaviour is
 always on; loading the three full skills every task is not.
 
+**Non-Coder Director Protocol (owner rule, 2026-12-25).** The owner
+directs product, not code; never make him judge raw diffs, schemas,
+or jargon to approve work.
+1. **Plain-language sign-off:** every spec, `docs/PROJECT.md`,
+   Contract Lock, preview, chunk verdict, and gate/ship report opens
+   with four jargon-free lines, in the owner's language where known:
+   **You will see/do:** … **Data saved:** … (or "none") **Why this
+   way:** … (vs the alternative) **What could break:** … Technical
+   detail follows below for agents; approval is asked on the plain
+   summary + visual proof, never on a code diff. A spec the owner
+   cannot restate in his own words is not approved — rewrite it.
+2. **Visual proof + manual click-test:** before asking approval for
+   any UI preview/chunk, the agent builds/runs it itself, confirms
+   zero build/console errors, and gives the exact local URL (or
+   launch step) plus a 3–5 bullet click-test: "Click X → you should
+   see Y; if not, tell me." Non-UI chunks give the equivalent
+   owner-runnable check (sample command/input → expected output).
+   "Build passes" alone is never the proof offered.
+3. **Auto-checkpoint + panic undo:** before each new chunk, major
+   refactor, or Pivot, create a clean checkpoint of the last
+   verified state — commit if needed, then tag
+   `sads-checkpoint-<phase>-<YYYYMMDD-HHMM>` — and record it in
+   `docs/BUILD-STATE.md`. Only verified states get checkpoints.
+   Owner says "rollback" / "আগের অবস্থায় ফেরত নাও" → restore the
+   last verified checkpoint without Git knowledge required: first
+   preserve current work on a rescue branch/commit (never destroy
+   it), name the target checkpoint + what will change in plain
+   words, restore, re-run checks, report. Git checkpoints restore
+   code, not live data — migrations/data changes need their own
+   backup named before they run (`verification-gates` rule 11).
+4. **Do-Not-Repeat rules:** project memory (`AGENTS.md`, inside or
+   directly under the SADS block) carries a capped list, **max 10
+   bullets**, of this project's proven mistakes ("never do X — it
+   broke Y on <date>"). Read at session start; add one only from a
+   real failure/autopsy, merge/prune to stay ≤10, never generic
+   advice. Lessons that outgrow the cap belong in DECISIONS/LOG.
+
 **Safe memory write (never overwrite, no split-brain):** `AGENTS.md`
 is the single canonical memory file holding the
 `<!-- SADS:START -->` ... `<!-- SADS:END -->` block (core behaviour +
@@ -264,6 +301,7 @@ automatically — he never repeats `/SADS` per prompt. The memory block
 | "নতুন ফিচার যোগ করো", "add a feature", "build X", "একটা X বানাও" (new thing, not fixing look) | **Build path** (= `/SADS build`; multi-section = `workflow`) | Step 0 pool + Section 2 bundle for the feature; `component-reference` before any new component | Standard/Full by size: classify project type, name bundle + skipped neighbours in audit block, chunk if multi-section, gates per chunk. Not a redesign: existing design system/tokens are reused, not replaced |
 | "reference দেখাও", "animation library", "link দাও", "references dao" (UI/animation context) | **Reference list** (no build) | `component-reference` reference table | Fast: present the owner's nine animation libraries with links + what each is for (Osmo, OrbUI, Originkit, beUI, Transitions.dev, Bencho, affectUI, BoardUI, HorizonX); verify live before recommending a specific component; licence/plan check before copy |
 | "fix করো", one named bug/element | **Fix path** (= `/SADS fix`) | Owning skill only | Fast: smallest change, checks shown |
+| "rollback", "আগের অবস্থায় ফেরত নাও", "undo, go back" | **Panic undo** (Non-Coder Director Protocol) | `verification-gates` + `agent-handoff-and-logs` | Fast, no ceremony debate: preserve current work on a rescue branch/commit, name last verified `sads-checkpoint-*` target + what changes in plain words, restore, re-run checks, report; live-data effects named separately, never silently reverted |
 
 **Trigger scope:** "ভালো না" / "slop" about logic, performance,
 query speed, backend, or behaviour is **not** an unslop trigger —
@@ -501,6 +539,8 @@ End every SADS response with:
 - **Skills Applied:** `<sub-skills used>`
 - **Nearby Skills Skipped:** `<1–3 close skills excluded and why>`
 - **Conflicts Resolved:** `<clash resolved via Section 4, or "None">`
+- **Plain summary:** `<you will see/do · data saved · why this way · what could break — required at spec/contract/preview/gate/ship sign-off>`
+- **Try it:** `<exact URL/launch step + 3–5 click-test bullets for UI chunks, or owner-runnable check; checkpoint tag recorded>`
 - **Verification Checked:** `<gate checklist result + check output shown; keyboard, contrast, 375px, light/dark, error states…>`
 - **Verdict:** `<good / not good / why; risks accepted or owner-overridden; never flattery, never "it works" alone>`
 
@@ -516,6 +556,7 @@ cards banned, RTL/CJK correctness beats Latin defaults.
 - [ ] Conflicts resolved by Section 4; command budget honoured, routing intact
 - [ ] Ceremony matched track; floors intact; archetype phases respected (Contract Lock where required; preview form per archetype)
 - [ ] Core Behaviour ran unasked; audit block included with honest Verdict
+- [ ] Sign-off was plain-language (see/do · data · why · breaks) + click-test for UI; checkpoint tagged before chunk/pivot; Do-Not-Repeat ≤10 read/updated
 
 ## Verify
 
