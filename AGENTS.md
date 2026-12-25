@@ -27,8 +27,10 @@ Commands: `/SADS [command] [target]` — `audit <screen>` (read-only, ranked
 findings), `polish <element>` (visual only, no structure change),
 `redesign <section>` (restructure, content preserved), `fix <problem>`
 (smallest change, one issue), `build <thing>` (new from scratch),
-`check [target]` (pass/fail, no edits), `explain <skill>` (plain-words
-why, no edits). Commands pre-set mode and starter bundle only; Step 0,
+`check [target]` (pass/fail, no edits), `challenge <request>`
+(devil's advocate before building), `autopsy <thing>` (root-cause
+dissection after failure), `redteam <thing>` (adversarial attack),
+`explain <skill>` (plain-words why, no edits). Commands pre-set mode and starter bundle only; Step 0,
 skill budget, conflict hierarchy, and the audit block still apply.
 Unknown command = normal routing, stated in one line. Full table:
 `skills/sads/SKILL.md` Commands.
@@ -44,6 +46,9 @@ Unknown command = normal routing, stated in one line. Full table:
 | `design-tokens` | skills/design-tokens/SKILL.md | Defining CSS variables, color roles, spacing/type scales, nested radius, shadows, or dark surfaces | One-off copy or behavior fixes with existing tokens |
 | `elevation-shadow-system` | skills/elevation-shadow-system/SKILL.md | Setting shadow direction, elevation scale (card/menu/dialog), blur/drop tokens | Flat surfaces with hairline borders only (`dashboard-overview`) |
 | `container-discipline` | skills/container-discipline/SKILL.md | Card-under-card nesting, container budget, card vs section vs panel vs row, flattening groups | Page grid/tracks (`layout-grid-system`) or shadow values (`elevation-shadow-system`) |
+| `devils-advocate` | skills/devils-advocate/SKILL.md | Challenging a request/plan before building with evidence; no flattery or blind obedience | Post-failure dissection (`autopsy`) or attack (`red-team`) |
+| `autopsy` | skills/autopsy/SKILL.md | Root-cause dissection of finished/failed work, cause vs symptom, fix guards | Pre-build challenge (`devils-advocate`) |
+| `red-team` | skills/red-team/SKILL.md | Adversarial attack: personas, exploit paths, severity, proof, mitigations | Building controls (`app-security-hardening`) |
 | `color-system` | skills/color-system/SKILL.md | Setting palette proportions (60-30-10), tinted greys, accents, or checking WCAG contrast | Purely structural wireframes without color work |
 | `gradient-color` | skills/gradient-color/SKILL.md | Designing or fixing CSS gradients (OKLCH interpolation, hue paths, contrast across stops) | Flat solid surfaces without gradients |
 | `font-choice` | skills/font-choice/SKILL.md | Selecting, loading, or pairing UI typefaces and tabular numerals | Adjusting existing type sizes only (`typography-scale`) |
