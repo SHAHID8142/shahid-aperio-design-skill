@@ -192,6 +192,7 @@ auto-update without permission.
 | `cms-build` | skills/cms-build/SKILL.md | Client-editable CMS: collections, real uploads, auth/roles, draft/publish, settings, inquiries, SEO, backups | Hosted SaaS CMS; upload widget alone |
 | `agent-handoff-and-logs` | skills/agent-handoff-and-logs/SKILL.md | Multi-session/multi-agent continuity: log, decisions, handoff, sign-off, verified resume, change propagation to docs, log archiving | Single-session fix |
 | `orchestrator-first-run` | skills/orchestrator-first-run/SKILL.md | First SADS use: interview new / scan old project, PROJECT.md, phase state machine | Already-phased project; end-user onboarding |
+| `ship-safely` | skills/ship-safely/SKILL.md | Ship/deploy/launch: unknown decisions surfaced with defaults+costs, environments, secrets, domain/DNS/SSL, hosting, restore-tested backups, monitoring/alerts, legal/SEO, payments live, email deliverability, rollback, first-week watch | Chunk verification (`verification-gates`) |
 
 ## Rules for agents working in this repo
 

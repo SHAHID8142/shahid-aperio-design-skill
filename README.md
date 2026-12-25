@@ -3,7 +3,7 @@
 [![Validate skills](https://github.com/SHAHID8142/shahid-aperio-design-skill/actions/workflows/validate-skills.yml/badge.svg)](https://github.com/SHAHID8142/shahid-aperio-design-skill/actions/workflows/validate-skills.yml)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](./LICENSE)
 
-Shahid Aperio Design Skill — 104 UI/UX and development agent sub-skills plus the `sads`
+Shahid Aperio Design Skill — 105 UI/UX and development agent sub-skills plus the `sads`
 umbrella router, for vibe-coded projects.
 
 **The command is `SADS`.** In any agent or harness where these skills are
@@ -125,7 +125,7 @@ and open the linked `SKILL.md` when a task matches.
 
 ## Skills
 
-1 umbrella router + 104 sub-skills.
+1 umbrella router + 105 sub-skills.
 
 > **`sads` — the umbrella command.** Say `SADS` or `/SADS` and the agent
 > routes to the matching sub-skills below and applies them together.
@@ -249,6 +249,7 @@ and open the linked `SKILL.md` when a task matches.
 | [cms-build](skills/cms-build/SKILL.md) | Client-editable CMS on own hosting: collections, real uploads (never URL-only image fields), media library, auth/roles, draft/preview/publish/rollback, settings, inquiries, SEO, tested backups. | Owner repo sps-cms, merged+fixed 2026-12-25 |
 | [agent-handoff-and-logs](skills/agent-handoff-and-logs/SKILL.md) | Multi-agent continuity: append-only log, decisions, build-state, handoff packet, sign-off, verified resume, same-chunk change propagation to docs, hot/warm/cold log archiving — next agent starts exactly where the last stopped, cheaply. | Owner request, 2026-12-25 |
 | [orchestrator-first-run](skills/orchestrator-first-run/SKILL.md) | SADS Orchestrator entry: first-run interview (one question, defaults, never blocks) or old-project scan (report found, ask missing, overwrite nothing), then a no-skip phase state machine with checkable exit checks a low-end model can follow. | Owner request, 2026-12-25 |
+| [ship-safely](skills/ship-safely/SKILL.md) | Unknown-unknowns launch protection: decisions the owner didn't know existed surfaced with defaults+costs, environments/secrets, domain/DNS/SSL, hosting, restore-tested backups, migrations, monitoring/alerts, privacy/legal/SEO, payments test→live proof, email SPF/DKIM/DMARC, storage/jobs, rehearsed rollback, cost caps, exit plan, launch checklist + first-week watch — plain language throughout. | Owner request + launch-readiness research, 2026-12-25 |
 
 ## How a new skill is added
 

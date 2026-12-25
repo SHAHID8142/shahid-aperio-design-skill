@@ -4,7 +4,7 @@ Level 3 reference for the `sads` router. Load only when Step 0 pools and
 bundles do not settle a selection, two candidate skills overlap, or a
 trigger/skip boundary must be checked. Never load by default.
 
-## 5. Complete 104-Skill Routing Map
+## 5. Complete 105-Skill Routing Map
 
 ### Tier 1: Foundations (27 Skills)
 Global visual language, layout geometry, navigation frame, and motion physics.
@@ -69,7 +69,7 @@ Reusable UI controls, overlays, data widgets, and direct manipulation mechanics.
 | `gesture-and-drag-controls` | Custom sliders/drag surviving interrupted gestures | Standard inputs (`form-inputs`) |
 | `image-code-treatments` | Canvas glyph/halftone/dither on one main visual | Ordinary images (`media-and-file-upload`) |
 
-### Tier 3: Screens, States & Flows (53 Skills)
+### Tier 3: Screens, States & Flows (54 Skills)
 End-to-end user journeys, system states, and high-stakes domain screens.
 
 | Skill | Use when (Triggers) | Do NOT use when (Skip) |
@@ -127,6 +127,7 @@ End-to-end user journeys, system states, and high-stakes domain screens.
 | `agent-handoff-and-logs` | Multi-session/multi-agent continuity: log/decisions/state/handoff, sign-off, verified resume, same-chunk change propagation to docs (old-value grep proof), hot/warm/cold log archiving | Single-session fix; build sequence (`chunked-build-workflow`) |
 | `cms-build` | Client-editable CMS: collections, real uploads, global settings, AI copy-prompt button, auth/roles, draft/publish, inquiries, SEO, backups | Hosted SaaS CMS chosen; upload widget alone (`media-and-file-upload`) |
 | `orchestrator-first-run` | First SADS use / `/SADS start`: new-project interview, old-project scan, phase state machine | Project already phased (`chunked-build-workflow`); end-user onboarding (`first-run-onboarding`) |
+| `ship-safely` | Ship phase / any deploy: unknown decisions surfaced, environments, secrets, domain/DNS/SSL, hosting costs, restore-tested backups, migrations, monitoring/alerts, privacy/legal/SEO, payments live switch, email SPF/DKIM/DMARC, storage/jobs, rollback, launch + first-week checks | Chunk code verification (`verification-gates`); store release (`mobile-app-build`) |
 
 ## 3. Do-Not-Confuse Boundaries (Disambiguation)
 
