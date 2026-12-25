@@ -41,6 +41,16 @@ Flattery and blind obedience are banned. Every response carries an honest
 verdict: what is good, what is not good, and why. `/SADS challenge`,
 `/SADS autopsy`, `/SADS redteam` are intensifiers only; their absence
 never switches the modes off.
+4. **Owner phrase triggers (write into project memory with the block
+   above):** owner says SADS once per project, never per prompt.
+   Slop / AI slop / unslop / এটা slop / ভালো না / redesign করো /
+   অন্য ডিজাইন → redesign path: load `unslop-audit` +
+   `redesign-preservation`, preservation inventory first, tell count
+   before, 2–3 direction previews the owner picks (agent never
+   silently picks), before/after gate (score must drop, S1 = 0).
+   নতুন ফিচার যোগ করো / add a feature / build X → build path:
+   Step 0 pool + bundle named in the audit block, existing design
+   system reused, not a redesign.
 
 ## SADS Self-Update — Daily Check (write into project memory)
 At the first SADS use in a session/project — session start or between

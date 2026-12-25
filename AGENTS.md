@@ -1,6 +1,6 @@
 # AGENTS.md
 
-This repository is SADS: 119 Agent Skills (1 router + 118 sub-skills,
+This repository is SADS: 120 Agent Skills (1 router + 119 sub-skills,
 tiers 0–4: Process / Foundations / Components & Interactions / Screens,
 States & Flows / Whole-Builds & Backend Systems) for vibe-coded projects,
 distilled from reels/shorts, owner-curated standards, owner-requested
@@ -46,7 +46,7 @@ explicitly asked. Hybrid screens: one primary type + 1–2 cross-type skills.
 
 Commands: `/SADS [command] [target]` — `audit <screen>` (read-only, ranked
 findings), `polish <element>` (visual only, no structure change),
-`redesign <section>` (restructure, content preserved), `fix <problem>`
+`redesign <section>` (restructure, content preserved, slop counted before/after), `unslop <section>` (AI-slop tell audit + fix, owner picks direction), `fix <problem>`
 (smallest change, one issue), `build <thing>` (new from scratch),
 `check [target]` (pass/fail, no edits), `challenge <request>`
 (devil's advocate before building), `autopsy <thing>` (root-cause
@@ -58,6 +58,16 @@ interview / old-project scan, phase state machine, no skipping). Commands pre-se
 skill budget, conflict hierarchy, and the audit block still apply.
 Unknown command = normal routing, stated in one line. Full table:
 `skills/sads/SKILL.md` Commands.
+
+Owner phrase triggers (after first SADS use in a project, no `/SADS`
+repeat needed): slop / AI slop / unslop / এটা slop / ভালো না /
+redesign করো / অন্য ডিজাইন → redesign path loading `unslop-audit` +
+`redesign-preservation` (preservation inventory, tell count before,
+2–3 direction previews owner picks, before/after gate score must
+drop); নতুন ফিচার যোগ করো / add a feature / build X → build path
+(Step 0 pool + bundle named in audit block, existing design system
+reused, not a redesign). Ambiguous look-vs-function: ask one short
+question. Full mapping: `skills/sads/SKILL.md` Owner phrase triggers.
 
 
 **Core Behaviour — always on (owner rule, 2026-12-25).** The three modes
@@ -132,6 +142,7 @@ auto-update without permission.
 | `motion-and-microinteractions` | skills/motion-and-microinteractions/SKILL.md | Adding CSS/JS transitions, hover/press feedback, overlay enter/exit, or `prefers-reduced-motion` | Skeleton loaders or optimistic state (`perceived-performance`) |
 | `ux-laws` | skills/ux-laws/SKILL.md | Auditing usability fundamentals: Jakob, Hick, Miller, Gestalt, Fitts | Single-component specs (use that skill) |
 | `human-texture` | skills/human-texture/SKILL.md | Human-made brand/hero/poster surfaces, grain and material references | Dense admin UI (keep clean) |
+| `unslop-audit` | skills/unslop-audit/SKILL.md | Owner says slop/redesign/ভালো না: tell checklist, severity count, direction previews, before/after gate | Greenfield direction (`comp-before-build`); single fix (owning skill) |
 | `footer-and-site-chrome` | skills/footer-and-site-chrome/SKILL.md | Public marketing header/footer, link columns, newsletter, legal bar | Signed-in app shell (`app-shell-navigation`) |
 | `dark-mode-craft` | skills/dark-mode-craft/SKILL.md | Dark elevation, desaturated accents, zero-FOUC theme | Token architecture (`design-tokens`) |
 | `ux-microcopy-and-labels` | skills/ux-microcopy-and-labels/SKILL.md | Verb+noun copy, vocabulary, formatting | Error architecture (`error-and-recovery-states`) |

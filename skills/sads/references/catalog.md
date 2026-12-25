@@ -4,7 +4,7 @@ Level 3 reference for the `sads` router. Load only when Step 0 pools and
 bundles do not settle a selection, two candidate skills overlap, or a
 trigger/skip boundary must be checked. Never load by default.
 
-## 1. Complete 118-Skill Routing Map
+## 1. Complete 119-Skill Routing Map
 
 ### Tier 0: Process (9 Skills)
 How work is run: challenge, workflow, gates, continuity, review, testing. Always-on behaviour lives here; load the full text only when the phase or a finding needs it.
@@ -21,7 +21,7 @@ How work is run: challenge, workflow, gates, continuity, review, testing. Always
 | `orchestrator-first-run` | First SADS use / `/SADS start`: new-project interview, old-project scan, phase state machine | Project already phased (`chunked-build-workflow`); end-user onboarding (`first-run-onboarding`) |
 | `testing-qa-automation` | Test strategy/automation: unit/integration/e2e pyramid, fixtures, flaky control, coverage honesty, CI gates | Manual usability research (`research-and-testing`); AI PR review (`ai-code-review-pipeline`) |
 
-### Tier 1: Foundations (31 Skills)
+### Tier 1: Foundations (32 Skills)
 Global visual language, layout geometry, navigation frame, motion physics, and cross-cutting craft systems.
 
 | Skill | Use when (Triggers) | Do NOT use when (Skip) |
@@ -44,6 +44,7 @@ Global visual language, layout geometry, navigation frame, motion physics, and c
 | `motion-and-microinteractions` | Adding CSS/JS transitions, hover/press feedback, overlay enter/exit, or `prefers-reduced-motion` | Skeleton loaders or optimistic state (`perceived-performance`) |
 | `ux-laws` | Auditing usability fundamentals: Jakob, Hick, Miller, Gestalt grouping, Serial Position, Fitts | Single-component detailed specs (use that component's skill) |
 | `human-texture` | Brand/hero/poster surfaces that must read human-made: grain, hand marks, material references | Dense admin/data UI (keep clean) |
+| `unslop-audit` | Owner says slop/redesign/ভালো না: central AI-slop tell checklist, severity count, direction previews owner picks, before/after gate | Greenfield direction (`comp-before-build`); single-component fix (owning skill); copy-only (`content-design`) |
 | `footer-and-site-chrome` | Public marketing header/footer, link columns, newsletter, legal bar | Signed-in app shell (`app-shell-navigation`) |
 | `dark-mode-craft` | Dark elevation, desaturated accents, zero-FOUC theme, media dimming | Token architecture (`design-tokens`) |
 | `ux-microcopy-and-labels` | Verb+noun buttons, blame-free errors, vocabulary, formatting | Error architecture (`error-and-recovery-states`) |
@@ -190,6 +191,7 @@ Whole products and backend systems: scope, data, auth, release. They do not repl
 - **`app-security-hardening` vs. `red-team` vs. `login-bot-defence` vs. `auth-and-login-screens` vs. `share-dialog-safety`:** Build the controls vs attack them vs login-endpoint bot filtering vs sign-in screen design vs who-can-access UI. `red-team` findings are fixed in the owning skill, never in `red-team` itself.
 - **`chunked-build-workflow` vs. `orchestrator-first-run` vs. `agent-handoff-and-logs` vs. `verification-gates` vs. `ship-safely` vs. `comp-before-build`:** Section-by-section build sequence vs first-run interview/phase machine vs cross-session continuity vs per-chunk evidence gate vs launch vs direction approval before building. One owner per phase; do not load all six for one chunk.
 - **`cms-build` / `booking-system-build` / `mobile-app-build` vs. component skills:** Whole-system builds own scope, data, auth, and release; they do not replace the component/flow skills for the screens inside them (e.g. `booking-calendar`, `media-and-file-upload`, `mobile-layout`).
+- **`unslop-audit` vs. `redesign-preservation` vs. `anti-template-rotation` vs. `human-texture`:** Detect/count tells + before/after gate vs preserve content/wiring/brand during redesign vs fingerprint variation across consecutive builds vs human-made surface texture. A slop complaint loads the first two together; fixes land in each tell's owning skill.
 - **`content-design` vs. `ux-microcopy-and-labels`:** Copy system (glossary, voice, patterns) vs single labels/errors/formatting. A one-button rename is the second; inconsistent terms across screens is the first.
 - **`internationalization` vs. `rtl-bidi-layout` vs. `cjk-typography`:** Locale system (formats, plurals, expansion, workflow) vs mirroring/bidi vs CJK script rules. Adding Arabic/Hebrew needs the first two; adding Japanese needs the first and third.
 - **`accessibility-audit` vs. `keyboard-and-focus-system` / `color-system` / `button-rules` / `mobile-layout`:** Whole-screen WCAG audit vs the single mechanism being fixed. Audit findings are fixed in the mechanism skill; re-audit with `accessibility-audit`.

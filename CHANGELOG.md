@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased — current state 2026-12-25 (119 skills)
+## Unreleased — current state 2026-12-25 (120 skills)
 
 > The v1.0.0 notes below describe the 59-skill state of 2026-12-20 and are
 > **stale** against the current library. They are kept as the historical
@@ -8,8 +8,8 @@
 > is the owner's decision. No new GitHub Release has been published from
 > this entry.
 
-Current library: **119 skills = 1 router (`sads`) + 118 sub-skills**,
-tiers 0–4 (Process 9 / Foundations 31 / Components & Interactions 26 /
+Current library: **120 skills = 1 router (`sads`) + 119 sub-skills**,
+tiers 0–4 (Process 9 / Foundations 32 / Components & Interactions 26 /
 Screens, States & Flows 36 / Whole-Builds & Backend Systems 16),
 re-tiered 2026-12-25. Since v1.0.0, in brief: external gap audit absorbed
 (Impeccable/Hallmark/Unslop concrete rules, credited in SOURCES.md);
@@ -20,7 +20,9 @@ Chunk → Gate → Ship); chunked-build workflow; `cms-build` merged from
 `sps-cms` and `seo-build` merged from `sps-seo` (originals untouched);
 daily self-update check (permission first); progressive-disclosure loading
 protocol with a slimmed router and Level-3 catalog; `verification-gates`;
-`ship-safely`; `component-reference`; checker hardened to verify counts,
+`ship-safely`; `component-reference`; `unslop-audit` (central slop
+tell checklist, owner-phrase trigger mapping, before/after gate);
+checker hardened to verify counts,
 tier placement, pool reachability, bundle size, and required sections
 (`--strict` 0 errors / 0 warnings). Install/update commands are unchanged
 (see README).

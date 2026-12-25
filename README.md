@@ -3,7 +3,7 @@
 [![Validate skills](https://github.com/SHAHID8142/shahid-aperio-design-skill/actions/workflows/validate-skills.yml/badge.svg)](https://github.com/SHAHID8142/shahid-aperio-design-skill/actions/workflows/validate-skills.yml)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](./LICENSE)
 
-Shahid Aperio Design Skill — 118 UI/UX and development agent sub-skills plus the `sads`
+Shahid Aperio Design Skill — 119 UI/UX and development agent sub-skills plus the `sads`
 umbrella router, for vibe-coded projects.
 
 **The command is `SADS`.** In any agent or harness where these skills are
@@ -11,8 +11,8 @@ installed, say `SADS` (or `/SADS`) and the agent applies the sub-skills in
 this collection that match your task, together, naming which ones it used.
 That routing lives in [skills/sads/SKILL.md](skills/sads/SKILL.md).
 
-**Current state (2026-12-25):** 119 skills = 1 router + 118 sub-skills,
-tiers 0–4 (Process 9 / Foundations 31 / Components & Interactions 26 /
+**Current state (2026-12-25):** 120 skills = 1 router + 119 sub-skills,
+tiers 0–4 (Process 9 / Foundations 32 / Components & Interactions 26 /
 Screens, States & Flows 36 / Whole-Builds & Backend Systems 16). The
 orchestrator runs Interview → Roadmap → Component preview → Chunk build →
 Gate → Ship; every chunk closes through `verification-gates`, and Ship
@@ -63,7 +63,8 @@ the audit report still apply.
 | --- | --- |
 | `/SADS audit <screen>` | Find problems, ranked. No edits. |
 | `/SADS polish <element>` | Visual refinement only; structure untouched. |
-| `/SADS redesign <section>` | Restructure allowed; content preserved. |
+| `/SADS redesign <section>` | Restructure allowed; content preserved; slop tells counted before/after. |
+| `/SADS unslop <section>` | AI-slop audit: tell checklist by severity, direction previews you pick from, before/after count must drop. Plain phrases ("এটা slop", "ভালো না", "অন্য ডিজাইন") route here automatically after first SADS use. |
 | `/SADS fix <problem>` | One named issue, smallest change (e.g. `/SADS fix card-in-card`). |
 | `/SADS build <thing>` | New screen, component, or flow from scratch. |
 | `/SADS check [target]` | Verify current output, pass/fail per check. No edits. |
@@ -117,7 +118,7 @@ npx skills add SHAHID8142/shahid-aperio-design-skill --skill search-bar-obvious 
 ```
 
 **Router-only install (lowest context tax):** install only the `sads`
-router when you do not want all 119 skill names/descriptions in every
+router when you do not want all 120 skill names/descriptions in every
 turn's Level 0 metadata:
 
 ```bash
@@ -176,7 +177,7 @@ checks are scripts (no network, exit codes are the contract):
 
 ## Skills
 
-1 umbrella router + 118 sub-skills.
+1 umbrella router + 119 sub-skills.
 
 > **`sads` — the umbrella command.** Say `SADS` or `/SADS` and the agent
 > routes to the matching sub-skills below and applies them together.
@@ -196,7 +197,7 @@ checks are scripts (no network, exit codes are the contract):
 | [orchestrator-first-run](skills/orchestrator-first-run/SKILL.md) | SADS Orchestrator entry: first-run interview (one question, defaults, never blocks) or old-project scan (report found, ask missing, overwrite nothing), then a no-skip phase state machine with checkable exit checks a low-end model can follow. | Owner request, 2026-12-25 |
 | [testing-qa-automation](skills/testing-qa-automation/SKILL.md) | Testing that catches regressions: pyramid, fixtures, flaky control, honest coverage, CI gates. | Owner request, 2026-12-25 |
 
-### Tier 1: Foundations (31 skills)
+### Tier 1: Foundations (32 skills)
 
 | Skill | What it does | Source |
 | --- | --- | --- |
@@ -218,6 +219,7 @@ checks are scripts (no network, exit codes are the contract):
 | [motion-and-microinteractions](skills/motion-and-microinteractions/SKILL.md) | UI transitions and micro-feedback. Duration/easing tokens, compositor properties, reduced motion. | Owner-curated (Web Standards), 2026-12-20 |
 | [ux-laws](skills/ux-laws/SKILL.md) | Classic UX laws as concrete rules: Jakob, Hick, Miller, Gestalt grouping, Serial Position, Fitts. | Strategy Fox reel, extracted 2026-12-20 |
 | [human-texture](skills/human-texture/SKILL.md) | Deliberate grain/hand-mark imperfection so work reads human-made, not AI-clean. | Denny Kurien reel, extracted 2026-12-20 |
+| [unslop-audit](skills/unslop-audit/SKILL.md) | Central AI-slop tell checklist with severity, grep/visual detection, 2–3 direction previews the owner picks, before/after gate (count must drop, S1 = 0). | Owner request, 2026-12-25 |
 | [footer-and-site-chrome](skills/footer-and-site-chrome/SKILL.md) | Public header/footer, link columns, newsletter, legal bar, mobile collapse. | Owner-curated (Web Standards), 2026-12-20 |
 | [dark-mode-craft](skills/dark-mode-craft/SKILL.md) | Dark elevation by lightness, desaturated accents, zero-flash theme, media adaptation. | Owner-curated (Web Standards), 2026-12-20 |
 | [ux-microcopy-and-labels](skills/ux-microcopy-and-labels/SKILL.md) | Verb+noun labels, blame-free errors, one vocabulary, unambiguous formatting. | Owner-curated (Web Standards), 2026-12-20 |
