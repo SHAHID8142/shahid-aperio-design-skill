@@ -5,7 +5,7 @@ description: SADS router. Use when user says SADS or /SADS for UI, web, API, CLI
 
 # SADS — Shahid Aperio Design Skill Router
 
-Route across 119 sub-skills; select only what the task needs. Never load all.
+Route across 121 sub-skills; select only what the task needs. Never load all.
 
 ## When to use
 
@@ -31,7 +31,8 @@ Re-select per task; note mid-task additions in audit block.
 
 ## Core Behaviour — Always On (owner rule, 2026-12-25)
 
-Not opt-in, every task, owner never asks — if he must ask, agent failed.
+Not opt-in, every task, depth scaled by ceremony track (below);
+owner never asks — if he must ask, agent failed.
 
 1. **Devil's advocate — before building** (`devils-advocate`): owner is a
    non-coder; request may be wrong/unlawful/inaccessible/insecure/core-
@@ -57,19 +58,27 @@ owner's; floors (law/accessibility/security) are non-negotiable.
 a verdict. Commands below only intensify modes; ceremony depth scales by
 track (below), floors never do.
 
-**Safe memory write (never overwrite):** on first SADS use, detect the
-project's existing memory file (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`,
-`.cursor/rules/`, or harness equivalent). If a `<!-- SADS:START -->` block
-already exists, leave it. Otherwise show the owner the exact block and ask
-permission; on yes, **append only** a `<!-- SADS:START -->` ...
-`<!-- SADS:END -->` block (core behaviour + update rule) at the end. Never
-overwrite, reorder, or delete existing memory content; if several memory
-files exist, ask which one is canonical instead of writing to all.
+**Safe memory write (never overwrite):** on first SADS use, pick the
+project memory file by this priority — first existing wins:
+`AGENTS.md` > `CLAUDE.md` > `GEMINI.md` > `.cursor/rules/` (or harness
+equivalent); if none exists, create `AGENTS.md`. If several exist and it
+is unclear which is canonical, ask the owner instead of writing to all.
+If a `<!-- SADS:START -->` block already exists there, leave it.
+Otherwise show the owner the exact block and ask permission; on yes,
+**append only** a `<!-- SADS:START -->` ... `<!-- SADS:END -->` block
+(core behaviour + update rule) at the end. Never overwrite, reorder, or
+delete existing memory content.
+
+**Deterministic scripts ship inside this skill** (`scripts/` next to
+this `SKILL.md`), so `npx skills add` installs them with the router.
+`<sads-skill-dir>` below = the installed folder containing this file
+(repo checkout: `skills/sads/`; global install e.g.
+`~/.agents/skills/sads/`). Zero-dependency Node (`.mjs`); no Python.
 
 **Self-update — daily check, never auto-update (owner rule, 2026-12-25).**
 Old installs silently miss new skills/rules. At **first SADS use in a
 session/project** (session start or between chunks, **never mid-task**),
-if due per `scripts/sads-update-check.py` (timestamp in
+if due per `node "<sads-skill-dir>/scripts/sads-update-check.mjs"` (timestamp in
 `~/.sads-last-check`; exit 0 = DUE, exit 1 = NOT_DUE, no network call when
 not due; script unavailable = fall back to `.sads/last-update-check` or
 agent memory, no record = check now): `npx skills check`, or compare installed `VERSION`
@@ -79,7 +88,7 @@ if available; say if unknown) and **ask permission** — never update
 without a yes. On yes: `npx skills update -g --source
 SHAHID8142/shahid-aperio-design-skill -y` (drop `-g` for project installs;
 manual installs copy newer folders over), verify count/catalog vs new
-`VERSION`, then `scripts/sads-update-check.py --record`. On no: `--record`
+`VERSION`, then `node "<sads-skill-dir>/scripts/sads-update-check.mjs" --record`. On no: `--record`
 (snooze 24h), no
 nagging that session. Offline/failure: one-line note, continue work,
 retry next day; a failed check never blocks a task.
@@ -94,8 +103,8 @@ preview exists **only** for `web-ui`.
 |---|---|---|
 | `web-ui` (site, SaaS, e-commerce, full-stack) | Interview → Roadmap → HTML Preview → Chunk → Gate → Ship; UI tiers + backend/SEO as needed | Nothing by default |
 | `api-backend` | Interview → Roadmap → Contract preview (API/schema examples, no HTML) → Chunk → Gate → Ship; Tier 0/4, security, testing | HTML preview, UI Foundations/Components, SEO unless public docs |
-| `cli-tool` | Interview → Roadmap → Command/UX preview (`--help` text, sample runs) → Chunk → Gate → Ship; Tier 0, testing, packaging | HTML preview, web UI tiers, SEO |
-| `desktop-plugin` | Interview → Roadmap → Host-surface preview (mock/screenshot in host terms) → Chunk → Gate → Ship; Tier 0/4 + host UI rules | Web SEO, standard HTML preview, web-only patterns |
+| `cli-tool` | Interview → Roadmap → Command/UX preview (`--help` text, sample runs) → Chunk → Gate → Ship; Tier 0, `cli-tool-design`, testing, packaging | HTML preview, web UI tiers, SEO |
+| `desktop-plugin` | Interview → Roadmap → Host-surface preview (mock/screenshot in host terms) → Chunk → Gate → Ship; Tier 0/4, `desktop-plugin-design`, host UI rules | Web SEO, standard HTML preview, web-only patterns |
 | `automation-script` | Interview (short) → Roadmap → Dry-run preview (sample input/output) → Chunk → Gate → Ship; Tier 0, idempotency, logs, rollback | HTML preview, UI tiers, SEO |
 
 Wrong archetype = wrong phases. Reclassify in BUILD-STATE + DECISIONS if
@@ -115,11 +124,15 @@ and output is still shown. Escalate a track the moment risk appears;
 de-escalate only with owner agreement recorded.
 
 **Deterministic gate:** before advancing a phase or closing a Gate/Ship
-chunk, run `python3 scripts/sads-gate.py --project <project>` (reads
-`docs/BUILD-STATE.md` phase/checks/evidence/approval). Exit 1 blocks
-advance until the record is fixed with real evidence — never edit the
-record just to make the script pass. Script unavailable in the install:
-state that, apply the same checks by hand, show them.
+chunk, run `node "<sads-skill-dir>/scripts/sads-gate.mjs" --project <project>`
+(add `--check-cmd "<test/build command>"` or a `Check command:` line in
+BUILD-STATE). It reads `docs/BUILD-STATE.md` **and checks facts the
+record cannot fake**: git HEAD + working-tree state, lockfile presence
+when a manifest exists, and the declared check command actually run
+(nonzero exit blocks). Exit 1 blocks advance until the work — not just
+the record — is fixed; never edit the record just to make the script
+pass. Script unavailable in the install: state that, apply the same
+checks by hand, show them.
 
 ## Owner phrase triggers (no /SADS needed after first use)
 
@@ -169,7 +182,8 @@ detect new (interview, one question at a time, defaults never block,
 output `docs/PROJECT.md`) vs old (scan files/docs/git/design first,
 report found, ask only missing, break/overwrite nothing, create
 missing record files) vs recorded phase (go straight there).
-Phases, no skipping: **Interview -> Roadmap -> Preview ->
+Phases set by archetype, no skipping active phases:
+**Interview -> Roadmap -> Preview ->
 Chunk build -> Gate -> (next chunk | Ship)** (Preview form depends on
 archetype above; HTML only for `web-ui`). Current phase + chunk
 in `docs/BUILD-STATE.md`; advance only on the phase exit check
@@ -188,8 +202,9 @@ versions + lockfile, small files, checks run with output shown,
 atomic commits, rollback named, gate checklist pass/fail. The
 builder never self-approves a gate — shown evidence + owner
 approval, or delegated independent check/CI. A FAIL line blocks
-phase advance. `scripts/sads-gate.py` exit 0 is required evidence the
-record agrees; it never replaces owner approval.
+phase advance. `<sads-skill-dir>/scripts/sads-gate.mjs` exit 0 is required evidence the
+record **and** the checked facts (git state, lockfile, check-command
+  exit code) agree; it never replaces owner approval.
 
 **Ship safely (owner rule, 2026-12-25).** The Ship phase and any
 deploy run through `ship-safely`: surface decisions the owner did
@@ -237,10 +252,10 @@ scan that pool first; default-skip its skip list unless explicitly asked.
 | Project Type | Priority Skill Pool (Scan First) | Default Skip List (Ignore Unless Explicitly Asked) |
 |---|---|---|
 | Marketing Site | `devils-advocate`, `autopsy`, `red-team`, `verification-gates`, `chunked-build-workflow`, `agent-handoff-and-logs`, `orchestrator-first-run`, `ship-safely`, `seo-build`, `cms-build`, `landing-hero-and-conversion`, `pricing-tables`, `footer-and-site-chrome`, `rule-of-thirds-layout`, `honest-promotions`, `layout-grid-system`, `container-discipline`, `component-reference`, `mobile-layout`, `media-and-file-upload`, `motion-and-microinteractions`, `dark-mode-craft`, `human-texture`, `unslop-audit`, `imagery-and-proof-slots`, `page-anatomy-by-job`, `page-shape-vocabulary`, `anti-template-rotation`, `brand-truth-verification`, `comp-before-build`, `redesign-preservation`, `email-design`, `content-design`, `information-architecture`, `trust-and-ethics`, `web-performance-budget`, `accessibility-audit`, `form-inputs`, `form-flows-and-validation`, `menus-and-popovers`, `modals-and-drawers`, `tabs-and-disclosure`, `toast-feedback`, `state-management`, `error-and-recovery-states`, `perceived-performance`, `auth-and-login-screens`, `search-bar-obvious`, `internationalization`, `rtl-bidi-layout`, `cjk-typography`, `research-and-testing`, `app-security-hardening`, `testing-qa-automation`, `combobox-date-picker`, `privacy-consent`, `print-design`, `backend-auth-rbac` | `app-shell-navigation`, `dashboard-overview`, `data-grid-focus`, `table-density`, `table-row-actions`, `bulk-actions-and-selection`, `tree-navigation`, `toolbar-choices`, `command-palette`, `billing-page`, `money-screens`, `share-dialog-safety`, `ai-composer`, `voice-recording`, `notifications-and-activity-feeds`, `product-cards-and-pdp`, `cart-and-checkout-flow`, `print-and-invoice-views` |
-| SaaS App | **Core (scan first):** `devils-advocate`, `autopsy`, `red-team`, `verification-gates`, `chunked-build-workflow`, `agent-handoff-and-logs`, `orchestrator-first-run`, `ship-safely`, `app-shell-navigation`, `layout-grid-system`, `container-discipline`, `component-reference`, `mobile-layout`, `dashboard-overview`, `table-density`, `table-row-actions`, `filtering-and-pagination`, `form-inputs`, `form-flows-and-validation`, `auth-and-login-screens`, `modals-and-drawers`, `menus-and-popovers`, `tabs-and-disclosure`, `search-bar-obvious`, `toolbar-choices`, `toast-feedback`, `status-badges`, `notifications-and-activity-feeds`, `avatar-system`, `perceived-performance`, `error-and-recovery-states`, `blank-page`, `first-run-onboarding`, `billing-page`, `money-screens`, `dark-mode-craft`, `state-management`, `mobile-keyboard-inputs`, `app-security-hardening`, `trust-and-ethics`, `accessibility-audit`, `information-architecture`, `content-design`, `web-performance-budget`, `testing-qa-automation`, `backend-auth-rbac` **Conditional (only if that feature exists):** `seo-build`, `cms-build`, `data-grid-focus`, `bulk-actions-and-selection`, `command-palette`, `tree-navigation`, `share-dialog-safety`, `honest-charts`, `booking-calendar`, `ai-composer`, `voice-recording`, `permission-prompts`, `media-and-file-upload`, `search-ux-deep`, `data-visualization-deep`, `ai-ux-patterns`, `collaboration-multiplayer`, `paywall-and-upgrade-flows`, `booking-system-build`, `mobile-app-build`, `gesture-and-drag-controls`, `internationalization`, `rtl-bidi-layout`, `cjk-typography`, `redesign-preservation`, `unslop-audit`, `email-design`, `research-and-testing`, `design-system-governance`, `login-bot-defence`, `rest-api-design`, `backend-for-frontend`, `database-indexing-and-query-performance`, `payment-idempotency-and-ledger`, `ai-code-review-pipeline`, `database-schema-migrations`, `combobox-date-picker`, `settings-admin-crud`, `cicd-observability`, `privacy-consent`, `saga-distributed-workflows`, `database-scaling-and-sharding` | `landing-hero-and-conversion`, `footer-and-site-chrome`, `rule-of-thirds-layout`, `pricing-tables`, `product-cards-and-pdp`, `cart-and-checkout-flow`, `honest-promotions`, `print-and-invoice-views` |
+| SaaS App | **Core (scan first):** `devils-advocate`, `autopsy`, `red-team`, `verification-gates`, `chunked-build-workflow`, `agent-handoff-and-logs`, `orchestrator-first-run`, `ship-safely`, `app-shell-navigation`, `layout-grid-system`, `container-discipline`, `component-reference`, `mobile-layout`, `dashboard-overview`, `table-density`, `table-row-actions`, `filtering-and-pagination`, `form-inputs`, `form-flows-and-validation`, `auth-and-login-screens`, `modals-and-drawers`, `menus-and-popovers`, `tabs-and-disclosure`, `search-bar-obvious`, `toolbar-choices`, `toast-feedback`, `status-badges`, `notifications-and-activity-feeds`, `avatar-system`, `perceived-performance`, `error-and-recovery-states`, `blank-page`, `first-run-onboarding`, `billing-page`, `money-screens`, `dark-mode-craft`, `state-management`, `mobile-keyboard-inputs`, `app-security-hardening`, `trust-and-ethics`, `accessibility-audit`, `information-architecture`, `content-design`, `web-performance-budget`, `testing-qa-automation`, `backend-auth-rbac` **Conditional (only if that feature exists):** `seo-build`, `cms-build`, `data-grid-focus`, `bulk-actions-and-selection`, `command-palette`, `tree-navigation`, `share-dialog-safety`, `honest-charts`, `booking-calendar`, `ai-composer`, `voice-recording`, `permission-prompts`, `media-and-file-upload`, `search-ux-deep`, `data-visualization-deep`, `ai-ux-patterns`, `collaboration-multiplayer`, `paywall-and-upgrade-flows`, `booking-system-build`, `mobile-app-build`, `gesture-and-drag-controls`, `internationalization`, `rtl-bidi-layout`, `cjk-typography`, `redesign-preservation`, `unslop-audit`, `email-design`, `research-and-testing`, `design-system-governance`, `login-bot-defence`, `rest-api-design`, `backend-for-frontend`, `database-indexing-and-query-performance`, `payment-idempotency-and-ledger`, `ai-code-review-pipeline`, `database-schema-migrations`, `combobox-date-picker`, `settings-admin-crud`, `cicd-observability`, `privacy-consent`, `saga-distributed-workflows`, `database-scaling-and-sharding`, `cli-tool-design`, `desktop-plugin-design` | `landing-hero-and-conversion`, `footer-and-site-chrome`, `rule-of-thirds-layout`, `pricing-tables`, `product-cards-and-pdp`, `cart-and-checkout-flow`, `honest-promotions`, `print-and-invoice-views` |
 | E-Commerce | `devils-advocate`, `autopsy`, `red-team`, `verification-gates`, `chunked-build-workflow`, `agent-handoff-and-logs`, `orchestrator-first-run`, `ship-safely`, `seo-build`, `cms-build`, `product-cards-and-pdp`, `cart-and-checkout-flow`, `honest-promotions`, `filtering-and-pagination`, `search-bar-obvious`, `footer-and-site-chrome`, `landing-hero-and-conversion`, `media-and-file-upload`, `mobile-layout`, `layout-grid-system`, `container-discipline`, `form-inputs`, `form-flows-and-validation`, `modals-and-drawers`, `toast-feedback`, `error-and-recovery-states`, `auth-and-login-screens`, `print-and-invoice-views`, `mobile-keyboard-inputs`, `search-ux-deep`, `state-management`, `trust-and-ethics`, `internationalization`, `rtl-bidi-layout`, `cjk-typography`, `image-code-treatments`, `accessibility-audit`, `menus-and-popovers`, `tabs-and-disclosure`, `status-badges`, `perceived-performance`, `app-security-hardening`, `payment-idempotency-and-ledger`, `information-architecture`, `content-design`, `redesign-preservation`, `unslop-audit`, `research-and-testing`, `web-performance-budget`, `email-design`, `testing-qa-automation`, `backend-auth-rbac`, `combobox-date-picker`, `settings-admin-crud`, `privacy-consent`, `database-schema-migrations`, `saga-distributed-workflows`, `database-scaling-and-sharding` | `app-shell-navigation`, `dashboard-overview`, `data-grid-focus`, `table-density`, `table-row-actions`, `bulk-actions-and-selection`, `tree-navigation`, `toolbar-choices`, `command-palette`, `ai-composer`, `voice-recording`, `share-dialog-safety`, `billing-page`, `money-screens`, `blank-page`, `honest-charts`, `pricing-tables` |
 | Printable / Docs | `devils-advocate`, `autopsy`, `red-team`, `verification-gates`, `chunked-build-workflow`, `agent-handoff-and-logs`, `orchestrator-first-run`, `ship-safely`, `print-and-invoice-views`, `alignment-edges`, `font-choice`, `typography-scale`, `whitespace-proximity`, `color-system`, `ux-microcopy-and-labels`, `layout-grid-system`, `content-design`, `email-design`, `accessibility-audit`, `internationalization`, `rtl-bidi-layout`, `cjk-typography`, `testing-qa-automation`, `print-design`, `privacy-consent` | `dark-mode-craft`, `motion-and-microinteractions`, `mobile-layout`, `app-shell-navigation`, `footer-and-site-chrome`, `modals-and-drawers`, `menus-and-popovers`, `toast-feedback`, `command-palette`, `toolbar-choices`, `tree-navigation`, `ai-composer`, `voice-recording`, `perceived-performance`, `table-density`, `table-row-actions`, `data-grid-focus`, `bulk-actions-and-selection`, `notifications-and-activity-feeds` |
-| Development / Backend & Process | `devils-advocate`, `autopsy`, `red-team`, `verification-gates`, `chunked-build-workflow`, `agent-handoff-and-logs`, `orchestrator-first-run`, `ship-safely`, `seo-build`, `cms-build`, `backend-for-frontend`, `rest-api-design`, `database-indexing-and-query-performance`, `payment-idempotency-and-ledger`, `login-bot-defence`, `ai-code-review-pipeline`, `app-security-hardening`, `booking-system-build`, `mobile-app-build`, `web-performance-budget`, `state-management`, `design-system-governance`, `accessibility-audit`, `testing-qa-automation`, `database-schema-migrations`, `backend-auth-rbac`, `cicd-observability`, `settings-admin-crud`, `privacy-consent`, `combobox-date-picker`, `saga-distributed-workflows`, `database-scaling-and-sharding` | `landing-hero-and-conversion`, `pricing-tables`, `footer-and-site-chrome`, `rule-of-thirds-layout`, `honest-promotions`, `product-cards-and-pdp`, `cart-and-checkout-flow`, `print-and-invoice-views`, `human-texture`, `imagery-and-proof-slots` |
+| Development / Backend & Process | `devils-advocate`, `autopsy`, `red-team`, `verification-gates`, `chunked-build-workflow`, `agent-handoff-and-logs`, `orchestrator-first-run`, `ship-safely`, `seo-build`, `cms-build`, `backend-for-frontend`, `rest-api-design`, `database-indexing-and-query-performance`, `payment-idempotency-and-ledger`, `login-bot-defence`, `ai-code-review-pipeline`, `app-security-hardening`, `booking-system-build`, `mobile-app-build`, `web-performance-budget`, `state-management`, `design-system-governance`, `accessibility-audit`, `testing-qa-automation`, `database-schema-migrations`, `backend-auth-rbac`, `cicd-observability`, `settings-admin-crud`, `privacy-consent`, `combobox-date-picker`, `saga-distributed-workflows`, `database-scaling-and-sharding`, `cli-tool-design`, `desktop-plugin-design` | `landing-hero-and-conversion`, `pricing-tables`, `footer-and-site-chrome`, `rule-of-thirds-layout`, `honest-promotions`, `product-cards-and-pdp`, `cart-and-checkout-flow`, `print-and-invoice-views`, `human-texture`, `imagery-and-proof-slots` |
 
 - **Always-Eligible (Tier 1 foundations + `button-rules`; Tier 0 modes are behaviour, see budget counting):** `design-tokens`, `color-system`, `gradient-color`, `font-choice`, `typography-scale`, `icon-system`, `whitespace-proximity`, `alignment-edges`, `button-rules`, `ux-microcopy-and-labels`, `keyboard-and-focus-system`, `elevation-shadow-system`, `container-discipline`, `component-reference`, `ux-laws`, `motion-and-microinteractions`, `print-design` (print surfaces only) may join any screen type when directly relevant (never automatically; a project type's explicit skip list still wins — e.g. no `motion-and-microinteractions` in Printable/Docs).
 - **Pool-exempt Always-Eligible foundations (in no pool by design):** `design-tokens`, `elevation-shadow-system`, `gradient-color`, `icon-system`, `ux-laws`, `keyboard-and-focus-system`, `button-rules` — load only when the task names that feature or its catalog trigger clearly matches.
@@ -300,6 +315,8 @@ Starter bundles, adjust to prompt:
 | **Privacy / Consent** | `privacy-consent`, `trust-and-ethics`, `content-design`, `ship-safely` |
 | **Print Design (press-ready)** | `print-design`, `color-system`, `typography-scale`, `alignment-edges`, `brand-truth-verification` |
 | **Combobox / Date Picker** | `combobox-date-picker`, `form-inputs`, `menus-and-popovers`, `keyboard-and-focus-system` |
+| **CLI Tool Build** | `cli-tool-design`, `testing-qa-automation`, `verification-gates`, `ship-safely` |
+| **Desktop / Plugin Build** | `desktop-plugin-design`, `app-security-hardening`, `testing-qa-automation`, `ship-safely` |
 
 ## 3. Catalog (Level 3)
 
@@ -310,7 +327,7 @@ Trigger/skip tables + boundaries: [catalog.md](references/catalog.md)
 - **Tier 1: Foundations (32 Skills):** `design-tokens`, `elevation-shadow-system`, `container-discipline`, `component-reference`, `color-system`, `gradient-color`, `font-choice`, `typography-scale`, `icon-system`, `whitespace-proximity`, `alignment-edges`, `rule-of-thirds-layout`, `layout-grid-system`, `mobile-layout`, `app-shell-navigation`, `motion-and-microinteractions`, `ux-laws`, `human-texture`, `unslop-audit`, `footer-and-site-chrome`, `dark-mode-craft`, `ux-microcopy-and-labels`, `keyboard-and-focus-system`, `rtl-bidi-layout`, `cjk-typography`, `accessibility-audit`, `information-architecture`, `internationalization`, `content-design`, `design-system-governance`, `research-and-testing`, `print-design`
 - **Tier 2: Components & Interactions (26 Skills):** `avatar-system`, `button-rules`, `form-inputs`, `mobile-keyboard-inputs`, `search-bar-obvious`, `command-palette`, `toolbar-choices`, `tree-navigation`, `tabs-and-disclosure`, `modals-and-drawers`, `menus-and-popovers`, `toast-feedback`, `status-badges`, `table-density`, `table-row-actions`, `data-grid-focus`, `honest-charts`, `booking-calendar`, `ai-composer`, `voice-recording`, `media-and-file-upload`, `pricing-tables`, `bulk-actions-and-selection`, `gesture-and-drag-controls`, `image-code-treatments`, `combobox-date-picker`
 - **Tier 3: Screens, States & Flows (36 Skills):** `state-management`, `perceived-performance`, `error-and-recovery-states`, `blank-page`, `filtering-and-pagination`, `form-flows-and-validation`, `dashboard-overview`, `billing-page`, `money-screens`, `share-dialog-safety`, `first-run-onboarding`, `permission-prompts`, `honest-promotions`, `landing-hero-and-conversion`, `auth-and-login-screens`, `notifications-and-activity-feeds`, `product-cards-and-pdp`, `cart-and-checkout-flow`, `print-and-invoice-views`, `redesign-preservation`, `email-design`, `web-performance-budget`, `imagery-and-proof-slots`, `page-anatomy-by-job`, `anti-template-rotation`, `brand-truth-verification`, `comp-before-build`, `page-shape-vocabulary`, `data-visualization-deep`, `search-ux-deep`, `ai-ux-patterns`, `collaboration-multiplayer`, `trust-and-ethics`, `paywall-and-upgrade-flows`, `settings-admin-crud`, `privacy-consent`
-- **Tier 4: Whole-Builds & Backend Systems (16 Skills):** `app-security-hardening`, `booking-system-build`, `mobile-app-build`, `backend-for-frontend`, `payment-idempotency-and-ledger`, `login-bot-defence`, `database-indexing-and-query-performance`, `rest-api-design`, `cms-build`, `ship-safely`, `seo-build`, `database-schema-migrations`, `backend-auth-rbac`, `cicd-observability`, `saga-distributed-workflows`, `database-scaling-and-sharding`
+- **Tier 4: Whole-Builds & Backend Systems (18 Skills):** `app-security-hardening`, `booking-system-build`, `mobile-app-build`, `backend-for-frontend`, `payment-idempotency-and-ledger`, `login-bot-defence`, `database-indexing-and-query-performance`, `rest-api-design`, `cms-build`, `ship-safely`, `seo-build`, `database-schema-migrations`, `backend-auth-rbac`, `cicd-observability`, `saga-distributed-workflows`, `database-scaling-and-sharding`, `cli-tool-design`, `desktop-plugin-design`
 
 ## 4. Conflict resolution hierarchy
 

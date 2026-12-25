@@ -1,6 +1,6 @@
 # AGENTS.md
 
-This repository is SADS: 120 Agent Skills (1 router + 119 sub-skills,
+This repository is SADS: 122 Agent Skills (1 router + 121 sub-skills,
 tiers 0–4: Process / Foundations / Components & Interactions / Screens,
 States & Flows / Whole-Builds & Backend Systems) for vibe-coded projects,
 distilled from reels/shorts, owner-curated standards, owner-requested
@@ -28,9 +28,14 @@ preview), `cli-tool` (help/sample runs), `desktop-plugin` (host-surface
 preview), `automation-script` (dry-run preview). HTML preview is web-ui
 only. Ceremony tracks: Fast (fix/polish, gates only), Standard
 (build/redesign, brief devil max 3 + review/gate), Full
-(start/workflow/ship); floors never waived. Deterministic checks:
-`scripts/sads-gate.py` (BUILD-STATE evidence, exit 0/1) and
-`scripts/sads-update-check.py` (`~/.sads-last-check`, 24h DUE/NOT_DUE).
+(start/workflow/ship); floors never waived. Deterministic checks (scripts ship inside the router skill,
+`skills/sads/scripts/` here; `<sads-skill-dir>` = installed router
+folder; zero-dependency Node `.mjs`, no Python):
+`node "<sads-skill-dir>/scripts/sads-gate.mjs" --project <project>`
+(BUILD-STATE record + fact checks — git HEAD/working tree, lockfile,
+declared check command actually run; exit 0/1) and
+`node "<sads-skill-dir>/scripts/sads-update-check.mjs"`
+(`~/.sads-last-check`, 24h DUE/NOT_DUE).
 
 Conflict resolution hierarchy, highest first:
 1. Accessibility, Security & Data Safety
@@ -54,7 +59,8 @@ dissection after failure), `redteam <thing>` (adversarial attack),
 `explain <skill>` (plain-words why, no edits), `workflow <project>`
 (chunked build: roadmap, questions, component preview, one section per
 approval gate), `start [project]` (orchestrator first run: new-project
-interview / old-project scan, phase state machine, no skipping). Commands pre-set mode and starter bundle only; Step 0,
+interview / old-project scan, phase state machine, phases set by
+archetype, no skipping active phases). Commands pre-set mode and starter bundle only; Step 0,
 skill budget, conflict hierarchy, and the audit block still apply.
 Unknown command = normal routing, stated in one line. Full table:
 `skills/sads/SKILL.md` Commands.
@@ -70,8 +76,10 @@ reused, not a redesign). Ambiguous look-vs-function: ask one short
 question. Full mapping: `skills/sads/SKILL.md` Owner phrase triggers.
 
 
-**Core Behaviour — always on (owner rule, 2026-12-25).** The three modes
-are native behaviour on every SADS task, never opt-in, in any project
+**Core Behaviour — always on, scaled by track (owner rule, 2026-12-25).**
+The three modes are native behaviour on every SADS task, never opt-in,
+with depth set by ceremony track (Fast = gates only; Standard = brief
+challenge + review/gate; Full = complete machine), in any project
 where SADS is installed; the owner never has to ask: **devil's advocate**
 before building (challenge the request with evidence — it may be wrong,
 unlawful, inaccessible, insecure, or against the core concept; owner
@@ -81,16 +89,20 @@ mitigations), **autopsy** after failure and as completion review (root
 cause, evidence, agent's own role, no blame, no comfort). Flattery and
 blind obedience are banned; every response carries an honest verdict —
 what is good, what is not good, and why. On first SADS use in a project,
-append these three core directions into that project's existing agent
-memory file (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.cursor/rules/`, or
-equivalent) inside a `<!-- SADS:START -->` … `<!-- SADS:END -->` block —
-show the exact block, ask the owner first, append only, never overwrite
+append these three core directions into that project's agent memory
+file, chosen by priority — first existing wins: `AGENTS.md` >
+`CLAUDE.md` > `GEMINI.md` > `.cursor/rules/` (or equivalent); none
+exists → create `AGENTS.md`; several and canonical unclear → ask —
+inside a `<!-- SADS:START -->` … `<!-- SADS:END -->` block: show the
+exact block, ask the owner first, append only, never overwrite
 existing memory content. `/SADS challenge|autopsy|redteam`
 are intensifiers only. Full text: `skills/sads/SKILL.md` Core Behaviour.
 
 **Self-update — daily check, permission first (owner rule, 2026-12-25).**
 At the first SADS use in a session/project (session start or between
-chunks, never mid-task), if `scripts/sads-update-check.py` says DUE (exit 0;
+chunks, never mid-task), if `node "<sads-skill-dir>/scripts/sads-update-check.mjs"`
+(`<sads-skill-dir>` = installed router folder; repo: `skills/sads/`)
+says DUE (exit 0;
 `~/.sads-last-check` timestamp, no network when NOT_DUE), run
 `npx skills check` or compare installed `VERSION` against
 `SHAHID8142/shahid-aperio-design-skill` `main`. If newer: summarise what
@@ -249,6 +261,8 @@ auto-update without permission.
 | `cicd-observability` | skills/cicd-observability/SKILL.md | CI/CD pipelines, logs/metrics/traces, alerts, error tracking | Launch checklist (`ship-safely`) |
 | `saga-distributed-workflows` | skills/saga-distributed-workflows/SKILL.md | Cross-service workflows (order/payment/inventory) needing compensating actions | Single-database flows (one transaction); checkout UI (`cart-and-checkout-flow`) |
 | `database-scaling-and-sharding` | skills/database-scaling-and-sharding/SKILL.md | One database saturated: scaling ladder, shard key/router, hot shard, cross-shard queries, replication vs sharding | Slow queries (`database-indexing-and-query-performance`); schema (`database-schema-migrations`) |
+| `cli-tool-design` | skills/cli-tool-design/SKILL.md | CLI tool design: args/subcommands, --help preview, exit codes, stdout/stderr, --json, dry-run, config, packaging | Web UI (`layout-grid-system`); API design (`rest-api-design`) |
+| `desktop-plugin-design` | skills/desktop-plugin-design/SKILL.md | Desktop/plugin: host API compat, sandbox/permissions, IPC validation, lifecycle, persistence, signing/auto-update | Web UI tiers; mobile app (`mobile-app-build`) |
 
 ## Rules for agents working in this repo
 

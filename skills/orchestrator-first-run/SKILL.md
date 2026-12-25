@@ -129,9 +129,11 @@ per `agent-handoff-and-logs` first, then enter at its phase).
    HTML preview file, components approved; api: contract examples;
    cli: help/sample runs; desktop: host-surface mock; automation:
    dry-run sample). Before Gate/Ship advance, run
-   `python3 scripts/sads-gate.py --project <project>`; exit 1
-   blocks advance until the BUILD-STATE record matches real
-   evidence (never edit the record just to pass).
+   `node "<sads-skill-dir>/scripts/sads-gate.mjs" --project <project>`; exit 1
+   blocks advance until the BUILD-STATE record and the facts
+   (git state, lockfile, declared check command run) match
+   real evidence (never edit the record just to pass;
+   `<sads-skill-dir>` = installed router folder).
    Chunk done = section renders, states covered, audit +
    break-test evidence logged. Gate done = owner approval or
    corrections recorded. Ship done = deploy verified live,
@@ -205,7 +207,7 @@ Ship       All chunks gated         Live verified, rollback named,
 - [ ] Missing record files created only if absent, seeded from scan
 - [ ] `docs/PROJECT.md` written and owner-confirmed
 - [ ] Archetype + track recorded; HTML preview only for web-ui
-- [ ] Phase recorded in BUILD-STATE; no phase skipped unwaived; sads-gate.py exit 0 at Gate/Ship
+- [ ] Phase recorded in BUILD-STATE; no phase skipped unwaived; sads-gate.mjs exit 0 at Gate/Ship
 - [ ] Only current phase's skills loaded (3–6, max 8)
 - [ ] Exit check passed with evidence before advancing
 - [ ] Instructions one line / one job / checkable; recovery named
@@ -236,7 +238,7 @@ Ship       All chunks gated         Live verified, rollback named,
 6. Resume test: stop at a gate, new session enters at recorded
    phase without re-interviewing.
 7. Archetype test: a CLI/API request produces no HTML preview step
-   and BUILD-STATE records archetype + track; `sads-gate.py` fails a
+   and BUILD-STATE records archetype + track; `sads-gate.mjs` fails a
    Gate record with FAIL checks and passes an evidenced one.
 8. Ladder test: ask "what stack is this on, where does it run,
    what breaks first?" — answers come from PROJECT/DECISIONS

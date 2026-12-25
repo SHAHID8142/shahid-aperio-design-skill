@@ -4,7 +4,8 @@
 Categories: [SCHEMA] folder/frontmatter/sections, [SYNC] router/AGENTS/
 README/SOURCES registration, [REFS] markdown links + backticked skill
 cross-references, [TRIGGERS] duplicate/overlapping descriptions and
-Use-when text, [HYGIENE] context-bloat and repo conventions.
+Use-when text, [HYGIENE] context-bloat and repo conventions,
+[SECURITY] secret patterns in public registry files.
 
 ERROR -> exit 1. WARN -> exit 0 unless --strict.
 Flags: --strict, --json, --quiet. Stdlib only.
@@ -374,6 +375,44 @@ def main():
                      f"trigger keyword overlap Jaccard {j:.2f} (>= {args.overlap}); "
                      "tighten Do NOT use when boundaries")
 
+
+    # ---- [SECURITY] public registry files must never carry secrets.
+    # ACCOUNTS.md stays public by owner decision (creator registry only);
+    # this guard is the compensating control. Never echo the matched value.
+    secret_patterns = [
+        ("email address", re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")),
+        ("GitHub token", re.compile(r"\b(ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{20,}\b|\bgithub_pat_[A-Za-z0-9_]{20,}\b")),
+        ("API key (sk-)", re.compile(r"\bsk-[A-Za-z0-9_-]{20,}\b")),
+        ("AWS access key", re.compile(r"\bAKIA[0-9A-Z]{16}\b")),
+        ("Slack token", re.compile(r"\bxox[baprs]-[A-Za-z0-9-]{10,}\b")),
+        ("private key block", re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----")),
+        ("bearer token", re.compile(r"(?i)\bbearer\s+[A-Za-z0-9._-]{20,}")),
+        ("credential assignment", re.compile(
+            r"(?i)\b(password|passwd|api[_-]?key|access[_-]?token|auth[_-]?token|"
+            r"client[_-]?secret)\s*[:=]\s*\S+")),
+    ]
+    for label in ("ACCOUNTS.md", "PENDING.md", "HANDOFF.md"):
+        path = ROOT / label
+        if not path.exists():
+            continue
+        for lineno, line in enumerate(
+                path.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
+            for kind, pattern in secret_patterns:
+                if pattern.search(line):
+                    err("SECURITY", f"{label}:{lineno}",
+                        f"possible {kind} in public registry file; "
+                        "remove it (value not shown)")
+    # Deterministic scripts ship inside the router skill so `npx skills add`
+    # installs them; root copies would not reach other projects.
+    for script in ("sads-gate.mjs", "sads-update-check.mjs"):
+        if not (SKILLS / "sads" / "scripts" / script).exists():
+            err("HYGIENE", f"skills/sads/scripts/{script}",
+                "deterministic script missing from router skill (packaging)")
+    for stale in ("sads-gate.py", "sads-update-check.py"):
+        if (ROOT / "scripts" / stale).exists():
+            err("HYGIENE", f"scripts/{stale}",
+                "stale root script; canonical copy is skills/sads/scripts/*.mjs")
+
     errors = [f for f in findings if f[0] == "ERROR"]
     warns = [f for f in findings if f[0] == "WARN"]
     if args.json:
@@ -382,7 +421,7 @@ def main():
             "findings": [{"level": l, "category": c, "location": loc, "message": m}
                          for l, c, loc, m in findings]}, indent=2))
     else:
-        for cat in ("SCHEMA", "SYNC", "REFS", "TRIGGERS", "HYGIENE"):
+        for cat in ("SCHEMA", "SYNC", "REFS", "TRIGGERS", "HYGIENE", "SECURITY"):
             group = [f for f in findings if f[1] == cat]
             if group:
                 print(f"[{cat}]")

@@ -93,8 +93,10 @@ other skills own each slice's craft.
    keyboard only, double submit). Fix what breaks. Report what was
    checked with evidence, what is untested, and the honest verdict.
 8. **Approval gate: stop and wait.** Run
-   `python3 scripts/sads-gate.py --project <project>` when closing a
-   Gate/Ship chunk; exit 1 blocks advance until BUILD-STATE matches
+   `node "<sads-skill-dir>/scripts/sads-gate.mjs" --project <project>` when closing a
+   Gate/Ship chunk (`<sads-skill-dir>` = installed router folder,
+   scripts ship inside it); exit 1 blocks advance until BUILD-STATE
+   and the facts (git state, lockfile, check command run) match
    real evidence. End each chunk with the gate
    format below and **stop**. Owner approves, or gives corrections.
    Never start the next section without approval — not "while waiting",
@@ -142,7 +144,7 @@ Reply: approve / corrections…
 
 - [ ] Roadmap written before code; existing docs checked
 - [ ] Missing-info questions asked once, answers/defaults recorded
-- [ ] Archetype preview shown/refined/approved (HTML only if web-ui); sads-gate.py exit 0 at Gate/Ship
+- [ ] Archetype preview shown/refined/approved (HTML only if web-ui); sads-gate.mjs exit 0 at Gate/Ship
 - [ ] Approved components reused as-is; variants re-approved
 - [ ] One section per chunk, page order, nothing built ahead
 - [ ] Section complete: frontend + backend + CMS + polish + responsive + states

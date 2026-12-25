@@ -3,7 +3,7 @@
 You are taking over SADS (`SHAHID8142/shahid-aperio-design-skill`, public, Apache-2.0) for Shahidul Islam, Sr. Graphic Designer (15+ years), Asia/Dhaka. He sends Facebook/YouTube reel or short links; each becomes a checked design skill in this repo. Say SADS or /SADS invokes the router in `skills/sads/SKILL.md`.
 
 ## Current state (2026-12-25)
-- 120 skills = 1 router (`sads`) + 119 sub-skills. Tiers: 9/32/26/36/16 (Tier 0/1/2/3/4) = Process / Foundations / Components & Interactions / Screens, States & Flows / Whole-Builds & Backend Systems (re-tiered 2026-12-25, owner-approved big fixes).
+- 122 skills = 1 router (`sads`) + 121 sub-skills. Tiers: 9/32/26/36/18 (Tier 0/1/2/3/4) = Process / Foundations / Components & Interactions / Screens, States & Flows / Whole-Builds & Backend Systems (re-tiered 2026-12-25, owner-approved big fixes).
 - `python3 scripts/check-skills.py --strict` must pass 0 errors, 0 warnings before any push.
 - PENDING.md Inbox at handoff: check live before trusting this line (2026-12-25). New links Shahidul sends go in as plain bullets and are processed by the nightly run or on his "Process inbox".
 - Nightly routine was set on the old account (process full inbox every night ~23:30 Dhaka, report commit); recreate it on the new account.
@@ -35,7 +35,7 @@ Sweep all tracked accounts' reels/shorts without him sharing links manually. Ext
 - His saved-reels collection lives on his second Facebook account; the connector holds one account at a time.
 
 ## Open items (do not re-ask unprompted)
-- CHANGELOG.md now carries an Unreleased current-state entry (120 skills, 2026-12-25); the v1.0.0 notes below it still describe 59 skills and are marked stale there. Update-in-place vs publish v1.1.0 remains his choice; no new Release published.
+- CHANGELOG.md now carries an Unreleased current-state entry (122 skills, 2026-12-25); the v1.0.0 notes below it still describe 59 skills and are marked stale there. Update-in-place vs publish v1.1.0 remains his choice; no new Release published.
 - `.github/workflows/validate-skills.yml` cannot be pushed by the GitHub integration (403, no workflow scope); he commits it via Actions tab, then verify first CI run green. README badge already points at it.
 - GitHub Release v1.0.0 publish and About description/topics are his manual UI steps.
 - `templates/workspace-agents-dispatcher.md` placeholders (`<backend-skill>`, `<seo-skill>`, `<cloudflare-security-audit>`) are still unfilled by design: they name the *project's* installed domain skills. SADS equivalents now exist (`backend-auth-rbac`/`rest-api-design`, `seo-build`, `app-security-hardening`) and are noted in the template; fill the placeholders only with the owner's exact installed slugs.

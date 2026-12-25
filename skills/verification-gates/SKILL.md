@@ -133,10 +133,13 @@ this skill.
     A chunk with a FAIL line is not done and does not advance
     the phase (per `orchestrator-first-run` /
     `chunked-build-workflow` gates). At Gate/Ship also run
-    `python3 scripts/sads-gate.py --project <project>`; exit 1
-    blocks advance. The script checks the record agrees with
-    evidence — it is not approval, and editing BUILD-STATE just
-    to pass it is theatre compliance, banned.
+    `node "<sads-skill-dir>/scripts/sads-gate.mjs" --project <project>`; exit 1
+    blocks advance. The script checks the record **and facts it
+    cannot fake** (git HEAD/working tree, lockfile presence,
+    declared check command actually run; `<sads-skill-dir>` =
+    installed router folder, scripts ship inside it) — it is
+    not approval, and editing BUILD-STATE just to pass it is
+    theatre compliance, banned.
 13. **No self-approved gates.** The agent that built the chunk
     cannot approve its own gate. Approval is: shown evidence
     (check output, rendered result, reproduction) **plus** owner

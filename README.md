@@ -3,7 +3,7 @@
 [![Validate skills](https://github.com/SHAHID8142/shahid-aperio-design-skill/actions/workflows/validate-skills.yml/badge.svg)](https://github.com/SHAHID8142/shahid-aperio-design-skill/actions/workflows/validate-skills.yml)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](./LICENSE)
 
-Shahid Aperio Design Skill — 119 UI/UX and development agent sub-skills plus the `sads`
+Shahid Aperio Design Skill — 121 UI/UX and development agent sub-skills plus the `sads`
 umbrella router, for vibe-coded projects.
 
 **The command is `SADS`.** In any agent or harness where these skills are
@@ -11,17 +11,20 @@ installed, say `SADS` (or `/SADS`) and the agent applies the sub-skills in
 this collection that match your task, together, naming which ones it used.
 That routing lives in [skills/sads/SKILL.md](skills/sads/SKILL.md).
 
-**Current state (2026-12-25):** 120 skills = 1 router + 119 sub-skills,
+**Current state (2026-12-25):** 122 skills = 1 router + 121 sub-skills,
 tiers 0–4 (Process 9 / Foundations 32 / Components & Interactions 26 /
-Screens, States & Flows 36 / Whole-Builds & Backend Systems 16). The
-orchestrator runs Interview → Roadmap → Component preview → Chunk build →
-Gate → Ship; every chunk closes through `verification-gates`, and Ship
+Screens, States & Flows 36 / Whole-Builds & Backend Systems 18). The
+orchestrator runs Interview → Roadmap → Preview → Chunk build →
+Gate → Ship, with phases set by project archetype (HTML component
+preview is `web-ui` only); every chunk closes through `verification-gates`, and Ship
 runs `ship-safely`. See [CHANGELOG.md](CHANGELOG.md) and
 [HANDOFF.md](HANDOFF.md).
 
 
-**Core behaviour, always on:** wherever SADS is installed, the agent
-natively runs three modes on every task — **devil's advocate** before
+**Core behaviour, always on, scaled by track:** wherever SADS is
+installed, the agent natively runs three modes, with depth set by the
+ceremony track below (Fast = gates only, Standard = brief challenge +
+review/gate, Full = complete machine) — **devil's advocate** before
 building (challenge with evidence, never flatter, never obey blindly),
 **red team** during the build and before shipping (attack its own work),
 and **autopsy** after failure and as completion review (root cause, no
@@ -31,7 +34,9 @@ only intensify them. On first use in a project the agent writes these
 directions into that project's agent memory file so they persist —
 append-only inside a `<!-- SADS:START -->` … `<!-- SADS:END -->` block,
 after showing the owner the exact block and asking; existing memory
-content is never overwritten. Ceremony scales by track (Fast fix/polish =
+content is never overwritten. Memory file priority: existing
+`AGENTS.md` > `CLAUDE.md` > `GEMINI.md` > `.cursor/rules/`; none
+exists → create `AGENTS.md`; several and canonical unclear → ask. Ceremony scales by track (Fast fix/polish =
 gates only; Standard build/redesign = brief challenge + review/gate; Full
 start/workflow/ship = complete machine); accessibility/security/law/data
 floors are never waived. Project archetypes (`web-ui`, `api-backend`,
@@ -43,7 +48,9 @@ standards > project conventions > architecture rules > reel/opinion tips.
 silently misses new skills and rules. Wherever SADS is installed, the
 agent checks for updates at least once every 24 hours — at the first
 SADS use in a session or project (never mid-task). Timing is
-deterministic, not memory: `scripts/sads-update-check.py` reads
+deterministic, not memory: `node "<sads-skill-dir>/scripts/sads-update-check.mjs"`
+(scripts ship inside the installed `sads` skill folder; in this repo
+that is `skills/sads/scripts/`) reads
 `~/.sads-last-check` (exit 0 = DUE, exit 1 = NOT_DUE, no network when not
 due); only when DUE does it run `npx skills check` or compare `VERSION` against
 this repo's `main`. If an update exists, it tells you what changed in
@@ -52,6 +59,13 @@ own. On yes it runs the update command below, verifies the new skill
 count, and records the check; on no it waits 24 hours before asking
 again. Offline or check failed: it notes it, carries on with your work,
 and retries the next day.
+
+**Scope, honestly:** the UI/UX domain skills (Tiers 1–3, most of the
+library) are for web projects. Non-web archetypes (`api-backend`,
+`cli-tool`, `desktop-plugin`, `automation-script`) get Tier 0 process
+orchestration, verification gates, backend/ship skills, and dedicated
+`cli-tool-design` / `desktop-plugin-design` skills — not web design
+rules forced onto them, and not yet the same domain depth web has.
 
 ### Commands
 
@@ -73,7 +87,7 @@ the audit report still apply.
 | `/SADS redteam <thing>` | Full red-team pass (always on before shipping; this intensifies it). |
 | `/SADS explain <skill>` | Why a rule exists, in plain words. |
 | `/SADS workflow <project>` | Chunked build: roadmap, questions, component preview, one section per approval gate. |
-| `/SADS start [project]` | Orchestrator first run: new project = one-question-at-a-time interview with defaults, output `docs/PROJECT.md`; old project = scan first, ask only missing, break nothing. Then phases Interview, Roadmap, Preview, Chunk, Gate, Ship — no skipping. |
+| `/SADS start [project]` | Orchestrator first run: new project = one-question-at-a-time interview with defaults, output `docs/PROJECT.md`; old project = scan first, ask only missing, break nothing. Then phases set by project archetype (Interview, Roadmap, Preview, Chunk, Gate, Ship; preview form per archetype, HTML only for `web-ui`) — no skipping active phases. |
 
 No command means normal routing; an unknown command falls back to
 normal routing and says so.
@@ -118,7 +132,7 @@ npx skills add SHAHID8142/shahid-aperio-design-skill --skill search-bar-obvious 
 ```
 
 **Router-only install (lowest context tax):** install only the `sads`
-router when you do not want all 120 skill names/descriptions in every
+router when you do not want all 122 skill names/descriptions in every
 turn's Level 0 metadata:
 
 ```bash
@@ -164,20 +178,29 @@ and open the linked `SKILL.md` when a task matches.
 ## Deterministic scripts
 
 Prompt rules alone can become theatre compliance on weak models, so two
-checks are scripts (no network, exit codes are the contract):
+checks are scripts (no network, exit codes are the contract). They ship
+inside the router skill (`skills/sads/scripts/` in this repo), so
+`npx skills add` installs them into other projects; `<sads-skill-dir>`
+is the installed folder containing the router `SKILL.md`. Zero-
+dependency Node (`.mjs`) — the same runtime the install already needs,
+no Python:
 
-- `python3 scripts/sads-gate.py --project <project>` — reads
+- `node "<sads-skill-dir>/scripts/sads-gate.mjs" --project <project>` — reads
   `docs/BUILD-STATE.md` (Phase/Archetype/Track/Checks/Evidence/Owner
-  approval/Rollback/Live verified); exit 0 = recorded Gate/Ship evidence
-  agrees, exit 1 = advance blocked. It never replaces owner approval,
-  and the record must never be edited just to make it pass.
-- `python3 scripts/sads-update-check.py` — 24h timestamp gate in
+  approval/Rollback/Live verified) **and checks facts the record cannot
+  fake**: git HEAD + working-tree state (`git status --porcelain`),
+  lockfile presence when a dependency manifest exists, and the declared
+  check command (`--check-cmd "<cmd>"` or a `Check command:` line in
+  BUILD-STATE) actually run — nonzero exit blocks. Exit 0 = record and
+  facts agree, exit 1 = advance blocked. It never replaces owner
+  approval, and the record must never be edited just to make it pass.
+- `node "<sads-skill-dir>/scripts/sads-update-check.mjs"` — 24h timestamp gate in
   `~/.sads-last-check`; exit 0 = DUE (run the update check, ask owner,
   then `--record`), exit 1 = NOT_DUE (no network call).
 
 ## Skills
 
-1 umbrella router + 119 sub-skills.
+1 umbrella router + 121 sub-skills.
 
 > **`sads` — the umbrella command.** Say `SADS` or `/SADS` and the agent
 > routes to the matching sub-skills below and applies them together.
@@ -194,7 +217,7 @@ checks are scripts (no network, exit codes are the contract):
 | [ai-code-review-pipeline](skills/ai-code-review-pipeline/SKILL.md) | AI reviewer on every PR, prompted for architecture not syntax, merge gated on review, human decides. | The Faction Group LLC reel, 2026-06-06 |
 | [chunked-build-workflow](skills/chunked-build-workflow/SKILL.md) | Build in approved chunks, never one leap: roadmap, questions, component HTML preview reused as-is, one section finished + audited + break-tested per approval gate. | Owner request, 2026-12-25 |
 | [agent-handoff-and-logs](skills/agent-handoff-and-logs/SKILL.md) | Multi-agent continuity: append-only log, decisions, build-state, handoff packet, sign-off, verified resume, same-chunk change propagation to docs, hot/warm/cold log archiving — next agent starts exactly where the last stopped, cheaply. | Owner request, 2026-12-25 |
-| [orchestrator-first-run](skills/orchestrator-first-run/SKILL.md) | SADS Orchestrator entry: first-run interview (one question, defaults, never blocks) or old-project scan (report found, ask missing, overwrite nothing), then a no-skip phase state machine with checkable exit checks a low-end model can follow. | Owner request, 2026-12-25 |
+| [orchestrator-first-run](skills/orchestrator-first-run/SKILL.md) | SADS Orchestrator entry: first-run interview (one question, defaults, never blocks) or old-project scan (report found, ask missing, overwrite nothing), then a phase state machine (phases set by archetype, no skipping active phases) with checkable exit checks a low-end model can follow. | Owner request, 2026-12-25 |
 | [testing-qa-automation](skills/testing-qa-automation/SKILL.md) | Testing that catches regressions: pyramid, fixtures, flaky control, honest coverage, CI gates. | Owner request, 2026-12-25 |
 
 ### Tier 1: Foundations (32 skills)
@@ -306,7 +329,7 @@ checks are scripts (no network, exit codes are the contract):
 | [settings-admin-crud](skills/settings-admin-crud/SKILL.md) | Settings and admin CRUD screens: list-detail, dirty state, danger zone, audit. | Owner request, 2026-12-25 |
 | [privacy-consent](skills/privacy-consent/SKILL.md) | Privacy and consent implementation: consent gating, data rights, retention, deletion. | Owner request, 2026-12-25 |
 
-### Tier 4: Whole-Builds & Backend Systems (16 skills)
+### Tier 4: Whole-Builds & Backend Systems (18 skills)
 
 | Skill | What it does | Source |
 | --- | --- | --- |
@@ -326,6 +349,8 @@ checks are scripts (no network, exit codes are the contract):
 | [cicd-observability](skills/cicd-observability/SKILL.md) | CI/CD and observability: pipelines, environments, logs, metrics, alerts. | Owner request, 2026-12-25 |
 | [saga-distributed-workflows](skills/saga-distributed-workflows/SKILL.md) | Multi-service consistency: local steps with compensating actions run in reverse on failure; compensation is not rollback. | CodeCupps reel, 2026-12-17 |
 | [database-scaling-and-sharding](skills/database-scaling-and-sharding/SKILL.md) | Database outgrowing one server: cheaper rungs first (indexes, cache, replicas, partitioning), then sharding with shard key/router, hot-shard and cross-shard costs; replication copies, sharding splits. | CodeCupps reel, 2026-11-16 |
+| [cli-tool-design](skills/cli-tool-design/SKILL.md) | CLI tools: args/subcommands, --help as preview, exit codes, stdout/stderr, --json, dry-run, config precedence, packaging. | Owner request, 2026-12-25 |
+| [desktop-plugin-design](skills/desktop-plugin-design/SKILL.md) | Desktop apps/plugins: host API compat, sandbox/permissions, IPC validation, lifecycle, persistence/migration, signing/auto-update, store rules. | Owner request, 2026-12-25 |
 
 ## How a new skill is added
 

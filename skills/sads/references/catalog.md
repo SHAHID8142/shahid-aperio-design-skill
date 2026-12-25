@@ -4,7 +4,7 @@ Level 3 reference for the `sads` router. Load only when Step 0 pools and
 bundles do not settle a selection, two candidate skills overlap, or a
 trigger/skip boundary must be checked. Never load by default.
 
-## 1. Complete 119-Skill Routing Map
+## 1. Complete 121-Skill Routing Map
 
 ### Tier 0: Process (9 Skills)
 How work is run: challenge, workflow, gates, continuity, review, testing. Always-on behaviour lives here; load the full text only when the phase or a finding needs it.
@@ -133,7 +133,7 @@ End-to-end user journeys, system states, and high-stakes domain screens.
 | `settings-admin-crud` | Settings/admin CRUD anatomy: list-detail, dirty state, danger zone, audit, bulk-safe edits | Single form field styling (`form-inputs`); CMS collections (`cms-build`) |
 | `privacy-consent` | Privacy/consent implementation: cookie consent, data rights, retention, deletion/export, tracking gating | Dark-pattern audit (`trust-and-ethics`); legal advice (not a lawyer) |
 
-### Tier 4: Whole-Builds & Backend Systems (16 Skills)
+### Tier 4: Whole-Builds & Backend Systems (18 Skills)
 Whole products and backend systems: scope, data, auth, release. They do not replace the component/flow skills for the screens inside them.
 
 | Skill | Use when (Triggers) | Do NOT use when (Skip) |
@@ -154,6 +154,8 @@ Whole products and backend systems: scope, data, auth, release. They do not repl
 | `cicd-observability` | CI/CD + observability: pipelines, environments, logs/metrics/traces, alerts, error tracking | Launch decisions (`ship-safely`); chunk gates (`verification-gates`) |
 | `saga-distributed-workflows` | Cross-service order/payment/inventory consistency: local steps + compensating actions in reverse | Single-database flows (one transaction); money mechanics (`payment-idempotency-and-ledger`) |
 | `database-scaling-and-sharding` | One database saturated: scaling ladder, shard key/router, hot shard, cross-shard tax, replication vs sharding | Merely slow app (`database-indexing-and-query-performance`); schema/migrations (`database-schema-migrations`) |
+| `cli-tool-design` | CLI tool: args/subcommands, --help preview, exit codes, stdout/stderr, --json, dry-run/confirm, config precedence, packaging | Web UI tiers; REST API (`rest-api-design`) |
+| `desktop-plugin-design` | Desktop app/plugin: host API compat, sandbox/permissions, IPC validation, lifecycle, persistence/migration, signing/auto-update, store rules | Web UI tiers; mobile app (`mobile-app-build`) |
 
 ## 2. Do-Not-Confuse Boundaries (Disambiguation)
 
