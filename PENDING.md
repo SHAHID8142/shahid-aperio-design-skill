@@ -26,6 +26,28 @@ Example: youtube shorts link format
 
 ---
 
+- https://www.facebook.com/share/r/1CXQcDmhov/ | SEO reel (owner batch 2026-12-25)
+- https://www.facebook.com/share/r/1ELKTNbVAi/ | SEO reel (owner batch 2026-12-25)
+- https://www.facebook.com/share/r/1HbHKcYR4Y/ | SEO reel (owner batch 2026-12-25)
+- https://www.facebook.com/share/r/1AH6WLmF68/ | SEO reel (owner batch 2026-12-25)
+- https://www.facebook.com/share/r/1HjnabiJsx/ | SEO reel (owner batch 2026-12-25)
+- https://www.facebook.com/share/r/1CsDAv8qHi/ | SEO reel (owner batch 2026-12-25)
+- https://www.facebook.com/share/r/1Fo2LSKUwM/ | SEO reel (owner batch 2026-12-25)
+- https://www.facebook.com/share/r/1K2F85HYpB/ | SEO reel (owner batch 2026-12-25)
+- https://www.facebook.com/share/r/1FYomzKeHw/ | SEO reel (owner batch 2026-12-25)
+- https://www.facebook.com/share/r/1csxYPj9oo/ | SEO reel (owner batch 2026-12-25)
+- https://www.facebook.com/share/r/1GFnxXQH38/ | SEO reel (owner batch 2026-12-25)
+- https://www.facebook.com/share/r/19EXEUfQT4/ | SEO reel (owner batch 2026-12-25)
+- https://www.facebook.com/share/r/1AG8RRzbkn/ | SEO reel (owner batch 2026-12-25)
+- https://www.facebook.com/share/r/18r11KDV1G/ | SEO reel (owner batch 2026-12-25)
+- https://www.facebook.com/share/r/1Kgsv33crs/ | SEO reel (owner batch 2026-12-25)
+- https://www.facebook.com/share/r/1N9w3XAZXg/ | SEO reel (owner batch 2026-12-25)
+- https://www.facebook.com/share/r/1E9TL9dr5W/ | SEO reel (owner batch 2026-12-25)
+- https://www.facebook.com/share/r/19EHy8RVzc/ | SEO reel (owner batch 2026-12-25)
+- https://www.facebook.com/share/r/1CYkwkB6wm/ | SEO reel (owner batch 2026-12-25)
+- https://www.facebook.com/share/r/1LAcJ325Kj/ | SEO reel (owner batch 2026-12-25)
+- https://www.facebook.com/share/v/1DsZtmvaAM/ | SEO reel (owner batch 2026-12-25)
+
 ## Processed (Agent-Managed Log)
 
 <!-- Archive of handled links so duplicate reels are skipped automatically -->
