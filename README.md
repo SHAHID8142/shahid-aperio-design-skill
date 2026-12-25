@@ -2,7 +2,7 @@
 
 [![Validate skills](https://github.com/SHAHID8142/shahid-aperio-design-skill/actions/workflows/validate-skills.yml/badge.svg)](https://github.com/SHAHID8142/shahid-aperio-design-skill/actions/workflows/validate-skills.yml)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](./LICENSE)
-![Skills](https://img.shields.io/badge/skills-139-111111)
+![Skills](https://img.shields.io/badge/skills-8%20installable%20%C2%B7%20131%20source-111111)
 ![Node](https://img.shields.io/badge/node-%E2%89%A522.20-339933)
 
 ### Say what you want. SADS runs the build.
@@ -13,7 +13,9 @@ locks the contract, builds in approved chunks, attacks its own work,
 and proves the result before calling it done.
 
 131 UI/UX and development agent sub-skills behind one router —
-**139 skill folders = 1 router + 131 sub-skills + 7 umbrella packs**.
+**8 installable skills = 1 router + 7 umbrella packs**, generated from
+131 source sub-skills in `src/skills/` (not installed directly, so a
+standard install can never register 139 headers or duplicate triggers).
 Full catalog: [skills/sads/references/catalog.md](skills/sads/references/catalog.md).
 
 ```text
@@ -51,11 +53,21 @@ A non-coder owner cannot catch any of it by reading diffs.
   Classify ──► Route ──► Challenge ──► Contract ──► Preview
   archetype    3–6 skills  devil's      Lock*       framework-
   + track      named       advocate     schema/RBAC  native
-        │                                            │
-        ▼                                            ▼
-  Ship ◄── Gate ◄── Red team ◄── Chunk build ◄── You approve
-  evidence  script   attack      one section     plain summary
-  + approval checks  own work    at a time       + click-test
+                                                     │
+                                                     ▼
+                                              You approve preview
+                                              plain summary
+                                                     │
+        ┌────────────────────────────────────────────┘
+        ▼
+  ┌─ Chunk build ──► Red team ──► Gate script ──► You approve chunk ─┐
+  │  one section     attack own    evidence       plain summary     │
+  │  at a time       work          checks         + click-test      │
+  └──────────────────────────── next chunk ◄────────────────────────┘
+        │  (approval gate after EVERY chunk — no chunk starts
+        │   until you approve the previous one)
+        ▼
+  Ship: evidence + structured approval, preview/overlay leak check
         ▲
         └── Pivot / Re-baseline from any chunk (records first, then code)
 ```
@@ -92,9 +104,11 @@ instruction and verification layer; your agent executes.
 
 One command. Router + 7 packs = 8 headers (~250 tokens/turn),
 self-contained: each pack carries its member rules in `references/`.
+`skills/` contains only these 8, so the standard install is safe by
+construction — the 131 sources in `src/skills/` are never registered.
 
 ```bash
-npx skills add SHAHID8142/shahid-aperio-design-skill --skill sads --skill sads-process --skill sads-foundations --skill sads-components --skill sads-flows --skill sads-backend --skill sads-nonweb --skill sads-qa-ship -g -y
+npx skills add SHAHID8142/shahid-aperio-design-skill -g -y
 ```
 
 Then, in your agent:
@@ -115,8 +129,8 @@ SADS   Chunk 1 built. You will see: … Data saved: …
 | Check for updates | `npx skills check` |
 | List, no install | `npx skills add SHAHID8142/shahid-aperio-design-skill -l` |
 
-Requires Node.js 22.20+. Never add a no-filter `-g -y` install on top:
-it registers all 139 folders and duplicates triggers.
+Requires Node.js 22.20+. List shows exactly 8 skills. Never copy the
+repo's `src/skills/` sources into an install alongside the packs.
 
 ## Commands
 
@@ -135,12 +149,15 @@ it registers all 139 folders and duplicates triggers.
 ## Architecture
 
 ```text
-skills/sads/       router: routing, commands, modes, scripts, catalog
-skills/<name>/     131 canonical sub-skills, tiers 0–4, each with
-                   rules, checklist, anti-patterns, verify, reference
-skills/sads-*/     7 generated umbrella packs (do not hand-edit)
-scripts/           repo checker + umbrella builder
+skills/            ONLY the 8 installable skills:
+  sads/              router: routing, commands, modes, scripts, catalog
+  sads-*/            7 generated umbrella packs (do not hand-edit)
+src/skills/        131 canonical source sub-skills, tiers 0–4, each
+                   with rules, checklist, anti-patterns, verify,
+                   reference — generated into packs, never installed
+scripts/           repo checker + umbrella builder (hash parity)
 templates/         project AGENTS.md dispatcher template
+docs/internal/     HANDOFF + PENDING inbox (maintainer docs)
 ```
 
 Tiers: Process 12 · Foundations 37 · Components & Interactions 26 ·
@@ -150,13 +167,17 @@ backend/ship, and dedicated platform skills. Loading is progressive:
 router first, sub-skills and references only on need, never bulk.
 
 Scripts ship inside the router skill (`sads-gate.mjs`,
-`sads-steer.mjs`, `sads-update-check.mjs`) — zero-dependency Node,
-fact checks over agent-written claims, strict approval parsing,
-commit-bound evidence, preview-leak failure at Ship.
+`sads-steer.mjs`, `sads-update-check.mjs`, `sads-slop-check.mjs`) —
+zero-dependency Node, fact checks over agent-written claims, strict
+approval parsing, commit-bound evidence, preview and Live Steer
+overlay leak failure at Ship. Live Steer binds 127.0.0.1 only, checks
+session token + Origin + Host, and auto-adds `.sads/` to the target
+project's `.gitignore`.
 
-Docs: [HANDOFF.md](HANDOFF.md) · [SOURCES.md](SOURCES.md) ·
-[PENDING.md](PENDING.md) · [CHANGELOG.md](CHANGELOG.md) ·
-[AGENTS.md](AGENTS.md).
+Docs: [docs/internal/HANDOFF.md](docs/internal/HANDOFF.md) ·
+[SOURCES.md](SOURCES.md) ·
+[docs/internal/PENDING.md](docs/internal/PENDING.md) ·
+[CHANGELOG.md](CHANGELOG.md) · [AGENTS.md](AGENTS.md).
 Validate: `python3 scripts/check-skills.py --strict` → 0 errors, 0 warnings.
 
 ## Licence

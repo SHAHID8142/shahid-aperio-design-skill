@@ -1,13 +1,18 @@
 #!/usr/bin/env python3
 """Generate the seven SADS umbrella packs from the canonical sub-skills.
 
-The 131 sub-skills under skills/<name>/ remain the source of truth and
-stay installable on their own (granular mode). Each umbrella pack is a
-generated index skill whose references/ folder carries a verbatim copy
-of every member sub-skill's SKILL.md body and do-and-dont reference, so
-installing only `sads` + the seven umbrellas (8 Level 0 headers) is
-self-contained: the agent reads the selected member rules from the
-umbrella's references instead of needing 131 separate skill installs.
+The 131 sub-skills under src/skills/<name>/ are the source of truth and
+are deliberately NOT installable: skills/ holds only the 8 installable
+skills (`sads` router + seven packs), so the standard one-command
+install can never register 139 headers or duplicate triggers. Each
+umbrella pack is a generated index skill whose references/ folder
+carries a verbatim copy of every member sub-skill's SKILL.md body and
+do-and-dont reference, so installing `sads` + the seven umbrellas
+(8 Level 0 headers) is self-contained: the agent reads the selected
+member rules from the umbrella's references instead of needing 131
+separate skill installs. Every generated copy embeds the sha256 of its
+canonical source file; the checker verifies hash parity as well as
+byte-for-byte sync.
 
 Never edit generated umbrella files by hand. Edit the canonical
 sub-skill, then run:
@@ -26,12 +31,14 @@ by tier; move it by editing OVERRIDES, not the generated files.
 """
 
 import argparse
+import hashlib
 import re
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SKILLS = ROOT / "skills"
+SKILLS = ROOT / "skills"  # installable only: router + 7 packs
+SRC = ROOT / "src" / "skills"  # canonical sub-skill sources, not installed
 CATALOG = SKILLS / "sads" / "references" / "catalog.md"
 
 # Umbrella metadata. Descriptions stay <=140 chars (Level 0 token cost)
@@ -179,30 +186,35 @@ def frontmatter(text):
 
 
 def member_description(slug):
-    fields, _ = frontmatter((SKILLS / slug / "SKILL.md").read_text(encoding="utf-8"))
+    fields, _ = frontmatter((SRC / slug / "SKILL.md").read_text(encoding="utf-8"))
     return fields.get("description", "")
+
+
+def source_hash(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
 def copied_skill(slug, pack):
     """Canonical SKILL.md body, frontmatter stripped, links re-pointed."""
-    _, body = frontmatter((SKILLS / slug / "SKILL.md").read_text(encoding="utf-8"))
+    canonical = SRC / slug / "SKILL.md"
+    _, body = frontmatter(canonical.read_text(encoding="utf-8"))
     body = body.replace(
         "](references/do-and-dont.md)", f"]({slug}-do-and-dont.md)")
     return (
         f"{GENERATED_NOTE}\n"
-        f"<!-- Canonical source: skills/{slug}/SKILL.md "
-        f"(umbrella pack: {pack}). -->\n\n"
+        f"<!-- Canonical source: src/skills/{slug}/SKILL.md "
+        f"sha256:{source_hash(canonical)} (umbrella pack: {pack}). -->\n\n"
         f"{body.rstrip()}\n"
     )
 
 
 def copied_reference(slug, pack):
-    text = (SKILLS / slug / "references" / "do-and-dont.md").read_text(
-        encoding="utf-8")
+    canonical = SRC / slug / "references" / "do-and-dont.md"
+    text = canonical.read_text(encoding="utf-8")
     return (
         f"{GENERATED_NOTE}\n"
-        f"<!-- Canonical source: skills/{slug}/references/do-and-dont.md "
-        f"(umbrella pack: {pack}). -->\n\n"
+        f"<!-- Canonical source: src/skills/{slug}/references/do-and-dont.md "
+        f"sha256:{source_hash(canonical)} (umbrella pack: {pack}). -->\n\n"
         f"{text.rstrip()}\n"
     )
 
@@ -226,12 +238,12 @@ description: {meta["description"]}
 
 Generated umbrella pack covering {meta["covers"]}. It bundles
 {len(members)} canonical SADS sub-skills as references so an
-umbrella-mode install (`sads` router + seven packs = 8 Level 0
+one-command install (`sads` router + seven packs = 8 Level 0
 headers) is self-contained without registering every sub-skill.
-The canonical sub-skills under `skills/<name>/` remain the source of
-truth and stay installable individually (granular mode); this pack
-is regenerated from them by `scripts/build-umbrellas.py` and the
-checker fails if a copy here is stale. [Enhancement] packaging only:
+The canonical sub-skills under `src/skills/<name>/` in the repo are
+the source of truth and are not installed directly; this pack is
+regenerated from them by `scripts/build-umbrellas.py` and the
+checker fails if a copy here is stale (byte sync + sha256 parity). [Enhancement] packaging only:
 no rule in this pack overrides a member rule.
 
 ## When to use
@@ -244,7 +256,7 @@ no rule in this pack overrides a member rule.
 
 1. **Index first, then only the members the task needs.** This file
    is the pack index. Pick 3–6 member sub-skills for the task (hard
-   cap max 8 across all packs, same budget as granular mode) and read
+   cap max 8 across all packs, same budget as before) and read
    only their `references/<name>.md` files. Never bulk-read
    `references/`; open a member's `references/<name>-do-and-dont.md`
    only when applying it in detail or resolving a conflict.
@@ -287,8 +299,9 @@ no rule in this pack overrides a member rule.
   tax the pack exists to avoid, moved one level down).
 - Editing a generated copy here instead of the canonical sub-skill
   (next regeneration silently reverts it; checker flags the drift).
-- Installing granular sub-skills **and** all packs, then claiming
-  the low-tax mode (139 headers is the highest-tax install).
+- Copying `src/skills/` sources into an install alongside the packs
+  (139 headers, duplicate triggers — the packaging footgun the
+  src/skills split exists to prevent).
 - Treating the pack index summary as the rule and never opening the
   member reference that carries the checkable detail.
 
@@ -325,7 +338,7 @@ pack-level handling. [Enhancement] packaging guidance, SADS's own.
 open only those references, and name them in the audit block.
 **Don't:** bulk-read `references/`, or cite the pack name as if it
 were the applied rule.
-**Why:** umbrella mode trades 132 Level 0 headers for one index;
+**Why:** the pack trades 131 source headers for one index;
 bulk-reading references spends the saved context anyway and buries
 the owning rule.
 
@@ -335,11 +348,13 @@ with `python3 scripts/build-umbrellas.py`.
 **Why:** copies are verified against canonical sources; a hand edit
 is either reverted on regeneration or flagged stale by the checker.
 
-**Do:** install one mode — umbrella (router + seven packs, 8
-headers) or granular (router + sub-skills) — and say which.
-**Don't:** install everything and claim low context tax.
-**Why:** both modes together register 139 headers, more than either
-mode alone, with duplicate triggers for the same rules.
+**Do:** install with the one standard command — `skills/` holds
+only the router + seven packs (8 headers), so a no-filter install
+is safe by construction.
+**Don't:** copy the repo's `src/skills/` sources into an install.
+**Why:** sources plus packs register 139 headers with duplicate
+triggers for the same rules; the split exists to prevent exactly
+that footgun.
 
 ## Bad vs Good
 
@@ -351,11 +366,8 @@ two other members the task touches, applies their checklists, and
 reports the member names, skipped neighbours, and verification.
 
 ```bash
-# Umbrella mode (8 headers, self-contained references)
-npx skills add SHAHID8142/shahid-aperio-design-skill \\
-  --skill sads --skill sads-process --skill sads-foundations \\
-  --skill sads-components --skill sads-flows --skill sads-backend \\
-  --skill sads-nonweb --skill sads-qa-ship -g -y
+# One command (8 headers, self-contained references)
+npx skills add SHAHID8142/shahid-aperio-design-skill -g -y
 ```
 
 ## Quick test

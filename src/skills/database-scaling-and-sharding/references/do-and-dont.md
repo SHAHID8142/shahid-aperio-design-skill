@@ -1,0 +1,90 @@
+# Database scaling and sharding — do and don't
+
+**Do:**
+
+- Climb the ladder first: indexes, caching, bigger instance, read
+  replicas, partitioning — shard only on a measured ceiling. [Enhancement]
+- Name the problem: replication copies the same data (read scale,
+  failover); sharding splits different data (write/storage scale).
+- Pick a shard key that spreads load evenly and matches real queries, so
+  most requests touch exactly one shard.
+- Check the hot-shard risk with the largest tenant/account before
+  committing, and list every query that must stay cross-shard.
+- Leave growth room (more logical shards than servers) and budget
+  per-shard backup, migration, and alerting. [Enhancement]
+
+**Don't:**
+
+- Shard a new product "for scale" before one database is saturated.
+  [Enhancement]
+- Split by alphabet or signup date and route every new write to one hot
+  shard.
+- Expect replicas to add write capacity, or shards to provide failover
+  copies.
+- Design global joins, search, and uniqueness as if one database still
+  existed.
+- Hand-roll routing with no resharding path. [Enhancement]
+
+**Why:**
+
+Sharding trades one database's simplicity for capacity: data splits
+across servers, a router sends each request by shard key, and adding
+shards adds storage and throughput. The costs are permanent — cross-shard
+queries scatter and merge, no transaction spans shards, a bad key
+concentrates traffic on a hot shard while others idle, and moving data
+between shards later means copying live rows under write load.
+Replication is a different tool: copies of the same data for reads and
+failover, no extra write capacity. Because the tax is paid forever, the
+decision needs a measured ceiling and the cheaper rungs exhausted first
+[Enhancement]; most products live their whole life happily on one
+well-indexed database with replicas.
+
+## Bad vs Good
+
+Bad: shard by signup month on day one, "for scale".
+
+```text
+new product, 200 users, data split across 4 shards by signup month
+every new write lands on the current month's shard (hot shard)
+global search scatters to all shards; no transaction spans them
+result: sharding's costs, one server's capacity, nothing saturated
+```
+
+Good: ladder first, shard on evidence with a load-spreading key.
+
+```text
+indexes + cache + read replica tried; write throughput still saturates
+shard by tenant ID (hash), most queries single-shard, each shard replicated
+largest tenant simulated: no shard over its share; resharding path planned
+result: capacity grows by adding shards, costs known and accepted
+```
+
+## Quick test
+
+Ask for the measurement: what exactly saturates one server, and which
+cheaper rungs were tried? Then replay the top queries against the shard
+key — the core query must touch one shard — and simulate the largest
+tenant to prove no hot shard. No measurement, no sharding. [Enhancement]
+
+## Companions
+
+Query speed first: `database-indexing-and-query-performance`. Schema and
+migrations: `database-schema-migrations`. Multi-shard writes:
+`saga-distributed-workflows`. Tenancy isolation: `backend-auth-rbac`.
+Backup/restore proof: `ship-safely`.
+
+## Pooling and locks (Supabase audit, MIT)
+
+**Do:** pooler in transaction mode, short transactions with external
+calls outside, one lock order, `SKIP LOCKED` job claims, advisory
+lock for singletons.
+**Don't:** connection per request, payment HTTP call inside `BEGIN`,
+named prepared statements behind transaction pooling, workers
+queueing on one row lock.
+**Why:** connection and lock exhaustion look like "the database is
+slow" but no index or shard fixes them.
+
+```text
+Bad:  BEGIN; SELECT ... FOR UPDATE; call payment API (3s); UPDATE; COMMIT;
+Good: call payment API; UPDATE ... WHERE status='pending' RETURNING *;
+```

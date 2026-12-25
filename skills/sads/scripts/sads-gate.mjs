@@ -81,6 +81,11 @@
  * Preview guard (Ship only): a framework /_preview route must 404 in
  * production (NODE_ENV/env guard) and carry noindex; an unguarded
  * preview route in source, or a preview page in built output, FAILS.
+ * Live Steer guard (Ship only): the dev overlay (__sads/overlay,
+ * sads-steer, __sadsSteer, steer.jsonl) must not ship — any marker in
+ * built/public output FAILS, and a source marker passes only behind a
+ * dev-only guard (NODE_ENV !== 'production', import.meta.env.DEV,
+ * apply:'serve'). A steer journal without .sads/ in .gitignore FAILS.
  */
 
 import { spawnSync } from "node:child_process";
@@ -573,6 +578,94 @@ function previewGuardCheck(project, out) {
   return fact;
 }
 
+// ------------------------------------------- fact: Live Steer leak (Ship)
+
+/** The Live Steer overlay is dev-only surface, like /_preview. A marker
+ * in built/public output ships live and FAILS. A source marker passes
+ * only behind a dev-only guard in the same file. Docs/tests/fixtures
+ * and the steer/gate scripts themselves are not leaks. A steer journal
+ * in a git project without `.sads/` in .gitignore FAILS (git pollution:
+ * the queue would be committed or trip the clean-tree check; steer
+ * serve auto-adds the entry, so this only fires when bypassed). */
+const STEER_MARKER = /(__sads\/overlay|sads-steer|__sadsSteer|SADS Live Steer overlay|steer\.jsonl)/;
+const STEER_DEV_GUARD = /(NODE_ENV\s*!==?\s*['"]production['"]|NODE_ENV\s*===?\s*['"]development['"]|import\.meta\.env\.DEV|apply\s*:\s*['"]serve['"]|command\s*===?\s*['"]serve['"])/;
+
+function steerLeakCheck(project, out) {
+  const fact = { builtLeaks: [], unguarded: [], guarded: [], journalUngitignored: false };
+  let scanned = 0;
+  const stack = [project];
+  while (stack.length && scanned < 20000) {
+    const dir = stack.pop();
+    let entries;
+    try {
+      entries = fs.readdirSync(dir, { withFileTypes: true });
+    } catch {
+      continue;
+    }
+    for (const entry of entries) {
+      const full = path.join(dir, entry.name);
+      const rel = path.relative(project, full).split(path.sep).join("/");
+      const segments = rel.split("/");
+      if (entry.isDirectory()) {
+        if (!PREVIEW_SKIP_DIRS.has(entry.name) && entry.name !== ".sads") stack.push(full);
+        continue;
+      }
+      if (!entry.isFile()) continue;
+      scanned += 1;
+      const ext = path.extname(entry.name).toLowerCase();
+      const inBuilt = segments.some((s) => PREVIEW_BUILT_DIRS.has(s)) || segments[0] === "public";
+      if (!PREVIEW_CODE_EXT.has(ext) && ext !== ".html" && entry.name !== "_headers") continue;
+      if (/(^|\/)(docs?|tests?|__tests__|fixtures?|mocks?)\//.test(rel) ||
+          /\.(test|spec|stories)\./.test(entry.name) ||
+          rel.includes("sads-gate") || rel.includes("sads-steer") ||
+          rel === "docs/BUILD-STATE.md") {
+        continue;
+      }
+      let size = 0;
+      try {
+        size = fs.statSync(full).size;
+      } catch {
+        continue;
+      }
+      if (size > 2 * 1024 * 1024) continue;
+      const text = readText(full);
+      if (!STEER_MARKER.test(text)) continue;
+      if (inBuilt) fact.builtLeaks.push(rel);
+      else if (STEER_DEV_GUARD.test(text)) fact.guarded.push(rel);
+      else fact.unguarded.push(rel);
+    }
+  }
+  const journal = path.join(project, ".sads", "steer.jsonl");
+  if (fs.existsSync(journal) && fs.existsSync(path.join(project, ".git"))) {
+    const gi = path.join(project, ".gitignore");
+    const lines = fs.existsSync(gi) ? readText(gi).split("\n").map((l) => l.trim()) : [];
+    if (!lines.some((l) => [".sads", ".sads/", "/.sads", "/.sads/"].includes(l))) {
+      fact.journalUngitignored = true;
+    }
+  }
+  if (fact.builtLeaks.length) {
+    out.failures.push(
+      `Live Steer leak: overlay marker inside built/public output ships live: ${fact.builtLeaks.join(", ")} — remove the overlay from the production artifact`,
+    );
+  }
+  if (fact.unguarded.length) {
+    out.failures.push(
+      `unguarded Live Steer overlay at Ship: ${fact.unguarded.join(", ")} — overlay code must sit behind a dev-only guard (NODE_ENV !== 'production' / import.meta.env.DEV / apply:'serve') or be removed before Ship`,
+    );
+  }
+  if (fact.journalUngitignored) {
+    out.failures.push(
+      "Live Steer journal .sads/steer.jsonl exists but .gitignore has no .sads/ entry — the queue would pollute git; add `.sads/` to .gitignore (steer serve does this automatically)",
+    );
+  }
+  if (fact.guarded.length && !fact.builtLeaks.length && !fact.unguarded.length) {
+    out.passes.push(`Live Steer overlay dev-guarded in source: ${fact.guarded.join(", ")}`);
+  } else if (!fact.builtLeaks.length && !fact.unguarded.length && !fact.journalUngitignored) {
+    out.notes.push("no Live Steer overlay marker found in source or built output");
+  }
+  return fact;
+}
+
 // ------------------------------------------- structured state mirror
 
 /** Optional .sads/state.json machine mirror. BUILD-STATE.md remains
@@ -937,6 +1030,7 @@ function main() {
     packageScripts: [],
     structuredState: null,
     previewGuard: null,
+    steerGuard: null,
     evidence: null,
     gateRun: { timestamp: new Date().toISOString(), headSha: null },
   };
@@ -1107,6 +1201,7 @@ function main() {
       facts.structuredState = structuredState(project, phase, fields, out);
       if (phase === "Ship") {
         facts.previewGuard = previewGuardCheck(project, out);
+        facts.steerGuard = steerLeakCheck(project, out);
       }
 
       // Evidence commit binding: evidence produced on another commit

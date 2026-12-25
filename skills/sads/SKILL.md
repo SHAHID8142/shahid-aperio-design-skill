@@ -29,19 +29,18 @@ Load in levels; stop at the lowest that answers the task.
 
 Re-select per task; note mid-task additions in audit block.
 
-**Two install modes, same rules.** Granular mode registers the router
-+ 131 sub-skills (132 Level 0 headers, ~4.5k tokens/turn measured
-name+description); each sub-skill triggers directly, so routing can
-be bypassed by the harness. Umbrella mode registers only this router
-+ seven generated packs (`sads-process`, `sads-foundations`,
+**One install, 8 headers.** `npx skills add
+SHAHID8142/shahid-aperio-design-skill -g -y` registers only this
+router + seven generated packs (`sads-process`, `sads-foundations`,
 `sads-components`, `sads-flows`, `sads-backend`, `sads-nonweb`,
-`sads-qa-ship` — 8 headers, ~250 tokens); each pack index lists its
-member sub-skills and its `references/<name>.md` files carry their
-full rules, so read the selected members' references exactly as
-Level 2 above (3–6, max 8 across packs; never bulk-read a pack).
-The one supported install is router + seven packs (8 headers).
-Granular install is advanced/optional only; never install both
-(139 headers, duplicate triggers, highest tax).
+`sads-qa-ship` — 8 Level 0 headers, ~250 tokens/turn); each pack
+index lists its member sub-skills and its `references/<name>.md`
+files carry their full rules, so read the selected members'
+references exactly as Level 2 above (3–6, max 8 across packs; never
+bulk-read a pack). The 131 canonical sources live in the repo's
+`src/skills/` and are not installable — a no-filter install cannot
+register them or duplicate triggers. Never copy sources into an
+install alongside the packs.
 
 ## Core Behaviour — Always On (owner rule, 2026-12-25)
 

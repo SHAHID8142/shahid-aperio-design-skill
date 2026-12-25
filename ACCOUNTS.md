@@ -60,4 +60,4 @@ even when individual links work — that limit is noted per account.
 1. Owner sends new reel links, or asks for a latest-check.
 2. Try profile/timeline listing; if 403, say so plainly and fall back to
    individual links or the owner's saved collection.
-3. Dedupe against `SOURCES.md` and `PENDING.md` Processed before triage.
+3. Dedupe against `SOURCES.md` and `docs/internal/PENDING.md` Processed before triage.

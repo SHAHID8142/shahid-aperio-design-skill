@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Strict zero-dependency validator for every skill in skills/.
+"""Strict zero-dependency validator for skills/ (8 installable) + src/skills/ (131 sources).
 
 Categories: [SCHEMA] folder/frontmatter/sections, [SYNC] router/AGENTS/
 README/SOURCES registration, [REFS] markdown links + backticked skill
@@ -13,6 +13,7 @@ Flags: --strict, --json, --quiet. Stdlib only.
 
 import argparse
 from collections import Counter, defaultdict
+import hashlib
 import difflib
 import importlib.util
 import json
@@ -21,7 +22,8 @@ import re
 import sys
 
 ROOT = Path(__file__).resolve().parent.parent
-SKILLS = ROOT / "skills"
+SKILLS = ROOT / "skills"  # installable only: router + 7 packs
+SRC = ROOT / "src" / "skills"  # canonical sub-skill sources, never installed directly
 REQUIRED_SECTIONS = ["## When to use", "## Rules", "## Checklist", "## Verify", "## Source"]
 # Web-platform tokens that look like kebab-case skill slugs but are not.
 IGNORE_TOKENS = {
@@ -92,8 +94,26 @@ def main():
                     help="Jaccard threshold for trigger-overlap WARN (default 0.45)")
     args = ap.parse_args()
 
-    folders = sorted(p for p in SKILLS.iterdir() if p.is_dir()) if SKILLS.exists() else []
+    installable = sorted(p for p in SKILLS.iterdir() if p.is_dir()) if SKILLS.exists() else []
+    sources = sorted(p for p in SRC.iterdir() if p.is_dir()) if SRC.exists() else []
+    folders = installable + sources
     names = {p.name for p in folders}
+    # Packaging footgun guard: skills/ must hold ONLY the 8 installable
+    # skills, so a standard no-filter `npx skills add ... -g -y` can
+    # never register the 131 sources or duplicate triggers.
+    INSTALLABLE = {"sads", "sads-process", "sads-foundations",
+                   "sads-components", "sads-flows", "sads-backend",
+                   "sads-nonweb", "sads-qa-ship"}
+    if {p.name for p in installable} != INSTALLABLE:
+        err("SYNC", "skills/",
+            f"skills/ must contain exactly the 8 installable skills "
+            f"{sorted(INSTALLABLE)}, found {sorted(p.name for p in installable)}; "
+            "canonical sub-skills belong in src/skills/")
+    overlap = {p.name for p in installable} & {p.name for p in sources}
+    if overlap:
+        err("SYNC", "src/skills/", f"skill in both skills/ and src/skills/: {sorted(overlap)}")
+    if not sources:
+        err("SCHEMA", "src/skills/", "no canonical sub-skills under src/skills/")
     # Umbrella packs are generated index skills (scripts/build-umbrellas.py)
     # bundling the canonical sub-skills as references. They are real
     # installable skills, but they are not sub-skills: tier tables, pools,
@@ -107,9 +127,9 @@ def main():
     if umbrellas != UMBRELLAS:
         err("SYNC", "skills/",
             f"umbrella packs missing: {sorted(UMBRELLAS - names)}")
-    sub = names - {"sads"} - UMBRELLAS
+    sub = {p.name for p in sources}
     if not folders:
-        err("SCHEMA", "skills/", "no skills found under skills/")
+        err("SCHEMA", "skills/", "no skills found under skills/ or src/skills/")
     docs = {}
     for label in ("SOURCES.md", "README.md", "AGENTS.md"):
         path = ROOT / label
@@ -126,10 +146,11 @@ def main():
     # ---- [SCHEMA] + collect per-skill data
     descriptions, use_when, kw_sets = {}, {}, {}
     for folder in folders:
-        loc = f"skills/{folder.name}/SKILL.md"
+        base = "skills" if folder.parent == SKILLS else "src/skills"
+        loc = f"{base}/{folder.name}/SKILL.md"
         skill_file = folder / "SKILL.md"
         if not skill_file.exists():
-            err("SCHEMA", f"skills/{folder.name}/", "SKILL.md missing")
+            err("SCHEMA", f"{base}/{folder.name}/", "SKILL.md missing")
             continue
         text = skill_file.read_text(encoding="utf-8")
         fields = frontmatter(text)
@@ -167,7 +188,7 @@ def main():
         reference = folder / "references" / "do-and-dont.md"
         if folder.name != "sads":
             if not reference.exists() or not reference.read_text(encoding="utf-8").strip():
-                err("SCHEMA", f"skills/{folder.name}/references/do-and-dont.md",
+                err("SCHEMA", f"{base}/{folder.name}/references/do-and-dont.md",
                     "reference missing or empty")
             else:
                 ref_text = reference.read_text(encoding="utf-8")
@@ -249,7 +270,7 @@ def main():
             f"catalog lists non-existent skill {name}")
 
     # Wrong-tier placement: AGENTS/router tier lists must match catalog.
-    agents_tiers = tier_map(docs["AGENTS.md"], r"^\| `([a-z0-9-]+)` \| skills/",
+    agents_tiers = tier_map(docs["AGENTS.md"], r"^\| `([a-z0-9-]+)` \| src/skills/",
                             "AGENTS.md")
     if "skills/sads/references/catalog.md" not in docs["README.md"]:
         err("SYNC", "README.md", "minimal README must link the catalog")
@@ -277,27 +298,31 @@ def main():
                     err("SYNC", label,
                         f"{name} in Tier {placed}, catalog says Tier {tier_of[name]}")
 
-    # Count lines must match disk: total folders = router + sub-skills
-    # + umbrella packs.
+    # Count lines must match disk: 8 installable (router + packs) in
+    # skills/, canonical sub-skills in src/skills/.
     total, n_sub, n_umb = len(folders), len(sub), len(umbrellas)
+    n_inst = len(installable)
     tier_counts = "/".join(str(len(catalog_tiers.get(t, []))) for t in range(5))
     version = (ROOT / "VERSION").read_text(encoding="utf-8") \
         if (ROOT / "VERSION").exists() else ""
-    handoff = (ROOT / "HANDOFF.md").read_text(encoding="utf-8") \
-        if (ROOT / "HANDOFF.md").exists() else ""
+    handoff_path = ROOT / "docs" / "internal" / "HANDOFF.md"
+    handoff = handoff_path.read_text(encoding="utf-8") \
+        if handoff_path.exists() else ""
     count_checks = [
         ("README.md", docs["README.md"],
          rf"{n_sub} UI/UX and development agent sub-skills"),
         ("README.md", docs["README.md"],
-         rf"1 router \+ {n_sub} sub-skills \+ {n_umb} umbrella packs"),
+         rf"{n_inst} installable skills = 1 router \+ {n_umb} umbrella packs"),
+        ("README.md", docs["README.md"],
+         rf"{n_sub} source sub-skills in `src/skills/`"),
         ("skills/sads/SKILL.md", router, rf"Route across {n_sub} sub-skills"),
         ("skills/sads/references/catalog.md", catalog,
          rf"Complete {n_sub}-Skill Routing Map"),
         ("VERSION", version,
-         rf"skills: {total} \(1 router \+ {n_sub} sub-skills \+ {n_umb} umbrella packs\)"),
-        ("HANDOFF.md", handoff,
-         rf"{total} skill folders = 1 router \(`sads`\) \+ {n_sub} sub-skills \+ {n_umb} umbrella packs"),
-        ("HANDOFF.md", handoff, rf"Tiers: {tier_counts} \(Tier 0/1/2/3/4\)"),
+         rf"skills: {n_inst} installable \(1 router \+ {n_umb} umbrella packs\) from {n_sub} source sub-skills"),
+        ("docs/internal/HANDOFF.md", handoff,
+         rf"{n_inst} installable skills = 1 router \(`sads`\) \+ {n_umb} umbrella packs; {n_sub} source sub-skills in `src/skills/`"),
+        ("docs/internal/HANDOFF.md", handoff, rf"Tiers: {tier_counts} \(Tier 0/1/2/3/4\)"),
     ]
     for loc, text, pattern in count_checks:
         if not re.search(pattern, text):
@@ -339,7 +364,7 @@ def main():
                     f"bundle {m.group(1)!r} lists non-existent skill {s}")
 
     for label, doc in docs.items():
-        linked = set(re.findall(r"skills/([a-z0-9-]+)/SKILL\.md", doc))
+        linked = set(re.findall(r"(?:src/)?skills/([a-z0-9-]+)/SKILL\.md", doc))
         for name in sorted(linked - names):
             err("SYNC", label, f"links non-existent skill {name}")
         for name in sorted(names):
@@ -349,11 +374,11 @@ def main():
                     err("SYNC", label, f"{name} not in catalog")
             elif label != "README.md" and name not in linked:
                 # README minimal: catalog link replaces per-skill entries.
-                err("SYNC", label, f"{name} has no skills/{name}/SKILL.md entry")
+                err("SYNC", label, f"{name} has no SKILL.md entry (src/skills/ or skills/)")
     if "Oct–Nov 2026" in docs["README.md"] or "Oct-Nov 2026" in docs["README.md"]:
         err("HYGIENE", "README.md", "vague source date 'Oct–Nov 2026' remains")
-    if "PENDING.md" not in docs["README.md"]:
-        err("HYGIENE", "README.md", "PENDING.md not linked")
+    if "docs/internal/PENDING.md" not in docs["README.md"]:
+        err("HYGIENE", "README.md", "docs/internal/PENDING.md not linked")
 
     # ---- [REFS]
     for folder in folders:
@@ -363,7 +388,7 @@ def main():
                 continue
             raw = path.read_text(encoding="utf-8")
             text = strip_fences(raw)
-            loc = f"skills/{folder.name}/{rel}"
+            loc = f"{"skills" if folder.parent == SKILLS else "src/skills"}/{folder.name}/{rel}"
             for target in re.findall(r"\]\(([^)\s]+)\)", text):
                 if re.match(r"(https?://|mailto:|#)", target):
                     continue
@@ -433,6 +458,22 @@ def main():
                     err("SYNC", loc, "generated umbrella file stale vs "
                         "canonical sub-skill; run "
                         "python3 scripts/build-umbrellas.py")
+            # Hash parity: each generated copy embeds sha256 of its
+            # canonical source; verify independently of byte sync so a
+            # regenerated-but-wrong copy still fails.
+            for path, content in sorted(expected.items()):
+                on_disk = path.read_text(encoding="utf-8") if path.exists() else content
+                m = re.search(r"Canonical source: (src/skills/[^ ]+) sha256:([0-9a-f]{64})", on_disk)
+                if not m:
+                    continue
+                canonical = ROOT / m.group(1)
+                if not canonical.exists():
+                    err("SYNC", str(path.relative_to(ROOT)),
+                        f"canonical source {m.group(1)} missing (hash parity)")
+                elif hashlib.sha256(canonical.read_bytes()).hexdigest() != m.group(2):
+                    err("SYNC", str(path.relative_to(ROOT)),
+                        f"sha256 parity failed vs {m.group(1)}; run "
+                        "python3 scripts/build-umbrellas.py")
             for path in build.stale_files(expected):
                 err("SYNC", str(path.relative_to(ROOT)),
                     "extra file in generated umbrella pack; run "
@@ -456,7 +497,8 @@ def main():
             r"(?i)\b(password|passwd|api[_-]?key|access[_-]?token|auth[_-]?token|"
             r"client[_-]?secret)\s*[:=]\s*\S+")),
     ]
-    for label in ("ACCOUNTS.md", "PENDING.md", "HANDOFF.md"):
+    for label in ("ACCOUNTS.md", "docs/internal/PENDING.md",
+                  "docs/internal/HANDOFF.md"):
         path = ROOT / label
         if not path.exists():
             continue

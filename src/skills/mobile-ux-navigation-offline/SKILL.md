@@ -1,0 +1,158 @@
+---
+name: mobile-ux-navigation-offline
+description: Mobile navigation, gestures, safe areas, permissions and offline sync UX. Use for native or cross-platform app screens and flows.
+---
+
+# Mobile UX, navigation and offline
+
+Tier 3 screen/flow skill. The failure this prevents: an agent treats a
+mobile app as a narrow website — hover states nobody can hover, web
+grids squeezed to 375px, a back button that exits mid-form, content
+hidden under the notch or keyboard, and an offline spinner that never
+ends. Mobile is its own platform: thumbs, gestures, OS navigation,
+permissions that can be denied, and connectivity that comes and goes.
+This skill owns the in-app experience; `mobile-app-build` owns the
+whole-app/store map.
+
+For the explained do / don't version — how to design it and how not to,
+with reasons and examples — read
+[references/do-and-dont.md](references/do-and-dont.md) alongside
+this skill.
+
+## When to use
+
+**Use when:**
+
+- Designing navigation, tabs, stacks, sheets, or gestures in a native
+  or cross-platform (React Native/Expo/Flutter) app.
+- A screen must survive notch/safe-area, keyboard, rotation, large
+  text, or one-handed thumb use.
+- Offline, flaky-network, sync, or queued-write behaviour is visible
+  to the user.
+- Permission denial (camera, location, notifications, photos) needs a
+  working fallback path.
+
+**Do NOT use when:** responsive web layout (use `mobile-layout`);
+whole-app scope/store/release (use `mobile-app-build`); phone keyboard
+types per field (use `mobile-keyboard-inputs`); web hover/menu
+patterns (use `menus-and-popovers`); push strategy (use
+`mobile-app-build` + `notifications-and-activity-feeds`).
+
+## Rules
+
+1. **Navigation follows the platform, not the website.** Bottom tabs
+   for 3–5 top-level destinations, stack push/pop for depth, modal
+   sheets for focused tasks. Android hardware/gesture back and iOS
+   swipe-back both work everywhere and do the expected thing: back
+   closes the sheet, pops the stack, never exits mid-form without
+   warning. [Enhancement] Deep links land on the exact screen with a
+   sane back stack, not a dead end.
+2. **No hover, ever.** Nothing essential hides behind hover, right
+   click, or precise pointer aim. Long-press may reveal extras only
+   when the same action exists visibly elsewhere. Touch targets
+   ≥44pt iOS / 48dp Android, spacing between destructive and common
+   actions, primary action in thumb reach at the bottom.
+3. **Safe areas and keyboard are layout inputs.** Content respects
+   notch, home indicator, and status bar insets on every screen,
+   including sheets and full-screen media. When the keyboard opens,
+   the focused field and its submit action stay visible; forms
+   scroll, never compress into unreadability. Test the smallest
+   supported device, landscape where supported, and largest text
+   size — truncation is a bug, not a style.
+4. **Sheets and gestures have exits.** Bottom sheet: drag handle,
+   swipe-down to dismiss, tap-outside where safe, and a visible
+   close for destructive or form sheets. Swipe actions on rows show
+   what they will do before commit; destructive swipe needs undo or
+   confirm. Every gesture has a non-gesture equivalent for motor
+   accessibility.
+5. **Offline is a designed state per data type.** Decide and show:
+   what reads from cache (with staleness label), what writes queue
+   (with visible pending state), what is blocked offline (with plain
+   reason). Queued writes survive app kill and retry idempotently;
+   conflicts resolve by a named rule (server-wins, last-write, or
+   ask) the user can understand. Airplane mode and flaky mode are
+   both tested; an endless spinner is a failed state.
+6. **Sync honesty beats fake success.** A record shows synced,
+   pending, or failed — never a green tick for a write still on the
+   device. Failed sync offers retry and keeps the user's data;
+   silent data loss on logout, reinstall, or account switch is
+   forbidden. [Enhancement] Show last-synced time where freshness
+   matters (money, stock, bookings).
+7. **Permissions: ask late, degrade gracefully.** Request at moment
+   of use with a plain purpose; denial leaves a working path
+   (photo picker instead of full library, manual entry instead of
+   location, in-app inbox instead of push). Re-asking follows OS
+   rules; a settings deep-link explains itself. Never block first
+   value behind a permission wall.
+8. **Lists perform on real hardware.** Virtualised long lists,
+   stable row identity, pull-to-refresh with honest completion,
+   skeleton or cached content instead of blank screens. Images sized
+   for the device; a 4MB photo in a 80pt thumbnail is a data-cost
+   bug for the user. Test on a low-end Android, not only the
+   flagship simulator.
+9. **Forms respect the phone.** Correct keyboard per field (see
+   `mobile-keyboard-inputs`), autofill where the OS offers it,
+   one primary action, errors inline and reachable, unsaved-change
+   warning on back/swipe-away. Date/time pickers are native-feeling
+   and timezone-explicit.
+10. **State survives the OS.** Backgrounding, process death, and
+    rotation restore the user's place: scroll position, draft text,
+    selected tab, in-progress form. An app that resets to home after
+    a phone call teaches users not to trust it.
+- **Native idioms, translated never transplanted.** iOS: tab bar
+  2-5 sections (never actions), large titles collapsing on scroll,
+  semantic system colours/materials, grouped/inset settings lists,
+  sheet vs full-screen modality with swipe-to-dismiss unless
+  data-loss guard, 11pt floor / 17pt body. Android: navigation bar
+  3-5 compact to rail/drawer expanded, predictive Back, edge-to-edge
+  insets including IME, one FAB for one primary action, snackbar
+  for transient feedback, Material colour roles, Dynamic Color with
+  static fallback, sp units. Structure follows window-size classes,
+  never device-model checks; multitasking can hand a phone-width
+  window to a tablet; foldables tested folded/unfolded/tabletop;
+  landscape restructures, orientation locked only when task demands.
+  Verify with simulator/emulator captures per shipped device class,
+  dark plus large type in the pass, settings restored after; state
+  plainly that posture/gestures/performance need hardware.
+
+## Checklist
+
+- [ ] Tabs/stack/sheets follow platform; Android back + iOS swipe-back correct everywhere
+- [ ] No hover-dependent action; targets ≥44pt/48dp; primary action thumb-reachable
+- [ ] Safe-area insets and keyboard keep field + submit visible; largest text tested
+- [ ] Sheets/gestures dismissible with non-gesture equivalent; destructive has undo/confirm
+- [ ] Offline per data type: cache/queue/blocked shown; queue survives kill; conflict rule named
+- [ ] Sync state honest (synced/pending/failed + retry); no silent loss on logout
+- [ ] Permission denial leaves a working fallback
+- [ ] Long lists virtualised; tested on low-end device and flaky network
+- [ ] Background/process-death restores place and drafts
+
+## Anti-patterns
+
+- Website squeezed into an app: hover menus, desktop grid, tiny links.
+- Back button exits the app from a half-filled form, draft lost.
+- Content under the notch; submit button hidden behind the keyboard.
+- Green tick on an unsynced write; offline spinner with no queue.
+- Permission wall on first launch; denial = dead screen.
+- Testing only on a flagship simulator with perfect Wi-Fi.
+
+## Verify
+
+1. Walk every screen with Android back and iOS swipe-back: each does
+   the expected thing, drafts warn before loss.
+2. Airplane mode: read cached data with staleness shown, queue a
+   write, kill the app, reconnect — write lands once, state updates.
+3. Deny each permission once: fallback path completes the job.
+4. Smallest device + largest text + keyboard open: field and submit
+   visible, nothing clipped by notch or home indicator.
+5. Low-end Android, 1,000-row list: scroll stays smooth, images do
+   not re-download on revisit.
+
+## Source
+
+Owner request (Shahidul, 2026-12-25) after external audit simulation:
+no mobile-app archetype or mobile navigation/offline skill existed, so
+agents forced web rules onto apps. Platform specifics (target sizes,
+safe areas, back behaviour) are standard iOS/Android guidance;
+offline/sync honesty rules marked [Enhancement] where they go beyond
+platform docs. Whole-app/store rules stay in `mobile-app-build`.

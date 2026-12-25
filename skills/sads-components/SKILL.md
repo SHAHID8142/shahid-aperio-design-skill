@@ -9,12 +9,12 @@ description: SADS components pack. Use for buttons, forms, menus, tables, overla
 
 Generated umbrella pack covering component anatomy, states, keyboard behaviour, and interaction rules. It bundles
 26 canonical SADS sub-skills as references so an
-umbrella-mode install (`sads` router + seven packs = 8 Level 0
+one-command install (`sads` router + seven packs = 8 Level 0
 headers) is self-contained without registering every sub-skill.
-The canonical sub-skills under `skills/<name>/` remain the source of
-truth and stay installable individually (granular mode); this pack
-is regenerated from them by `scripts/build-umbrellas.py` and the
-checker fails if a copy here is stale. [Enhancement] packaging only:
+The canonical sub-skills under `src/skills/<name>/` in the repo are
+the source of truth and are not installed directly; this pack is
+regenerated from them by `scripts/build-umbrellas.py` and the
+checker fails if a copy here is stale (byte sync + sha256 parity). [Enhancement] packaging only:
 no rule in this pack overrides a member rule.
 
 ## When to use
@@ -27,7 +27,7 @@ no rule in this pack overrides a member rule.
 
 1. **Index first, then only the members the task needs.** This file
    is the pack index. Pick 3–6 member sub-skills for the task (hard
-   cap max 8 across all packs, same budget as granular mode) and read
+   cap max 8 across all packs, same budget as before) and read
    only their `references/<name>.md` files. Never bulk-read
    `references/`; open a member's `references/<name>-do-and-dont.md`
    only when applying it in detail or resolving a conflict.
@@ -95,8 +95,9 @@ no rule in this pack overrides a member rule.
   tax the pack exists to avoid, moved one level down).
 - Editing a generated copy here instead of the canonical sub-skill
   (next regeneration silently reverts it; checker flags the drift).
-- Installing granular sub-skills **and** all packs, then claiming
-  the low-tax mode (139 headers is the highest-tax install).
+- Copying `src/skills/` sources into an install alongside the packs
+  (139 headers, duplicate triggers — the packaging footgun the
+  src/skills split exists to prevent).
 - Treating the pack index summary as the rule and never opening the
   member reference that carries the checkable detail.
 

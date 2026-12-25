@@ -31,8 +31,15 @@
  * Safety (non-negotiable):
  * - Binds 127.0.0.1 only; --target must be a localhost URL. Refuses to run
  *   when NODE_ENV=production. Never inject into a deployed site.
- * - A per-session token guards the write endpoints; the injected overlay
- *   carries it, other local pages cannot post instructions.
+ * - A per-session random token guards every /__sads/ endpoint (reads
+ *   included); the injected overlay carries it, other local pages cannot
+ *   post instructions or read the queue. Host must be localhost (DNS
+ *   rebinding) and Origin, when sent, must be this steer origin — a
+ *   malicious site in another tab cannot CSRF instructions into the
+ *   journal for the agent to execute later.
+ * - On serve, `.sads/` is auto-added to the target project's
+ *   .gitignore (when it is a git repo) so the journal never pollutes
+ *   the client's repo or trips the gate's clean-tree check.
  * - The target's Content-Security-Policy is preserved untouched. If a CSP
  *   blocks the overlay script, that is reported — the CSP is never weakened
  *   or stripped to make steer work.
@@ -69,6 +76,27 @@ function parseArgs(argv) {
     } else args._.push(a);
   }
   return args;
+}
+
+function tokenOk(given, token) {
+  if (typeof given !== 'string' || given.length !== token.length) return false;
+  return crypto.timingSafeEqual(Buffer.from(given), Buffer.from(token));
+}
+
+/** Add `.sads/` to the project's .gitignore (git repos only). */
+function ensureGitignore(project) {
+  if (!fs.existsSync(path.join(project, '.git'))) {
+    console.log('[steer] not a git repo; .gitignore untouched (.sads/ journal is local only)');
+    return;
+  }
+  const file = path.join(project, '.gitignore');
+  const existing = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '';
+  const covered = existing.split('\n').some(l =>
+    ['.sads', '.sads/', '/.sads', '/.sads/'].includes(l.trim()));
+  if (covered) return;
+  const sep = existing && !existing.endsWith('\n') ? '\n' : '';
+  fs.appendFileSync(file, `${sep}# SADS Live Steer journal (local queue, never commit)\n.sads/\n`, 'utf8');
+  console.log('[steer] added .sads/ to .gitignore (journal stays out of git)');
 }
 
 function journalPath(project) {
@@ -411,21 +439,41 @@ async function serve(args) {
       process.exit(1);
     }
   }
-  const token = crypto.randomBytes(16).toString('hex');
+  const token = crypto.randomBytes(32).toString('hex');
+  ensureGitignore(project);
 
   const server = http.createServer(async (req, res) => {
     const url = new URL(req.url, 'http://127.0.0.1');
     try {
+      // DNS-rebinding guard: only localhost Host headers may talk to us.
+      const hostName = String(req.headers.host || '').replace(/:\d+$/, '').replace(/^\[|\]$/g, '');
+      if (!isLocalhost(hostName)) {
+        return sendJson(res, 403, { error: 'bad host' });
+      }
+      if (url.pathname.startsWith('/__sads/')) {
+        // CSRF guard: a cross-site Origin can never drive steer, even
+        // if it somehow learned the port. Same-origin overlay fetches
+        // send Origin http://127.0.0.1:<port> (or localhost).
+        const origin = req.headers.origin;
+        if (origin) {
+          let ok = false;
+          try {
+            const o = new URL(origin);
+            ok = isLocalhost(o.hostname) && Number(o.port || 80) === port;
+          } catch { ok = false; }
+          if (!ok) return sendJson(res, 403, { error: 'bad origin' });
+        }
+      }
       if (url.pathname === '/__sads/health') {
-        return sendJson(res, 200, { ok: true, tool: 'sads-steer', project, target: target?.origin || null });
+        return sendJson(res, 200, { ok: true, tool: 'sads-steer' });
       }
       if (url.pathname === '/__sads/overlay.js') {
-        if (url.searchParams.get('t') !== token) return sendJson(res, 403, { error: 'bad token' });
+        if (!tokenOk(url.searchParams.get('t') || '', token)) return sendJson(res, 403, { error: 'bad token' });
         res.writeHead(200, { 'content-type': 'text/javascript; charset=utf-8', 'cache-control': 'no-store' });
         return res.end(overlayJs(token));
       }
       if (url.pathname === '/__sads/steer' && req.method === 'POST') {
-        if (req.headers['x-sads-token'] !== token) return sendJson(res, 403, { error: 'bad token' });
+        if (!tokenOk(req.headers['x-sads-token'] || '', token)) return sendJson(res, 403, { error: 'bad token' });
         const body = JSON.parse(await readBody(req) || '{}');
         const { value, error } = createInstruction(project, body);
         if (error) return sendJson(res, 400, { error });
@@ -433,12 +481,15 @@ async function serve(args) {
         return sendJson(res, 201, { ok: true, id: value.id, status: 'open' });
       }
       if (url.pathname === '/__sads/steer' && req.method === 'GET') {
+        if (!tokenOk(req.headers['x-sads-token'] || url.searchParams.get('t') || '', token)) {
+          return sendJson(res, 403, { error: 'bad token' });
+        }
         const status = url.searchParams.get('status');
         const items = replay(project).filter(i => !status || i.status === status);
         return sendJson(res, 200, { items });
       }
       if (url.pathname === '/__sads/steer/transition' && req.method === 'POST') {
-        if (req.headers['x-sads-token'] !== token) return sendJson(res, 403, { error: 'bad token' });
+        if (!tokenOk(req.headers['x-sads-token'] || '', token)) return sendJson(res, 403, { error: 'bad token' });
         const body = JSON.parse(await readBody(req) || '{}');
         const { value, error } = transition(project, body.id, body.status, body.by, body.note);
         if (error) return sendJson(res, 400, { error });

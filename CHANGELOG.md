@@ -1,6 +1,22 @@
 # Changelog
 
-## Unreleased — current state 2026-12-25 (139 skill folders)
+## Unreleased — current state 2026-12-26 (8 installable + 131 source)
+
+Packaging footgun fix (Gemini audit 2026-12-26): 131 canonical
+sub-skills moved `skills/<name>/` → `src/skills/<name>/`; `skills/`
+now holds only the 8 installable skills (router + 7 packs), so the
+standard one-command install `npx skills add
+SHAHID8142/shahid-aperio-design-skill -g -y` is safe by construction
+and cannot register 139 headers or duplicate triggers. Generated
+pack copies embed canonical sha256; checker verifies byte sync +
+hash parity and fails if `skills/` holds anything but the 8.
+HANDOFF/PENDING moved to `docs/internal/`; ACCOUNTS.md stays public
+root by owner decision (checker secret guard). Live Steer hardened:
+Origin + Host checks, token on queue reads, timing-safe compare,
+`.sads/` auto-added to target `.gitignore`; Ship gate fails overlay
+leaks in built output, unguarded overlay in source, and journal
+without gitignore entry. README workflow diagram shows the approval
+gate after every chunk. Counts unchanged (131 sub-skills).
 
 Re-audit 2026-12-25 (Hallmark 04977e1 / Unslop 7b01aa9 unchanged since Dec-20;
 Impeccable baf94cc; Cloudflare security-audit ff8913c): deepened
