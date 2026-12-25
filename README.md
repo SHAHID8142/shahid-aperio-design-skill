@@ -109,7 +109,7 @@ and open the linked `SKILL.md` when a task matches.
 
 ## Skills
 
-1 umbrella router + 98 sub-skills.
+1 umbrella router + 99 sub-skills.
 
 > **`sads` — the umbrella command.** Say `SADS` or `/SADS` and the agent
 > routes to the matching sub-skills below and applies them together.
@@ -221,6 +221,7 @@ and open the linked `SKILL.md` when a task matches.
 | [trust-and-ethics](skills/trust-and-ethics/SKILL.md) | Anti-dark-pattern audit: symmetric consent, easy cancel, honest pricing, data/delete honesty. | Owner-curated (gap research), 2026-12-24 |
 | [paywall-and-upgrade-flows](skills/paywall-and-upgrade-flows/SKILL.md) | Paywalls that convert honestly: value first, plain terms, limits warned, dignified downgrade. | Owner-curated (gap research), 2026-12-24 |
 | [booking-system-build](skills/booking-system-build/SKILL.md) | Build a booking system end to end: owner interview spec, slot flow, database double-booking guard, reminders, abuse caps. | Professor Glitch reel, 2026-12-20 |
+| [mobile-app-build](skills/mobile-app-build/SKILL.md) | Build a mobile app without the usual traps: scope/platform, auth, offline/sync, push, permissions, store billing and review, privacy labels, performance, fragmentation, states, release. | Owner request + store-policy research, 2026-12-25 |
 | [backend-for-frontend](skills/backend-for-frontend/SKILL.md) | One backend per frontend over shared services: shaped responses per client, no over-fetch, teams decoupled. | CodeCupps reel, 2026-12-15 |
 | [payment-idempotency-and-ledger](skills/payment-idempotency-and-ledger/SKILL.md) | No double charges: idempotency keys, append-only payment ledger, signed webhook ingestion, reconciliation. | KodeKloud reel, 2026-05-27 |
 | [login-bot-defence](skills/login-bot-defence/SKILL.md) | Filter credential-stuffing traffic before bcrypt: fingerprint + device trust tiers, CAPTCHA for the borderline. | KodeKloud reel, 2026-10-15 |

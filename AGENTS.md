@@ -161,6 +161,7 @@ are intensifiers only. Full text: `skills/sads/SKILL.md` Core Behaviour.
 | `trust-and-ethics` | skills/trust-and-ethics/SKILL.md | Dark-pattern audit: consent, cookies, cancel, pricing honesty, compliance | Promotions alone (`honest-promotions`) |
 | `paywall-and-upgrade-flows` | skills/paywall-and-upgrade-flows/SKILL.md | Paywalls, trials, feature gates, usage limits, upgrade/downgrade paths | Pricing page layout (`pricing-tables`) |
 | `booking-system-build` | skills/booking-system-build/SKILL.md | Building a whole booking system: owner interview, slot flow, DB double-booking guard, calendar sync, reminders, abuse caps | Slot picker UI alone (`booking-calendar`) |
+| `mobile-app-build` | skills/mobile-app-build/SKILL.md | Building/shipping a whole mobile app: scope, auth, offline, push, permissions, store rules, privacy, release | Responsive web layout (`mobile-layout`) |
 | `backend-for-frontend` | skills/backend-for-frontend/SKILL.md | Splitting APIs per client (mobile vs dashboard BFF), response shaping, client-team decoupling | Single client or simple CRUD (one API is enough) |
 | `payment-idempotency-and-ledger` | skills/payment-idempotency-and-ledger/SKILL.md | Payment backend integrity: idempotency keys, append-only ledger, signed webhooks, reconciliation | Checkout UI (`cart-and-checkout-flow`) |
 | `login-bot-defence` | skills/login-bot-defence/SKILL.md | Credential-stuffing defence: pre-bcrypt filtering, fingerprint/device-trust tiers, login capacity | Sign-in screen design (`auth-and-login-screens`) |
