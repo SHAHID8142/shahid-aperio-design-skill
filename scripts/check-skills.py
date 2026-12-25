@@ -103,6 +103,10 @@ def main():
             err("SYNC", label, "file missing")
     router_path = SKILLS / "sads" / "SKILL.md"
     router = router_path.read_text(encoding="utf-8") if router_path.exists() else ""
+    catalog_path = SKILLS / "sads" / "references" / "catalog.md"
+    catalog = catalog_path.read_text(encoding="utf-8") if catalog_path.exists() else ""
+    if not catalog.strip():
+        err("SYNC", "skills/sads/references/catalog.md", "catalog missing or empty")
 
     # ---- [SCHEMA] + collect per-skill data
     descriptions, use_when, kw_sets = {}, {}, {}
@@ -175,16 +179,31 @@ def main():
                    "Conflict resolution hierarchy", "max 8"):
         if marker not in router:
             err("SYNC", "skills/sads/SKILL.md", f"router missing {marker!r}")
-    rows = re.findall(r"^\| `([a-z0-9-]+)` \|", router, re.M)
+    # Tier membership + trigger/skip tables live in references/catalog.md
+    # (Level 3) so the router stays lean; validate them there.
+    if "references/catalog.md" not in router:
+        err("SYNC", "skills/sads/SKILL.md", "router does not link references/catalog.md")
+    tier_sections = re.split(r"^### Tier \d:.*$", catalog, flags=re.M)[1:]
+    if len(tier_sections) != 3:
+        err("SYNC", "skills/sads/references/catalog.md",
+            f"expected 3 tier tables, found {len(tier_sections)}")
+    rows = []
+    for section in tier_sections:
+        rows += re.findall(r"^\| `([a-z0-9-]+)` \|", section, re.M)
     row_counts = Counter(rows)
     for name in sorted(sub):
         if row_counts.get(name, 0) == 0:
-            err("SYNC", "skills/sads/SKILL.md", f"{name} not in routing tables")
+            err("SYNC", "skills/sads/references/catalog.md",
+                f"{name} not in catalog tier tables")
         elif row_counts[name] > 1:
+            err("SYNC", "skills/sads/references/catalog.md",
+                f"{name} listed {row_counts[name]}x in catalog tier tables")
+        if f"`{name}`" not in router:
             err("SYNC", "skills/sads/SKILL.md",
-                f"{name} listed {row_counts[name]}x in routing tables")
+                f"{name} not reachable in router pools/bundles/tier lists")
     for name in sorted(set(rows) - names):
-        err("SYNC", "skills/sads/SKILL.md", f"routing table lists non-existent skill {name}")
+        err("SYNC", "skills/sads/references/catalog.md",
+            f"catalog lists non-existent skill {name}")
     for label, doc in docs.items():
         linked = set(re.findall(r"skills/([a-z0-9-]+)/SKILL\.md", doc))
         for name in sorted(linked - names):
@@ -203,7 +222,7 @@ def main():
 
     # ---- [REFS]
     for folder in folders:
-        for rel in ("SKILL.md", "references/do-and-dont.md"):
+        for rel in ("SKILL.md", "references/do-and-dont.md", "references/catalog.md"):
             path = folder / rel
             if not path.exists():
                 continue

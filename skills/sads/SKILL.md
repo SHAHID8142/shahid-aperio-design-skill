@@ -1,125 +1,100 @@
 ---
 name: sads
-description: Umbrella design-and-development router for Shahid Aperio Design Skill (SADS). Trigger when the user says "SADS" or "/SADS" while designing, building, refactoring, or auditing any UI screen, component, or flow, or any development/building work (frontend, backend, APIs, architecture, process). Selects only the matching sub-skills from Foundation, Component, and Flow tiers, resolves rule conflicts, and reports which skills were applied.
+description: SADS umbrella router. Trigger on "SADS" or "/SADS" for UI design/build/audit or development work (frontend, backend, APIs, architecture). Selects only matching sub-skills, resolves conflicts, reports applied skills and verdict.
 ---
 
 # SADS — Shahid Aperio Design Skill Router
 
-When invoked with `SADS` or `/SADS`, act as a disciplined UI/UX and development router across the 99 sub-skills in `skills/`. Do **not** load every skill into context. Select only the skills directly needed for the current task, apply them together, and verify the result.
+Route across 99 sub-skills; select only what the task needs. Never load all.
 
 ## When to use
 
-**Use when:** the user says `SADS` or `/SADS` while designing, building, refactoring, or auditing any UI screen, component, or flow, or while doing development/building work (frontend, backend, APIs, databases, security, architecture, or build process).
+**Use when:** `SADS`/`/SADS` for UI design/build/refactor/audit or
+development work (frontend, backend, APIs, security, architecture).
 
-**Do NOT use when:** the task is neither UI/UX nor development/building work, or a single named sub-skill already covers it exactly.
+**Do NOT use when:** task is neither UI/UX nor development/building, or one
+named sub-skill covers it exactly.
 
 ## Loading Protocol — Progressive Disclosure (hard rules)
 
-Never load the full library. Loading everything burns tokens and invites hallucinated cross-skill mixing. Load in levels, stop at the lowest level that answers the task:
+Load in levels; stop at the lowest that answers the task.
 
-- **Level 0 — Metadata only:** skill names + descriptions (always visible, ~100 tokens each). Use to decide relevance. Nothing else loads by default.
-- **Level 1 — Router:** this file only, when SADS is invoked. Select project type, bundle, and 3–6 skills (max 8) from Step 0.
-- **Level 2 — Selected skills:** read only the selected sub-skills' `SKILL.md` files. Never bulk-read `skills/`, never read a skill "just in case".
-- **Level 3 — References:** read a skill's `references/do-and-dont.md` only when applying that skill in detail, resolving a conflict, or the SKILL.md points there for this exact case. Never load references by default.
+- **Level 0:** names + descriptions only (~100 tokens each); decide relevance.
+- **Level 1:** this router only; pick project type, bundle, 3–6 skills (max 8).
+- **Level 2:** selected sub-skills' `SKILL.md` only. Never bulk-read `skills/`
+  or read a skill "just in case".
+- **Level 3:** `references/` only when applying in detail or resolving a
+  conflict — including [catalog.md](references/catalog.md) (tier triggers,
+  skip boundaries) when pools/bundles don't settle a choice.
 
-Per task: re-select from Level 0/1, do not carry a previous task's skills forward as active rules, and ignore loaded skills that the new selection did not pick. If a needed skill was not selected, load it then and note the addition in the audit block.
+Re-select per task; note mid-task additions in audit block.
 
 ## Core Behaviour — Always On (owner rule, 2026-12-25)
 
-These three modes are **not opt-in**. Wherever SADS is installed — old
-project, new project, any harness — they are the agent's native behaviour
-on **every** task, with no command needed and no asking permission to use
-them. The owner never has to request them; if he has to ask, the agent
-has already failed this section.
+Not opt-in, every task, owner never asks — if he must ask, agent failed.
 
-1. **Devil's advocate — before building** (`devils-advocate`): challenge
-   the request/plan first. The owner is a non-coder; his request may be
-   wrong, against best practice, against law/standards, or destructive to
-   the core concept. Steelman the opposite case, disagree with evidence
-   (standard, law, number, or his own recorded rule — never opinion),
-   name the category of wrong, bring a better alternative, price both
-   paths in plain words. Owner decides; decision is recorded; then commit
-   fully, no sulking, no silent substitution.
-2. **Red team — during the build and before shipping** (`red-team`):
-   attack your own work before abusers do. Attacker / abuser / confused-
-   user / insider personas, replayable exploit and failure paths,
-   severity, safe proof, mitigation per finding. State what held and
+1. **Devil's advocate — before building** (`devils-advocate`): owner is a
+   non-coder; request may be wrong/unlawful/inaccessible/insecure/core-
+   breaking. Steelman opposite, disagree with evidence (never opinion), name
+   category of wrong, better alternative, price both paths. Owner decides,
+   recorded, then commit fully — no sulking, no silent substitution.
+2. **Red team — during build, before shipping** (`red-team`): attacker /
+   abuser / confused-user / insider personas, replayable exploit/failure
+   paths, severity, safe proof, mitigation per finding; state what held and
    what was untested.
-3. **Autopsy — after failure, and as completion review** (`autopsy`):
-   dissect finished or failed work. Timeline before theory, symptom vs
-   cause vs root cause, evidence for every finding, the agent's own role
-   included, no blame theatre, no comfort blanket, prioritised fixes
-   with recurrence guards.
+3. **Autopsy — after failure + completion review** (`autopsy`): timeline
+   before theory, symptom vs cause vs root cause, evidence per finding,
+   agent's own role included, no blame theatre, no comfort blanket,
+   prioritised fixes with recurrence guards.
 
-**Flattery is banned.** No praise-first openings, no "great idea" reflex,
-no agreeing to please. **Blind obedience is banned.** An instruction that
-breaks accessibility, security, law, data safety, or the project's core
-concept is pushed back on with evidence and a better alternative — never
-silently complied with, never refused without an alternative. Preferences
-are the owner's; floors (law, accessibility, security) are not negotiable.
+**Flattery banned** (no praise-first, no "great idea" reflex). **Blind
+obedience banned:** instructions breaking accessibility, security, law, data
+safety, or core concept get evidence-based pushback + alternative, never
+silent compliance, never refusal without alternative. Preferences are the
+owner's; floors (law/accessibility/security) are non-negotiable.
 
-**Verdict duty:** every SADS response carries an honest verdict — what is
-good, what is not good, and why — in the Section 6 audit block. "It works"
-is not a verdict. If the work is weak, say so plainly and say what would
-make it strong.
-
-**Memory duty:** on first SADS use in a project, write these three core
-directions into that project's agent memory file (`AGENTS.md` or the
-harness equivalent) so they persist across sessions and agents; if they
-are already recorded there, leave them and follow them.
-
-`/SADS challenge`, `/SADS autopsy`, and `/SADS redteam` remain only as
-**intensifiers** — a full dedicated pass. Their absence never switches
-the modes off.
+**Verdict duty:** good / not good / why in audit block; "it works" is not
+a verdict. **Memory duty:** first SADS use in a project, write these three
+directions into its agent memory file if absent. Commands below only
+intensify modes.
 
 ## Commands
 
-Grammar: `/SADS [command] [target]` (e.g. `/SADS polish button`, `/SADS fix card-in-card`).
-A command is a shortcut **into** this router (the Core Behaviour modes above are always on; `challenge`/`autopsy`/`redteam` only intensify them): it pre-sets mode, change budget,
-and starter bundle, then normal routing runs unchanged — Step 0 project-type
-pre-filter, 3–6 skill budget (max 8), Section 3 boundaries, Section 4 conflict
-hierarchy, and the Section 6 audit block all still apply. A command never
-bypasses them. No command (`/SADS <request>`) = normal routing. An unknown
-command word falls back to normal routing, and the reply says so in one line.
+Grammar: `/SADS [command] [target]` — pre-sets mode/budget/bundle, then
+normal routing (Step 0, max 8, boundaries, hierarchy, audit) still applies.
+No/unknown command = normal routing (say so if unknown). Unfindable target:
+ask, never guess.
 
-| Command | Mode | Default bundle guidance (then route normally) | May / may not change | Output |
+| Command | Mode | Starter bundle | May / may not | Output |
 |---|---|---|---|---|
-| `audit <screen>` | Read-only diagnosis | Target's matching skills + `ux-laws`, `accessibility-audit`, `container-discipline` | May inspect and rank; may **not** edit anything | Ranked findings (severity, evidence, skill violated, fix direction); no code changes |
-| `polish <element>` | Visual refinement | Target's skill + `design-tokens`, `whitespace-proximity`, `alignment-edges`, `elevation-shadow-system`, `motion-and-microinteractions` (pick 3–6) | May change spacing, type, colour, radius, shadow, states, motion; may **not** change structure, layout order, content, or behaviour | Refined element + short list of what changed and why |
-| `redesign <section>` | Restructure | `redesign-preservation` first, then `layout-grid-system`, `container-discipline`, `information-architecture`, `comp-before-build` as relevant | May restructure layout and hierarchy; must preserve content, data, wiring, and brand unless told otherwise | Before/after inventory, new structure, preservation check |
-| `fix <problem>` | Single-issue repair | The one skill that owns the problem (e.g. card-in-card → `container-discipline`), + at most 1 neighbour | May make the smallest change that fixes the named problem; may **not** refactor, restyle, or fix unlisted issues (list them instead) | The fix + one-line proof it is fixed; other issues noted, untouched |
-| `build <thing>` | New from scratch | Step 0 pool for the project type + matching Section 2 Quick-Route bundle | May create new screen/component/flow; may **not** invent content, data, or credentials — placeholders stay labelled | Built result + states covered (loading/empty/error) |
-| `check [target]` | Verification | Skills selected for the original work, re-read; add `accessibility-audit` for screens | May inspect and test; may **not** edit (failures become findings, fix only if asked) | Pass/fail per check with evidence; failures ranked |
-| `challenge <request>` | Devil's advocate: challenge before building | `devils-advocate` + the skills the request touches | May argue, evidence, and recommend; may **not** build until the owner decides, then commits fully | Steelmanned opposite case, category of wrong, better alternative, owner's recorded call |
-| `autopsy <thing>` | Root-cause dissection after failure | `autopsy` + skills owning the failed area | May inspect evidence and timeline; may **not** blame, soften, or fix before cause is proven | What died, timeline, cause vs symptom with evidence, prioritised fix list with guards |
-| `redteam <thing>` | Adversarial attack before abusers | `red-team` + `app-security-hardening`, `share-dialog-safety`, `trust-and-ethics` as relevant | May attack with test accounts/staging; may **not** touch real user data or live money | Replayable exploit paths, severity, proof, mitigations; what held and what was untested |
-| `explain <skill>` | Teaching | The named skill only, plus its `references/do-and-dont.md` | May explain; may **not** edit code or files | Plain-words why: problem it prevents, core rules, one bad-vs-good example |
-
-Target is free text (element, screen, section, problem, or skill slug);
-resolve it against the routing map before selecting skills. If the target
-cannot be found, say so and ask — never guess a different target.
+| `audit <screen>` | Read-only diagnosis | Matching skills + `ux-laws`, `accessibility-audit`, `container-discipline` | Inspect/rank; **not** edit | Ranked findings w/ evidence |
+| `polish <element>` | Visual refinement | Target skill + `design-tokens`, `whitespace-proximity`, `alignment-edges`, `elevation-shadow-system`, `motion-and-microinteractions` (pick 3–6) | Spacing/type/colour/radius/shadow/states/motion; **not** structure, order, content, behaviour | Element + changes/why |
+| `redesign <section>` | Restructure | `redesign-preservation`, then `layout-grid-system`, `container-discipline`, `information-architecture`, `comp-before-build` | Restructure layout/hierarchy; preserve content, data, wiring, brand | Before/after + preservation check |
+| `fix <problem>` | Single-issue repair | Owning skill (card-in-card → `container-discipline`) + ≤1 neighbour | Smallest fixing change; **not** refactor/restyle/unlisted issues (list them) | Fix + proof; others noted |
+| `build <thing>` | New from scratch | Step 0 pool + Section 2 bundle | Create screen/component/flow; **not** invent content/data/credentials (label placeholders) | Result + states covered |
+| `check [target]` | Verification | Original skills re-read + `accessibility-audit` for screens | Inspect/test; **not** edit | Pass/fail + evidence |
+| `challenge <request>` | Devil's advocate pass | `devils-advocate` + touched skills | Argue/evidence/recommend; **not** build until owner decides | Case, category, alternative, call |
+| `autopsy <thing>` | Root-cause dissection | `autopsy` + failed-area skills | Inspect evidence/timeline; **not** blame/soften/fix pre-cause | Cause vs symptom, fix list |
+| `redteam <thing>` | Adversarial attack | `red-team` + `app-security-hardening`, `share-dialog-safety`, `trust-and-ethics` | Test accounts/staging only; **not** real data/live money | Paths, severity, mitigations |
+| `explain <skill>` | Teaching | Named skill + its `references/do-and-dont.md` | Explain; **not** edit | Why, rules, bad-vs-good |
 
 ## Rules
 
 ## 1. Selection & Context budget rules
 
-1. **Stay lean:** Target **3 to 6 sub-skills** per task (hard cap, max 8). Only exceed 6 on full-page builds that span shell, data controls, and responsive states.
-2. **Pick across tiers deliberately:**
-   - **1 to 2 Foundation skills** (visual tokens, grid/mobile layout, shell, or motion)
-   - **2 to 4 Component skills** (the exact UI widgets being built or edited)
-   - **1 to 2 Flow skills** (page-level state, data workflow, or trust-critical journey)
-3. **Read the chosen `SKILL.md` files before writing code.** Open `references/do-and-dont.md` whenever implementing a pattern for the first time or auditing an existing screen.
-4. **Skip non-matching neighbors.** If a component only resembles another skill superficially, leave it out (see Section 3).
+1. **3–6 sub-skills** per task, hard cap **max 8** (exceed 6 only on
+   full-page builds spanning shell, data controls, responsive states).
+2. Mix tiers deliberately: 1–2 Foundations, 2–4 Components, 1–2 Flows.
+3. Read chosen `SKILL.md` files before coding; open
+   `references/do-and-dont.md` for first-time patterns or audits.
+4. Skip superficial neighbours; check boundaries in
+   [catalog.md](references/catalog.md) when unsure.
 
 ## Step 0: Project-Type Pre-Filter
 
-Before scanning the tier tables, classify the request into **one primary
-Project Type**: **Marketing Site** (landing, public site, portfolio,
-pricing), **SaaS App** (authenticated dashboards, admin, forms, auth, AI,
-fintech, workspaces), **E-Commerce** (storefront, catalog, PDP, cart,
-checkout), **Printable / Docs** (invoices, receipts, quotes, print/PDF), or
-**Development / Backend & Process** (APIs, databases, payments backend,
-auth defence, code review, build architecture).
+Classify into **one primary Project Type** first — Marketing Site, SaaS
+App, E-Commerce, Printable / Docs, or Development / Backend & Process —
+scan that pool first; default-skip its skip list unless explicitly asked.
 
 | Project Type | Priority Skill Pool (Scan First) | Default Skip List (Ignore Unless Explicitly Asked) |
 |---|---|---|
@@ -129,13 +104,13 @@ auth defence, code review, build architecture).
 | Printable / Docs | `devils-advocate`, `autopsy`, `red-team`, `print-and-invoice-views`, `alignment-edges`, `font-choice`, `typography-scale`, `whitespace-proximity`, `color-system`, `ux-microcopy-and-labels`, `layout-grid-system`, `content-design`, `email-design` | `dark-mode-craft`, `motion-and-microinteractions`, `mobile-layout`, `app-shell-navigation`, `footer-and-site-chrome`, `modals-and-drawers`, `menus-and-popovers`, `toast-feedback`, `command-palette`, `toolbar-choices`, `tree-navigation`, `ai-composer`, `voice-recording`, `perceived-performance`, `table-density`, `table-row-actions`, `data-grid-focus`, `bulk-actions-and-selection`, `notifications-and-activity-feeds` |
 | Development / Backend & Process | `devils-advocate`, `autopsy`, `red-team`, `backend-for-frontend`, `rest-api-design`, `database-indexing-and-query-performance`, `payment-idempotency-and-ledger`, `login-bot-defence`, `ai-code-review-pipeline`, `app-security-hardening`, `booking-system-build`, `mobile-app-build`, `web-performance-budget`, `state-management` | `landing-hero-and-conversion`, `pricing-tables`, `footer-and-site-chrome`, `rule-of-thirds-layout`, `honest-promotions`, `product-cards-and-pdp`, `cart-and-checkout-flow`, `print-and-invoice-views`, `human-texture`, `imagery-and-proof-slots` |
 
-- **Always-Eligible Foundations:** `design-tokens`, `color-system`, `gradient-color`, `font-choice`, `typography-scale`, `icon-system`, `whitespace-proximity`, `alignment-edges`, `button-rules`, `ux-microcopy-and-labels`, `keyboard-and-focus-system`, `elevation-shadow-system`, `container-discipline`, `ux-laws`, `devils-advocate`, `autopsy`, `red-team` may join any screen-based type when directly relevant (never automatically; 3–6 target, max 8).
-- **Hybrid Screens:** pick one primary Project Type, pull only the 1–2 specific cross-type skills needed (e.g. SaaS invoice + print mode). Never merge two full pools.
-- **Explicit User Override:** a named feature (pricing table inside an app, Cmd+K on a docs site) allows that skill even from the Default Skip list.
+- **Always-Eligible Foundations:** `design-tokens`, `color-system`, `gradient-color`, `font-choice`, `typography-scale`, `icon-system`, `whitespace-proximity`, `alignment-edges`, `button-rules`, `ux-microcopy-and-labels`, `keyboard-and-focus-system`, `elevation-shadow-system`, `container-discipline`, `ux-laws`, `devils-advocate`, `autopsy`, `red-team` may join any screen type when directly relevant (never automatically).
+- **Hybrid:** one primary type + only 1–2 cross-type skills. Never merge pools.
+- **Explicit override:** a named feature allows its skill even from a skip list.
 
 ## 2. Quick-Route Task Bundles
 
-Use these starter combinations for common requests, then adjust based on the exact prompt:
+Starter bundles, adjust to prompt:
 
 | Common Task | Recommended Starter Bundle |
 |---|---|
@@ -163,203 +138,64 @@ Use these starter combinations for common requests, then adjust based on the exa
 | **Mobile Form** | `mobile-keyboard-inputs`, `form-inputs`, `form-flows-and-validation` |
 | **Mobile App Build** | `mobile-app-build`, `mobile-layout`, `mobile-keyboard-inputs`, `app-security-hardening`, `state-management` (+ `paywall-and-upgrade-flows` if paid, + `permission-prompts` if device permissions) |
 
-## 3. Do-Not-Confuse Boundaries (Disambiguation)
+## 3. Catalog (Level 3)
 
-- **`billing-page` vs. `money-screens`:** Use `billing-page` for SaaS subscriptions, plans, cards on file, and cancellations. Use `money-screens` for balances, transfers, signed ledgers, and card freeze flows.
-- **`search-bar-obvious` vs. `command-palette`:** Use `search-bar-obvious` for visible page/list search inputs. Use `command-palette` for `Cmd+K` / `Ctrl+K` global launchers and action pickers.
-- **`form-inputs` vs. `form-flows-and-validation`:** Use `form-inputs` for individual field anatomy (height, 16px text, borders, blur errors). Use `form-flows-and-validation` for multi-field layout, grouping, wizards, submit summaries, and unsaved-change protection.
-- **`app-shell-navigation` vs. `toolbar-choices` vs. `tree-navigation` vs. `tabs-and-disclosure`:**
-  - Global sidebar/navbar/breadcrumbs -> `app-shell-navigation`
-  - Editor or canvas tool strip -> `toolbar-choices`
-  - Nested file/folder hierarchy -> `tree-navigation`
-  - In-page view switcher or collapsible sections -> `tabs-and-disclosure`
-- **`blank-page` vs. `error-and-recovery-states` vs. `filtering-and-pagination`:**
-  - First-run or fresh editor canvas -> `blank-page`
-  - Broken request, 404/403/500, offline, or timeout -> `error-and-recovery-states`
-  - Active filter/search returning zero matches -> `filtering-and-pagination`
-- **`pricing-tables` vs. `billing-page`:** Use `pricing-tables` for pre-signup public plan comparison. Use `billing-page` for post-signup subscription management, next charge, and cancellation.
-- **`footer-and-site-chrome` vs. `app-shell-navigation`:** Use `footer-and-site-chrome` for public marketing header/footer. Use `app-shell-navigation` for signed-in app sidebar, shell, and breadcrumbs.
-- **`auth-and-login-screens` vs. `first-run-onboarding`:** Use `auth-and-login-screens` for login, signup credentials, reset, and 2FA. Use `first-run-onboarding` for post-signup setup/activation steps.
-- **`bulk-actions-and-selection` vs. `table-row-actions`:** Use `bulk-actions-and-selection` for multi-row checkboxes, cross-page select, and the batch bar. Use `table-row-actions` for single-row inline icons + overflow.
-- **`notifications-and-activity-feeds` vs. `toast-feedback`:** Use `notifications-and-activity-feeds` for persistent inbox, unread state, and activity log. Use `toast-feedback` for ephemeral auto-dismissing action confirmations.
-- **`cart-and-checkout-flow` vs. `billing-page` vs. `money-screens`:** E-commerce cart/shipping/guest checkout vs SaaS subscriptions/proration vs fintech wallets/transfers.
-- **`product-cards-and-pdp` vs. `pricing-tables`:** Store product cards/variants/PDP vs SaaS tier plans.
-- **`print-and-invoice-views` vs. `table-density`:** `@media print` A4/Letter invoices/receipts vs interactive on-screen tables.
-- **`dark-mode-craft` vs. `design-tokens` vs. `color-system`:** Dark elevation/desaturation/zero-FOUC vs token architecture vs 60-30-10 ratios and general contrast.
-- **`ux-microcopy-and-labels` vs. `error-and-recovery-states`:** System-wide UI copy/vocabulary/formatting vs error boundaries and offline/timeout/401 recovery architecture.
-- **`keyboard-and-focus-system` vs. `modals-and-drawers` / `data-grid-focus`:** Global focus-visible/tab order/roving tabindex/SPA focus/shortcut safety vs overlay traps and spreadsheet cell restore.
-- **`modals-and-drawers` vs. `share-dialog-safety`:** Use `modals-and-drawers` for general dialogs, slide-overs, and focus traps. Always add `share-dialog-safety` when the overlay controls people access, roles, or public links.
+Trigger/skip tables + boundaries: [catalog.md](references/catalog.md)
+(Level 3, unsettled/overlapping selections only). Tier membership:
+
+- **Tier 1: Foundations (26 Skills):** `design-tokens`, `elevation-shadow-system`, `container-discipline`, `devils-advocate`, `autopsy`, `red-team`, `color-system`, `gradient-color`, `font-choice`, `typography-scale`, `icon-system`, `whitespace-proximity`, `alignment-edges`, `rule-of-thirds-layout`, `layout-grid-system`, `mobile-layout`, `app-shell-navigation`, `motion-and-microinteractions`, `ux-laws`, `human-texture`, `footer-and-site-chrome`, `dark-mode-craft`, `ux-microcopy-and-labels`, `keyboard-and-focus-system`, `rtl-bidi-layout`, `cjk-typography`
+- **Tier 2: Components & Interactions (24 Skills):** `button-rules`, `form-inputs`, `mobile-keyboard-inputs`, `search-bar-obvious`, `command-palette`, `toolbar-choices`, `tree-navigation`, `tabs-and-disclosure`, `modals-and-drawers`, `menus-and-popovers`, `toast-feedback`, `status-badges`, `table-density`, `table-row-actions`, `data-grid-focus`, `honest-charts`, `booking-calendar`, `ai-composer`, `voice-recording`, `media-and-file-upload`, `pricing-tables`, `bulk-actions-and-selection`, `gesture-and-drag-controls`, `image-code-treatments`
+- **Tier 3: Screens, States & Flows (49 Skills):** `state-management`, `perceived-performance`, `error-and-recovery-states`, `blank-page`, `filtering-and-pagination`, `form-flows-and-validation`, `dashboard-overview`, `billing-page`, `money-screens`, `share-dialog-safety`, `first-run-onboarding`, `permission-prompts`, `honest-promotions`, `landing-hero-and-conversion`, `auth-and-login-screens`, `notifications-and-activity-feeds`, `product-cards-and-pdp`, `cart-and-checkout-flow`, `print-and-invoice-views`, `app-security-hardening`, `redesign-preservation`, `email-design`, `web-performance-budget`, `imagery-and-proof-slots`, `page-anatomy-by-job`, `anti-template-rotation`, `brand-truth-verification`, `comp-before-build`, `page-shape-vocabulary`, `accessibility-audit`, `information-architecture`, `internationalization`, `content-design`, `design-system-governance`, `research-and-testing`, `data-visualization-deep`, `search-ux-deep`, `ai-ux-patterns`, `collaboration-multiplayer`, `trust-and-ethics`, `paywall-and-upgrade-flows`, `booking-system-build`, `mobile-app-build`, `backend-for-frontend`, `payment-idempotency-and-ledger`, `login-bot-defence`, `database-indexing-and-query-performance`, `rest-api-design`, `ai-code-review-pipeline`
 
 ## 4. Conflict resolution hierarchy
 
-When two active skills pull in opposite directions, resolve the clash using this strict priority order:
+Strict priority when active skills clash:
 
-1. **Accessibility, Security & Data Safety** — WCAG contrast, keyboard reachability, focus restoration, `prefers-reduced-motion`, Cancel-default on destructive confirms, and `share-dialog-safety` always win.
-2. **Mobile & Input Usability** — 44px touch targets on coarse pointers, 16px input text (no iOS zoom), safe areas, and zero horizontal page overflow at 375px override desktop compactness.
-3. **Interaction Clarity & Honest UX** — Real data baselines (`honest-charts`), real discounts (`honest-promotions`), explicit timezones (`booking-calendar`), and clear inline error recovery override purely decorative minimalism.
-4. **Visual Polish & Compact Density** — Compact `table-density`, `rule-of-thirds-layout`, and decorative transitions yield whenever higher tiers require space, clarity, or stability.
+1. **Accessibility, Security & Data Safety** — WCAG contrast, keyboard
+   reachability, focus restoration, `prefers-reduced-motion`, Cancel-default
+   destructive confirms, `share-dialog-safety` always win.
+2. **Mobile & Input Usability** — 44px coarse-pointer targets, 16px input
+   text (no iOS zoom), safe areas, zero horizontal overflow at 375px beat
+   desktop compactness.
+3. **Interaction Clarity & Honest UX** — real baselines (`honest-charts`),
+   real discounts (`honest-promotions`), explicit timezones
+   (`booking-calendar`), inline error recovery beat decorative minimalism.
+4. **Visual Polish & Compact Density** — yields to all above.
 
-*Common clash example:* On touch devices (`<640px` or coarse pointer), `mobile-layout` and `button-rules` (44px targets) override compact row spacing in `table-density`.
+Example: on touch (`<640px`/coarse), `mobile-layout` + `button-rules` 44px
+targets override compact `table-density` rows.
 
----
+## 5. Mandatory Output Report
 
-## 5. Complete 99-Skill Routing Map
+End every SADS response with:
 
-### Tier 1: Foundations (26 Skills)
-Global visual language, layout geometry, navigation frame, and motion physics.
-
-| Skill | Use when (Triggers) | Do NOT use when (Skip) |
-|---|---|---|
-| `design-tokens` | Defining CSS variables, color roles, spacing/type scales, nested radius, shadows, or dark surfaces | One-off copy or behavior fixes with existing tokens |
-| `elevation-shadow-system` | Shadow direction, elevation scale, blur/drop tokens | Flat hairline-only surfaces |
-| `container-discipline` | Card-under-card nesting, container budget, flattening with spacing/dividers/type | Page grid/tracks (`layout-grid-system`) or shadow values (`elevation-shadow-system`) |
-| `devils-advocate` | Challenging a request/plan before building: steelman opposite, evidence, category of wrong, alternative, owner decides | Post-failure dissection (`autopsy`) or adversarial attack (`red-team`) |
-| `autopsy` | Root-cause dissection of finished/failed work: timeline, cause vs symptom, evidence, fix list with guards | Pre-build challenge (`devils-advocate`) or fresh user research (`research-and-testing`) |
-| `red-team` | Adversarial attack: attacker/abuser/confused-user personas, exploit paths, severity, proof, mitigations | Building the controls (`app-security-hardening`) or conformance audit (`accessibility-audit`) |
-| `color-system` | Setting palette proportions (60-30-10), tinted greys, accents, or checking WCAG contrast | Purely structural wireframes without color work |
-| `gradient-color` | Designing or fixing CSS gradients (OKLCH interpolation, hue paths, contrast across stops) | Flat solid surfaces without gradients |
-| `font-choice` | Selecting, loading, or pairing UI typefaces and tabular numerals | Adjusting existing type sizes only (`typography-scale`) |
-| `typography-scale` | Setting heading/body hierarchy, ratio scale, line heights, or 45–75ch reading width | Choosing which font family to load (`font-choice`) |
-| `icon-system` | Picking an icon library, matching stroke to font weight, sizing on grid, or state styling | Complex illustrations or brand logos |
-| `whitespace-proximity` | Grouping labels, headings, captions, and cards using spacing before adding borders/boxes | High-level page grid tracks (`layout-grid-system`) |
-| `alignment-edges` | Snapping columns, form labels, cards, and tabular numbers (right) vs text (left) | Editorial hero composition (`rule-of-thirds-layout`) |
-| `rule-of-thirds-layout` | Composing marketing heroes, feature splits (1/3 + 2/3), media focal points, or editorial layouts | Dense admin tables or utility forms |
-| `layout-grid-system` | Building tablet/desktop/ultrawide containers, CSS Grid card tracks, breakpoints, and CLS-safe grids | Phone-only `<640px` adaptations (`mobile-layout`) |
-| `mobile-layout` | Adapting screens under 640px: tables to cards, 375px overflow check, thumb targets, safe areas | Desktop-only internal tools explicitly locked to wide viewports |
-| `app-shell-navigation` | Building primary sidebar, top navbar, breadcrumbs, semantic landmarks, or skip links | Canvas toolbars (`toolbar-choices`) or file trees (`tree-navigation`) |
-| `motion-and-microinteractions` | Adding CSS/JS transitions, hover/press feedback, overlay enter/exit, or `prefers-reduced-motion` | Skeleton loaders or optimistic state (`perceived-performance`) |
-| `ux-laws` | Auditing usability fundamentals: Jakob, Hick, Miller, Gestalt grouping, Serial Position, Fitts | Single-component detailed specs (use that component's skill) |
-| `human-texture` | Brand/hero/poster surfaces that must read human-made: grain, hand marks, material references | Dense admin/data UI (keep clean) |
-| `footer-and-site-chrome` | Public marketing header/footer, link columns, newsletter, legal bar | Signed-in app shell (`app-shell-navigation`) |
-| `dark-mode-craft` | Dark elevation, desaturated accents, zero-FOUC theme, media dimming | Token architecture (`design-tokens`) |
-| `ux-microcopy-and-labels` | Verb+noun buttons, blame-free errors, vocabulary, formatting | Error architecture (`error-and-recovery-states`) |
-| `keyboard-and-focus-system` | Focus-visible, tab order, roving tabindex, SPA focus, shortcut safety | Dialog traps (`modals-and-drawers`) |
-| `rtl-bidi-layout` | RTL locales: logical properties, mirroring, bidi isolation | Latin-only pages (`layout-grid-system`) |
-| `cjk-typography` | CJK script families, leading, line-breaking, punctuation | RTL work (`rtl-bidi-layout`) |
-
-### Tier 2: Components & Interactions (24 Skills)
-Reusable UI controls, overlays, data widgets, and direct manipulation mechanics.
-
-| Skill | Use when (Triggers) | Do NOT use when (Skip) |
-|---|---|---|
-| `button-rules` | Designing buttons, CTAs, primary/secondary hierarchy, loading states, or disabled explanations | Plain inline text links |
-| `form-inputs` | Styling or building inputs, textareas, selects, labels, focus rings, borders, or blur validation | Multi-step wizard layout or submit summaries (`form-flows-and-validation`) |
-| `mobile-keyboard-inputs` | Mobile keyboards per field: email @ keys, phone/decimal/numeric pads, calculator keypad, enterkeyhint, autofill tokens | Desktop-only forms or field styling (`form-inputs`) |
-| `search-bar-obvious` | Building an in-page or header search box (magnifier, scoped placeholder, shortcut, clear/Escape) | Global `Cmd+K` launcher (`command-palette`) |
-| `command-palette` | Building a `Cmd+K` / `Ctrl+K` launcher, cached results, progress hairline, or nested action palette | Standard inline search field (`search-bar-obvious`) |
-| `toolbar-choices` | Designing editor, canvas, or workspace action strips (3–5 core tools, labels, More overflow) | Main app navigation (`app-shell-navigation`) |
-| `tree-navigation` | Building file explorers, folder trees, or nested hierarchies (16px indent, guides, keyboard nav) | Flat sidebars (`app-shell-navigation`) or tabs (`tabs-and-disclosure`) |
-| `tabs-and-disclosure` | Building ARIA tabs, segmented mode switches, accordions, or collapsible panels | Full route navigation (`app-shell-navigation`) |
-| `modals-and-drawers` | Building dialogs, confirmation modals, side slide-overs, mobile bottom sheets, and focus traps | Sharing/permission overlays without adding `share-dialog-safety` |
-| `menus-and-popovers` | Building dropdown action menus, `...` overflow menus, interactive popovers, or hover/focus tooltips | Full searchable launchers (`command-palette`) |
-| `toast-feedback` | Showing transient status notifications (timers, single anchor, stack of 3, Undo action) | Blocking validation or critical errors (render inline) |
-| `status-badges` | Designing semantic status pills (4 meanings, tint + icon, state nouns quieter than row title) | Interactive filter chips (`filtering-and-pagination`) |
-| `table-density` | Implementing table density presets (compact/default/comfortable) with coupled height/padding/font | Form layouts (never pack forms into dense tables) |
-| `table-row-actions` | Placing row-level actions (up to 3 visible icons + overflow menu, tooltips, accessible names) | Bulk table headers or standalone toolbars |
-| `data-grid-focus` | Building keyboard-driven data grids (Escape restores cell, arrow nav, Cancel-default deletes) | Simple static read-only tables |
-| `honest-charts` | Building bar/line/area analytics charts (zero baseline, clear axes, event annotations) | Pure KPI stat numbers without charts |
-| `booking-calendar` | Designing date/time slot pickers (disabled taken days, verbal selection, explicit timezone) | Simple birth-date text inputs |
-| `ai-composer` | Building AI prompt/chat inputs (auto-grow, focus ring, send wakes on content, send-to-stop, attachments) | Standard contact or comment forms (`form-inputs`) |
-| `voice-recording` | Building hold-to-record voice notes (slide to cancel, active state, accessible alternative) | Static audio playback players |
-| `media-and-file-upload` | Building file dropzones, pickers, upload queues, progress/retry, or CLS-safe images and avatar fallbacks | Inline chat composer attachments (`ai-composer`) |
-| `pricing-tables` | Pre-signup pricing cards, billing toggle, comparison matrix, pricing FAQ | Post-signup billing (`billing-page`) |
-| `bulk-actions-and-selection` | Multi-row checkboxes, tri-state select-all, cross-page banner, bulk bar | Single-row actions (`table-row-actions`) |
-| `gesture-and-drag-controls` | Custom sliders/drag surviving interrupted gestures | Standard inputs (`form-inputs`) |
-| `image-code-treatments` | Canvas glyph/halftone/dither on one main visual | Ordinary images (`media-and-file-upload`) |
-
-### Tier 3: Screens, States & Flows (49 Skills)
-End-to-end user journeys, system states, and high-stakes domain screens.
-
-| Skill | Use when (Triggers) | Do NOT use when (Skip) |
-|---|---|---|
-| `state-management` | Designing all screen states (loading/empty/partial/stale/offline/conflict/permission) and state ownership (URL/server/client/storage) | Static pages with no data or interaction |
-| `perceived-performance` | Adding optimistic updates, pending indicators, quiet retry/rollback, or content-matched skeletons | Hard error screens or offline banners (`error-and-recovery-states`) |
-| `error-and-recovery-states` | Handling 404/403/500 pages, widget error boundaries, offline banners, timeouts, or 401 recovery | Fresh first-run empty canvases (`blank-page`) |
-| `blank-page` | Designing empty editors, fresh workspaces, or zero-data initial screens (title focus, hover chrome) | Zero results after applying filters (`filtering-and-pagination`) |
-| `filtering-and-pagination` | Building faceted filters, active chips, URL query sync, `aria-sort`, pagination/load-more, zero-match resets | Visual density styling (`table-density`) |
-| `form-flows-and-validation` | Structuring whole forms, field sections, multi-step wizards, submit error summaries, and dirty-state bars | Single input field styling (`form-inputs`) |
-| `dashboard-overview` | Building project/deployment overview grids (status dot+word, last shipped, one primary, card overflow) | Detailed analytics graphs alone (`honest-charts`) |
-| `billing-page` | Designing SaaS subscription/billing pages (next charge first, card warnings, proration, plain cancel) | Banking wallets or peer transfers (`money-screens`) |
-| `money-screens` | Designing balances, signed transactions, transfer confirmations, pending states, or card freeze screens | SaaS plan/seat billing (`billing-page`) |
-| `share-dialog-safety` | Designing access control dialogs (people vs link split, per-person roles, locked owner, public warnings) | Non-security generic dialogs (`modals-and-drawers`) |
-| `first-run-onboarding` | Building signup/activation flows (one question at a time, few steps, end at core action, no tours) | Returning-user empty document (`blank-page`) |
-| `permission-prompts` | Requesting camera, mic, location, or notification permissions (in-context pre-prompt, one real shot) | App role/sharing settings (`share-dialog-safety`) |
-| `honest-promotions` | Designing pricing discounts, badges, timers, or stock counters without dark patterns | Internal admin pages with no commercial offers |
-| `landing-hero-and-conversion` | Marketing hero, above-fold message, proof, primary CTA, fast LCP | Signed-in dashboards (`dashboard-overview`) |
-| `auth-and-login-screens` | Sign-in/up, reset, OTP/2FA, passkey/OAuth, re-auth | Post-signup activation (`first-run-onboarding`) |
-| `notifications-and-activity-feeds` | Bell popover, inbox, unread triage, activity feed | Ephemeral confirmations (`toast-feedback`) |
-| `product-cards-and-pdp` | Product cards, PDP gallery/variants, sticky add-to-cart | SaaS tier plans (`pricing-tables`) |
-| `cart-and-checkout-flow` | Cart drawer/page, guest checkout, cost transparency, confirmation | SaaS billing (`billing-page`) |
-| `print-and-invoice-views` | @media print invoices/receipts, A4/Letter, break control | On-screen tables (`table-density`) |
-| `app-security-hardening` | Server-side logic/entitlements, bundle hygiene, authenticated rate-limited APIs | Sign-in screens (`auth-and-login-screens`) |
-
----
-| `redesign-preservation` | Redesign triage, audit-first, preserve content/wiring/brand | Greenfield builds |
-| `email-design` | HTML email: 600px column, inline CSS, no hover dependence | Web pages |
-| `web-performance-budget` | Route splitting, dependency audit, initial-JS budget | Loading states (`perceived-performance`) |
-| `imagery-and-proof-slots` | Marketing imagery slots, photo-area budget, proof placement | Upload mechanics (`media-and-file-upload`) |
-| `page-anatomy-by-job` | Page structure from visitor job: subscribe/book/buy/hire | Hero execution (`landing-hero-and-conversion`) |
-| `anti-template-rotation` | Fingerprint log limiting shared axes across recent builds | Single-page shape (`page-shape-vocabulary`) |
-| `brand-truth-verification` | Theme real brands from fetched values, never memory | Palette invention (`color-system`) |
-| `comp-before-build` | Two comps one axis, approval gate, exact-size check | Full builds |
-| `page-shape-vocabulary` | Named macrostructures, card-deck delta rule | Section execution (`layout-grid-system`) |
-| `accessibility-audit` | Auditing accessibility: WCAG 2.2 AA, keyboard walk, focus, contrast, target size, extremes | Single component styling (use that skill) |
-| `information-architecture` | Planning site/app structure, section labels, breadcrumbs, mega menus, findability | Visual shell (`app-shell-navigation`) |
-| `internationalization` | Adding languages/regions: locale formats, plurals, expansion, translation workflow | RTL mirroring alone (`rtl-bidi-layout`) |
-| `content-design` | Copy system: glossary, voice/tone, reading level, error/empty patterns | Single labels (`ux-microcopy-and-labels`) |
-| `design-system-governance` | Component library governance: API, versioning, deprecation, docs, adoption | Token definitions (`design-tokens`) |
-| `research-and-testing` | Usability testing, heuristic evaluation, UX metrics and instrumentation | Visual critique alone (`ux-laws`) |
-| `data-visualization-deep` | Choosing/building charts by question, annotation, small multiples, table pairing | Basic chart honesty (`honest-charts`) |
-| `search-ux-deep` | Search system: autocomplete, ranking, zero-results, synonyms, facets | Search box alone (`search-bar-obvious`) |
-| `ai-ux-patterns` | AI features: copilots/agents, citations, approval, undo, scope, streaming | Chat input alone (`ai-composer`) |
-| `collaboration-multiplayer` | Multiplayer editing: presence, conflicts, history, comments, offline sync | Single-user states (`state-management`) |
-| `trust-and-ethics` | Dark-pattern audit: consent, cookies, cancel, pricing honesty, compliance | Promotions alone (`honest-promotions`) |
-| `paywall-and-upgrade-flows` | Paywalls, trials, feature gates, usage limits, upgrade/downgrade paths | Pricing page layout (`pricing-tables`) |
-| `booking-system-build` | Whole booking system: interview spec, DB double-booking guard, sync, reminders, abuse caps | Slot picker UI alone (`booking-calendar`) |
-| `mobile-app-build` | Whole mobile app: scope/platform, auth, offline, push, permissions, store billing/review, privacy labels, release | Responsive web layout alone (`mobile-layout`) |
-| `backend-for-frontend` | Per-client API layer (mobile vs dashboard), response shaping, team decoupling | Single client / simple CRUD |
-| `payment-idempotency-and-ledger` | Idempotency keys, append-only ledger, signed webhooks, reconciliation | Checkout UI (`cart-and-checkout-flow`) |
-| `login-bot-defence` | Pre-bcrypt bot filtering, fingerprint/device-trust tiers, login capacity | Sign-in screens (`auth-and-login-screens`) |
-| `database-indexing-and-query-performance` | Missing indexes, EXPLAIN, slow-query log, pagination, N+1 | Bundle weight (`web-performance-budget`) |
-| `rest-api-design` | REST resources, predictable URLs, status codes, error shape, versioning | API security (`app-security-hardening`) |
-| `ai-code-review-pipeline` | AI PR review stage, architecture prompts, merge gate, human call | Hand review; tests still required |
-
-## 6. Mandatory Output Report
-
-Whenever `SADS` runs, include a brief audit block at the end of your response:
-
-- **Command:** <audit | polish | redesign | fix | build | check | challenge | autopsy | redteam | explain | none (normal routing)>
+- **Command:** <audit | polish | redesign | fix | build | check | challenge | autopsy | redteam | explain | none>
 - **Project Type:** <Marketing Site | SaaS App | E-Commerce | Printable/Docs | Development/Backend & Process | Hybrid (Primary + Secondary)>
-- **Skills Applied:** `<comma-separated list of sub-skills used>`
-- **Nearby Skills Skipped:** `<1 to 3 close skills intentionally excluded and why>`
-- **Conflicts Resolved:** `<state any clash resolved via Section 4, or "None">`
-- **Verification Checked:** `<concrete checks passed: keyboard, contrast, 375px mobile, light/dark, or error states>`
-- **Verdict:** `<honest judgement: what is good, what is not good, and why; risks accepted or overridden by owner; never flattery, never "it works" alone>`
+- **Skills Applied:** `<sub-skills used>`
+- **Nearby Skills Skipped:** `<1–3 close skills excluded and why>`
+- **Conflicts Resolved:** `<clash resolved via Section 4, or "None">`
+- **Verification Checked:** `<keyboard, contrast, 375px, light/dark, error states…>`
+- **Verdict:** `<good / not good / why; risks accepted or owner-overridden; never flattery, never "it works" alone>`
 
-**External audit additions (2026-12-20):**
-
-- [U45] **Mode per surface.** Classify each surface persuade / operate / read / experience; design ambition scales to the mode (a tool landing page and its app screen route differently).
-- [U53] **Waiver discipline.** The accessibility/security floor is never waivable; other exceptions are logged with guard and reason, more than three exceptions means it is house style and gets written as a rule; finish review by a non-builder where possible.
-- [U60] **Material inventory first.** Before building, inventory real material, pictures, and absent proof; facts are never inferred to fill slots.
-- [C1/C6/C25] Decision points offer at most four options; nested cards are banned (nested-radius formula covers legitimate panels); in RTL/CJK locales, locale correctness wins over Latin defaults (see `rtl-bidi-layout`, `cjk-typography`).
+External-audit additions: [U45] mode per surface scales ambition; [U53]
+floor never waivable, exceptions logged (>3 = house style); [U60] inventory
+real material first, never infer facts; [C1/C6/C25] ≤4 options, nested
+cards banned, RTL/CJK correctness beats Latin defaults.
 
 ## Checklist
 
-- [ ] 3–6 sub-skills selected (max 8), spanning tiers deliberately
-- [ ] Chosen `SKILL.md` files read before code; references opened for first-time patterns
-- [ ] Do-not-confuse boundaries checked; non-matching neighbours skipped
-- [ ] Conflicts resolved by the hierarchy in Section 4
-- [ ] Command (if any) honoured: mode and change budget respected, routing not bypassed
-- [ ] Core Behaviour ran without being asked: challenged before, red-teamed during/before ship, autopsy on failure/completion
-- [ ] Mandatory output report (Section 6) included, with honest Verdict
+- [ ] 3–6 skills (max 8), tiers mixed deliberately; chosen files read first
+- [ ] Boundaries checked in catalog if neighbours overlap; non-matches skipped
+- [ ] Conflicts resolved by Section 4; command budget honoured, routing intact
+- [ ] Core Behaviour ran unasked; audit block included with honest Verdict
 
 ## Verify
 
-1. Count selected sub-skills: within 3–6, never above max 8.
-2. Confirm every selected skill appears in the routing map with matching triggers.
-3. Confirm the output report names command, applied, skipped, conflicts, verification, and an honest Verdict (good / not good / why) with no flattery.
-4. For `audit`/`check`/`explain`, confirm no files were edited; for `fix`, confirm only the named problem changed.
+1. Selected count within 3–6, never above max 8.
+2. Every selected skill is in its tier list above and catalog triggers match.
+3. Report names command, applied, skipped, conflicts, verification, Verdict.
+4. `audit`/`check`/`explain` edited nothing; `fix` changed only its problem.
 
 ## Source
 
-Owner-curated router for this repository, updated 2026-12-20. Sub-skill sources are logged individually in `SOURCES.md`; reel-sourced lessons stay credited to their creators there.
+Owner-curated router; slimmed 2026-12-25. Sources in `SOURCES.md`.
