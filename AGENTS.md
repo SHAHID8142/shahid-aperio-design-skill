@@ -32,7 +32,9 @@ findings), `polish <element>` (visual only, no structure change),
 `check [target]` (pass/fail, no edits), `challenge <request>`
 (devil's advocate before building), `autopsy <thing>` (root-cause
 dissection after failure), `redteam <thing>` (adversarial attack),
-`explain <skill>` (plain-words why, no edits). Commands pre-set mode and starter bundle only; Step 0,
+`explain <skill>` (plain-words why, no edits), `workflow <project>`
+(chunked build: roadmap, questions, component preview, one section per
+approval gate). Commands pre-set mode and starter bundle only; Step 0,
 skill budget, conflict hierarchy, and the audit block still apply.
 Unknown command = normal routing, stated in one line. Full table:
 `skills/sads/SKILL.md` Commands.
@@ -170,6 +172,7 @@ are intensifiers only. Full text: `skills/sads/SKILL.md` Core Behaviour.
 | `database-indexing-and-query-performance` | skills/database-indexing-and-query-performance/SKILL.md | Slow queries, missing indexes, EXPLAIN checks, slow-query logging, pagination, N+1 | Frontend bundle weight (`web-performance-budget`) |
 | `rest-api-design` | skills/rest-api-design/SKILL.md | Designing REST endpoints: resources, predictable URLs, status codes, error shape, versioning | API security enforcement (`app-security-hardening`) |
 | `ai-code-review-pipeline` | skills/ai-code-review-pipeline/SKILL.md | AI review stage on every PR, architecture-focused prompts, merge gates, human final call | Hand-reviewing one change, or tests (review complements, never replaces) |
+| `chunked-build-workflow` | skills/chunked-build-workflow/SKILL.md | Multi-section build: roadmap, questions, component preview, one section per approval gate | Single fix/polish |
 
 ## Rules for agents working in this repo
 

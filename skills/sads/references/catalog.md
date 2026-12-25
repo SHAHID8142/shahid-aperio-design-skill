@@ -68,7 +68,7 @@ Reusable UI controls, overlays, data widgets, and direct manipulation mechanics.
 | `gesture-and-drag-controls` | Custom sliders/drag surviving interrupted gestures | Standard inputs (`form-inputs`) |
 | `image-code-treatments` | Canvas glyph/halftone/dither on one main visual | Ordinary images (`media-and-file-upload`) |
 
-### Tier 3: Screens, States & Flows (49 Skills)
+### Tier 3: Screens, States & Flows (50 Skills)
 End-to-end user journeys, system states, and high-stakes domain screens.
 
 | Skill | Use when (Triggers) | Do NOT use when (Skip) |
@@ -122,6 +122,7 @@ End-to-end user journeys, system states, and high-stakes domain screens.
 | `database-indexing-and-query-performance` | Missing indexes, EXPLAIN, slow-query log, pagination, N+1 | Bundle weight (`web-performance-budget`) |
 | `rest-api-design` | REST resources, predictable URLs, status codes, error shape, versioning | API security (`app-security-hardening`) |
 | `ai-code-review-pipeline` | AI PR review stage, architecture prompts, merge gate, human call | Hand review; tests still required |
+| `chunked-build-workflow` | Multi-section build sequence: roadmap, questions, component preview, one section per approval gate | Single fix/polish; one component alone |
 
 ## 3. Do-Not-Confuse Boundaries (Disambiguation)
 

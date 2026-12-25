@@ -1,0 +1,169 @@
+---
+name: chunked-build-workflow
+description: Build websites and apps in approved chunks, never one leap — roadmap and docs first, missing-info questions, component plan as a single HTML preview for owner review, approved components reused as-is, then one section at a time (frontend, backend, CMS, polish, responsive, audit, verify, try-to-break) with an approval gate before the next section. Use when starting or continuing any multi-section build for a non-coder owner.
+---
+
+# Chunked build workflow
+
+Tier 3 screen/flow skill. The failure this prevents: owner describes a
+site, agent builds the whole thing in one leap — frontend, backend,
+everything — then the owner must fix it piece by piece, discovering
+wrong assumptions at the most expensive moment. The fix is a barrier:
+plan first, preview components, then build **one section at a time**,
+finish it completely, prove it, and stop for approval. The agent never
+jumps ahead. Speed comes from not rework­ing, not from leaping.
+
+For the explained do / don't version — how to design it and how not to,
+with reasons and examples — read
+[references/do-and-dont.md](references/do-and-dont.md) alongside this skill.
+
+## When to use
+
+**Use when:**
+
+- Starting any website/app with more than one section or screen, or
+  resuming one mid-build.
+- Owner gives a brief ("a cleaning shop website like this") and expects
+  a finished product.
+- A previous one-leap build needs restructuring into reviewable chunks.
+
+**Do NOT use when:** a single named fix/polish (use `/SADS fix` /
+`/SADS polish`), one component alone (its owning skill, e.g.
+`button-rules`), whole mobile-app store/release map (use
+`mobile-app-build`), or booking-system specifics (use
+`booking-system-build`). This skill owns the *sequence and gates*;
+other skills own each slice's craft.
+
+## Rules
+
+1. **Roadmap and documentation before any code.** First deliverable is
+   a written plan, not a page: goal, pages/sections in build order,
+   components needed, data/CMS shape, backend pieces, deploy target,
+   risks, and what v1 refuses to do. Check existing project docs first
+   (README, AGENTS.md, briefs, prior decisions) and follow or explicitly
+   challenge them — never silently contradict recorded decisions.
+   [Enhancement] Keep the roadmap in the repo (e.g. `docs/ROADMAP.md`)
+   so any agent/session resumes from the same plan.
+2. **Ask the missing-info questions before building.** Batch them once,
+   plain words, grouped: audience/users, target/conversion goal,
+   content (real text/images or placeholders?), deploy where, domain,
+   backend/CMS choice, SEO plan, languages, budget/deadline, must-have
+   vs later. [Enhancement] Offer a recommended default per question so
+   the owner can answer "your choice" fast; record every answer and
+   every default taken in the roadmap. Never invent content, prices,
+   testimonials, or credentials to fill gaps — label placeholders.
+3. **Component plan as one HTML preview file.** Before the real site,
+   show the building blocks in a single self-contained HTML file the
+   owner can open: buttons (all states), cards, inputs, navbar, hero
+   pattern, each section type, footer, type scale, colours, spacing.
+   This is the wireframe-with-real-design step: owner reviews,
+   refines, approves. [Enhancement] Preview uses the real tokens and
+   real component code/markup, not a picture of them, so approval
+   means something.
+4. **Approved components are reused as-is — this is a rule.** What the
+   owner approved in the preview is what ships in the site: same
+   markup, tokens, states, behaviour. No silent redesign during
+   assembly, no second button style invented on page three. If a
+   section genuinely needs a variant, show the variant, get approval,
+   add it to the preview/library, then use it.
+5. **Build one section at a time, in page order.** Navbar, then hero,
+   then trust strip, then each section, footer last (or the roadmap's
+   order). One chunk = one section/screen/flow the owner can see and
+   judge whole. [Enhancement] Chunk sizing: if a chunk needs more than
+   one sitting or touches unrelated areas, split it; if two chunks
+   cannot be judged separately, merge them. Never parallel-build
+   unapproved sections "to save time".
+6. **Each section is finished completely before reporting.** Frontend,
+   backend, CMS/data connection, UI polish, UX details, responsive
+   (mobile/tablet/desktop), states (loading/empty/error), accessibility
+   basics, and content wiring — all of it, for that section only.
+   A pretty section with fake data and no error state is not done;
+   it is a demo. Placeholder content stays labelled as placeholder.
+7. **Audit, verify, try to break — then report.** Before the gate:
+   self-audit against the selected SADS skills, verify by actually
+   running/rendering (not by reading code and hoping), and red-team
+   the chunk (broken input, empty CMS, slow network, tiny screen,
+   keyboard only, double submit). Fix what breaks. Report what was
+   checked with evidence, what is untested, and the honest verdict.
+8. **Approval gate: stop and wait.** End each chunk with the gate
+   format below and **stop**. Owner approves, or gives corrections.
+   Never start the next section without approval — not "while waiting",
+   not scaffolding it, not "just the structure". The barrier is the
+   point: owner attention is spent on one finished thing at a time.
+9. **Correction loop stays inside the chunk.** Corrections are applied
+   to the current section, re-verified, re-reported at the same gate.
+   If a correction changes an approved component, update the preview/
+   library and every already-approved use, and say so. [Enhancement]
+   After two correction rounds on the same point, stop guessing:
+   show 2–3 concrete options (rendered, not described) and let the
+   owner pick.
+10. **State file makes resume safe.** [Enhancement] Keep a build state
+    file (e.g. `docs/BUILD-STATE.md`): roadmap link, chunk list with
+    status (pending / in progress / awaiting approval / approved /
+    corrected), decisions and defaults taken, approved component list,
+    open questions. Update it at every gate. A new session/agent reads
+    it first and continues from the gate, never restarts or re-leaps.
+11. **Exceptions are narrow and named.** Tiny fixes (typo, broken link,
+    one-line bug) skip the full workflow but still get verified and
+    reported. Owner may explicitly waive a gate ("build all, I'll
+    review after") — record the waiver and its risk in the state file;
+    a waiver for one chunk is not a waiver for the project. Floors
+    (accessibility, security, law, data safety) are never waived by
+    chunking or by hurry.
+12. **Anti-patterns — refuse these shapes.** Whole-site one-leap build;
+    backend for sections not yet approved; preview approved then
+    redesigned in assembly; "done" reported from code-reading without
+    rendering; next section started during the gate; corrections
+    applied silently to approved sections; roadmap written after the
+    build to justify it. Each one recreates the fix-it-piece-by-piece
+    trap this skill exists to prevent.
+
+## Approval gate format
+
+```text
+Chunk N of M: <section> — ready for your approval
+Built: <what, frontend/backend/CMS, real or placeholder content>
+Checked: <rendered sizes, states, keyboard, audit, break attempts>
+Not checked / risks: <honest list>
+Verdict: <good / not good / why>
+Next chunk (not started): <section>
+Reply: approve / corrections…
+```
+
+## Checklist
+
+- [ ] Roadmap written before code; existing docs checked
+- [ ] Missing-info questions asked once, answers/defaults recorded
+- [ ] Component preview HTML shown, refined, approved
+- [ ] Approved components reused as-is; variants re-approved
+- [ ] One section per chunk, page order, nothing built ahead
+- [ ] Section complete: frontend + backend + CMS + polish + responsive + states
+- [ ] Audited, verified by rendering, try-to-break attempted
+- [ ] Gate report sent; stopped; waiting for approval
+- [ ] Corrections looped inside chunk; component changes propagated
+- [ ] State file current at every gate
+
+## Verify
+
+1. Point at the roadmap and state file; chunk list, statuses, and
+   decisions match reality; no section exists that is not in the plan.
+2. Compare shipped components against the approved preview: same
+   markup/tokens/states; every variant has an approval record.
+3. Render the current chunk at mobile/tablet/desktop with real and
+   empty CMS data; loading/empty/error states honest, no fake success.
+4. Confirm nothing beyond the current chunk was built: next section
+   absent or untouched since its gate, per state file timestamps.
+5. [Enhancement] Fresh agent/session test: from roadmap + state file
+   alone, the next step and its gate are unambiguous.
+
+## Source
+
+Owner request (Shahidul, 2026-12-25, Bengali): agents build the whole
+site in one leap and he must fix it piece by piece; required workflow
+is roadmap/documentation, missing-info questions, component plan as an
+HTML preview, approved components reused as-is, one section at a time
+finished completely (frontend/backend/CMS/polish/responsive/audit/
+verify/try-to-break), approval gate before the next section, never
+jump ahead. Chunk sizing, definition-of-done, gate format, correction
+loop, state file, and exceptions developed from that spec; added
+specifics marked [Enhancement].

@@ -40,6 +40,7 @@ the audit report still apply.
 | `/SADS autopsy <thing>` | Full autopsy pass (always on after failure/completion; this intensifies it). |
 | `/SADS redteam <thing>` | Full red-team pass (always on before shipping; this intensifies it). |
 | `/SADS explain <skill>` | Why a rule exists, in plain words. |
+| `/SADS workflow <project>` | Chunked build: roadmap, questions, component preview, one section per approval gate. |
 
 No command means normal routing; an unknown command falls back to
 normal routing and says so.
@@ -111,7 +112,7 @@ and open the linked `SKILL.md` when a task matches.
 
 ## Skills
 
-1 umbrella router + 99 sub-skills.
+1 umbrella router + 100 sub-skills.
 
 > **`sads` — the umbrella command.** Say `SADS` or `/SADS` and the agent
 > routes to the matching sub-skills below and applies them together.
@@ -230,6 +231,7 @@ and open the linked `SKILL.md` when a task matches.
 | [database-indexing-and-query-performance](skills/database-indexing-and-query-performance/SKILL.md) | Indexes before full-table scans bite: query-shaped indexes, EXPLAIN checks, slow-query logging, pagination. | The Faction Group LLC reel, 2026-08-30 |
 | [rest-api-design](skills/rest-api-design/SKILL.md) | Predictable REST APIs: resources not actions, honest status codes, consistent errors and formats, careful change. | Cloud X Berry reel, 2026-10-14 |
 | [ai-code-review-pipeline](skills/ai-code-review-pipeline/SKILL.md) | AI reviewer on every PR, prompted for architecture not syntax, merge gated on review, human decides. | The Faction Group LLC reel, 2026-06-06 |
+| [chunked-build-workflow](skills/chunked-build-workflow/SKILL.md) | Build in approved chunks, never one leap: roadmap, questions, component HTML preview reused as-is, one section finished + audited + break-tested per approval gate. | Owner request, 2026-12-25 |
 
 ## How a new skill is added
 
