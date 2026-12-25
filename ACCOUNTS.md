@@ -42,6 +42,8 @@ even when individual links work — that limit is noted per account.
 | Motion Ui Interface | Facebook | https://facebook.com/profile.php?id=61594927554160 | Micro-interaction / motion design reels | Individual links only so far | 2026-12-25 |
 | hayder.developer | Facebook | https://facebook.com/profile.php?id=61594963897275 | Vibe-coding app security reels | Individual links only so far | 2026-12-25 |
 
+| Artem Techman | Facebook | https://facebook.com/profile.php?id=61592622634077 | AI engineering / vibe-coding process reels | Individual links only so far | 2026-12-25 |
+
 ## Owner accounts (saved collections)
 
 - Owner's second Facebook account holds saved reels/collections

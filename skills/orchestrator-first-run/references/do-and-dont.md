@@ -74,6 +74,27 @@ resume.
 **Why:** Re-asking is the fastest way to make the owner stop
 using the system.
 
+## Engineer ladder (Artem Techman merge)
+
+**Do:** Write the stack decision before code, brief each chunk as
+context / task / constraints / expected proof, and stop for
+named-target owner approval before anything destructive.
+**Don't:** Answer "what stack?" with the AI tool's name, brief
+with "build this, make no mistakes", or let "clean up" drop a
+production table.
+**Why:** The owner manages the system only when decisions live
+in files he can read; quiet agent decisions are where wrong
+auth, wrong database, and dropped tables come from.
+
+**Do:** Ground API work in current official docs (MCP, web, or
+vendored — transport is [Enhancement], currency is the rule),
+gate changes with CI tests + review, and let monitoring open a
+fix PR that re-enters at Gate.
+**Don't:** Code deprecated methods from training memory, ship
+untested on a Friday, or auto-merge an agent's production fix.
+**Why:** Stale memory hallucinates confidently; tests, review,
+and a human gate are what turn a generated fix into a safe one.
+
 ## Bad vs Good
 
 Bad — one-leap guess, no interview, no phase:

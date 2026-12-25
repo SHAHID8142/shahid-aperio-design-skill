@@ -139,7 +139,26 @@ per `agent-handoff-and-logs` first, then enter at its phase).
     log, handoff, next action) so any agent/model resumes at
     the exact phase. Resuming never re-runs the interview or
     re-asks answered questions.
-12. **Anti-patterns — refuse these shapes.** See `## Anti-patterns` below.
+12. **Engineer ladder, not vibe leap.** Before code, the stack is
+    decided and written (framework, database, auth, integrations)
+    in `docs/PROJECT.md`/`docs/DECISIONS.md` — "the AI tool" is
+    never the stack answer. Design follows written tokens/
+    conventions (`design-tokens`, component preview), APIs follow
+    current official docs, not memory (`verification-gates`).
+    Every chunk brief is structured: context, task, constraints,
+    expected output/proof. At a real decision point (queue, auth
+    strategy, database) the agent asks until it has enough
+    context instead of deciding quietly. Destructive actions
+    (drop/delete/migrate production data, force-push, mass
+    rename) need explicit owner approval naming the target,
+    every time. Ship needs CI tests + review on the change
+    (`testing-qa-automation`, `ai-code-review-pipeline`,
+    `cicd-observability`) and production error monitoring
+    (`ship-safely`). [Enhancement] Docs may arrive via MCP,
+    web, or vendored files — the requirement is current docs
+    checked, not one transport; monitoring may open a fix PR,
+    never auto-merge it, and the fix re-enters at Gate.
+13. **Anti-patterns — refuse these shapes.** See `## Anti-patterns` below.
 ## Phase table
 
 ```text
@@ -170,6 +189,7 @@ Ship       All chunks gated         Live verified, rollback named,
 - [ ] Only current phase's skills loaded (3–6, max 8)
 - [ ] Exit check passed with evidence before advancing
 - [ ] Instructions one line / one job / checkable; recovery named
+- [ ] Stack written before code; chunk brief structured; destructive actions owner-approved; CI + monitoring named
 
 ## Anti-patterns
 
@@ -177,6 +197,7 @@ Ship       All chunks gated         Live verified, rollback named,
 - Building during the interview; `PROJECT.md` living only in the chat.
 - An old project "scanned" by rewriting it; answered questions re-asked on resume.
 - Phase claimed done with no exit-check evidence, or a phase skipped outright.
+- "Build me an app, make no mistakes" briefs; stack = the AI tool's name; destructive action taken on a vague "clean up"; auto-fix merged without gate.
 - All skills loaded "for the whole project"; vague "make it premium" instructions a weak model cannot check; defaults taken silently.
 
 ## Verify
@@ -193,6 +214,10 @@ Ship       All chunks gated         Live verified, rollback named,
    with a checkable condition and a named recovery step.
 6. Resume test: stop at a gate, new session enters at recorded
    phase without re-interviewing.
+7. Ladder test: ask "what stack is this on, where does it run,
+   what breaks first?" — answers come from PROJECT/DECISIONS
+   files, not the agent's memory; a vague "clean up unused
+   tables" stops for named-target approval, drops nothing.
 
 ## Source
 
@@ -203,3 +228,14 @@ workflow, design, when to pause, what to follow or drop — robust
 enough that even a low-end model works well. Plan approved by
 owner 2026-12-25. Added specifics (detection checks, defaults,
 exit checks, recovery steps) marked [Enhancement].
+
+Merged 2026-12-25 from Artem Techman reel (posted 2026-12-18,
+caption + transcript read): the vibe-coder-to-engineer ladder
+(stack/architecture doc before code, custom design skills/tokens,
+real docs over stale training data, structured briefs, ask-until-
+context, approval on destructive calls, CI + agent review,
+production error monitoring) as rule 12. Most rungs already
+existed in SADS skills named there; structured brief, explicit
+destructive-approval, and fix-PR-never-auto-merge guardrails
+added, transport/gating specifics marked [Enhancement]. The
+reel's gated blueprint offer was not taken.
