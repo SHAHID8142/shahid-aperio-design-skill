@@ -193,6 +193,7 @@ auto-update without permission.
 | `agent-handoff-and-logs` | skills/agent-handoff-and-logs/SKILL.md | Multi-session/multi-agent continuity: log, decisions, handoff, sign-off, verified resume, change propagation to docs, log archiving | Single-session fix |
 | `orchestrator-first-run` | skills/orchestrator-first-run/SKILL.md | First SADS use: interview new / scan old project, PROJECT.md, phase state machine | Already-phased project; end-user onboarding |
 | `ship-safely` | skills/ship-safely/SKILL.md | Ship/deploy/launch: unknown decisions surfaced with defaults+costs, environments, secrets, domain/DNS/SSL, hosting, restore-tested backups, monitoring/alerts, legal/SEO, payments live, email deliverability, rollback, first-week watch | Chunk verification (`verification-gates`) |
+| `seo-build` | skills/seo-build/SKILL.md | SEO setup/audit/content/local: eligibility, canonical/hreflang/sitemap/robots, people-first content, supported schema, CWV field, GBP, Search Console workflow, AI-search honesty, spam guardrails | Launch (`ship-safely`); speed (`web-performance-budget`) |
 
 ## Rules for agents working in this repo
 

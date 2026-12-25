@@ -33,6 +33,12 @@ even when individual links work — that limit is noted per account.
 | The Faction Group LLC | Facebook | (via individual reel links) | Production/dev engineering reels | QUEUED for full account sweep (Shahidul, 2026-12-24) | 2026-12-24 |
 | Harun R. Rayhan | Facebook | (via individual reel links) | Vibe-coding app security reels (Bengali) | QUEUED for full account sweep (Shahidul, 2026-12-24) | 2026-12-24 |
 
+| Edward Sturm | Facebook | (via individual reel links) | SEO reels | Individual links only so far | 2026-12-25 |
+| Borja Obeso | Facebook | (via individual reel links) | SEO reels | Individual links only so far | 2026-12-25 |
+| ChitChat Marketing LLC | Facebook | (via individual reel links) | SEO reels | Individual links only so far | 2026-12-25 |
+| HeyTony | Facebook | (via individual reel links) | SEO reels | Individual links only so far | 2026-12-25 |
+| Tony Does Local SEO | Facebook | (via individual reel links) | SEO reels | Individual links only so far | 2026-12-25 |
+
 ## Owner accounts (saved collections)
 
 - Owner's second Facebook account holds saved reels/collections

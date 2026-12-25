@@ -26,27 +26,6 @@ Example: youtube shorts link format
 
 ---
 
-- https://www.facebook.com/share/r/1CXQcDmhov/ | SEO reel (owner batch 2026-12-25)
-- https://www.facebook.com/share/r/1ELKTNbVAi/ | SEO reel (owner batch 2026-12-25)
-- https://www.facebook.com/share/r/1HbHKcYR4Y/ | SEO reel (owner batch 2026-12-25)
-- https://www.facebook.com/share/r/1AH6WLmF68/ | SEO reel (owner batch 2026-12-25)
-- https://www.facebook.com/share/r/1HjnabiJsx/ | SEO reel (owner batch 2026-12-25)
-- https://www.facebook.com/share/r/1CsDAv8qHi/ | SEO reel (owner batch 2026-12-25)
-- https://www.facebook.com/share/r/1Fo2LSKUwM/ | SEO reel (owner batch 2026-12-25)
-- https://www.facebook.com/share/r/1K2F85HYpB/ | SEO reel (owner batch 2026-12-25)
-- https://www.facebook.com/share/r/1FYomzKeHw/ | SEO reel (owner batch 2026-12-25)
-- https://www.facebook.com/share/r/1csxYPj9oo/ | SEO reel (owner batch 2026-12-25)
-- https://www.facebook.com/share/r/1GFnxXQH38/ | SEO reel (owner batch 2026-12-25)
-- https://www.facebook.com/share/r/19EXEUfQT4/ | SEO reel (owner batch 2026-12-25)
-- https://www.facebook.com/share/r/1AG8RRzbkn/ | SEO reel (owner batch 2026-12-25)
-- https://www.facebook.com/share/r/18r11KDV1G/ | SEO reel (owner batch 2026-12-25)
-- https://www.facebook.com/share/r/1Kgsv33crs/ | SEO reel (owner batch 2026-12-25)
-- https://www.facebook.com/share/r/1N9w3XAZXg/ | SEO reel (owner batch 2026-12-25)
-- https://www.facebook.com/share/r/1E9TL9dr5W/ | SEO reel (owner batch 2026-12-25)
-- https://www.facebook.com/share/r/19EHy8RVzc/ | SEO reel (owner batch 2026-12-25)
-- https://www.facebook.com/share/r/1CYkwkB6wm/ | SEO reel (owner batch 2026-12-25)
-- https://www.facebook.com/share/r/1LAcJ325Kj/ | SEO reel (owner batch 2026-12-25)
-- https://www.facebook.com/share/v/1DsZtmvaAM/ | SEO reel (owner batch 2026-12-25)
 
 ## Processed (Agent-Managed Log)
 
@@ -114,3 +93,24 @@ Example: youtube shorts link format
 | 2026-12-25 | `NEW` | `rest-api-design` | https://www.facebook.com/reel/960174057144522/ | Cloud X Berry 8 API laws; caption+chapters only. |
 | 2026-12-25 | `MERGE` | `app-security-hardening` | https://www.facebook.com/reel/3293635037482070/ | Faction Group Cloudflare origin IP; caption only. |
 | 2026-12-25 | `MERGE` | `app-security-hardening` | https://www.facebook.com/reel/1808416697004759/ | Harun R. Rayhan fake signup; IP-ban gap flagged. |
+| 2026-12-25 | `MERGE` | `seo-build` | https://www.facebook.com/reel/1872624220388012/ | Edward Sturm: Search Console striking-distance queries; caption-only; heuristic flagged. |
+| 2026-12-25 | `MERGE` | `seo-build` | https://www.facebook.com/reel/1146901971247768/ | Edward Sturm: commercial-intent query filter; caption-only; stuffing/slug risk flagged, mechanics not merged. |
+| 2026-12-25 | `MERGE` | `seo-build` | https://www.facebook.com/reel/1580786497428251/ | Avi Grondin: long-question low-CTR mining; regex gated; traffic claim unverified. |
+| 2026-12-25 | `MERGE` | `seo-build` | https://www.facebook.com/reel/1683804873400897/ | Borja Obeso: power pages internal linking; exact-match anchor not merged; figure correlation. |
+| 2026-12-25 | `MERGE` | `seo-build` | https://www.facebook.com/reel/5645574455666713/ | ChitChat Marketing LLC: information-gain expert interview; hype claims flagged. |
+| 2026-12-25 | `MERGE` | `seo-build` | https://www.facebook.com/reel/1892191572327646/ | Edward Sturm: Search Console Insights prioritisation; incomplete-data/privacy flagged. |
+| 2026-12-25 | `MERGE` | `seo-build` | https://www.facebook.com/reel/1438037618120587/ | Borja Obeso: ghost-query dedicated page decision; thin-page risk flagged. |
+| 2026-12-25 | `MERGE` | `seo-build` | https://www.facebook.com/reel/1157020660372043/ | Borja Obeso: traffic-drop diagnosis date/scope/policy; update count unverified, not merged. |
+| 2026-12-25 | `MERGE` | `seo-build` | https://www.facebook.com/reel/1019342027422036/ | Edward Sturm: genuine forum mentions; spam/disclosure guardrails. |
+| 2026-12-25 | `MERGE` | `seo-build` | https://www.facebook.com/reel/2748149445635273/ | Mayank Sahu: SERP intent-format check; coined label, snapshot limits flagged. |
+| 2026-12-25 | `MERGE` | `seo-build` | https://www.facebook.com/reel/1513633313948457/ | ChitChat Marketing LLC: question-query mining + missing-info; gated regex/prompt. |
+| 2026-12-25 | `SKIP` | `seo-build` | https://www.facebook.com/reel/1824171783048261/ | Veerander Chowdary: free dofollow backlink list; merged as anti-pattern/link-spam warning only. |
+| 2026-12-25 | `MERGE` | `seo-build` | https://www.facebook.com/reel/1894472615067654/ | Gobig Systems, Inc.: low-click term mining; ranking anecdote unverified. |
+| 2026-12-25 | `MERGE` | `seo-build` | https://www.facebook.com/reel/2435905896942686/ | DylanolivaGrows: GBP checklist; caption-only; competitor-category copying not merged. |
+| 2026-12-25 | `MERGE` | `seo-build` | https://www.facebook.com/reel/1868724090833758/ | Braxton Bruzzy: pre-ship SEO baseline; alt/H1/robots corrected. |
+| 2026-12-25 | `MERGE` | `seo-build` | https://www.facebook.com/reel/1908835443577307/ | Tony Does Local SEO: local prominence beyond GBP; guarantee claim flagged. |
+| 2026-12-25 | `SKIP` | `seo-build` | https://www.facebook.com/reel/2905527359833469/ | HeyTony: UNREADABLE teaser caption, no transcript; no lesson taken. |
+| 2026-12-25 | `SKIP` | `seo-build` | https://www.facebook.com/reel/791596476905441/ | HeyTony: PARTIAL media-summary only, SEO/AIO/GEO/AEO contrast; definitions not merged. |
+| 2026-12-25 | `SKIP` | `seo-build` | https://www.facebook.com/reel/28888477217451586/ | HeyTony: UNREADABLE caption claim only, no transcript; figure unverified. |
+| 2026-12-25 | `MERGE` | `seo-build` | https://www.facebook.com/reel/2006837933324472/ | Ghulam Ali - GM: competitor citation mining + NAP consistency; absolutist claims flagged. |
+| 2026-12-25 | `MERGE` | `seo-build` | https://www.facebook.com/reel/1176103201782512/ | HeyTony: earned local links/trust; anecdotes and authority-score claims flagged. |

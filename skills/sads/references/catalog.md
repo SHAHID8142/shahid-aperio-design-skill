@@ -4,7 +4,7 @@ Level 3 reference for the `sads` router. Load only when Step 0 pools and
 bundles do not settle a selection, two candidate skills overlap, or a
 trigger/skip boundary must be checked. Never load by default.
 
-## 5. Complete 105-Skill Routing Map
+## 1. Complete 106-Skill Routing Map
 
 ### Tier 1: Foundations (27 Skills)
 Global visual language, layout geometry, navigation frame, and motion physics.
@@ -26,7 +26,7 @@ Global visual language, layout geometry, navigation frame, and motion physics.
 | `whitespace-proximity` | Grouping labels, headings, captions, and cards using spacing before adding borders/boxes | High-level page grid tracks (`layout-grid-system`) |
 | `alignment-edges` | Snapping columns, form labels, cards, and tabular numbers (right) vs text (left) | Editorial hero composition (`rule-of-thirds-layout`) |
 | `rule-of-thirds-layout` | Composing marketing heroes, feature splits (1/3 + 2/3), media focal points, or editorial layouts | Dense admin tables or utility forms |
-| `layout-grid-system` | Building tablet/desktop/ultrawide containers, CSS Grid card tracks, breakpoints, and CLS-safe grids | Phone-only `<640px` adaptations (`mobile-layout`) |
+| `layout-grid-system` | Building containers/grid tracks/breakpoints at `>=640px` (tablet, desktop, ultrawide) and CLS-safe grids | Phone-only `<640px` adaptations (`mobile-layout`) |
 | `mobile-layout` | Adapting screens under 640px: tables to cards, 375px overflow check, thumb targets, safe areas | Desktop-only internal tools explicitly locked to wide viewports |
 | `app-shell-navigation` | Building primary sidebar, top navbar, breadcrumbs, semantic landmarks, or skip links | Canvas toolbars (`toolbar-choices`) or file trees (`tree-navigation`) |
 | `motion-and-microinteractions` | Adding CSS/JS transitions, hover/press feedback, overlay enter/exit, or `prefers-reduced-motion` | Skeleton loaders or optimistic state (`perceived-performance`) |
@@ -69,7 +69,7 @@ Reusable UI controls, overlays, data widgets, and direct manipulation mechanics.
 | `gesture-and-drag-controls` | Custom sliders/drag surviving interrupted gestures | Standard inputs (`form-inputs`) |
 | `image-code-treatments` | Canvas glyph/halftone/dither on one main visual | Ordinary images (`media-and-file-upload`) |
 
-### Tier 3: Screens, States & Flows (54 Skills)
+### Tier 3: Screens, States & Flows (55 Skills)
 End-to-end user journeys, system states, and high-stakes domain screens.
 
 | Skill | Use when (Triggers) | Do NOT use when (Skip) |
@@ -128,8 +128,9 @@ End-to-end user journeys, system states, and high-stakes domain screens.
 | `cms-build` | Client-editable CMS: collections, real uploads, global settings, AI copy-prompt button, auth/roles, draft/publish, inquiries, SEO, backups | Hosted SaaS CMS chosen; upload widget alone (`media-and-file-upload`) |
 | `orchestrator-first-run` | First SADS use / `/SADS start`: new-project interview, old-project scan, phase state machine | Project already phased (`chunked-build-workflow`); end-user onboarding (`first-run-onboarding`) |
 | `ship-safely` | Ship phase / any deploy: unknown decisions surfaced, environments, secrets, domain/DNS/SSL, hosting costs, restore-tested backups, migrations, monitoring/alerts, privacy/legal/SEO, payments live switch, email SPF/DKIM/DMARC, storage/jobs, rollback, launch + first-week checks | Chunk code verification (`verification-gates`); store release (`mobile-app-build`) |
+| `seo-build` | SEO setup/audit/content/local: crawl-index eligibility, canonical/hreflang/sitemap/robots, people-first content/E-E-A-T, supported structured data, CWV field data, GBP/local, Search Console striking-distance, AI Overviews eligibility, spam-policy guardrails | Launch/deploy (`ship-safely`); speed engineering (`web-performance-budget`); content voice (`content-design`) |
 
-## 3. Do-Not-Confuse Boundaries (Disambiguation)
+## 2. Do-Not-Confuse Boundaries (Disambiguation)
 
 - **`billing-page` vs. `money-screens`:** Use `billing-page` for SaaS subscriptions, plans, cards on file, and cancellations. Use `money-screens` for balances, transfers, signed ledgers, and card freeze flows.
 - **`search-bar-obvious` vs. `command-palette`:** Use `search-bar-obvious` for visible page/list search inputs. Use `command-palette` for `Cmd+K` / `Ctrl+K` global launchers and action pickers.
@@ -155,3 +156,21 @@ End-to-end user journeys, system states, and high-stakes domain screens.
 - **`ux-microcopy-and-labels` vs. `error-and-recovery-states`:** System-wide UI copy/vocabulary/formatting vs error boundaries and offline/timeout/401 recovery architecture.
 - **`keyboard-and-focus-system` vs. `modals-and-drawers` / `data-grid-focus`:** Global focus-visible/tab order/roving tabindex/SPA focus/shortcut safety vs overlay traps and spreadsheet cell restore.
 - **`modals-and-drawers` vs. `share-dialog-safety`:** Use `modals-and-drawers` for general dialogs, slide-overs, and focus traps. Always add `share-dialog-safety` when the overlay controls people access, roles, or public links.
+
+- **`design-tokens` vs. `color-system` / `typography-scale` / `elevation-shadow-system` / `dark-mode-craft`:** `design-tokens` owns token naming/storage/architecture only; the neighbour owns the values (palette ratios, type ratio, shadow scale, dark treatment). Load both only when defining a whole system, not for a single value change.
+- **`honest-charts` vs. `data-visualization-deep` vs. `dashboard-overview`:** Basic chart honesty (zero baseline, axes) vs choosing/annotating chart types across a report vs overview card layout/status. KPI number formatting alone has no owning skill yet — use `ux-microcopy-and-labels` formatting + `alignment-edges` tabular alignment and say so.
+- **`search-bar-obvious` vs. `search-ux-deep` vs. `filtering-and-pagination`:** Field anatomy vs search system (ranking, synonyms, zero-results) vs facet/sort/page state. A search results page usually needs the second plus the third, not the first alone.
+- **`ai-composer` vs. `ai-ux-patterns`:** Input component vs trust behaviour (citations, approval, undo, scope, streaming). Any AI that acts on user data needs `ai-ux-patterns` even if the composer looks finished.
+- **`state-management` vs. `perceived-performance` vs. `error-and-recovery-states` vs. `blank-page`:** Which states exist and who owns them vs making waits feel fast (optimistic/skeleton) vs failure recovery vs first-run emptiness. Zero filter results belong to `filtering-and-pagination`, not `blank-page`.
+- **`pricing-tables` vs. `paywall-and-upgrade-flows` vs. `billing-page` vs. `honest-promotions` vs. `trust-and-ethics`:** Pre-signup comparison vs gate/trial/upgrade moment vs post-signup management vs discount presentation vs whole-flow dark-pattern audit (consent, cancel, cookies). Cancel flow touches the last three; audit with `trust-and-ethics`, build with `billing-page`.
+- **`app-security-hardening` vs. `red-team` vs. `login-bot-defence` vs. `auth-and-login-screens` vs. `share-dialog-safety`:** Build the controls vs attack them vs login-endpoint bot filtering vs sign-in screen design vs who-can-access UI. `red-team` findings are fixed in the owning skill, never in `red-team` itself.
+- **`chunked-build-workflow` vs. `orchestrator-first-run` vs. `agent-handoff-and-logs` vs. `verification-gates` vs. `ship-safely` vs. `comp-before-build`:** Section-by-section build sequence vs first-run interview/phase machine vs cross-session continuity vs per-chunk evidence gate vs launch vs direction approval before building. One owner per phase; do not load all six for one chunk.
+- **`cms-build` / `booking-system-build` / `mobile-app-build` vs. component skills:** Whole-system builds own scope, data, auth, and release; they do not replace the component/flow skills for the screens inside them (e.g. `booking-calendar`, `media-and-file-upload`, `mobile-layout`).
+- **`content-design` vs. `ux-microcopy-and-labels`:** Copy system (glossary, voice, patterns) vs single labels/errors/formatting. A one-button rename is the second; inconsistent terms across screens is the first.
+- **`internationalization` vs. `rtl-bidi-layout` vs. `cjk-typography`:** Locale system (formats, plurals, expansion, workflow) vs mirroring/bidi vs CJK script rules. Adding Arabic/Hebrew needs the first two; adding Japanese needs the first and third.
+- **`accessibility-audit` vs. `keyboard-and-focus-system` / `color-system` / `button-rules` / `mobile-layout`:** Whole-screen WCAG audit vs the single mechanism being fixed. Audit findings are fixed in the mechanism skill; re-audit with `accessibility-audit`.
+- **`media-and-file-upload` vs. `imagery-and-proof-slots` vs. `image-code-treatments` vs. `human-texture`:** Upload/render mechanics vs which marketing images/proof go where vs canvas-treated hero visual vs human-made grain/marks. Grain texture is `human-texture`, not `image-code-treatments`.
+- **`notifications-and-activity-feeds` vs. `menus-and-popovers` vs. `toast-feedback`:** Persistent inbox/activity vs popover mechanics vs ephemeral confirmation. A bell popover needs the first two; a save confirmation needs only the third.
+- **`page-anatomy-by-job` vs. `page-shape-vocabulary` vs. `anti-template-rotation` vs. `landing-hero-and-conversion`:** Sections by visitor job vs macrostructure choice vs variation across consecutive builds vs hero execution. Planning a page may need the first two; building the hero needs the last.
+- **`form-inputs` vs. `mobile-keyboard-inputs` vs. `auth-and-login-screens`:** Field anatomy vs phone keyboard per field vs credential flow. A mobile login form needs all three only if keyboard types are actually being set; otherwise the first and third.
+- **Known numeric conflicts — hierarchy wins, note it in the audit block:** (a) `motion-and-microinteractions` token bands (micro 100–150ms, stagger 40–60ms, <=6 items) override its merged worked example (~250ms toggle, ~400ms/80ms stagger) — example is illustrative, bands are the rule. (b) Public header collapses `<768px` (`footer-and-site-chrome`) while the signed-in shell switches `<640px` (`app-shell-navigation`/`mobile-layout`) — different surfaces, do not unify without owner approval. (c) `button-rules` one primary per screen means per decision surface: a modal or drawer over a page gets its own primary, the page behind keeps its one. (d) Dense table rows (`table-density`) never shrink touch targets below 44px on coarse pointers (hierarchy level 2 over level 4).
