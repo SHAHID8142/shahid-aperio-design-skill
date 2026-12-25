@@ -13,11 +13,25 @@ default each; record answers and defaults.
 **Why:** Invented facts ship as if real, and the owner discovers them
 last.
 
-**Do:** Show components in one HTML preview file with real tokens/code;
-owner refines and approves there.
-**Don't:** Ask the owner to approve descriptions of a design.
-**Why:** A non-coder judges what he can see; rendered options beat
-paragraphs.
+**Do:** Lock the contract first where the archetype requires it
+(full-stack/api/desktop-webview/mobile), then show real components —
+framework `/_preview` route, static HTML file only for static sites,
+contract/command/host/device preview for non-web — owner refines and
+approves there. Existing project: extract its tokens/components first
+(`existing-project-token-sync`).
+**Don't:** Ask the owner to approve descriptions of a design, build UI
+before Contract Lock, or preview in static HTML then convert to
+components (drift).
+**Why:** A non-coder judges what he can see; rendered real components
+beat paragraphs, and approved preview code must be production code.
+
+**Do:** On mid-build requirement change, Pivot: records + impact +
+approval before code. On shared token/helper/schema/auth change, run
+full tests + earlier-chunk smoke in the same chunk.
+**Don't:** Change code while records describe the old plan, or verify
+only the current chunk after a shared change.
+**Why:** The next session trusts the record; shared changes break
+approved chunks silently.
 
 **Do:** Reuse approved components as-is in the real site.
 **Don't:** Redesign during assembly or invent a second button on page

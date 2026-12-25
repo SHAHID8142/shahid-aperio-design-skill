@@ -1,6 +1,6 @@
 # AGENTS.md
 
-This repository is SADS: 122 Agent Skills (1 router + 121 sub-skills,
+This repository is SADS: 126 Agent Skills (1 router + 125 sub-skills,
 tiers 0–4: Process / Foundations / Components & Interactions / Screens,
 States & Flows / Whole-Builds & Backend Systems) for vibe-coded projects,
 distilled from reels/shorts, owner-curated standards, owner-requested
@@ -23,10 +23,17 @@ Authority hierarchy (source rank): 1) security/law/official standards
 > 3) production architecture/process rules > 4) reel/short tips and
 opinion. A reel tip never breaks a standard.
 
-Archetypes set phases: `web-ui` (HTML preview), `api-backend` (contract
-preview), `cli-tool` (help/sample runs), `desktop-plugin` (host-surface
-preview), `automation-script` (dry-run preview). HTML preview is web-ui
-only. Ceremony tracks: Fast (fix/polish, gates only), Standard
+Archetypes set phases (7): `web-site`, `full-stack-app`,
+`api-backend`, `desktop-webview`, `desktop-native-plugin`,
+`mobile-app`, `cli-or-automation`. Contract Lock (schema/ERD, RBAC
+matrix, state transitions, API/IPC contract, owner-approved) runs
+after Roadmap for full-stack/api/desktop-webview/mobile before UI or
+endpoint code. Preview is framework-native `/_preview` route
+(React/Next/Astro/Tauri); static HTML preview only for static sites.
+Pivot/Re-baseline from any chunk: records + impact + approval before
+code. Shared token/helper/schema/auth changes trigger full tests +
+earlier-chunk smoke (cross-chunk regression). Existing projects:
+`existing-project-token-sync` extraction before section work. Ceremony tracks: Fast (fix/polish, gates only), Standard
 (build/redesign, brief devil max 3 + review/gate), Full
 (start/workflow/ship); floors never waived. Deterministic checks (scripts ship inside the router skill,
 `skills/sads/scripts/` here; `<sads-skill-dir>` = installed router
@@ -66,7 +73,9 @@ Unknown command = normal routing, stated in one line. Full table:
 `skills/sads/SKILL.md` Commands.
 
 Owner phrase triggers (after first SADS use in a project, no `/SADS`
-repeat needed): slop / AI slop / unslop / এটা slop / ভালো না /
+repeat needed): slop / AI slop / unslop / এটা slop / ভালো না
+(visual/design context only — logic/performance/backend "ভালো না"
+routes to fix/audit, never unslop) /
 redesign করো / অন্য ডিজাইন → redesign path loading `unslop-audit` +
 `redesign-preservation` (preservation inventory, tell count before,
 2–3 direction previews owner picks, before/after gate score must
@@ -74,6 +83,12 @@ drop); নতুন ফিচার যোগ করো / add a feature / build 
 (Step 0 pool + bundle named in audit block, existing design system
 reused, not a redesign). Ambiguous look-vs-function: ask one short
 question. Full mapping: `skills/sads/SKILL.md` Owner phrase triggers.
+"reference দেখাও" / animation library / link দাও → present the owner's
+nine animation reference libraries with links + use per library
+(Osmo, OrbUI, Originkit, beUI, Transitions.dev, Bencho, affectUI,
+BoardUI, HorizonX; table in
+`skills/component-reference/references/do-and-dont.md`); verify live
++ licence/plan before copy.
 
 
 **Core Behaviour — always on, scaled by track (owner rule, 2026-12-25).**
@@ -154,7 +169,7 @@ auto-update without permission.
 | `motion-and-microinteractions` | skills/motion-and-microinteractions/SKILL.md | Adding CSS/JS transitions, hover/press feedback, overlay enter/exit, or `prefers-reduced-motion` | Skeleton loaders or optimistic state (`perceived-performance`) |
 | `ux-laws` | skills/ux-laws/SKILL.md | Auditing usability fundamentals: Jakob, Hick, Miller, Gestalt, Fitts | Single-component specs (use that skill) |
 | `human-texture` | skills/human-texture/SKILL.md | Human-made brand/hero/poster surfaces, grain and material references | Dense admin UI (keep clean) |
-| `unslop-audit` | skills/unslop-audit/SKILL.md | Owner says slop/redesign/ভালো না: tell checklist, severity count, direction previews, before/after gate | Greenfield direction (`comp-before-build`); single fix (owning skill) |
+| `unslop-audit` | skills/unslop-audit/SKILL.md | Owner says slop/redesign/ভালো না (visual only): tell checklist, severity count, direction previews, before/after gate | Greenfield direction (`comp-before-build`); single fix (owning skill) |
 | `footer-and-site-chrome` | skills/footer-and-site-chrome/SKILL.md | Public marketing header/footer, link columns, newsletter, legal bar | Signed-in app shell (`app-shell-navigation`) |
 | `dark-mode-craft` | skills/dark-mode-craft/SKILL.md | Dark elevation, desaturated accents, zero-FOUC theme | Token architecture (`design-tokens`) |
 | `ux-microcopy-and-labels` | skills/ux-microcopy-and-labels/SKILL.md | Verb+noun copy, vocabulary, formatting | Error architecture (`error-and-recovery-states`) |
@@ -168,6 +183,8 @@ auto-update without permission.
 | `design-system-governance` | skills/design-system-governance/SKILL.md | Component library governance: API, versioning, deprecation, docs, adoption | Token definitions (`design-tokens`) |
 | `research-and-testing` | skills/research-and-testing/SKILL.md | Usability testing, heuristic evaluation, UX metrics and instrumentation | Visual critique alone (`ux-laws`) |
 | `print-design` | skills/print-design/SKILL.md | CMYK, bleed/trim/safe area, resolution, PDF/X, proofing, finishing | Web print CSS (`print-and-invoice-views`) |
+| `existing-project-token-sync` | skills/existing-project-token-sync/SKILL.md | Existing project: extract tokens/components before section work, canonical vs drift, seam check | Greenfield tokens (`design-tokens`) |
+| `bangla-typography` | skills/bangla-typography/SKILL.md | Bangla text: proven font loading, matra-safe leading, conjuncts, mixed digits, subsetting | CJK (`cjk-typography`); locale system (`internationalization`) |
 
 ### Tier 2: Components & Interactions
 
@@ -240,6 +257,7 @@ auto-update without permission.
 | `paywall-and-upgrade-flows` | skills/paywall-and-upgrade-flows/SKILL.md | Paywalls, trials, feature gates, usage limits, upgrade/downgrade paths | Pricing page layout (`pricing-tables`) |
 | `settings-admin-crud` | skills/settings-admin-crud/SKILL.md | Admin list/detail CRUD, settings sections, danger zone, audit trail | CMS build (`cms-build`) |
 | `privacy-consent` | skills/privacy-consent/SKILL.md | Cookie consent, data rights, retention, deletion/export, tracker gating | Trust audit (`trust-and-ethics`) |
+| `mobile-ux-navigation-offline` | skills/mobile-ux-navigation-offline/SKILL.md | Mobile navigation/gestures, safe areas, permission denial, offline queue/sync honesty | Responsive web (`mobile-layout`); store/release (`mobile-app-build`) |
 
 ### Tier 4: Whole-Builds & Backend Systems
 
@@ -263,6 +281,7 @@ auto-update without permission.
 | `database-scaling-and-sharding` | skills/database-scaling-and-sharding/SKILL.md | One database saturated: scaling ladder, shard key/router, hot shard, cross-shard queries, replication vs sharding | Slow queries (`database-indexing-and-query-performance`); schema (`database-schema-migrations`) |
 | `cli-tool-design` | skills/cli-tool-design/SKILL.md | CLI tool design: args/subcommands, --help preview, exit codes, stdout/stderr, --json, dry-run, config, packaging | Web UI (`layout-grid-system`); API design (`rest-api-design`) |
 | `desktop-plugin-design` | skills/desktop-plugin-design/SKILL.md | Desktop/plugin: host API compat, sandbox/permissions, IPC validation, lifecycle, persistence, signing/auto-update | Web UI tiers; mobile app (`mobile-app-build`) |
+| `fullstack-data-auth-contracts` | skills/fullstack-data-auth-contracts/SKILL.md | Contract Lock: schema/ERD, RBAC matrix, state transitions, API/IPC contract before UI | Auth enforcement (`backend-auth-rbac`); migrations (`database-schema-migrations`) |
 
 ## Rules for agents working in this repo
 

@@ -4,7 +4,7 @@ Level 3 reference for the `sads` router. Load only when Step 0 pools and
 bundles do not settle a selection, two candidate skills overlap, or a
 trigger/skip boundary must be checked. Never load by default.
 
-## 1. Complete 121-Skill Routing Map
+## 1. Complete 125-Skill Routing Map
 
 ### Tier 0: Process (9 Skills)
 How work is run: challenge, workflow, gates, continuity, review, testing. Always-on behaviour lives here; load the full text only when the phase or a finding needs it.
@@ -21,7 +21,7 @@ How work is run: challenge, workflow, gates, continuity, review, testing. Always
 | `orchestrator-first-run` | First SADS use / `/SADS start`: new-project interview, old-project scan, phase state machine | Project already phased (`chunked-build-workflow`); end-user onboarding (`first-run-onboarding`) |
 | `testing-qa-automation` | Test strategy/automation: unit/integration/e2e pyramid, fixtures, flaky control, coverage honesty, CI gates | Manual usability research (`research-and-testing`); AI PR review (`ai-code-review-pipeline`) |
 
-### Tier 1: Foundations (32 Skills)
+### Tier 1: Foundations (34 Skills)
 Global visual language, layout geometry, navigation frame, motion physics, and cross-cutting craft systems.
 
 | Skill | Use when (Triggers) | Do NOT use when (Skip) |
@@ -44,7 +44,7 @@ Global visual language, layout geometry, navigation frame, motion physics, and c
 | `motion-and-microinteractions` | Adding CSS/JS transitions, hover/press feedback, overlay enter/exit, or `prefers-reduced-motion` | Skeleton loaders or optimistic state (`perceived-performance`) |
 | `ux-laws` | Auditing usability fundamentals: Jakob, Hick, Miller, Gestalt grouping, Serial Position, Fitts | Single-component detailed specs (use that component's skill) |
 | `human-texture` | Brand/hero/poster surfaces that must read human-made: grain, hand marks, material references | Dense admin/data UI (keep clean) |
-| `unslop-audit` | Owner says slop/redesign/ভালো না: central AI-slop tell checklist, severity count, direction previews owner picks, before/after gate | Greenfield direction (`comp-before-build`); single-component fix (owning skill); copy-only (`content-design`) |
+| `unslop-audit` | Owner says slop/redesign/ভালো না (visual context only; logic/perf routes to fix/audit): central AI-slop tell checklist, severity count, direction previews owner picks, before/after gate | Greenfield direction (`comp-before-build`); single-component fix (owning skill); copy-only (`content-design`) |
 | `footer-and-site-chrome` | Public marketing header/footer, link columns, newsletter, legal bar | Signed-in app shell (`app-shell-navigation`) |
 | `dark-mode-craft` | Dark elevation, desaturated accents, zero-FOUC theme, media dimming | Token architecture (`design-tokens`) |
 | `ux-microcopy-and-labels` | Verb+noun buttons, blame-free errors, vocabulary, formatting | Error architecture (`error-and-recovery-states`) |
@@ -58,6 +58,8 @@ Global visual language, layout geometry, navigation frame, motion physics, and c
 | `design-system-governance` | Component library governance: API, versioning, deprecation, docs, adoption | Token definitions (`design-tokens`) |
 | `research-and-testing` | Usability testing, heuristic evaluation, UX metrics and instrumentation | Visual critique alone (`ux-laws`) |
 | `print-design` | Press-ready print design: CMYK, bleed/trim/safe area, resolution, fonts, PDF/X, proof, paper/finishing | Web @media print invoices (`print-and-invoice-views`) |
+| `existing-project-token-sync` | Adding sections to an existing project: extract tokens/components first, canonical vs drift, seam check, no stealth restyle | Greenfield tokens (`design-tokens`); third-party brand (`brand-truth-verification`) |
+| `bangla-typography` | Bangla text: real family proven loaded, matra-safe leading, conjuncts, mixed script/digits, subsetting | CJK (`cjk-typography`); RTL (`rtl-bidi-layout`); locale system (`internationalization`) |
 
 ### Tier 2: Components & Interactions (26 Skills)
 Reusable UI controls, overlays, data widgets, and direct manipulation mechanics.
@@ -91,7 +93,7 @@ Reusable UI controls, overlays, data widgets, and direct manipulation mechanics.
 | `image-code-treatments` | Canvas glyph/halftone/dither on one main visual | Ordinary images (`media-and-file-upload`) |
 | `combobox-date-picker` | Combobox/autocomplete + date picker: ARIA pattern, keyboard, async options, date constraints/timezone | Slot booking calendar (`booking-calendar`); plain select (`form-inputs`) |
 
-### Tier 3: Screens, States & Flows (36 Skills)
+### Tier 3: Screens, States & Flows (37 Skills)
 End-to-end user journeys, system states, and high-stakes domain screens.
 
 | Skill | Use when (Triggers) | Do NOT use when (Skip) |
@@ -132,8 +134,9 @@ End-to-end user journeys, system states, and high-stakes domain screens.
 | `paywall-and-upgrade-flows` | Paywalls, trials, feature gates, usage limits, upgrade/downgrade paths | Pricing page layout (`pricing-tables`) |
 | `settings-admin-crud` | Settings/admin CRUD anatomy: list-detail, dirty state, danger zone, audit, bulk-safe edits | Single form field styling (`form-inputs`); CMS collections (`cms-build`) |
 | `privacy-consent` | Privacy/consent implementation: cookie consent, data rights, retention, deletion/export, tracking gating | Dark-pattern audit (`trust-and-ethics`); legal advice (not a lawyer) |
+| `mobile-ux-navigation-offline` | Mobile app navigation/gestures, safe areas, keyboard, permission denial, offline queue/sync honesty | Responsive web (`mobile-layout`); whole-app/store (`mobile-app-build`) |
 
-### Tier 4: Whole-Builds & Backend Systems (18 Skills)
+### Tier 4: Whole-Builds & Backend Systems (19 Skills)
 Whole products and backend systems: scope, data, auth, release. They do not replace the component/flow skills for the screens inside them.
 
 | Skill | Use when (Triggers) | Do NOT use when (Skip) |
@@ -156,6 +159,7 @@ Whole products and backend systems: scope, data, auth, release. They do not repl
 | `database-scaling-and-sharding` | One database saturated: scaling ladder, shard key/router, hot shard, cross-shard tax, replication vs sharding | Merely slow app (`database-indexing-and-query-performance`); schema/migrations (`database-schema-migrations`) |
 | `cli-tool-design` | CLI tool: args/subcommands, --help preview, exit codes, stdout/stderr, --json, dry-run/confirm, config precedence, packaging | Web UI tiers; REST API (`rest-api-design`) |
 | `desktop-plugin-design` | Desktop app/plugin: host API compat, sandbox/permissions, IPC validation, lifecycle, persistence/migration, signing/auto-update, store rules | Web UI tiers; mobile app (`mobile-app-build`) |
+| `fullstack-data-auth-contracts` | Contract Lock: schema/ERD, RBAC matrix, state transitions, API/IPC contract before UI (CRM/SaaS/full-stack) | Auth enforcement (`backend-auth-rbac`); migrations (`database-schema-migrations`) |
 
 ## 2. Do-Not-Confuse Boundaries (Disambiguation)
 
@@ -202,3 +206,7 @@ Whole products and backend systems: scope, data, auth, release. They do not repl
 - **`page-anatomy-by-job` vs. `page-shape-vocabulary` vs. `anti-template-rotation` vs. `landing-hero-and-conversion`:** Sections by visitor job vs macrostructure choice vs variation across consecutive builds vs hero execution. Planning a page may need the first two; building the hero needs the last.
 - **`form-inputs` vs. `mobile-keyboard-inputs` vs. `auth-and-login-screens`:** Field anatomy vs phone keyboard per field vs credential flow. A mobile login form needs all three only if keyboard types are actually being set; otherwise the first and third.
 - **Known numeric conflicts — hierarchy wins, note it in the audit block:** (a) `motion-and-microinteractions` token bands (micro 100–150ms, stagger 40–60ms, <=6 items) override its merged worked example (~250ms toggle, ~400ms/80ms stagger) — example is illustrative, bands are the rule. (b) Public header collapses `<768px` (`footer-and-site-chrome`) while the signed-in shell switches `<640px` (`app-shell-navigation`/`mobile-layout`) — different surfaces, do not unify without owner approval. (c) `button-rules` one primary per screen means per decision surface: a modal or drawer over a page gets its own primary, the page behind keeps its one. (d) Dense table rows (`table-density`) never shrink touch targets below 44px on coarse pointers (hierarchy level 2 over level 4).
+- **`fullstack-data-auth-contracts` vs `backend-auth-rbac` / `database-schema-migrations` / `rest-api-design`:** Lock the contract (entities, matrix, transitions, operations) vs enforce auth vs migrate schema vs name endpoints. Contract Lock loads the first; chunks load the rest as they implement it.
+- **`mobile-ux-navigation-offline` vs `mobile-app-build` / `mobile-layout`:** In-app navigation/offline experience vs whole-app/store/release map vs responsive web. A mobile-app archetype build loads the first two; web rules never substitute.
+- **`existing-project-token-sync` vs `design-tokens` / `redesign-preservation`:** Extract and build inside an existing system vs define a new token architecture vs preserve content/wiring during redesign. Old-project section work starts with extraction.
+- **`bangla-typography` vs `cjk-typography` / `internationalization`:** Bengali script craft (matra, conjuncts) vs CJK script rules vs locale system. Bangla + English product loads bangla + internationalization only if locales multiply.

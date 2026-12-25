@@ -52,21 +52,32 @@ other skills own each slice's craft.
    the owner can answer "your choice" fast; record every answer and
    every default taken in the roadmap. Never invent content, prices,
    testimonials, or credentials to fill gaps — label placeholders.
-3. **Preview by archetype — HTML only for web-ui.** Record archetype +
-   track in BUILD-STATE (router). `web-ui`: component plan as one HTML
-   preview file (below). `api-backend`: contract preview (endpoints,
-   schema, example payloads/errors). `cli-tool`: `--help` text + sample
-   runs. `desktop-plugin`: host-surface mock. `automation-script`:
-   dry-run sample input/output + idempotency/rollback. Non-web chunks
-   are modules/endpoints/commands/jobs, not page sections; never force
-   HTML preview or web UI ceremony onto them. For web-ui, before the real site,
-   show the building blocks in a single self-contained HTML file the
-   owner can open: buttons (all states), cards, inputs, navbar, hero
-   pattern, each section type, footer, type scale, colours, spacing.
-   This is the wireframe-with-real-design step: owner reviews,
-   refines, approves. [Enhancement] Preview uses the real tokens and
-   real component code/markup, not a picture of them, so approval
-   means something.
+3. **Preview by archetype — form follows archetype.**
+   Record archetype + track in BUILD-STATE (router). Before Preview,
+   archetypes that require it pass **Contract Lock** (Roadmap →
+   Contract Lock → Preview): `full-stack-app`, `api-backend`,
+   `desktop-webview`, `mobile-app` lock schema/ERD, RBAC matrix,
+   state transitions, API/IPC contract first
+   (`fullstack-data-auth-contracts`), owner-approved, version in
+   BUILD-STATE; no UI/endpoint code before the lock. Preview forms:
+   `web-site`/`full-stack-app`/`desktop-webview` on a framework
+   (React/Next/Astro/Tauri): temporary `/_preview` route/story page
+   rendering the **real components** with real tokens and demo data
+   (per role where roles exist); static HTML preview file **only**
+   for static sites. `api-backend`: contract examples. `mobile-app`:
+   real screens on simulator/device. `desktop-native-plugin`:
+   host-surface mock. `cli-or-automation`: `--help` + sample runs /
+   dry-run input-output + idempotency/rollback. Non-web chunks are
+   modules/endpoints/commands/jobs/screens, not page sections;
+   never force HTML preview or web ceremony onto them. Owner
+   reviews, refines, approves the preview; remove or gate
+   `/_preview` before Ship. [Enhancement] Preview uses real tokens
+   and real component code, not a picture of them, so approval
+   means something and conversion drift cannot occur.
+   Existing project: `existing-project-token-sync` extraction
+   precedes preview/section work; preview is built inside the
+   project's tokens/components, drift reported, never stealth-
+   restyled.
 4. **Approved components are reused as-is — this is a rule.** What the
    owner approved in the preview is what ships in the site: same
    markup, tokens, states, behaviour. No silent redesign during
@@ -105,7 +116,15 @@ other skills own each slice's craft.
 9. **Correction loop stays inside the chunk.** Corrections are applied
    to the current section, re-verified, re-reported at the same gate.
    If a correction changes an approved component, update the preview/
-   library and every already-approved use, and say so. Any value
+   library and every already-approved use, and say so. **Shared-piece
+   regression:** any change to shared tokens, components, helpers,
+   schema, or auth rules triggers the full test suite plus a smoke
+   pass over every already-approved chunk using that piece, in the
+   same chunk before its gate — current-chunk checks alone never
+   close a shared change. **Pivot:** a requirement/schema/role
+   change mid-build stops coding; PROJECT/contract/roadmap/
+   BUILD-STATE update + impact list + owner approval come first,
+   then resume at the named chunk. Any value
    change (accent colour, name, price) propagates in the same chunk
    to code, tokens, design-system docs, preview, README, state/log/
    decisions, with old-value grep = zero in current files as proof
@@ -144,7 +163,7 @@ Reply: approve / corrections…
 
 - [ ] Roadmap written before code; existing docs checked
 - [ ] Missing-info questions asked once, answers/defaults recorded
-- [ ] Archetype preview shown/refined/approved (HTML only if web-ui); sads-gate.mjs exit 0 at Gate/Ship
+- [ ] Contract Lock approved where archetype requires; archetype preview shown/refined/approved (/_preview framework, HTML static only); sads-gate.mjs exit 0 at Gate/Ship
 - [ ] Approved components reused as-is; variants re-approved
 - [ ] One section per chunk, page order, nothing built ahead
 - [ ] Section complete: frontend + backend + CMS + polish + responsive + states
@@ -160,6 +179,7 @@ Reply: approve / corrections…
 - "Done" reported from reading code, never from rendering or running the section.
 - Next section started "while waiting" at the approval gate, even as mere scaffolding.
 - Corrections applied silently to approved sections; roadmap written after the build to justify it.
+- UI built before Contract Lock on a CRM/API/mobile/desktop-webview build; requirement pivoted in code while records describe the old plan; shared token/helper changed with only current-chunk checks.
 
 ## Verify
 
@@ -179,9 +199,9 @@ Reply: approve / corrections…
 Owner request (Shahidul, 2026-12-25, Bengali): agents build the whole
 site in one leap and he must fix it piece by piece; required workflow
 is roadmap/documentation, missing-info questions, component plan as an
-HTML preview, approved components reused as-is, one section at a time
+component preview, approved components reused as-is, one section at a time
 finished completely (frontend/backend/CMS/polish/responsive/audit/
 verify/try-to-break), approval gate before the next section, never
 jump ahead. Chunk sizing, definition-of-done, gate format, correction
 loop, state file, and exceptions developed from that spec; added
-specifics marked [Enhancement].
+specifics marked [Enhancement]. Contract Lock, Pivot/Re-baseline, cross-chunk regression, framework-native `/_preview` preview, and existing-project token extraction added 2026-12-25 after audit simulation (owner-approved).

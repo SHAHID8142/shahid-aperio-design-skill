@@ -167,6 +167,13 @@ Gate — chunk <N> <name>
 Verdict: PASS / FAIL — <one line why>
 ```
 
+**Cross-chunk regression (shared-piece rule).** A change to shared
+tokens, components, helpers, schema, or auth rules is not verified by
+the current chunk's checks: run the full test suite and a smoke pass
+over every already-approved chunk using the shared piece, show the
+output, and list which earlier chunks were re-checked in the gate
+report. A shared change with only local checks is a FAIL line.
+
 ## Checklist
 
 - [ ] Version/API/limit claims cite official docs checked today

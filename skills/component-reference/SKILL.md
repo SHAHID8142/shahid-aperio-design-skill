@@ -103,7 +103,16 @@ govern how it looks and where it sits.
    container budget), SADS wins; note the deviation.
    - [Enhancement] Check the reference's own issues/changelog for
      known accessibility bugs before adopting its behaviour wholesale.
-10. **Cite the reference in the log.** Chunk log records: component,
+10. **Owner's animation reference list — show on request.** The
+    owner keeps nine UI animation libraries as references and does
+    not memorise the links: Osmo, OrbUI, Originkit, beUI,
+    Transitions.dev, Bencho, affectUI, BoardUI, HorizonX. When he
+    asks for references or animation libraries, present the list
+    with links and what each is for — full table in
+    [references/do-and-dont.md](references/do-and-dont.md). Verify
+    live before recommending a specific component; licence/plan
+    check before any copy (several are paid/Pro).
+11. **Cite the reference in the log.** Chunk log records: component,
     reference(s) checked, aspects adopted, aspects rejected (why),
     copy/reimplement decision, licence. A component with no reference
     line is assumed built blind and fails the gate.
@@ -120,6 +129,7 @@ govern how it looks and where it sits.
 8. Matches existing project components' pattern.
 9. Double-fire impossible on submit/redirect actions.
 10. Reference + decision cited in chunk log.
+11. Owner asked for references: the nine-library list shown with links + use per library.
 
 ## Anti-patterns
 

@@ -46,7 +46,9 @@ verdict: what is good, what is not good, and why. `/SADS challenge`,
 never switches the modes off.
 4. **Owner phrase triggers (write into project memory with the block
    above):** owner says SADS once per project, never per prompt.
-   Slop / AI slop / unslop / এটা slop / ভালো না / redesign করো /
+   Slop / AI slop / unslop / এটা slop / ভালো না (visual/design
+   context only — logic/performance/backend "ভালো না" routes to
+   fix/audit, never unslop) / redesign করো /
    অন্য ডিজাইন → redesign path: load `unslop-audit` +
    `redesign-preservation`, preservation inventory first, tell count
    before, 2–3 direction previews the owner picks (agent never

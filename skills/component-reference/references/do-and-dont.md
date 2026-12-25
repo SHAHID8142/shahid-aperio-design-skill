@@ -106,3 +106,37 @@ Pick the component. Can you name: the reference checked, three aspects
 it taught you that scratch building would have missed, the licence if
 anything was copied, and show zero hard-coded visual values? If any
 answer is missing, the component was built blind — redo the study.
+
+## Owner's animation reference libraries (show on request)
+
+Owner rule (2026-12-25): the owner does not memorise these links.
+When he asks for references, animation libraries, or "reference
+dekhao / link dao" in a UI/animation context, present this list
+(name + link + what it is for) instead of asking him to recall it.
+Labels below are from each homepage, checked 2026-12-25; re-verify
+live before recommending a specific component, and check the
+licence/plan before copying anything (several are paid/Pro;
+rule 5 in SKILL.md applies).
+
+| Library | Link | Use it for (homepage checked 2026-12-25) |
+|---|---|---|
+| Osmo | https://www.osmo.supply | Webflow & HTML creative resources: GSAP scroll/hover/page-transition effects, easings, icons. Membership vault; free demo resources. |
+| OrbUI | https://orbui.dev | React motion components for AI interfaces: chat, streaming text, agent/thinking states, voice orbs, live backgrounds (Tailwind CSS v4 + Motion). Some free, rest Pro. |
+| Originkit | https://www.originkit.dev | Free animated component gallery for modern websites: visual effects, buttons, galleries, cursor/particle pieces. |
+| beUI | https://beui.dev | Animated copy-paste components for React, Next.js and React Native (Framer Motion + Tailwind), installed via shadcn CLI; MCP/agent support; Pro blocks/templates. |
+| Transitions.dev | https://transitions.dev | Crafted UI transition recipes (modal, toast, tabs, dropdown, skeleton, success states) for drop-in use; motion scoring for codebases; some Pro. |
+| Bencho | https://bencho.dev | Interactive React micro-interactions as live blocks (charts, drag, hover, press, loaders); play, tune, copy source. |
+| affectUI | https://www.affectui.com | Agent-ready React UI for AI products and SaaS: components, screens, blocks, motion effects as single .tsx files, no Tailwind/dependencies. Free MIT items + Pro. |
+| BoardUI | https://www.boardui.com | React design system for dashboards: components, data charts, design tokens, templates (Tailwind CSS v4). Free tier + Pro. |
+| HorizonX | https://horizonx.so | Premium UI kits, templates, textures, shaders, mockups and Figma files for vibe coders; subscription with commercial licence. |
+
+**Do:** Match the library to the need (AI chat motion → OrbUI /
+affectUI; dashboard system → BoardUI; transition recipe →
+Transitions.dev; Webflow/GSAP effect → Osmo; React/RN animated
+component → beUI / Bencho; visual effect gallery → Originkit;
+kit/template/shader/mockup → HorizonX), then adapt the concept to
+project tokens per this skill.
+
+**Don't:** Present the list as endorsement of quality, copy code
+without licence/plan check, or import a whole library for one
+component (rule 6).

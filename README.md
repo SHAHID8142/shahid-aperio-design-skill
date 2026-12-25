@@ -3,7 +3,7 @@
 [![Validate skills](https://github.com/SHAHID8142/shahid-aperio-design-skill/actions/workflows/validate-skills.yml/badge.svg)](https://github.com/SHAHID8142/shahid-aperio-design-skill/actions/workflows/validate-skills.yml)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](./LICENSE)
 
-Shahid Aperio Design Skill — 121 UI/UX and development agent sub-skills plus the `sads`
+Shahid Aperio Design Skill — 125 UI/UX and development agent sub-skills plus the `sads`
 umbrella router, for vibe-coded projects.
 
 **The command is `SADS`.** In any agent or harness where these skills are
@@ -11,13 +11,15 @@ installed, say `SADS` (or `/SADS`) and the agent applies the sub-skills in
 this collection that match your task, together, naming which ones it used.
 That routing lives in [skills/sads/SKILL.md](skills/sads/SKILL.md).
 
-**Current state (2026-12-25):** 122 skills = 1 router + 121 sub-skills,
-tiers 0–4 (Process 9 / Foundations 32 / Components & Interactions 26 /
-Screens, States & Flows 36 / Whole-Builds & Backend Systems 18). The
-orchestrator runs Interview → Roadmap → Preview → Chunk build →
-Gate → Ship, with phases set by project archetype (HTML component
-preview is `web-ui` only); every chunk closes through `verification-gates`, and Ship
-runs `ship-safely`. See [CHANGELOG.md](CHANGELOG.md) and
+**Current state (2026-12-25):** 126 skills = 1 router + 125 sub-skills,
+tiers 0–4 (Process 9 / Foundations 34 / Components & Interactions 26 /
+Screens, States & Flows 37 / Whole-Builds & Backend Systems 19). The
+orchestrator runs Interview → Roadmap → Contract Lock (where the
+archetype requires) → Preview → Chunk build → Gate → Ship, with
+Pivot/Re-baseline enterable from any chunk; phases set by the seven
+project archetypes below, preview framework-native (`/_preview`
+route; static HTML only for static sites); every chunk closes
+through `verification-gates`, and Ship runs `ship-safely`. See [CHANGELOG.md](CHANGELOG.md) and
 [HANDOFF.md](HANDOFF.md).
 
 
@@ -39,9 +41,14 @@ content is never overwritten. Memory file priority: existing
 exists → create `AGENTS.md`; several and canonical unclear → ask. Ceremony scales by track (Fast fix/polish =
 gates only; Standard build/redesign = brief challenge + review/gate; Full
 start/workflow/ship = complete machine); accessibility/security/law/data
-floors are never waived. Project archetypes (`web-ui`, `api-backend`,
-`cli-tool`, `desktop-plugin`, `automation-script`) set the phases — HTML
-component preview is web-ui only. Source authority: security/law/official
+floors are never waived. Project archetypes (`web-site`,
+`full-stack-app`, `api-backend`, `desktop-webview`,
+`desktop-native-plugin`, `mobile-app`, `cli-or-automation`) set the
+phases: Contract Lock (schema/RBAC/state/API/IPC contract) after
+Roadmap for full-stack/api/desktop-webview/mobile; preview on a
+framework-native `/_preview` route (static HTML only for static
+sites); Pivot/Re-baseline on mid-build requirement change; shared
+token/helper changes re-verify earlier chunks. Source authority: security/law/official
 standards > project conventions > architecture rules > reel/opinion tips.
 
 **Self-update, daily check:** SADS changes often, so an old install
@@ -62,10 +69,12 @@ and retries the next day.
 
 **Scope, honestly:** the UI/UX domain skills (Tiers 1–3, most of the
 library) are for web projects. Non-web archetypes (`api-backend`,
-`cli-tool`, `desktop-plugin`, `automation-script`) get Tier 0 process
-orchestration, verification gates, backend/ship skills, and dedicated
-`cli-tool-design` / `desktop-plugin-design` skills — not web design
-rules forced onto them, and not yet the same domain depth web has.
+`desktop-native-plugin`, `mobile-app`, `cli-or-automation`) get
+Tier 0 process orchestration, verification gates, backend/ship
+skills, and dedicated `cli-tool-design` / `desktop-plugin-design` /
+`mobile-ux-navigation-offline` / `fullstack-data-auth-contracts`
+skills — not web design rules forced onto them, and not yet the
+same domain depth web has.
 
 ### Commands
 
@@ -78,7 +87,7 @@ the audit report still apply.
 | `/SADS audit <screen>` | Find problems, ranked. No edits. |
 | `/SADS polish <element>` | Visual refinement only; structure untouched. |
 | `/SADS redesign <section>` | Restructure allowed; content preserved; slop tells counted before/after. |
-| `/SADS unslop <section>` | AI-slop audit: tell checklist by severity, direction previews you pick from, before/after count must drop. Plain phrases ("এটা slop", "ভালো না", "অন্য ডিজাইন") route here automatically after first SADS use. |
+| `/SADS unslop <section>` | AI-slop audit: tell checklist by severity, direction previews you pick from, before/after count must drop. Plain phrases ("এটা slop", "ভালো না" about look/layout, "অন্য ডিজাইন") route here automatically after first SADS use; "ভালো না" about logic/performance routes to fix/audit instead. |
 | `/SADS fix <problem>` | One named issue, smallest change (e.g. `/SADS fix card-in-card`). |
 | `/SADS build <thing>` | New screen, component, or flow from scratch. |
 | `/SADS check [target]` | Verify current output, pass/fail per check. No edits. |
@@ -87,7 +96,7 @@ the audit report still apply.
 | `/SADS redteam <thing>` | Full red-team pass (always on before shipping; this intensifies it). |
 | `/SADS explain <skill>` | Why a rule exists, in plain words. |
 | `/SADS workflow <project>` | Chunked build: roadmap, questions, component preview, one section per approval gate. |
-| `/SADS start [project]` | Orchestrator first run: new project = one-question-at-a-time interview with defaults, output `docs/PROJECT.md`; old project = scan first, ask only missing, break nothing. Then phases set by project archetype (Interview, Roadmap, Preview, Chunk, Gate, Ship; preview form per archetype, HTML only for `web-ui`) — no skipping active phases. |
+| `/SADS start [project]` | Orchestrator first run: new project = one-question-at-a-time interview with defaults, output `docs/PROJECT.md`; old project = scan first, ask only missing, break nothing. Then phases set by project archetype (Interview, Roadmap, Contract Lock where required, Preview, Chunk, Gate, Ship; Pivot on requirement change; preview framework-native `/_preview`, HTML only for static sites) — no skipping active phases. |
 
 No command means normal routing; an unknown command falls back to
 normal routing and says so.
@@ -132,7 +141,7 @@ npx skills add SHAHID8142/shahid-aperio-design-skill --skill search-bar-obvious 
 ```
 
 **Router-only install (lowest context tax):** install only the `sads`
-router when you do not want all 122 skill names/descriptions in every
+router when you do not want all 126 skill names/descriptions in every
 turn's Level 0 metadata:
 
 ```bash
@@ -200,7 +209,7 @@ no Python:
 
 ## Skills
 
-1 umbrella router + 121 sub-skills.
+1 umbrella router + 125 sub-skills.
 
 > **`sads` — the umbrella command.** Say `SADS` or `/SADS` and the agent
 > routes to the matching sub-skills below and applies them together.
@@ -215,12 +224,12 @@ no Python:
 | [red-team](skills/red-team/SKILL.md) | Adversarial attack before abusers: attacker/abuser/confused-user personas, replayable exploit paths, severity, proof, mitigations. | Owner request, 2026-12-25 |
 | [verification-gates](skills/verification-gates/SKILL.md) | Hard gates every chunk: evidence before claims (official docs checked, no training-data versions), latest-stable + dependency audit, pinned deps + lockfile, small files, checks run with output shown, atomic commits, rollback named, no self-approved gate. | Owner request, 2026-12-25 |
 | [ai-code-review-pipeline](skills/ai-code-review-pipeline/SKILL.md) | AI reviewer on every PR, prompted for architecture not syntax, merge gated on review, human decides. | The Faction Group LLC reel, 2026-06-06 |
-| [chunked-build-workflow](skills/chunked-build-workflow/SKILL.md) | Build in approved chunks, never one leap: roadmap, questions, component HTML preview reused as-is, one section finished + audited + break-tested per approval gate. | Owner request, 2026-12-25 |
+| [chunked-build-workflow](skills/chunked-build-workflow/SKILL.md) | Build in approved chunks, never one leap: roadmap, questions, component preview reused as-is, one section finished + audited + break-tested per approval gate. | Owner request, 2026-12-25 |
 | [agent-handoff-and-logs](skills/agent-handoff-and-logs/SKILL.md) | Multi-agent continuity: append-only log, decisions, build-state, handoff packet, sign-off, verified resume, same-chunk change propagation to docs, hot/warm/cold log archiving — next agent starts exactly where the last stopped, cheaply. | Owner request, 2026-12-25 |
 | [orchestrator-first-run](skills/orchestrator-first-run/SKILL.md) | SADS Orchestrator entry: first-run interview (one question, defaults, never blocks) or old-project scan (report found, ask missing, overwrite nothing), then a phase state machine (phases set by archetype, no skipping active phases) with checkable exit checks a low-end model can follow. | Owner request, 2026-12-25 |
 | [testing-qa-automation](skills/testing-qa-automation/SKILL.md) | Testing that catches regressions: pyramid, fixtures, flaky control, honest coverage, CI gates. | Owner request, 2026-12-25 |
 
-### Tier 1: Foundations (32 skills)
+### Tier 1: Foundations (34 skills)
 
 | Skill | What it does | Source |
 | --- | --- | --- |
@@ -228,6 +237,8 @@ no Python:
 | [elevation-shadow-system](skills/elevation-shadow-system/SKILL.md) | One light source for every shadow: drop/blur elevation scale (card/menu/dialog), lighter as it rises, values in tokens. | Design Motion reel, 2026-12-23 |
 | [container-discipline](skills/container-discipline/SKILL.md) | Stop card-under-card nesting: two-visible-container budget, earn every border/fill/shadow, flatten with spacing, dividers, and type, padding math at 375px. | Owner request, 2026-12-25 |
 | [component-reference](skills/component-reference/SKILL.md) | Reference-first components: study Radix/shadcn/MUI/APG, extract state/keyboard/ARIA aspect checklist, adapt concept to project tokens, licence check, no whole-library import for one button. | Owner request, 2026-12-25 |
+
+**Owner reference libraries:** ask the agent for references/animation libraries and it shows the owner's nine: Osmo (Webflow/GSAP effects), OrbUI (AI-interface motion), Originkit (free animated gallery), beUI (React/Next/RN animated components), Transitions.dev (transition recipes), Bencho (React micro-interactions), affectUI (AI/SaaS React UI), BoardUI (dashboard design system), HorizonX (UI kits/shaders/mockups). Full links + use per library: [skills/component-reference/references/do-and-dont.md](skills/component-reference/references/do-and-dont.md). Verify live + licence/plan before copying; several are paid/Pro.
 | [color-system](skills/color-system/SKILL.md) | 60-30-10 proportions, accent counted, tinted greys, blur test, WCAG contrast ratios for text, icons, borders, placeholders. | Design Motion reels, 2026-11-20 + 2026-11-14 |
 | [gradient-color](skills/gradient-color/SKILL.md) | Gradients that keep their colour: interpolate in OKLCH, choose the hue path, fall back to sRGB, check contrast throughout. | Design Motion reel, 2026-12-03 |
 | [font-choice](skills/font-choice/SKILL.md) | Choosing UI typefaces. Font from the product's world, actually loaded, one family two weights, tabular numbers. | Design Motion reels, 2026-11-02 + 2026-10-30 |
@@ -256,6 +267,8 @@ no Python:
 | [design-system-governance](skills/design-system-governance/SKILL.md) | System governance: component ownership/API, versioning, deprecation, docs, contribution, adoption. | Owner-curated (gap research), 2026-12-24 |
 | [research-and-testing](skills/research-and-testing/SKILL.md) | Evidence for decisions: usability tests, heuristic evaluation, UX analytics, findings by impact. | Owner-curated (gap research), 2026-12-24 |
 | [print-design](skills/print-design/SKILL.md) | Press-ready print design: CMYK, bleed, safe area, resolution, PDF/X, proofing. | Owner request, 2026-12-25 |
+| [existing-project-token-sync](skills/existing-project-token-sync/SKILL.md) | Existing projects: extract tokens/components before section work, canonical vs drift, seam screenshot, no stealth restyle. | Owner request, 2026-12-25 |
+| [bangla-typography](skills/bangla-typography/SKILL.md) | Bangla text: proven font loading, matra-safe leading, conjuncts, mixed script/digits, subsetting. | Owner request, 2026-12-25 |
 
 ### Tier 2: Components & Interactions (26 skills)
 
@@ -288,7 +301,7 @@ no Python:
 | [image-code-treatments](skills/image-code-treatments/SKILL.md) | Code-rendered image treatments within a canvas pixel budget. | Unslop (CC BY 4.0) audit, 2026-12-20 |
 | [combobox-date-picker](skills/combobox-date-picker/SKILL.md) | Combobox and date-picker components: ARIA, keyboard, async options, date rules. | Owner request, 2026-12-25 |
 
-### Tier 3: Screens, States & Flows (36 skills)
+### Tier 3: Screens, States & Flows (37 skills)
 
 | Skill | What it does | Source |
 | --- | --- | --- |
@@ -328,8 +341,9 @@ no Python:
 | [paywall-and-upgrade-flows](skills/paywall-and-upgrade-flows/SKILL.md) | Paywalls that convert honestly: value first, plain terms, limits warned, dignified downgrade. | Owner-curated (gap research), 2026-12-24 |
 | [settings-admin-crud](skills/settings-admin-crud/SKILL.md) | Settings and admin CRUD screens: list-detail, dirty state, danger zone, audit. | Owner request, 2026-12-25 |
 | [privacy-consent](skills/privacy-consent/SKILL.md) | Privacy and consent implementation: consent gating, data rights, retention, deletion. | Owner request, 2026-12-25 |
+| [mobile-ux-navigation-offline](skills/mobile-ux-navigation-offline/SKILL.md) | Mobile navigation/gestures, safe areas, keyboard, permission denial, offline queue and sync honesty. | Owner request, 2026-12-25 |
 
-### Tier 4: Whole-Builds & Backend Systems (18 skills)
+### Tier 4: Whole-Builds & Backend Systems (19 skills)
 
 | Skill | What it does | Source |
 | --- | --- | --- |
@@ -351,6 +365,7 @@ no Python:
 | [database-scaling-and-sharding](skills/database-scaling-and-sharding/SKILL.md) | Database outgrowing one server: cheaper rungs first (indexes, cache, replicas, partitioning), then sharding with shard key/router, hot-shard and cross-shard costs; replication copies, sharding splits. | CodeCupps reel, 2026-11-16 |
 | [cli-tool-design](skills/cli-tool-design/SKILL.md) | CLI tools: args/subcommands, --help as preview, exit codes, stdout/stderr, --json, dry-run, config precedence, packaging. | Owner request, 2026-12-25 |
 | [desktop-plugin-design](skills/desktop-plugin-design/SKILL.md) | Desktop apps/plugins: host API compat, sandbox/permissions, IPC validation, lifecycle, persistence/migration, signing/auto-update, store rules. | Owner request, 2026-12-25 |
+| [fullstack-data-auth-contracts](skills/fullstack-data-auth-contracts/SKILL.md) | Contract Lock before UI: schema/ERD, RBAC matrix, state transitions, API/IPC contract, contract tests. | Owner request, 2026-12-25 |
 
 ## How a new skill is added
 

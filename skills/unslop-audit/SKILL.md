@@ -31,6 +31,12 @@ with reasons and examples — read
 component fix (use that component's skill), or copy-only edits (use
 `content-design`).
 
+**Trigger scope:** "ভালো না" / "slop" opens this skill only in
+visual/design context (look, layout, section, page). About logic,
+performance, query speed, or backend behaviour it routes to
+`fix`/`audit` with the owning skill — never an unslop audit.
+Ambiguous: ask one short question (look or function?).
+
 ## Rules
 
 1. **Preservation first, always.** Before any tell is fixed, run
