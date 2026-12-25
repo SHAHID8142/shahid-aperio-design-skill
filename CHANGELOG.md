@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased — current state 2026-12-25 (126 skills)
+## Unreleased — current state 2026-12-25 (133 skill folders)
 
 > The v1.0.0 notes below describe the 59-skill state of 2026-12-20 and are
 > **stale** against the current library. They are kept as the historical
@@ -8,7 +8,7 @@
 > is the owner's decision. No new GitHub Release has been published from
 > this entry.
 
-Current library: **126 skills = 1 router (`sads`) + 125 sub-skills**,
+Current library: **133 skill folders = 1 router (`sads`) + 125 sub-skills + 7 umbrella packs**,
 tiers 0–4 (Process 9 / Foundations 34 / Components & Interactions 26 /
 Screens, States & Flows 37 / Whole-Builds & Backend Systems 19),
 re-tiered 2026-12-25. Since v1.0.0, in brief: external gap audit absorbed
@@ -27,7 +27,20 @@ deterministic gate/update scripts moved inside the router skill as
 zero-dependency Node `.mjs` with fact checks (git state, lockfile,
 check-command exit code); checker hardened to verify counts,
 tier placement, pool reachability, bundle size, and required sections
-(`--strict` 0 errors / 0 warnings). Seven archetypes (web-site, full-stack-app, api-backend, desktop-webview, desktop-native-plugin, mobile-app, cli-or-automation), Contract Lock phase, Pivot/Re-baseline state, cross-chunk regression rule, visual-only slop trigger scope, framework-native `/_preview` preview, and four new skills: `fullstack-data-auth-contracts`, `mobile-ux-navigation-offline`, `existing-project-token-sync`, `bangla-typography` (122 → 126).  Install/update commands are unchanged (see README).
+(`--strict` 0 errors / 0 warnings). Seven archetypes (web-site, full-stack-app, api-backend, desktop-webview, desktop-native-plugin, mobile-app, cli-or-automation), Contract Lock phase, Pivot/Re-baseline state, cross-chunk regression rule, visual-only slop trigger scope, framework-native `/_preview` preview, and four new skills: `fullstack-data-auth-contracts`, `mobile-ux-navigation-offline`, `existing-project-token-sync`, `bangla-typography` (122 → 126 core
+skills). Umbrella packaging (126 core → 133 folders): seven generated
+packs (`sads-process`, `sads-foundations`, `sads-components`,
+`sads-flows`, `sads-backend`, `sads-nonweb`, `sads-qa-ship`) partition
+the 125 sub-skills exactly once, member rules copied into pack
+references by `scripts/build-umbrellas.py` and sync-verified by the
+checker, so umbrella install (router + packs, 8 headers, ~250
+tokens/turn) is self-contained alongside granular install (router +
+125 sub-skills, 126 headers, ~4.5k tokens/turn); canonical sub-skills
+unchanged. Also: deterministic `<sads-skill-dir>` resolver snippet in
+the router, `/_preview` production guard (404 + noindex) enforced by
+the Ship gate including built-output leaks, and multi-harness memory
+pointer lines to canonical `AGENTS.md`. Install/update commands: see
+README (choose one mode; no-filter install takes all 133 folders).
 
 ## v1.0.0: Initial Public Release (59 Skills + SADS Router) — 2026-12-20
 

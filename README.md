@@ -4,14 +4,15 @@
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](./LICENSE)
 
 Shahid Aperio Design Skill — 125 UI/UX and development agent sub-skills plus the `sads`
-umbrella router, for vibe-coded projects.
+router and seven generated umbrella packs (133 skill folders total;
+install granular **or** umbrella mode, not both), for vibe-coded projects.
 
 **The command is `SADS`.** In any agent or harness where these skills are
 installed, say `SADS` (or `/SADS`) and the agent applies the sub-skills in
 this collection that match your task, together, naming which ones it used.
 That routing lives in [skills/sads/SKILL.md](skills/sads/SKILL.md).
 
-**Current state (2026-12-25):** 126 skills = 1 router + 125 sub-skills,
+**Current state (2026-12-25):** 133 skill folders = 1 router + 125 sub-skills + 7 umbrella packs,
 tiers 0–4 (Process 9 / Foundations 34 / Components & Interactions 26 /
 Screens, States & Flows 37 / Whole-Builds & Backend Systems 19). The
 orchestrator runs Interview → Roadmap → Contract Lock (where the
@@ -19,7 +20,12 @@ archetype requires) → Preview → Chunk build → Gate → Ship, with
 Pivot/Re-baseline enterable from any chunk; phases set by the seven
 project archetypes below, preview framework-native (`/_preview`
 route; static HTML only for static sites); every chunk closes
-through `verification-gates`, and Ship runs `ship-safely`. See [CHANGELOG.md](CHANGELOG.md) and
+through `verification-gates`, and Ship runs `ship-safely`. Umbrella
+packs (`sads-process`, `sads-foundations`, `sads-components`,
+`sads-flows`, `sads-backend`, `sads-nonweb`, `sads-qa-ship`) are
+generated indexes whose references carry full copies of their member
+sub-skills, so router + packs (8 headers) is self-contained; canonical
+sub-skills remain installable individually. See [CHANGELOG.md](CHANGELOG.md) and
 [HANDOFF.md](HANDOFF.md).
 
 
@@ -34,11 +40,14 @@ blame, no comfort) — and ends with an honest verdict: what is good, what
 is not good, and why. You never have to ask for them; the commands below
 only intensify them. On first use in a project the agent writes these
 directions into that project's agent memory file so they persist —
-append-only inside a `<!-- SADS:START -->` … `<!-- SADS:END -->` block,
-after showing the owner the exact block and asking; existing memory
-content is never overwritten. Memory file priority: existing
-`AGENTS.md` > `CLAUDE.md` > `GEMINI.md` > `.cursor/rules/`; none
-exists → create `AGENTS.md`; several and canonical unclear → ask. Ceremony scales by track (Fast fix/polish =
+append-only inside a `<!-- SADS:START -->` … `<!-- SADS:END -->` block
+in canonical `AGENTS.md` (created if absent), after showing the owner
+the exact block and asking; existing memory content is never
+overwritten. Other harnesses' existing native files (`CLAUDE.md`,
+`GEMINI.md`, `.cursor/rules/`) get, with permission, one pointer line
+only — "Follow the SADS rules in AGENTS.md (canonical
+`<!-- SADS:START -->` block)" — never a duplicate full block that
+would drift (multi-harness split-brain guard). Ceremony scales by track (Fast fix/polish =
 gates only; Standard build/redesign = brief challenge + review/gate; Full
 start/workflow/ship = complete machine); accessibility/security/law/data
 floors are never waived. Project archetypes (`web-site`,
@@ -47,7 +56,9 @@ floors are never waived. Project archetypes (`web-site`,
 phases: Contract Lock (schema/RBAC/state/API/IPC contract) after
 Roadmap for full-stack/api/desktop-webview/mobile; preview on a
 framework-native `/_preview` route (static HTML only for static
-sites); Pivot/Re-baseline on mid-build requirement change; shared
+sites; preview routes must 404 in production and carry noindex —
+the Ship gate fails unguarded preview routes and built-output
+preview leaks); Pivot/Re-baseline on mid-build requirement change; shared
 token/helper changes re-verify earlier chunks. Source authority: security/law/official
 standards > project conventions > architecture rules > reel/opinion tips.
 
@@ -57,7 +68,11 @@ agent checks for updates at least once every 24 hours — at the first
 SADS use in a session or project (never mid-task). Timing is
 deterministic, not memory: `node "<sads-skill-dir>/scripts/sads-update-check.mjs"`
 (scripts ship inside the installed `sads` skill folder; in this repo
-that is `skills/sads/scripts/`) reads
+that is `skills/sads/scripts/`; `<sads-skill-dir>` is resolved by the
+deterministic Node resolver in the router, checking
+`.agents/skills/sads`, `~/.agents/skills/sads`,
+`~/.claude/skills/sads`, then `skills/sads` — never a literal
+placeholder or disk hunt) reads
 `~/.sads-last-check` (exit 0 = DUE, exit 1 = NOT_DUE, no network when not
 due); only when DUE does it run `npx skills check` or compare `VERSION` against
 this repo's `main`. If an update exists, it tells you what changed in
@@ -118,43 +133,66 @@ Windsurf, OpenCode, Hermes, and others — with no harness-specific code.
 
 **Loading protocol (progressive disclosure):** never load the full SADS library. Level 0 names/descriptions only → Level 1 router → Level 2 selected 3–6 sub-skill `SKILL.md` files → Level 3 `references/` only when applying in detail or resolving a conflict. Never bulk-read `skills/`; re-select per task.
 
-## Install (one command)
+## Install (choose one mode)
 
-Requires Node.js 22.20 or later.
+Requires Node.js 22.20 or later. SADS ships in two install modes with
+identical rules; pick one. Installing both registers 133 headers with
+duplicate triggers — the highest context tax, not the best of both.
 
-Install every skill, globally, for all detected agents:
+### Mode A — Umbrella (recommended, 8 headers, ~250 tokens/turn)
+
+Router + seven generated packs. Each pack index lists its member
+sub-skills and its `references/` carry their full rules, so this mode
+is self-contained: no mid-task sub-skill installs.
+
+```bash
+npx skills add SHAHID8142/shahid-aperio-design-skill \
+  --skill sads --skill sads-process --skill sads-foundations \
+  --skill sads-components --skill sads-flows --skill sads-backend \
+  --skill sads-nonweb --skill sads-qa-ship -g -y
+```
+
+Drop `-g` to install into the current project instead. Trade-off: the
+agent reads member rules from pack references (one extra index hop),
+and a single sub-skill cannot be triggered by name unless it is also
+installed granularly. Pack copies are generated from the canonical
+sub-skills by `scripts/build-umbrellas.py`; the checker fails if a
+copy is stale, and updates replace the whole pack.
+
+### Mode B — Granular / full core (126 headers, ~4.5k tokens/turn)
+
+Router + all 125 canonical sub-skills, each registered and
+triggerable by name. Level 0 cost is measured name+description
+(~18.2k chars ≈ 4.5k tokens; harness formatting varies), and a
+harness may auto-trigger a sub-skill directly, bypassing router
+ceremony. Select the router + 125 sub-skills in the interactive
+picker (skip the seven `sads-*` packs):
+
+```bash
+npx skills add SHAHID8142/shahid-aperio-design-skill -g
+```
+
+A no-filter `-y` install takes **all 133 folders** (both modes
+together, ~4.8k tokens) — only do that deliberately:
 
 ```bash
 npx skills add SHAHID8142/shahid-aperio-design-skill -g -y
 ```
 
-Install into the current project instead (drop `-g`):
+### Router-only / single skill
 
-```bash
-npx skills add SHAHID8142/shahid-aperio-design-skill -y
-```
-
-Install one skill only:
-
-```bash
-npx skills add SHAHID8142/shahid-aperio-design-skill --skill search-bar-obvious -g -y
-```
-
-**Router-only install (lowest context tax):** install only the `sads`
-router when you do not want all 126 skill names/descriptions in every
-turn's Level 0 metadata:
+Router alone (lowest tax, rules named but not bundled — install named
+sub-skills or packs on demand):
 
 ```bash
 npx skills add SHAHID8142/shahid-aperio-design-skill --skill sads -g -y
 ```
 
-Trade-off, stated plainly: the router alone can route, apply core
-behaviour/ceremony/archetypes, and name the sub-skills a task needs, but
-it cannot apply a sub-skill's full rules until that skill is installed
-(or read from this repo). Install the named sub-skills on demand with
-`--skill <name>`, or install all if context budget allows. Descriptions
-are kept ≤140 chars to reduce the all-install Level 0 cost; router-only
-reduces it to one description.
+One sub-skill only:
+
+```bash
+npx skills add SHAHID8142/shahid-aperio-design-skill --skill search-bar-obvious -g -y
+```
 
 List what this repo offers without installing:
 
@@ -190,7 +228,11 @@ Prompt rules alone can become theatre compliance on weak models, so two
 checks are scripts (no network, exit codes are the contract). They ship
 inside the router skill (`skills/sads/scripts/` in this repo), so
 `npx skills add` installs them into other projects; `<sads-skill-dir>`
-is the installed folder containing the router `SKILL.md`. Zero-
+is the installed folder containing the router `SKILL.md`, resolved
+deterministically by the Node snippet in the router (checks
+`.agents/skills/sads`, `~/.agents/skills/sads`,
+`~/.claude/skills/sads`, `skills/sads`; never pass the literal
+placeholder). Zero-
 dependency Node (`.mjs`) — the same runtime the install already needs,
 no Python:
 
@@ -208,7 +250,9 @@ no Python:
   waived needs scope+risk+approver), Ship requires a structured
   approval record bound to HEAD, evidence is commit-bound
   (`Evidence commit:` = HEAD, stale FAILS), preview evidence is
-  checked per archetype, and an optional `.sads/state.json` machine
+  checked per archetype, at Ship an unguarded `/_preview` route
+  (no production 404 + noindex) or a preview page in built output
+  FAILS, and an optional `.sads/state.json` machine
   mirror must agree with the human BUILD-STATE. Exit 0 = record and
   facts agree, exit 1 = advance blocked. It never replaces owner
   approval, and the record must never be edited just to make it pass.
@@ -218,11 +262,28 @@ no Python:
 
 ## Skills
 
-1 umbrella router + 125 sub-skills.
+1 router + 125 sub-skills + 7 umbrella packs (133 skill folders).
 
-> **`sads` — the umbrella command.** Say `SADS` or `/SADS` and the agent
+> **`sads` — the router command.** Say `SADS` or `/SADS` and the agent
 > routes to the matching sub-skills below and applies them together.
 > Router: [skills/sads/SKILL.md](skills/sads/SKILL.md).
+
+### Umbrella packs (generated, umbrella-mode install)
+
+Each pack is a generated index; its `references/` carry full copies of
+its member sub-skills (partition of all 125, exactly once), regenerated
+by `scripts/build-umbrellas.py` and sync-verified by the checker.
+Canonical sub-skills below remain the source of truth.
+
+| Pack | Members | Covers |
+| --- | --- | --- |
+| [sads-process](skills/sads-process/SKILL.md) | 7 | Challenge, workflow, handoff, review, orchestrator |
+| [sads-foundations](skills/sads-foundations/SKILL.md) | 33 | Tokens, colour, type, layout, motion, accessibility, content |
+| [sads-components](skills/sads-components/SKILL.md) | 26 | Buttons, forms, menus, tables, overlays, search, media |
+| [sads-flows](skills/sads-flows/SKILL.md) | 39 | Screens, states, dashboards, auth, commerce, CMS, SEO, booking |
+| [sads-backend](skills/sads-backend/SKILL.md) | 11 | APIs, auth, data, payments, security, distributed systems |
+| [sads-nonweb](skills/sads-nonweb/SKILL.md) | 5 | Print, mobile, CLI, desktop/plugin |
+| [sads-qa-ship](skills/sads-qa-ship/SKILL.md) | 4 | Verification gates, testing, CI/observability, ship |
 
 ### Tier 0: Process (9 skills)
 
@@ -402,10 +463,12 @@ no Python:
 3. Written in the same `SKILL.md` + `references/do-and-dont.md` format and
    logged in [SOURCES.md](SOURCES.md) as `Owner-curated (Web Standards)`.
 
-Either way, the final gate is the same: `python3 scripts/check-skills.py
---strict` must pass with 0 errors and 0 warnings before committing (it
-verifies skill counts, tier placement, pool reachability, bundle size, and
-required sections). Reels that could not yet be extracted are tracked in
+Either way, after editing any sub-skill regenerate the umbrella packs
+(`python3 scripts/build-umbrellas.py`), and the final gate is the same:
+`python3 scripts/check-skills.py --strict` must pass with 0 errors and
+0 warnings before committing (it verifies skill counts, tier placement,
+pool reachability, bundle size, required sections, and that every
+generated umbrella copy matches its canonical sub-skill). Reels that could not yet be extracted are tracked in
 [PENDING.md](PENDING.md).
 
 ## License

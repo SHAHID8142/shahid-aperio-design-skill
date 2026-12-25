@@ -20,13 +20,15 @@ Route work to installed domain skills by task phase. Keep all domain rules insid
 
 ## SADS Core Behaviour — Always On (write into project memory)
 On SADS install / first use in this project, the agent **must append
-these three core directions into this project's existing agent memory
-file**, chosen by priority — first existing wins: `AGENTS.md` >
-`CLAUDE.md` > `GEMINI.md` > `.cursor/rules/` (or harness equivalent);
-none exists → create `AGENTS.md`; several and canonical unclear → ask —
-inside a `<!-- SADS:START -->` … `<!-- SADS:END -->` block if not
-already present: show the owner the exact block, ask first, append
-only, **never overwrite** existing memory content. They are native
+these three core directions into canonical `AGENTS.md`** (create it
+if absent) inside a `<!-- SADS:START -->` … `<!-- SADS:END -->`
+block if not already present: show the owner the exact block, ask
+first, append only, **never overwrite** existing memory content.
+Other existing harness files (`CLAUDE.md`, `GEMINI.md`,
+`.cursor/rules/`) get, with permission, **one pointer line only** —
+"Follow the SADS rules in AGENTS.md (canonical
+`<!-- SADS:START -->` block)" — never a duplicate full block
+(multi-harness split-brain guard). They are native
 behaviour on every task, depth scaled by ceremony track (Fast = gates
 only; Standard = brief challenge + review/gate; Full = complete
 machine) — never opt-in, owner never has to ask:
@@ -60,8 +62,11 @@ never switches the modes off.
 ## SADS Self-Update — Daily Check (write into project memory)
 At the first SADS use in a session/project — session start or between
 chunks only, **never mid-task** — if `node "<sads-skill-dir>/scripts/sads-update-check.mjs"`
-(`<sads-skill-dir>` = installed `sads` router folder, where the
-scripts ship) says
+(`<sads-skill-dir>` = installed `sads` router folder, resolved by
+the deterministic Node resolver in the router checking
+`.agents/skills/sads`, `~/.agents/skills/sads`,
+`~/.claude/skills/sads`, `skills/sads`; never pass the literal
+placeholder) says
 DUE (exit 0, `~/.sads-last-check` timestamp; NOT_DUE = no network call),
 check for SADS updates: `npx skills check`, or compare installed
 `VERSION` against `SHAHID8142/shahid-aperio-design-skill` `main` on

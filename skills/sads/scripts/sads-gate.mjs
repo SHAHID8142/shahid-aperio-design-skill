@@ -74,6 +74,9 @@
  * must name the commit it was produced on (stale evidence FAILS).
  * Optional .sads/state.json mirrors BUILD-STATE for machines;
  * BUILD-STATE stays the human record; disagreement FAILS.
+ * Preview guard (Ship only): a framework /_preview route must 404 in
+ * production (NODE_ENV/env guard) and carry noindex; an unguarded
+ * preview route in source, or a preview page in built output, FAILS.
  */
 
 import { spawnSync } from "node:child_process";
@@ -398,6 +401,149 @@ function previewEvidenceCheck(fields, phase, out) {
   } else {
     out.failures.push(`${phase} requires 'Preview evidence:' for ${archetype} — ${rule.label} (got: ${evidence || "none"})`);
   }
+}
+
+
+// ------------------------------------------- fact: /_preview guard (Ship)
+
+/** A framework /_preview route is dev-only surface. At Ship it must be
+ * production-guarded (env check + 404/notFound) and noindexed, in its
+ * own file or in a global middleware/config guard that names _preview.
+ * A preview page inside built output (dist/build/out/.next/public)
+ * ships live by definition and FAILS; a built manifest naming
+ * _preview passes only when a guarded source route explains it.
+ * Docs/markdown/tests mentioning /_preview are not routes. */
+const PREVIEW_SKIP_DIRS = new Set([
+  ".git", "node_modules", ".turbo", ".cache", "coverage", "vendor",
+  ".venv", "__pycache__",
+]);
+const PREVIEW_BUILT_DIRS = new Set([".next", "dist", "build", "out", ".output"]);
+const PREVIEW_CODE_EXT = new Set([
+  ".js", ".jsx", ".ts", ".tsx", ".mjs", ".cjs", ".astro", ".vue",
+  ".svelte", ".json", ".toml", ".yaml", ".yml",
+]);
+
+function previewGuardParts(text) {
+  return {
+    env: /(NODE_ENV\s*(?:!==?|===?)\s*['"]production['"]|import\.meta\.env\.(?:DEV|PROD)|(?:SADS_)?(?:ENABLE_|ALLOW_)?PREVIEW)/.test(text),
+    notFound: /(notFound\s*\(|status\s*[:=]\s*404|error\s*\(\s*404|throw\s+404|return\s+404|Response\([^)]*404)/.test(text),
+    noindex: /(X-Robots-Tag|noindex|robots\s*:\s*\{[^}]*index\s*:\s*false)/i.test(text),
+  };
+}
+
+function previewGuardCheck(project, out) {
+  const fact = { routes: [], guarded: [], unguarded: [], builtArtifacts: [] };
+  const candidates = [];
+  const globalGuards = [];
+  const builtManifests = [];
+  let scanned = 0;
+  const stack = [project];
+  while (stack.length && scanned < 20000) {
+    const dir = stack.pop();
+    let entries;
+    try {
+      entries = fs.readdirSync(dir, { withFileTypes: true });
+    } catch {
+      continue;
+    }
+    for (const entry of entries) {
+      const full = path.join(dir, entry.name);
+      const rel = path.relative(project, full).split(path.sep).join("/");
+      const segments = rel.split("/");
+      if (entry.isDirectory()) {
+        if (!PREVIEW_SKIP_DIRS.has(entry.name)) stack.push(full);
+        continue;
+      }
+      if (!entry.isFile()) continue;
+      scanned += 1;
+      const ext = path.extname(entry.name).toLowerCase();
+      const inBuilt = segments.some((s) => PREVIEW_BUILT_DIRS.has(s));
+      const isPreviewPath =
+        segments.includes("_preview") || entry.name.startsWith("_preview.");
+      if (isPreviewPath && (inBuilt || segments[0] === "public")) {
+        fact.builtArtifacts.push(rel);
+        continue;
+      }
+      let size = 0;
+      try {
+        size = fs.statSync(full).size;
+      } catch {
+        continue;
+      }
+      if (size > 2 * 1024 * 1024) continue;
+      if (inBuilt) {
+        if (/manifest|routes|app-paths/i.test(entry.name) && ext === ".json") {
+          const text = readText(full);
+          if (text.includes("_preview")) builtManifests.push(rel);
+        }
+        continue;
+      }
+      if (!PREVIEW_CODE_EXT.has(ext) && entry.name !== "_headers") continue;
+      if (/(^|\/)(docs?|tests?|__tests__|fixtures?|mocks?)\//.test(rel) ||
+          /\.(test|spec|stories)\./.test(entry.name) ||
+          rel.includes("sads-gate") || rel === "docs/BUILD-STATE.md") {
+        continue;
+      }
+      const text = readText(full);
+      const namesPreview = text.includes("/_preview") || text.includes("_preview");
+      if (!namesPreview && !isPreviewPath) continue;
+      const isGlobalGuardFile =
+        /(^|\/)(middleware|proxy)\.[a-z]+$/.test(rel) ||
+        /(^|\/)(next|astro|vite|nuxt|svelte)\.config\.[a-z]+$/.test(rel) ||
+        ["_headers", "vercel.json", "netlify.toml"].includes(entry.name);
+      if (isGlobalGuardFile && namesPreview) globalGuards.push(text);
+      if (isPreviewPath || text.includes("/_preview")) {
+        candidates.push({ rel, text });
+      }
+    }
+  }
+
+  const globalCover = globalGuards.some((text) => {
+    const parts = previewGuardParts(text);
+    return parts.env && parts.notFound && parts.noindex;
+  });
+  for (const { rel, text } of candidates) {
+    fact.routes.push(rel);
+    const parts = previewGuardParts(text);
+    if (globalCover || (parts.env && parts.notFound && parts.noindex)) {
+      fact.guarded.push(rel);
+    } else {
+      const missing = [
+        parts.env ? null : "production env guard (NODE_ENV !== 'production')",
+        parts.notFound ? null : "404/notFound response in production",
+        parts.noindex ? null : "noindex (X-Robots-Tag / robots metadata)",
+      ].filter(Boolean);
+      fact.unguarded.push({ file: rel, missing });
+    }
+  }
+
+  if (fact.builtArtifacts.length) {
+    out.failures.push(
+      `preview leak: /_preview page inside built/public output ships live: ${fact.builtArtifacts.join(", ")} — remove it or keep preview out of the production artifact`,
+    );
+  }
+  for (const { file, missing } of fact.unguarded) {
+    out.failures.push(
+      `unguarded /_preview route at Ship: ${file} is missing ${missing.join(" + ")} — preview routes must 404 in production and carry noindex, or be removed before Ship`,
+    );
+  }
+  if (builtManifests.length && fact.guarded.length === 0 && !globalCover) {
+    out.failures.push(
+      `preview leak: built manifest names a /_preview route with no guarded source route: ${builtManifests.join(", ")}`,
+    );
+  } else if (builtManifests.length) {
+    out.notes.push(
+      `built manifest names /_preview (${builtManifests.join(", ")}); guarded source route returns 404 in production`,
+    );
+  }
+  if (fact.guarded.length) {
+    out.passes.push(
+      `/_preview route production-guarded (404 + noindex): ${fact.guarded.join(", ")}`,
+    );
+  } else if (!candidates.length && !fact.builtArtifacts.length && !builtManifests.length) {
+    out.notes.push("no /_preview route found in source or built output");
+  }
+  return fact;
 }
 
 // ------------------------------------------- structured state mirror
@@ -749,6 +895,7 @@ function main() {
     checkCommands: [],
     packageScripts: [],
     structuredState: null,
+    previewGuard: null,
     evidence: null,
     gateRun: { timestamp: new Date().toISOString(), headSha: null },
   };
@@ -923,6 +1070,9 @@ function main() {
       facts.gateRun.headSha = facts.git.head || null;
       facts.lockfiles = lockfileFacts(project, packageJson, out);
       facts.structuredState = structuredState(project, phase, fields, out);
+      if (phase === "Ship") {
+        facts.previewGuard = previewGuardCheck(project, out);
+      }
 
       // Evidence commit binding: evidence produced on another commit
       // is stale for this HEAD (replay protection).

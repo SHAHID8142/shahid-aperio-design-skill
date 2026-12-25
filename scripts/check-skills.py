@@ -14,6 +14,7 @@ Flags: --strict, --json, --quiet. Stdlib only.
 import argparse
 from collections import Counter, defaultdict
 import difflib
+import importlib.util
 import json
 from pathlib import Path
 import re
@@ -93,7 +94,20 @@ def main():
 
     folders = sorted(p for p in SKILLS.iterdir() if p.is_dir()) if SKILLS.exists() else []
     names = {p.name for p in folders}
-    sub = names - {"sads"}
+    # Umbrella packs are generated index skills (scripts/build-umbrellas.py)
+    # bundling the canonical sub-skills as references. They are real
+    # installable skills, but they are not sub-skills: tier tables, pools,
+    # and bundles cover the 125 canonical sub-skills only, and a separate
+    # sync check below verifies every generated copy.
+    UMBRELLAS = {
+        "sads-process", "sads-foundations", "sads-components", "sads-flows",
+        "sads-backend", "sads-nonweb", "sads-qa-ship",
+    }
+    umbrellas = names & UMBRELLAS
+    if umbrellas != UMBRELLAS:
+        err("SYNC", "skills/",
+            f"umbrella packs missing: {sorted(UMBRELLAS - names)}")
+    sub = names - {"sads"} - UMBRELLAS
     if not folders:
         err("SCHEMA", "skills/", "no skills found under skills/")
     docs = {}
@@ -262,8 +276,9 @@ def main():
                     err("SYNC", label,
                         f"{name} in Tier {placed}, catalog says Tier {tier_of[name]}")
 
-    # Count lines must match disk: total = folders, sub = folders - router.
-    total, n_sub = len(folders), len(sub)
+    # Count lines must match disk: total folders = router + sub-skills
+    # + umbrella packs.
+    total, n_sub, n_umb = len(folders), len(sub), len(umbrellas)
     tier_counts = "/".join(str(len(catalog_tiers.get(t, []))) for t in range(5))
     version = (ROOT / "VERSION").read_text(encoding="utf-8") \
         if (ROOT / "VERSION").exists() else ""
@@ -273,13 +288,14 @@ def main():
         ("README.md", docs["README.md"],
          rf"{n_sub} UI/UX and development agent sub-skills"),
         ("README.md", docs["README.md"],
-         rf"1 umbrella router \+ {n_sub} sub-skills"),
+         rf"1 router \+ {n_sub} sub-skills \+ {n_umb} umbrella packs"),
         ("skills/sads/SKILL.md", router, rf"Route across {n_sub} sub-skills"),
         ("skills/sads/references/catalog.md", catalog,
          rf"Complete {n_sub}-Skill Routing Map"),
-        ("VERSION", version, rf"skills: {total} \(1 router \+ {n_sub} sub-skills\)"),
+        ("VERSION", version,
+         rf"skills: {total} \(1 router \+ {n_sub} sub-skills \+ {n_umb} umbrella packs\)"),
         ("HANDOFF.md", handoff,
-         rf"{total} skills = 1 router \(`sads`\) \+ {n_sub} sub-skills"),
+         rf"{total} skill folders = 1 router \(`sads`\) \+ {n_sub} sub-skills \+ {n_umb} umbrella packs"),
         ("HANDOFF.md", handoff, rf"Tiers: {tier_counts} \(Tier 0/1/2/3/4\)"),
     ]
     for loc, text, pattern in count_checks:
@@ -375,6 +391,53 @@ def main():
                      f"trigger keyword overlap Jaccard {j:.2f} (>= {args.overlap}); "
                      "tighten Do NOT use when boundaries")
 
+
+    # ---- [SYNC] umbrella packs must match their canonical sub-skills.
+    # Generated copies are verified byte-for-byte against
+    # scripts/build-umbrellas.py expected_files(); the seven packs must
+    # partition the sub-skills exactly once (no member missing, doubled,
+    # or invented), and no extra file may hide in a pack.
+    build_path = ROOT / "scripts" / "build-umbrellas.py"
+    if not build_path.exists():
+        err("SYNC", "scripts/build-umbrellas.py",
+            "umbrella generator missing; packs cannot be verified")
+    else:
+        try:
+            spec = importlib.util.spec_from_file_location(
+                "build_umbrellas", build_path)
+            build = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(build)
+            packs = build.membership()
+            members = [s for slugs in packs.values() for s in slugs]
+            if sorted(packs) != sorted(UMBRELLAS):
+                err("SYNC", "scripts/build-umbrellas.py",
+                    f"generator packs {sorted(packs)} != expected umbrellas")
+            dupes = [s for s, c in Counter(members).items() if c > 1]
+            if dupes:
+                err("SYNC", "scripts/build-umbrellas.py",
+                    f"sub-skills in multiple umbrella packs: {sorted(dupes)}")
+            if set(members) != sub:
+                err("SYNC", "scripts/build-umbrellas.py",
+                    "umbrella membership is not a partition of sub-skills: "
+                    f"missing {sorted(sub - set(members))}, "
+                    f"unknown {sorted(set(members) - sub)}")
+            expected = build.expected_files()
+            for path, content in sorted(expected.items()):
+                loc = str(path.relative_to(ROOT))
+                if not path.exists():
+                    err("SYNC", loc, "generated umbrella file missing; "
+                        "run python3 scripts/build-umbrellas.py")
+                elif path.read_text(encoding="utf-8") != content:
+                    err("SYNC", loc, "generated umbrella file stale vs "
+                        "canonical sub-skill; run "
+                        "python3 scripts/build-umbrellas.py")
+            for path in build.stale_files(expected):
+                err("SYNC", str(path.relative_to(ROOT)),
+                    "extra file in generated umbrella pack; run "
+                    "python3 scripts/build-umbrellas.py")
+        except Exception as exc:  # generator/catalog broken: report, not crash
+            err("SYNC", "scripts/build-umbrellas.py",
+                f"umbrella sync check failed to run: {exc}")
 
     # ---- [SECURITY] public registry files must never carry secrets.
     # ACCOUNTS.md stays public by owner decision (creator registry only);

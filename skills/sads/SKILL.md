@@ -29,6 +29,20 @@ Load in levels; stop at the lowest that answers the task.
 
 Re-select per task; note mid-task additions in audit block.
 
+**Two install modes, same rules.** Granular mode registers the router
++ 125 sub-skills (126 Level 0 headers, ~4.5k tokens/turn measured
+name+description); each sub-skill triggers directly, so routing can
+be bypassed by the harness. Umbrella mode registers only this router
++ seven generated packs (`sads-process`, `sads-foundations`,
+`sads-components`, `sads-flows`, `sads-backend`, `sads-nonweb`,
+`sads-qa-ship` — 8 headers, ~250 tokens); each pack index lists its
+member sub-skills and its `references/<name>.md` files carry their
+full rules, so read the selected members' references exactly as
+Level 2 above (3–6, max 8 across packs; never bulk-read a pack).
+Installing both modes registers 133 headers — the highest-tax,
+duplicate-trigger option; pick one mode and say which in the audit
+block when it matters.
+
 ## Core Behaviour — Always On (owner rule, 2026-12-25)
 
 Not opt-in, every task, depth scaled by ceremony track (below);
@@ -58,22 +72,42 @@ owner's; floors (law/accessibility/security) are non-negotiable.
 a verdict. Commands below only intensify modes; ceremony depth scales by
 track (below), floors never do.
 
-**Safe memory write (never overwrite):** on first SADS use, pick the
-project memory file by this priority — first existing wins:
-`AGENTS.md` > `CLAUDE.md` > `GEMINI.md` > `.cursor/rules/` (or harness
-equivalent); if none exists, create `AGENTS.md`. If several exist and it
-is unclear which is canonical, ask the owner instead of writing to all.
-If a `<!-- SADS:START -->` block already exists there, leave it.
-Otherwise show the owner the exact block and ask permission; on yes,
-**append only** a `<!-- SADS:START -->` ... `<!-- SADS:END -->` block
-(core behaviour + update rule) at the end. Never overwrite, reorder, or
-delete existing memory content.
+**Safe memory write (never overwrite, no split-brain):** `AGENTS.md`
+is the single canonical memory file holding the
+`<!-- SADS:START -->` ... `<!-- SADS:END -->` block (core behaviour +
+update rule + phrase triggers); create it if absent. Show the owner
+the exact block and ask permission first; on yes, **append only**.
+If the block already exists there, leave it. Multi-harness projects:
+when another harness's native file already exists (`CLAUDE.md`,
+`GEMINI.md`, `.cursor/rules/` or equivalent), ask permission to
+append **one pointer line only** there —
+`Follow the SADS rules in AGENTS.md (canonical <!-- SADS:START --> block).`
+(for `.cursor/rules/`, a small `sads.md` rule file with that line) —
+never a second copy of the full block, which would drift. A harness
+whose file has neither block nor pointer is blind to SADS; say so
+instead of assuming it read `AGENTS.md`. Never overwrite, reorder,
+or delete existing memory content in any of these files.
 
 **Deterministic scripts ship inside this skill** (`scripts/` next to
 this `SKILL.md`), so `npx skills add` installs them with the router.
-`<sads-skill-dir>` below = the installed folder containing this file
-(repo checkout: `skills/sads/`; global install e.g.
-`~/.agents/skills/sads/`). Zero-dependency Node (`.mjs`); no Python.
+`<sads-skill-dir>` below = the installed folder containing this file.
+Harnesses inject this text without always passing its install path,
+so **resolve it deterministically before first script use — never
+pass the literal placeholder, never hunt the disk.** Run this
+zero-dependency Node resolver from the project root; it checks, in
+order, `.agents/skills/sads`, `~/.agents/skills/sads`,
+`~/.claude/skills/sads`, then `skills/sads` (repo checkout), and
+prints the first folder that actually contains the gate script:
+
+```bash
+node -e "const fs=require('fs'),os=require('os'),path=require('path');const c=['.agents/skills/sads',path.join(os.homedir(),'.agents/skills/sads'),path.join(os.homedir(),'.claude/skills/sads'),'skills/sads'];const d=c.find(x=>fs.existsSync(path.join(x,'scripts/sads-gate.mjs')));if(!d){console.error('sads skill dir not found; checked: '+c.join(', '));process.exit(1)}console.log(path.resolve(d))"
+```
+
+Capture the printed absolute path as `<sads-skill-dir>` for the
+session. Exit 1 = scripts are not installed where SADS expects:
+report the checked paths, apply the same checks by hand, and ask the
+owner to reinstall the `sads` skill — do not improvise a path.
+Zero-dependency Node (`.mjs`); no Python.
 
 **Self-update — daily check, never auto-update (owner rule, 2026-12-25).**
 Old installs silently miss new skills/rules. At **first SADS use in a
@@ -119,6 +153,17 @@ code (`fullstack-data-auth-contracts`). `web-site` locks only if it
 has accounts/records; `cli-or-automation` locks its command/input
 contract in the preview. Changing a locked contract is a Pivot.
 
+**Preview guard (production leak = Ship failure):** a framework
+`/_preview` route is dev-only surface. It must return 404 in
+production (`process.env.NODE_ENV !== 'production'` check with
+`notFound()`/404 response, or the framework equivalent), carry
+`X-Robots-Tag: noindex` (plus robots metadata), expose no real
+user data/secrets, and be removed or kept behind that guard before
+Ship. The gate script enforces this at Ship: an unguarded
+`/_preview` route in source, or a preview page/manifest entry in
+built output with no guarded source, FAILS the gate. A preview that
+ships live and indexable is a defect, not a convenience.
+
 **Pivot / Re-baseline (any chunk):** requirement, schema, role, or
 scope changes mid-build → stop coding, update `docs/PROJECT.md`,
 contract, roadmap, and `docs/BUILD-STATE.md`, list impacted chunks/
@@ -159,8 +204,9 @@ chunk, run `node "<sads-skill-dir>/scripts/sads-gate.mjs" --project <project>`.
 It reads `docs/BUILD-STATE.md` (human record; optional machine mirror
 `.sads/state.json` must agree or it FAILS) **and checks facts the
 record cannot fake**: git HEAD + working-tree state, lockfile presence,
-archetype preview evidence, and the declared check command actually
-run. Enforcement, no exceptions: approval parsing is strict — only
+archetype preview evidence, unguarded `/_preview` routes at Ship
+(production 404 + noindex required, built-output leaks FAIL), and
+the declared check command actually run. Enforcement, no exceptions: approval parsing is strict — only
 `Owner approval: approved` passes; `not approved` / `corrections` /
 `pending` / `rejected` FAIL; `waived` needs Waiver scope + risk +
 approver. Ship requires a structured approval record (Approval id /
