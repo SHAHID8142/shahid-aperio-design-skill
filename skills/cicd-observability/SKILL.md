@@ -1,6 +1,6 @@
 ---
 name: cicd-observability
-description: CI/CD pipelines and production observability sized for a small product: gated pull requests, one immutable artifact promoted through environments, safe migrations and rollback, structured logs, metrics, traces, actionable alerts with runbooks, and release markers. Use when setting up delivery automation or making a live system debuggable.
+description: CI/CD and observability for small products — gated PRs, rollback, logs, metrics, alerts. Use for delivery automation or debugging.
 ---
 
 # CI/CD and observability

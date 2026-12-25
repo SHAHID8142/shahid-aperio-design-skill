@@ -1,6 +1,6 @@
 ---
 name: voice-recording
-description: Design voice-message recording gestures — hold to record, slide to cancel, clear recording state, forgiving release. Use when building or reviewing voice notes, audio messages, or hold-to-act controls.
+description: Design voice recording gestures, hold to record, slide to cancel. Use when building voice notes or hold-to-act controls.
 ---
 
 # Voice recording

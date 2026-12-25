@@ -1,6 +1,6 @@
 ---
 name: perceived-performance
-description: Make waiting feel instant — optimistic updates for safe actions, pending marks, quiet retries with rollback, and skeletons that match real content without layout jump. Use when building or reviewing loading states, likes, toggles, lists, or any action with network latency.
+description: Make waiting feel instant with optimistic updates, rollback, and skeletons. Use when building loading states or network actions.
 ---
 
 # Perceived performance

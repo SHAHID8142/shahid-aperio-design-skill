@@ -1,6 +1,6 @@
 ---
 name: payment-idempotency-and-ledger
-description: Make payment requests safe to retry with client-generated idempotency keys the server enforces, and record every payment state change in an immutable append-only ledger fed by verified webhooks. Use when building or reviewing checkout charging, subscriptions, refunds, payout flows, or any money movement where a timeout or double-tap must never charge twice.
+description: Make payments safe to retry with idempotency keys and an append-only ledger. Use when building checkout, refunds, or payouts.
 ---
 
 # Payment idempotency and ledger

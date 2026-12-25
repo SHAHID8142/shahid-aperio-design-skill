@@ -1,6 +1,6 @@
 ---
 name: database-scaling-and-sharding
-description: Scale a database that outgrows one server — the cheaper steps first (indexes, caching, read replicas, partitioning), then sharding with a shard key, router, hot-shard and cross-shard costs. Use when one database is genuinely saturated on storage or write throughput, or reviewing a proposal to shard, replicate, or split data across servers.
+description: Scale an outgrown database: indexes, caching, replicas, partitioning, then sharding. Use when one database is saturated.
 ---
 
 # Database scaling and sharding

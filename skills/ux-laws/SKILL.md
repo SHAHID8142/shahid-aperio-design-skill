@@ -1,6 +1,6 @@
 ---
 name: ux-laws
-description: Apply the classic UX laws — Jakob, Hick, Miller, Proximity, Similarity, Common Region, Continuity, Serial Position, Fitts — as concrete layout and interaction rules. Use when designing or auditing any screen for usability fundamentals.
+description: Apply UX laws, Jakob, Hick, Miller, Fitts, Proximity, as layout rules. Use when designing or auditing any screen for usability.
 ---
 
 # UX laws

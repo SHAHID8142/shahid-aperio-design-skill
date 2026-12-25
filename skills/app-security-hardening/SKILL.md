@@ -1,6 +1,6 @@
 ---
 name: app-security-hardening
-description: Harden a shipped web app so cloning or scraping its frontend yields only the front — server-side logic and entitlement checks, no secrets or source maps in the bundle, authenticated rate-limited APIs. Use when preparing a vibe-coded app for public launch or auditing what the browser bundle exposes.
+description: Harden web apps so cloning the frontend yields only the front — no secrets in bundle. Use before public launch or bundle audits.
 ---
 
 # App security hardening

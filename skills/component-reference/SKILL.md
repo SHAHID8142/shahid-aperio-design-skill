@@ -1,6 +1,6 @@
 ---
 name: component-reference
-description: Before building any UI component, study mature open-source references (Radix, shadcn/ui, MUI, Ant Design, Chakra, Headless UI, WAI-ARIA APG) and extract their aspect checklist — states, keyboard, focus, ARIA, loading, disabled, error, responsive, tokens — then adapt the concept to this project's design principles instead of building blind from scratch or blindly copy-pasting. Use when creating buttons, inputs, menus, dialogs, tables, or any interactive component.
+description: Study Radix, shadcn, MUI and APG references before building components, adapt checklists. Use for any interactive component.
 ---
 
 # Component reference

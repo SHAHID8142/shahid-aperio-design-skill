@@ -1,6 +1,6 @@
 ---
 name: form-flows-and-validation
-description: Design whole-form layout, grouping, multi-step wizards, submit error summaries, dirty-state protection, and save/discard flows. Use when building or reviewing complete forms, checkout/settings flows, or wizards.
+description: Design whole-form layout, grouping, wizards, error summaries and dirty-state protection. Use when building complete forms or checkout.
 ---
 
 # Form flows and validation

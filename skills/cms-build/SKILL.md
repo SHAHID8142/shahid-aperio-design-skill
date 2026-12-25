@@ -1,6 +1,6 @@
 ---
 name: cms-build
-description: Build a client-editable CMS on the owner's own hosting — collections, real media uploads (never URL-only fields), global company settings single source of truth, AI copy-prompt copy button, inquiries, auth/roles, drafts, SEO, i18n, backups. Use when a non-technical owner must edit content/products without code or SaaS fees.
+description: Build client-editable CMS on owner hosting — collections, media uploads, settings, SEO. Use when non-technical owners edit content.
 ---
 
 # CMS build

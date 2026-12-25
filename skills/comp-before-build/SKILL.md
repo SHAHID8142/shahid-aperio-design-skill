@@ -1,6 +1,6 @@
 ---
 name: comp-before-build
-description: Approve direction with comps before building — two variants differing on one axis, an explicit approval gate, and reproduction checked at exact comp size. Use when visual direction is contested or high-stakes.
+description: Approve direction with comps before building — two variants, one axis, approval gate. Use when visual direction is contested.
 ---
 
 # Comp before build

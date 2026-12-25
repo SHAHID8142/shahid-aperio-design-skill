@@ -1,6 +1,6 @@
 ---
 name: ship-safely
-description: End-to-end launch and post-launch protection for a non-coder owner: environments, secrets, domain/DNS/SSL, hosting costs, backups with restore test, migrations, monitoring/alerts, privacy/legal/SEO, security, payments live switch, email deliverability, storage, jobs, rollback, launch and first-week checks. Use at Ship phase and before any deploy.
+description: Launch protection for non-coder owners, secrets, backups, rollback, DNS. Use at Ship phase and before any deploy.
 ---
 
 # Ship safely — unknown-unknowns protection

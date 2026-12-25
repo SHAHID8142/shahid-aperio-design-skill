@@ -1,6 +1,6 @@
 ---
 name: brand-truth-verification
-description: Theme work for a real brand from fetched truth, never memory — pull the live homepage and same-origin styles with SSRF guards, extract values mechanically, and cache with a date. Use when designing for an existing brand.
+description: Theme for a real brand from fetched truth, never memory — extract live values safely. Use when designing for an existing brand.
 ---
 
 # Brand truth verification

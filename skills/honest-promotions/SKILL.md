@@ -1,6 +1,6 @@
 ---
 name: honest-promotions
-description: Design discounts, countdowns, stock badges, and promo codes honestly — real reference prices, timers that end, stock counts that move, no fake urgency. Use when building or reviewing pricing, sales, checkout urgency, or promotional UI.
+description: Design promotions honestly: real reference prices, timers that end, no fake urgency. Use when building pricing or sales UI.
 ---
 
 # Honest promotions

@@ -1,6 +1,6 @@
 ---
 name: font-choice
-description: Choose a UI font that gives a product its own voice — font from the product's world, actually loaded, one family two weights, tabular numbers, licence checked. Use when selecting typography for a dashboard, app, or brand, or reviewing a generic-looking UI.
+description: Choose a UI font with its own voice: loaded properly, one family, tabular numbers, licence checked. Use when selecting typography.
 ---
 
 # Font choice

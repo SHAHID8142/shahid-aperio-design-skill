@@ -1,6 +1,6 @@
 ---
 name: mobile-layout
-description: Make desktop layouts survive phones — tables become cards under 640px, inputs never zoom on iOS, thumb-sized buttons, bottom bar clears home indicator, test at 375px. Use when building or reviewing responsive layouts, mobile web, or dashboards on phones.
+description: Make layouts survive phones, tables to cards, thumb targets, no iOS zoom. Use when building responsive or mobile dashboard layouts.
 ---
 
 # Mobile layout

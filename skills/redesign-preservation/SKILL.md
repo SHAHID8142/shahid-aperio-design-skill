@@ -1,6 +1,6 @@
 ---
 name: redesign-preservation
-description: Redesign existing screens without destroying what works — scope triage, audit before editing, preserve content, wiring, and brand unless explicitly named, and diff before against after. Use when redesigning or restyling an existing page or app.
+description: Redesign screens without destroying what works, audit and diff first. Use when redesigning or restyling an existing page or app.
 ---
 
 # Redesign preservation

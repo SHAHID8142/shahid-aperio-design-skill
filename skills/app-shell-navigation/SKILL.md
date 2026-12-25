@@ -1,6 +1,6 @@
 ---
 name: app-shell-navigation
-description: Design the application frame and wayfinding — semantic landmarks, skip link, active route, flat primary nav, collapsible sidebar, breadcrumbs, sticky header cap, mobile drawer or bottom tabs. Use when building or reviewing app shells, sidebars, top navbars, or breadcrumbs.
+description: Design app shell and wayfinding — landmarks, skip link, active route, sidebar, breadcrumbs. Use for shells, navbars or drawers.
 ---
 
 # App shell navigation

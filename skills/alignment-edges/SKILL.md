@@ -1,6 +1,6 @@
 ---
 name: alignment-edges
-description: Align layout edges and contrast levels so screens look deliberate — one main edge, exact alignment or clear offset, spacing-grid edges, numbers right and text left, differences either identical or very different. Use when building or reviewing any layout, form, card list, table, type scale, or colour scale that looks messy or broken.
+description: Align layout edges and contrast levels — one main edge, exact or clear offset. Use when layouts, forms, tables or scales look messy.
 ---
 
 # Alignment edges

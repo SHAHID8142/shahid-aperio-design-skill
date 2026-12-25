@@ -1,6 +1,6 @@
 ---
 name: page-shape-vocabulary
-description: Choose page structure from a named vocabulary of macrostructures instead of defaulting to hero-features-footer, and force a deliberate delta on card decks. Use when selecting a page structure or layout archetype.
+description: Choose page structure from named macrostructures, not hero-features-footer. Use when selecting a layout archetype.
 ---
 
 # Page shape vocabulary

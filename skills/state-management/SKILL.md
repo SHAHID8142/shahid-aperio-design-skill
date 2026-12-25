@@ -1,6 +1,6 @@
 ---
 name: state-management
-description: Design every state an app or website can be in — loading, empty, error, offline, stale, partial, success — and where state lives (URL, server, client, storage) so the UI never lies, loses work, or dead-ends. Use when building or reviewing any screen, flow, dashboard, form, or data-driven UI.
+description: Design every app state, loading, empty, error, offline, stale, success. Use when building screens, dashboards, or data-driven UI.
 ---
 
 # State management

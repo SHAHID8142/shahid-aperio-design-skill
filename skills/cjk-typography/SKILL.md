@@ -1,6 +1,6 @@
 ---
 name: cjk-typography
-description: Set Chinese, Japanese, and Korean text correctly — real script families loaded, weight and leading ranges, script-aware line breaking, full-width punctuation discipline. Use when shipping CJK locales or auditing CJK rendering.
+description: Set Chinese, Japanese and Korean text correctly — script families, leading, line breaking. Use when shipping or auditing CJK.
 ---
 
 # Cjk typography

@@ -1,6 +1,6 @@
 ---
 name: backend-for-frontend
-description: Split one shared API into a backend-for-frontend per client when unlike frontends (mobile app vs web dashboard) over-fetch, under-fetch, or break each other on every change. Use when designing APIs for multiple clients, fixing bloated mobile payloads or chatty dashboard calls, or decoupling frontend teams that keep colliding on one endpoint.
+description: Split shared APIs into a backend-for-frontend per client to stop over-fetching. Use for mobile vs web APIs or colliding teams.
 ---
 
 # Backend for frontend

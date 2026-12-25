@@ -1,6 +1,6 @@
 ---
 name: information-architecture
-description: Organise content and navigation so people can predict where things live: sitemap, labelling, wayfinding, breadcrumbs, mega menus, and depth-versus-breadth trade-offs. Use when planning a site, app structure, docs, or reorganising a confusing navigation.
+description: Organise content and navigation: sitemap, labelling, wayfinding, breadcrumbs, depth trade-offs. Use when planning site structure.
 ---
 
 # Information architecture

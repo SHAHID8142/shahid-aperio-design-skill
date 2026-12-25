@@ -1,6 +1,6 @@
 ---
 name: combobox-date-picker
-description: Accessible combobox and date-picker components — ARIA pattern, full keyboard support, async option loading, typed date entry with calendar, constraints and timezone-safe values. Use when building searchable selects, autocomplete fields, or date and date-range inputs.
+description: Accessible combobox and date pickers — ARIA, keyboard, async options, typed dates. Use for searchable selects or date inputs.
 ---
 
 # Combobox and date picker

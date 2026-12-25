@@ -1,6 +1,6 @@
 ---
 name: permission-prompts
-description: Ask for system permissions at the moment of value — after the relevant action, with context, because the OS prompt is one real shot. Use when building or reviewing notification, camera, location, or contacts permission flows.
+description: Ask system permissions at the moment of value, with context first. Use when building notification, camera, or location prompts.
 ---
 
 # Permission prompts

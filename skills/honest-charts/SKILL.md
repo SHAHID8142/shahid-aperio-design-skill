@@ -1,6 +1,6 @@
 ---
 name: honest-charts
-description: Draw charts that do not lie — bars start at zero, labelled axes, annotated events, no truncated exaggeration. Use when building or reviewing dashboards, analytics, or any data visualisation.
+description: Draw charts that do not lie: bars from zero, labelled axes, annotated events. Use when building dashboards or data visualisation.
 ---
 
 # Honest charts

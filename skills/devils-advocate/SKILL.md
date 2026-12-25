@@ -1,6 +1,6 @@
 ---
 name: devils-advocate
-description: Challenge a request, plan, or design direction before building it — steelman the opposite case, name the risks with evidence, recommend the better path, let the owner decide, then commit fully. Use when the owner's instruction may be wrong, against best practice, law, accessibility, security, or the product's core concept, and flattery or blind obedience would ship the mistake.
+description: Challenge a request before building: steelman the opposite, name risks, recommend better path. Use when an instruction may be wrong.
 ---
 
 # Devil's advocate

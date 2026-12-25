@@ -1,6 +1,6 @@
 ---
 name: accessibility-audit
-description: Audit any screen end-to-end against WCAG 2.2 AA: keyboard walk, focus visibility, contrast, target size, dragging alternatives, redundant entry, accessible authentication, and extremes testing. Use when reviewing, shipping, or fixing the accessibility of a page, app, or flow.
+description: Audit screens against WCAG 2.2 AA — keyboard, focus, contrast, target size, extremes. Use when shipping or fixing accessibility.
 ---
 
 # Accessibility audit

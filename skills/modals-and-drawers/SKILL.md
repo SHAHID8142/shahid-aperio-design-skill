@@ -1,6 +1,6 @@
 ---
 name: modals-and-drawers
-description: Design dialogs, confirmation modals, side drawers, and mobile bottom sheets — right container, native dialog semantics, focus trap and restoration, Escape, unsaved-edit warnings, scroll lock without jump, destructive defaults. Use when building or reviewing overlays that demand a decision or focused task.
+description: Design modals, drawers, and bottom sheets with focus trap and Escape. Use when building overlays needing a decision or focused task.
 ---
 
 # Modals and drawers

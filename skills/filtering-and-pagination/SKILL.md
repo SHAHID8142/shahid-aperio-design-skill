@@ -1,6 +1,6 @@
 ---
 name: filtering-and-pagination
-description: Design faceted filters, sorting, active-filter chips, pagination and load-more with URL state sync for tables, catalogs, and searchable lists. Use when building or reviewing list filtering, sorting, or paging behaviour.
+description: Design faceted filters, sorting, active chips, pagination and URL state sync. Use when building list filtering or paging.
 ---
 
 # Filtering and pagination

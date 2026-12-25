@@ -1,6 +1,6 @@
 ---
 name: notifications-and-activity-feeds
-description: Design notification bell popovers, inboxes, unread counters, triage controls, and chronological activity feeds. Use when building or reviewing in-app notifications or audit/activity logs.
+description: Design notification inboxes, unread counters, triage, and activity feeds. Use when building in-app notifications or audit logs.
 ---
 
 # Notifications and activity feeds

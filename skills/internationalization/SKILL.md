@@ -1,6 +1,6 @@
 ---
 name: internationalization
-description: Make a product work in every locale: date, number, and currency formats, pluralisation, text expansion, translation workflow, and locale-aware sorting and input. Use when adding languages, regions, or preparing a product for global users.
+description: Make products work in every locale: formats, pluralisation, text expansion, translation. Use when adding languages or regions.
 ---
 
 # Internationalization

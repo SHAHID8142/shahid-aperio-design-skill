@@ -1,6 +1,6 @@
 ---
 name: login-bot-defence
-description: Defend a login endpoint against credential stuffing and bot floods without letting password hashing become the bottleneck. Use when building or reviewing sign-in, password verification, rate limiting, CAPTCHA, device trust, or login CPU saturation under attack.
+description: Defend login against credential stuffing and bots without hashing bottlenecks. Use when reviewing sign-in, rate limits, or CAPTCHA.
 ---
 
 # Login bot defence

@@ -1,6 +1,6 @@
 ---
 name: agent-handoff-and-logs
-description: Log, handoff, sign-off, and multi-agent continuity — append-only work log, decisions record, build-state file, handoff packet, claim/locking, verified resume, same-chunk change propagation to docs with old-value grep proof, hot/warm/cold log archiving. Use on any multi-session or multi-agent project.
+description: Append-only work logs, handoff packets, decisions, claim/locking and verified resume. Use on multi-session or multi-agent projects.
 ---
 
 # Agent handoff and logs

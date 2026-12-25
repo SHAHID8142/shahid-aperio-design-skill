@@ -1,6 +1,6 @@
 ---
 name: command-palette
-description: Build command palettes and launchers that feel instant — cached results first, thin progress line not spinner, action bar naming the current action, second palette for item actions. Use when building or reviewing Cmd+K palettes, launchers, or global search.
+description: Build instant command palettes — cached results, thin progress, action bar. Use for Cmd+K palettes, launchers or global search.
 ---
 
 # Command palette

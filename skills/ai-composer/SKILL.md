@@ -1,6 +1,6 @@
 ---
 name: ai-composer
-description: Design AI chat composers that feel premium — focus ring, send wakes with content, grows with text, attachments in place, send becomes stop while generating. Use when building or reviewing chat inputs, prompt boxes, or AI assistants.
+description: Design premium AI chat composers — focus ring, growing input, attachments, send/stop. Use when building prompt boxes or assistants.
 ---
 
 # AI composer

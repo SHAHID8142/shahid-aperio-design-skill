@@ -1,6 +1,6 @@
 ---
 name: billing-page
-description: Design billing pages in the order users need — next charge first, card warnings, invoices with download, prorated plan changes, plain cancel link with honest confirmation. Use when building or reviewing subscription billing, plan management, or invoice screens.
+description: Design billing pages — next charge first, card warnings, invoices, prorated changes, honest cancel. Use for subscription billing.
 ---
 
 # Billing page

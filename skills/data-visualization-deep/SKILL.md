@@ -1,6 +1,6 @@
 ---
 name: data-visualization-deep
-description: Choose and build charts by the question being asked: comparison, trend, distribution, composition, relationship, with honest scales, annotation, small multiples, and table pairing. Use when dashboards or reports need more than basic chart honesty.
+description: Choose charts by question: comparison, trend, distribution, composition, with honest scales. Use when dashboards need deep charts.
 ---
 
 # Data visualization deep

@@ -1,6 +1,6 @@
 ---
 name: elevation-shadow-system
-description: Build one consistent elevation shadow scale — a single light source so every shadow falls the same direction, one height number per level with blur set to double the vertical drop, softer and lighter shadows as elements rise, all stored as design tokens. Use when defining shadows for cards, menus, popovers, dialogs, or fixing a UI where components cast shadows in different directions or strengths.
+description: Build one elevation shadow scale: single light source, blur double the drop, softer as elements rise. Use when defining shadows.
 ---
 
 # Elevation shadow system

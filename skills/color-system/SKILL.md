@@ -1,6 +1,6 @@
 ---
 name: color-system
-description: Build a colour system that stays calm and readable — 60-30-10 ratio, accent counted, tinted greys, blur test, and WCAG contrast ratios for text, large text, icons, borders, and placeholders. Use when choosing palette proportions, greys, or checking contrast in any UI.
+description: Build calm colour systems — 60-30-10, tinted greys, blur test, WCAG contrast. Use when choosing palettes, greys or contrast.
 ---
 
 # Color system

@@ -1,6 +1,6 @@
 ---
 name: toolbar-choices
-description: Design toolbars and menus people can scan — Hick's law, 3-5 daily tools, one accent action, word under every icon, rare tools behind More, grouped by job, shortcuts for experts. Use when building or reviewing toolbars, editor chrome, navigation, or crowded action rows.
+description: Design scannable toolbars, 3-5 daily tools, labels under icons. Use when building toolbars, editor chrome, or crowded actions.
 ---
 
 # Toolbar choices

@@ -1,6 +1,6 @@
 ---
 name: print-and-invoice-views
-description: Design printable invoices, receipts, quotes, and reports — @media print and @page rules, chrome stripping, ink-friendly contrast, break control, repeating headers, paper-working links. Use when building or reviewing printable documents.
+description: Design printable invoices and reports with print CSS, breaks, headers. Use when building invoices, receipts, or printable documents.
 ---
 
 # Print and invoice views

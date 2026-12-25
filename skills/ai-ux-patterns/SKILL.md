@@ -1,6 +1,6 @@
 ---
 name: ai-ux-patterns
-description: Design AI features people can trust and control: copilots, agents, streaming, citations, confidence, human-in-the-loop approval, and undo for AI actions. Use when adding AI chat, generation, summarisation, or automation to a product.
+description: Design trustworthy AI — copilots, streaming, citations, confidence, approval, undo. Use when adding AI chat or automation.
 ---
 
 # AI UX patterns

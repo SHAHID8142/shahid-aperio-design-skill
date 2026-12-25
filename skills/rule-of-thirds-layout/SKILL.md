@@ -1,6 +1,6 @@
 ---
 name: rule-of-thirds-layout
-description: Compose layouts and images with the rule of thirds instead of dead-center 50/50 splits. Use when placing a hero image, subject, horizon, divider, face, or product in a frame, splitting a section into columns, or reviewing a layout that feels static or cut in half.
+description: Compose layouts with rule of thirds instead of dead-center splits. Use when placing hero images, subjects, or section columns.
 ---
 
 # Rule of thirds layout

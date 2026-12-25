@@ -1,6 +1,6 @@
 ---
 name: container-discipline
-description: Stop card-under-card nesting — a container budget so borders, backgrounds, shadows, radius, and padding are spent once, not stacked. Use when building or auditing any screen with cards, panels, sections, or list rows, especially dashboards, forms, and settings where agents wrap every group in another bordered box and waste space.
+description: Stop card-under-card nesting — spend borders, backgrounds, shadows and padding once. Use when auditing cards, panels or dashboards.
 ---
 
 # Container discipline

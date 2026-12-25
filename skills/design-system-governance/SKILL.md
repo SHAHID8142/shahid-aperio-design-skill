@@ -1,6 +1,6 @@
 ---
 name: design-system-governance
-description: Govern a design system so it stays one system: component APIs, versioning, deprecation, documentation, contribution model, and adoption measurement. Use when a component library drifts, forks, or nobody knows which version is current.
+description: Govern a design system: component APIs, versioning, deprecation, docs and adoption. Use when a library drifts or forks.
 ---
 
 # Design system governance

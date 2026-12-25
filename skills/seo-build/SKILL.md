@@ -1,6 +1,6 @@
 ---
 name: seo-build
-description: SEO built and audited to current Google systems: crawl/index, canonical/hreflang/sitemap/robots, helpful people-first content and E-E-A-T, structured data that still earns features, Core Web Vitals field data, local SEO/Google Business Profile, Search Console striking-distance workflow, AI Overviews/AI Mode eligibility without GEO myths, spam-policy guardrails. Use for SEO setup, audit, content or local visibility.
+description: SEO built to current Google systems, crawl, canonicals, content, vitals. Use for SEO setup, audit, content, or local visibility.
 ---
 
 # SEO build — current Google systems, no myths

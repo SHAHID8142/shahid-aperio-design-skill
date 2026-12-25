@@ -1,6 +1,6 @@
 ---
 name: bulk-actions-and-selection
-description: Design multi-row selection, tri-state select-all, cross-page selection banners, sticky bulk action bars, and batch safety with partial-failure handling. Use when building or reviewing bulk-editable tables and lists.
+description: Design multi-row selection, tri-state select-all, sticky bulk bars, partial failures. Use for bulk-editable tables and lists.
 ---
 
 # Bulk actions and selection

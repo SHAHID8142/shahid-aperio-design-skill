@@ -1,6 +1,6 @@
 ---
 name: table-density
-description: Design table and list density presets — row height, padding, and font size moving together as coupled tokens, three presets instead of a slider, density for tables never forms, choice saved per user and per view. Use when building or reviewing data tables, lists, inboxes, or density settings.
+description: Design table density presets as coupled row, padding, font tokens. Use when building data tables, lists, or density settings.
 ---
 
 # Table density

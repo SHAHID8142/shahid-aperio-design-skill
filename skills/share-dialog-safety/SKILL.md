@@ -1,6 +1,6 @@
 ---
 name: share-dialog-safety
-description: Design share dialogs as security screens — invited people and link access separated, a role per person, owner locked, Copy link primary, pending invites distinct, public access visibly warned. Use when building or reviewing sharing, permissions, invite, or access-control UI.
+description: Design share dialogs as security screens, roles, link access warnings. Use when building sharing, invites, or access-control UI.
 ---
 
 # Share dialog safety

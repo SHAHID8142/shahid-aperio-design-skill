@@ -1,6 +1,6 @@
 ---
 name: menus-and-popovers
-description: Design dropdown/overflow/context menus, interactive popovers, and tooltips — strict pattern separation, collision-aware positioning, APG keyboard model, grouping, destructive placement, WCAG hover/focus rules. Use when building or reviewing action menus, overflow menus, popovers, or tooltips.
+description: Design menus, popovers, and tooltips with collision-aware positioning and APG keys. Use when building overflow or context menus.
 ---
 
 # Menus and popovers

@@ -1,6 +1,6 @@
 ---
 name: data-grid-focus
-description: Keep keyboard focus and selection alive in data grids — Escape closes popups and returns to the same cell, arrow keys keep working, destructive dialogs default to Cancel. Use when building or reviewing editable tables, grids, or any popup launched from a list.
+description: Keep keyboard focus alive in data grids: Escape returns to same cell, arrows keep working. Use when building editable tables or grids.
 ---
 
 # Data grid focus

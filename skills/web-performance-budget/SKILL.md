@@ -1,6 +1,6 @@
 ---
 name: web-performance-budget
-description: Keep shipped bundles lean — route-level code splitting, unused dependency removal, lazy loading below the fold, and an initial-JavaScript budget tied to the first screen. Use when auditing bundle size or setting performance budgets.
+description: Keep bundles lean, code splitting, lazy loading, initial JS budget. Use when auditing bundle size or setting performance budgets.
 ---
 
 # Web performance budget

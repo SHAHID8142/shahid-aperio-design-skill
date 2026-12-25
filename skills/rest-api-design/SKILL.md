@@ -1,6 +1,6 @@
 ---
 name: rest-api-design
-description: Design a REST API around resources with predictable URLs, correct HTTP methods and status codes, and one consistent error shape. Use when creating or reviewing API endpoints, URL structure, response formats, versioning, pagination, or error handling.
+description: Design REST APIs with predictable URLs, status codes, one error shape. Use when creating endpoints, pagination, or versioning.
 ---
 
 # REST API design

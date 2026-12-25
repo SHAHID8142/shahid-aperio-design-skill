@@ -1,6 +1,6 @@
 ---
 name: avatar-system
-description: Design avatars people can recognise — hashed-initial fallback, shape by entity type, overlap stacks with +N, status dot, fixed size scale. Use when building or reviewing user/team avatars, presence, member lists, comments, or assignee pickers.
+description: Design recognisable avatars — hashed initials, shape by entity, overlap stacks, status. Use for member lists and assignee pickers.
 ---
 
 # Avatar system

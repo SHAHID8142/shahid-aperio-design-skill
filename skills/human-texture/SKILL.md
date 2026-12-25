@@ -1,6 +1,6 @@
 ---
 name: human-texture
-description: Add deliberate human texture — grain, hand marks, print imperfections, material references — so interfaces and graphics read as made by a person, not clean AI output. Use when designing brand surfaces, heroes, posters, or any screen that must not look AI-generated.
+description: Add human texture: grain, hand marks, print imperfections so work reads made by a person. Use when a screen must not look AI-made.
 ---
 
 # Human texture

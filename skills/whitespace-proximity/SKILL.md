@@ -1,6 +1,6 @@
 ---
 name: whitespace-proximity
-description: Place and amount white space so related elements read as belonging together and the eye knows where to start — labels tight to fields, headings closer to their section, generous empty space around what matters. Use when building or reviewing forms, settings rows, headings, captions, cards, landing sections, or any layout that feels crowded or ambiguous.
+description: Place whitespace so related elements group and the eye knows where to start. Use when layouts feel crowded or ambiguous.
 ---
 
 # Whitespace proximity

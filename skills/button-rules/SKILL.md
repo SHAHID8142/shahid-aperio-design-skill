@@ -1,6 +1,6 @@
 ---
 name: button-rules
-description: Design buttons that behave — 44px target, action labels, one primary per screen, loading without layout shift or double-submit, visible focus, disabled states that explain why. Use when building or reviewing buttons, CTAs, dialogs, or form actions.
+description: Design buttons that behave — 44px targets, action labels, one primary, visible focus. Use for buttons, CTAs and form actions.
 ---
 
 # Button rules

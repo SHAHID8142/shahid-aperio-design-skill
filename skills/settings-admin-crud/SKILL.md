@@ -1,6 +1,6 @@
 ---
 name: settings-admin-crud
-description: Settings screens and admin CRUD that cannot silently destroy data: grouped findable settings, explicit save models, list-detail-create-edit-archive flows, role permissions checked server-side, audit history, soft delete with restore, and a separated danger zone. Use for account, workspace, and back-office management screens.
+description: Settings and admin CRUD that cannot silently destroy data, soft delete. Use for account, workspace, or back-office screens.
 ---
 
 # Settings and admin CRUD

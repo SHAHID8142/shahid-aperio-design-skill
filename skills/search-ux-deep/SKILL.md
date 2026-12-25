@@ -1,6 +1,6 @@
 ---
 name: search-ux-deep
-description: Design search beyond the box: autocomplete, ranking signals, zero-results recovery, synonyms, faceted behaviour, and search analytics. Use when search is a primary path or results feel wrong, empty, or untrustworthy.
+description: Design search beyond the box, autocomplete, ranking, zero-results recovery. Use when search is a primary path or feels untrustworthy.
 ---
 
 # Search UX deep

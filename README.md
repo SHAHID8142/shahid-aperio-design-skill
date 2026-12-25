@@ -28,13 +28,24 @@ and **autopsy** after failure and as completion review (root cause, no
 blame, no comfort) — and ends with an honest verdict: what is good, what
 is not good, and why. You never have to ask for them; the commands below
 only intensify them. On first use in a project the agent writes these
-directions into that project's agent memory file so they persist.
+directions into that project's agent memory file so they persist —
+append-only inside a `<!-- SADS:START -->` … `<!-- SADS:END -->` block,
+after showing the owner the exact block and asking; existing memory
+content is never overwritten. Ceremony scales by track (Fast fix/polish =
+gates only; Standard build/redesign = brief challenge + review/gate; Full
+start/workflow/ship = complete machine); accessibility/security/law/data
+floors are never waived. Project archetypes (`web-ui`, `api-backend`,
+`cli-tool`, `desktop-plugin`, `automation-script`) set the phases — HTML
+component preview is web-ui only. Source authority: security/law/official
+standards > project conventions > architecture rules > reel/opinion tips.
 
 **Self-update, daily check:** SADS changes often, so an old install
 silently misses new skills and rules. Wherever SADS is installed, the
 agent checks for updates at least once every 24 hours — at the first
-SADS use in a session or project (never mid-task) — by running
-`npx skills check` or comparing the installed `VERSION` file against
+SADS use in a session or project (never mid-task). Timing is
+deterministic, not memory: `scripts/sads-update-check.py` reads
+`~/.sads-last-check` (exit 0 = DUE, exit 1 = NOT_DUE, no network when not
+due); only when DUE does it run `npx skills check` or compare `VERSION` against
 this repo's `main`. If an update exists, it tells you what changed in
 plain words and **asks your permission first**; it never updates on its
 own. On yes it runs the update command below, verifies the new skill
@@ -105,6 +116,22 @@ Install one skill only:
 npx skills add SHAHID8142/shahid-aperio-design-skill --skill search-bar-obvious -g -y
 ```
 
+**Router-only install (lowest context tax):** install only the `sads`
+router when you do not want all 119 skill names/descriptions in every
+turn's Level 0 metadata:
+
+```bash
+npx skills add SHAHID8142/shahid-aperio-design-skill --skill sads -g -y
+```
+
+Trade-off, stated plainly: the router alone can route, apply core
+behaviour/ceremony/archetypes, and name the sub-skills a task needs, but
+it cannot apply a sub-skill's full rules until that skill is installed
+(or read from this repo). Install the named sub-skills on demand with
+`--skill <name>`, or install all if context budget allows. Descriptions
+are kept ≤140 chars to reduce the all-install Level 0 cost; router-only
+reduces it to one description.
+
 List what this repo offers without installing:
 
 ```bash
@@ -132,6 +159,20 @@ example `~/.agents/skills/` (shared), `~/.claude/skills/` (Claude Code), or
 your project's `.agents/skills/`. Update by copying the newer folder over it.
 Agents that only read `AGENTS.md` can use the catalog in [AGENTS.md](AGENTS.md)
 and open the linked `SKILL.md` when a task matches.
+
+## Deterministic scripts
+
+Prompt rules alone can become theatre compliance on weak models, so two
+checks are scripts (no network, exit codes are the contract):
+
+- `python3 scripts/sads-gate.py --project <project>` — reads
+  `docs/BUILD-STATE.md` (Phase/Archetype/Track/Checks/Evidence/Owner
+  approval/Rollback/Live verified); exit 0 = recorded Gate/Ship evidence
+  agrees, exit 1 = advance blocked. It never replaces owner approval,
+  and the record must never be edited just to make it pass.
+- `python3 scripts/sads-update-check.py` — 24h timestamp gate in
+  `~/.sads-last-check`; exit 0 = DUE (run the update check, ask owner,
+  then `--record`), exit 1 = NOT_DUE (no network call).
 
 ## Skills
 

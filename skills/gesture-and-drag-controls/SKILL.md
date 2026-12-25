@@ -1,6 +1,6 @@
 ---
 name: gesture-and-drag-controls
-description: Build custom drag, slider, and scrub controls that survive interrupted gestures — pointer capture loss, cancellation, second pointers, and scroll-axis conflicts. Use when building custom sliders, drag handles, or scrubbers.
+description: Build drag, slider and scrub controls that survive interrupted gestures and scroll conflicts. Use when building custom sliders.
 ---
 
 # Gesture and drag controls

@@ -1,6 +1,6 @@
 ---
 name: search-bar-obvious
-description: Make a search field instantly recognisable as search instead of a generic text input. Use when building or reviewing any search bar, filter box, or in-list search in a web or app UI.
+description: Make search fields instantly recognisable as search, not generic inputs. Use when building search bars or in-list search.
 ---
 
 # Search Bar Obvious

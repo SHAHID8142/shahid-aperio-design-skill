@@ -1,6 +1,6 @@
 ---
 name: autopsy
-description: Dissect finished, broken, or failed work root-cause style — what died, the timeline, cause versus symptom, evidence for every finding, and a prioritised fix list, without blame theatre or flattery. Use after a launch, bug, redesign, or result disappoints and the owner needs to know exactly what went wrong and what to change, not comfort.
+description: Root-cause dissection of finished or failed work — timeline, evidence, prioritised fixes. Use after launches, bugs or redesigns.
 ---
 
 # Autopsy

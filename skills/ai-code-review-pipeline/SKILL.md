@@ -1,6 +1,6 @@
 ---
 name: ai-code-review-pipeline
-description: Put an AI reviewer in the pull-request pipeline — every PR auto-reviewed for security, performance, and logic errors, prompted for architecture not syntax, merges gated on review completion, human keeps the final call. Use when setting up code review for AI-written or vibe-coded projects.
+description: AI reviewer in the PR pipeline for security, performance and logic, human keeps final call. Use for AI-written code review.
 ---
 
 # AI code review pipeline

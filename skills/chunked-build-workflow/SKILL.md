@@ -1,6 +1,6 @@
 ---
 name: chunked-build-workflow
-description: Build websites and apps in approved chunks, never one leap — roadmap and docs first, missing-info questions, component plan as a single HTML preview for owner review, approved components reused as-is, then one section at a time (frontend, backend, CMS, polish, responsive, audit, verify, try-to-break) with an approval gate before the next section. Use when starting or continuing any multi-section build for a non-coder owner.
+description: Build in approved chunks, never one leap — roadmap, component preview, approval gates. Use for multi-section builds for non-coders.
 ---
 
 # Chunked build workflow
@@ -52,7 +52,14 @@ other skills own each slice's craft.
    the owner can answer "your choice" fast; record every answer and
    every default taken in the roadmap. Never invent content, prices,
    testimonials, or credentials to fill gaps — label placeholders.
-3. **Component plan as one HTML preview file.** Before the real site,
+3. **Preview by archetype — HTML only for web-ui.** Record archetype +
+   track in BUILD-STATE (router). `web-ui`: component plan as one HTML
+   preview file (below). `api-backend`: contract preview (endpoints,
+   schema, example payloads/errors). `cli-tool`: `--help` text + sample
+   runs. `desktop-plugin`: host-surface mock. `automation-script`:
+   dry-run sample input/output + idempotency/rollback. Non-web chunks
+   are modules/endpoints/commands/jobs, not page sections; never force
+   HTML preview or web UI ceremony onto them. For web-ui, before the real site,
    show the building blocks in a single self-contained HTML file the
    owner can open: buttons (all states), cards, inputs, navbar, hero
    pattern, each section type, footer, type scale, colours, spacing.
@@ -85,7 +92,10 @@ other skills own each slice's craft.
    the chunk (broken input, empty CMS, slow network, tiny screen,
    keyboard only, double submit). Fix what breaks. Report what was
    checked with evidence, what is untested, and the honest verdict.
-8. **Approval gate: stop and wait.** End each chunk with the gate
+8. **Approval gate: stop and wait.** Run
+   `python3 scripts/sads-gate.py --project <project>` when closing a
+   Gate/Ship chunk; exit 1 blocks advance until BUILD-STATE matches
+   real evidence. End each chunk with the gate
    format below and **stop**. Owner approves, or gives corrections.
    Never start the next section without approval — not "while waiting",
    not scaffolding it, not "just the structure". The barrier is the
@@ -132,7 +142,7 @@ Reply: approve / corrections…
 
 - [ ] Roadmap written before code; existing docs checked
 - [ ] Missing-info questions asked once, answers/defaults recorded
-- [ ] Component preview HTML shown, refined, approved
+- [ ] Archetype preview shown/refined/approved (HTML only if web-ui); sads-gate.py exit 0 at Gate/Ship
 - [ ] Approved components reused as-is; variants re-approved
 - [ ] One section per chunk, page order, nothing built ahead
 - [ ] Section complete: frontend + backend + CMS + polish + responsive + states

@@ -1,6 +1,6 @@
 ---
 name: first-run-onboarding
-description: Replace product tours with a guided first run — one question at a time, few steps, straight to the core action that activates users. Use when building or reviewing onboarding, signup flows, or activation.
+description: Replace tours with guided first run: one question at a time, straight to core action. Use when building onboarding or activation.
 ---
 
 # First-run onboarding

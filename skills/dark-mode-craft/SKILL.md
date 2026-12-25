@@ -1,6 +1,6 @@
 ---
 name: dark-mode-craft
-description: Design dark themes properly — tinted neutrals, elevation by lightness, desaturated accents, color-scheme, zero-flash persistence, media adaptation, independent dark audit. Use when building or reviewing dark mode.
+description: Design dark themes: tinted neutrals, elevation by lightness, desaturated accents, no-flash persistence. Use when building dark mode.
 ---
 
 # Dark mode craft

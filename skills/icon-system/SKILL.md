@@ -1,6 +1,6 @@
 ---
 name: icon-system
-description: Choose and apply one icon set per product — match stroke to font weight, one style family, sizes on a grid, labelled for accessibility, licence checked. Use when building or reviewing UI icons, icon libraries, navigation, toolbars, or empty states.
+description: Choose one icon set per product: stroke matched to font, grid sizes, accessible labels. Use when building UI icons or navigation.
 ---
 
 # Icon system

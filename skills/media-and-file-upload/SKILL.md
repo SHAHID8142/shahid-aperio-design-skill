@@ -1,6 +1,6 @@
 ---
 name: media-and-file-upload
-description: Design file upload queues and stable media rendering — dropzone plus picker, upfront constraints, per-file progress/cancel/retry, CLS-proof images, broken-media fallbacks, loading priorities and alt text. Use when building or reviewing uploads, galleries, avatars, or image-heavy screens.
+description: Design upload queues and stable media, per-file progress, retry, CLS-proof images. Use when building uploads, galleries, or avatars.
 ---
 
 # Media and file upload

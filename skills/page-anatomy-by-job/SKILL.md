@@ -1,6 +1,6 @@
 ---
 name: page-anatomy-by-job
-description: Structure a page around the visitor's job — subscribe, book, buy, hire, download — so action placement, native sections, and closing type follow the job instead of a generic template. Use when planning a conversion page's structure.
+description: Structure pages around the visitor job, subscribe, book, buy, or hire. Use when planning a conversion page structure.
 ---
 
 # Page anatomy by job

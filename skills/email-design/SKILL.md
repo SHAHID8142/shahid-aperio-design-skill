@@ -1,6 +1,6 @@
 ---
 name: email-design
-description: Design HTML email that survives mail clients — narrow single column, inline styles, table layout, large tap targets, no hover dependence, deep links out to the web. Use when building transactional or marketing email templates.
+description: Design HTML email that survives mail clients: single column, inline styles, table layout. Use when building email templates.
 ---
 
 # Email design

@@ -1,6 +1,6 @@
 ---
 name: error-and-recovery-states
-description: Design full-page errors, widget error boundaries, offline handling, timeouts, and session-expiry recovery that preserve user work and offer one clear next action. Use when building or reviewing 404/403/500 pages, network failure, or loading that can hang.
+description: Design error, offline and timeout recovery that preserves work with one clear next action. Use when building 404/500 or failure states.
 ---
 
 # Error and recovery states

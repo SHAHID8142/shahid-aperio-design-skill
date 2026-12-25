@@ -1,6 +1,6 @@
 ---
 name: keyboard-and-focus-system
-description: Own application-wide keyboard and focus — focus-visible styling, DOM tab order, focus obscurity, roving tabindex, SPA route focus, safe shortcuts, zero traps. Use when building or auditing keyboard accessibility system-wide.
+description: Own keyboard and focus system-wide: focus-visible, tab order, roving tabindex, no traps. Use when auditing keyboard access.
 ---
 
 # Keyboard and focus system

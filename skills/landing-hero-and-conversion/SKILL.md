@@ -1,6 +1,6 @@
 ---
 name: landing-hero-and-conversion
-description: Design public marketing heroes and conversion sections — above-the-fold message, concrete visual proof, single primary CTA, contrast-safe text over imagery, fast LCP. Use when building or reviewing landing pages and hero sections.
+description: Design marketing heroes: clear message, visual proof, single CTA, contrast-safe text, fast LCP. Use when building landing pages.
 ---
 
 # Landing hero and conversion

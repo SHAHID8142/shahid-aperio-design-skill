@@ -1,6 +1,6 @@
 ---
 name: gradient-color
-description: Build CSS gradients that keep their colour — interpolate in OKLCH instead of sRGB so complementary colours do not pass through grey, with fallbacks and contrast checks. Use when building or reviewing gradients, colour transitions, or chart/brand colour ramps.
+description: Build CSS gradients that keep colour: interpolate in OKLCH, with fallbacks and contrast checks. Use when building gradients.
 ---
 
 # Gradient color

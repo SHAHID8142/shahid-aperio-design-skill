@@ -1,6 +1,6 @@
 ---
 name: toast-feedback
-description: Design toast notifications people actually read — long enough timers, one position, small stacks, Undo inside the toast, blocking errors inline, screen-reader announcements. Use when building or reviewing toasts, snackbars, or transient feedback in any app.
+description: Design toasts people read, timers, Undo, inline blocking errors. Use when building toasts, snackbars, or transient feedback.
 ---
 
 # Toast feedback

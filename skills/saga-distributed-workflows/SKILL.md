@@ -1,6 +1,6 @@
 ---
 name: saga-distributed-workflows
-description: Keep multi-service workflows consistent with saga steps and compensating actions when one database transaction cannot span payment, inventory, booking, or fulfilment services. Use when designing or reviewing order, checkout, reservation, or provisioning flows split across services or external providers, where a later step can fail after an earlier one already committed.
+description: Keep multi-service workflows consistent with sagas and compensations. Use when payment, inventory, or booking spans services.
 ---
 
 # Saga distributed workflows

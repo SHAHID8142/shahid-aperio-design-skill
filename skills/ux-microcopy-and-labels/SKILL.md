@@ -1,6 +1,6 @@
 ---
 name: ux-microcopy-and-labels
-description: Write interface copy — verb+noun buttons, blame-free errors, sentence case, one vocabulary per concept, unambiguous dates/numbers/plurals, explained disabled states. Use when writing or reviewing any UI text.
+description: Write UI copy, verb+noun buttons, blame-free errors, sentence case. Use when writing or reviewing any interface text.
 ---
 
 # UX microcopy and labels

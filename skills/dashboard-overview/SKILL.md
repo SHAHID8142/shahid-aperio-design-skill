@@ -1,6 +1,6 @@
 ---
 name: dashboard-overview
-description: Design dashboard overview screens that feel calm and expensive — status as dot plus word, last-shipped info, one primary action, mono for copyable values, per-card actions in overflow. Use when building or reviewing project lists, deployment dashboards, or admin overviews.
+description: Design calm dashboard overviews: status dot plus word, last-shipped info, one primary action. Use when reviewing admin overviews.
 ---
 
 # Dashboard overview

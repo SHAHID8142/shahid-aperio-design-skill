@@ -1,6 +1,6 @@
 ---
 name: mobile-app-build
-description: Build a mobile app with AI agents without the usual traps — scope and platform choice, auth, offline/sync, push, permissions, in-app purchase rules, store rejection, privacy labels, performance, fragmentation, keyboard/safe-area, navigation, onboarding, states, accessibility, localization, analytics, updates, backend cost, secrets, device testing, and release. Use when starting, building, or shipping any iOS/Android app, especially for a non-coder owner.
+description: Build mobile apps without traps in auth, offline, push, store review, or release. Use when starting or shipping an iOS/Android app.
 ---
 
 # Mobile app build

@@ -1,6 +1,6 @@
 ---
 name: backend-auth-rbac
-description: Backend authentication and role-based access control — sessions and tokens, deny-by-default permissions, tenant isolation, privilege-escalation guards and auth audit logs. Use when building login, roles, admin areas, or any API that must decide who may do what.
+description: Backend auth and RBAC — sessions, deny-by-default permissions, tenant isolation, audit logs. Use for login, roles or admin APIs.
 ---
 
 # Backend auth and RBAC

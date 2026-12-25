@@ -1,6 +1,6 @@
 ---
 name: form-inputs
-description: Build text inputs people can actually use — visible label, 44px height, 16px text, real focus ring, 3:1 border, errors after blur, correct type and autocomplete. Use when building or reviewing forms, search fields, checkout, or settings inputs.
+description: Build usable text inputs: visible label, 44px height, 16px text, focus ring, errors after blur. Use when building form inputs.
 ---
 
 # Form inputs

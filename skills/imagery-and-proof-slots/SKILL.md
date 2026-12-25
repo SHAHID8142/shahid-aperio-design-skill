@@ -1,6 +1,6 @@
 ---
 name: imagery-and-proof-slots
-description: Plan imagery and proof slots on marketing pages — every slot renders something real, empty slots capped, photo area budgeted, no two photo-led sections in a row. Use when composing image-led marketing pages.
+description: Plan imagery and proof slots: every slot real, empty slots capped, photo area budgeted. Use when composing image-led pages.
 ---
 
 # Imagery and proof slots

@@ -1,6 +1,6 @@
 ---
 name: orchestrator-first-run
-description: SADS Orchestrator entry point — first-run interview for new projects, scan-first onboarding for old projects, and a no-skip phase state machine (Interview, Roadmap, Preview, Chunk, Gate, Ship) with per-phase checklists a low-end model can follow. Use on /SADS start or first SADS use in any project.
+description: SADS first run: interview new projects, scan old ones, set archetype/track/phase. Use on /SADS start or first use.
 ---
 
 # Orchestrator first run
@@ -53,7 +53,10 @@ per `agent-handoff-and-logs` first, then enter at its phase).
    language, owner's language where known, exactly one question
    per message, each with a recommended default he can accept
    with "ok" / "your choice". Order: (a) what do you want to
-   make? (b) why — what should it do for you? (c) who uses it?
+   make — classify **archetype** first (`web-ui`, `api-backend`,
+   `cli-tool`, `desktop-plugin`, `automation-script`; default from
+   his words, confirm in one line)? (b) why — what should it do
+   for you? (c) who uses it?
    (d) where will it live / deploy? (e) budget and time?
    (f) content ready (text, photos, prices) or placeholders?
    (g) design taste — any site/app you like, colours you hate?
@@ -81,7 +84,8 @@ per `agent-handoff-and-logs` first, then enter at its phase).
    from scan facts, marked `inferred from scan — owner to
    confirm` where unsure.
 5. **Interview output is a file, not a chat.** Write
-   `docs/PROJECT.md`: what, why, who, deploy target, budget/time,
+   `docs/PROJECT.md`: archetype, ceremony track (Fast/Standard/Full
+   per router), what, why, who, deploy target, budget/time,
    content state, design taste, backend/CMS decision, defaults
    taken, open questions. Owner confirms or corrects it in one
    read. Every later phase reads this file instead of re-asking.
@@ -97,11 +101,20 @@ per `agent-handoff-and-logs` first, then enter at its phase).
    accessibility, security, law. [Enhancement] If the recorded
    phase and the files disagree, trust verified files, fix the
    record, tell the owner — never silently jump.
+6b. **Archetype sets the phases; HTML preview is web-ui only.** `web-ui`: Interview → Roadmap → HTML component
+   preview → Chunk → Gate → Ship. `api-backend`: contract preview (API/schema examples) instead of HTML; skip
+   UI tiers/SEO. `cli-tool`: command preview (`--help` + sample runs); skip web UI/SEO. `desktop-plugin`:
+   host-surface preview; skip web SEO/HTML preview. `automation-script`: dry-run preview (sample input/output,
+   idempotency, rollback); skip UI tiers/SEO. Record `Archetype:` and `Track:` in BUILD-STATE. A non-web
+   project forced through HTML preview is a routing failure. Ceremony depth follows track: Fast = gates only,
+   Standard = brief devil (max 3) + review/gate, Full = complete machine; floors never waived on any track.
 7. **Per-phase skills, loaded per phase only.** Interview:
    `orchestrator-first-run`, `devils-advocate`. Roadmap:
    `chunked-build-workflow`, `information-architecture`,
-   `devils-advocate`. Preview: `comp-before-build`,
-   `design-tokens`, `container-discipline`, `button-rules`.
+   `devils-advocate`. Preview (web-ui): `comp-before-build`,
+   `design-tokens`, `container-discipline`, `button-rules`;
+   non-web preview loads its contract/command/host/dry-run skills
+   instead (e.g. `rest-api-design`, `testing-qa-automation`).
    Chunk build: `chunked-build-workflow` + the chunk's owning
    skills (Step 0 pool, 3–6 total). Gate: `red-team`,
    `accessibility-audit`, `agent-handoff-and-logs`. Ship:
@@ -111,8 +124,14 @@ per `agent-handoff-and-logs` first, then enter at its phase).
 8. **Exit checks are checkable, one line each.** Interview done
    = `docs/PROJECT.md` exists, eight answers/defaults recorded,
    owner confirmed. Roadmap done = pages/sections in build
-   order, chunk list, deploy target named. Preview done = one
-   HTML preview file exists, owner approved components.
+   order, chunk list, deploy target named. Preview done = the
+   archetype's preview exists and owner approved it (web-ui: one
+   HTML preview file, components approved; api: contract examples;
+   cli: help/sample runs; desktop: host-surface mock; automation:
+   dry-run sample). Before Gate/Ship advance, run
+   `python3 scripts/sads-gate.py --project <project>`; exit 1
+   blocks advance until the BUILD-STATE record matches real
+   evidence (never edit the record just to pass).
    Chunk done = section renders, states covered, audit +
    break-test evidence logged. Gate done = owner approval or
    corrections recorded. Ship done = deploy verified live,
@@ -167,8 +186,8 @@ Interview  /SADS start, no PROJECT  PROJECT.md written, 8 answers/
                                     defaults, owner confirmed
 Roadmap    PROJECT.md confirmed     Chunk list in order, deploy
                                     named, v1 refusals listed
-Preview    Roadmap approved         1 HTML preview, components
-                                    owner-approved
+Preview    Roadmap approved         Archetype preview approved
+                                    (HTML only if web-ui)
 Chunk      Preview approved         Section renders, states done,
                                     audit + break-test logged
 Gate       Chunk evidence shown     Owner approval/corrections
@@ -185,7 +204,8 @@ Ship       All chunks gated         Live verified, rollback named,
 - [ ] Old project scanned and reported; nothing broken/overwritten
 - [ ] Missing record files created only if absent, seeded from scan
 - [ ] `docs/PROJECT.md` written and owner-confirmed
-- [ ] Phase recorded in BUILD-STATE; no phase skipped unwaived
+- [ ] Archetype + track recorded; HTML preview only for web-ui
+- [ ] Phase recorded in BUILD-STATE; no phase skipped unwaived; sads-gate.py exit 0 at Gate/Ship
 - [ ] Only current phase's skills loaded (3–6, max 8)
 - [ ] Exit check passed with evidence before advancing
 - [ ] Instructions one line / one job / checkable; recovery named
@@ -199,6 +219,7 @@ Ship       All chunks gated         Live verified, rollback named,
 - Phase claimed done with no exit-check evidence, or a phase skipped outright.
 - "Build me an app, make no mistakes" briefs; stack = the AI tool's name; destructive action taken on a vague "clean up"; auto-fix merged without gate.
 - All skills loaded "for the whole project"; vague "make it premium" instructions a weak model cannot check; defaults taken silently.
+- HTML preview / web UI ceremony forced on API, CLI, desktop, or automation work; full ceremony on a one-line fix (or Fast track used to skip floors).
 
 ## Verify
 
@@ -214,28 +235,24 @@ Ship       All chunks gated         Live verified, rollback named,
    with a checkable condition and a named recovery step.
 6. Resume test: stop at a gate, new session enters at recorded
    phase without re-interviewing.
-7. Ladder test: ask "what stack is this on, where does it run,
+7. Archetype test: a CLI/API request produces no HTML preview step
+   and BUILD-STATE records archetype + track; `sads-gate.py` fails a
+   Gate record with FAIL checks and passes an evidenced one.
+8. Ladder test: ask "what stack is this on, where does it run,
    what breaks first?" — answers come from PROJECT/DECISIONS
    files, not the agent's memory; a vague "clean up unused
    tables" stops for named-target approval, drops nothing.
 
 ## Source
 
-Owner request (Shahidul, 2026-12-25): SADS installed anywhere
-should interview him first (what/why/where/how), handle old
-projects on first `/SADS`, and act as one Orchestrator tool —
-workflow, design, when to pause, what to follow or drop — robust
-enough that even a low-end model works well. Plan approved by
-owner 2026-12-25. Added specifics (detection checks, defaults,
-exit checks, recovery steps) marked [Enhancement].
+Owner request (Shahidul, 2026-12-25): SADS installed anywhere should interview him first (what/why/where/how),
+handle old projects on first `/SADS`, and act as one Orchestrator tool — workflow, design, when to pause, what
+to follow or drop — robust enough that even a low-end model works well. Plan approved by owner 2026-12-25.
+Added specifics (detection checks, defaults, exit checks, recovery steps) marked [Enhancement]. Archetypes/tiered ceremony/deterministic gate added 2026-12-25 after external audit (owner-approved).
 
-Merged 2026-12-25 from Artem Techman reel (posted 2026-12-18,
-caption + transcript read): the vibe-coder-to-engineer ladder
-(stack/architecture doc before code, custom design skills/tokens,
-real docs over stale training data, structured briefs, ask-until-
-context, approval on destructive calls, CI + agent review,
-production error monitoring) as rule 12. Most rungs already
-existed in SADS skills named there; structured brief, explicit
-destructive-approval, and fix-PR-never-auto-merge guardrails
-added, transport/gating specifics marked [Enhancement]. The
-reel's gated blueprint offer was not taken.
+Merged 2026-12-25 from Artem Techman reel (posted 2026-12-18, caption + transcript read): the vibe-coder-to-
+engineer ladder (stack/architecture doc before code, custom design skills/tokens, real docs over stale
+training data, structured briefs, ask-until- context, approval on destructive calls, CI + agent review,
+production error monitoring) as rule 12. Most rungs already existed in SADS skills named there; structured
+brief, explicit destructive-approval, and fix-PR-never-auto-merge guardrails added, transport/gating specifics
+marked [Enhancement]. The reel's gated blueprint offer was not taken.

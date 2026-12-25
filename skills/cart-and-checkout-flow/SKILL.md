@@ -1,6 +1,6 @@
 ---
 name: cart-and-checkout-flow
-description: Design cart drawers/pages and checkout — fast editing, guest checkout, focused header, early cost transparency, promo disclosure, autofill-optimised payment, concrete confirmation. Use when building or reviewing e-commerce cart and checkout.
+description: Design cart and checkout — guest checkout, early costs, promo disclosure, autofill payment. Use for e-commerce cart/checkout.
 ---
 
 # Cart and checkout flow

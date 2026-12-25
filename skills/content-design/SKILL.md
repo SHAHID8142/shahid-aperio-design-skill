@@ -1,6 +1,6 @@
 ---
 name: content-design
-description: Design the words as a system: voice and tone, reading level, terminology, and repeatable patterns for errors, empty states, onboarding, and help. Use when copy is inconsistent, confusing, or written screen by screen without a system.
+description: Design words as a system: voice, tone, terminology and patterns for errors, empty states and help. Use when copy is inconsistent.
 ---
 
 # Content design

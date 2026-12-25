@@ -1,6 +1,6 @@
 ---
 name: table-row-actions
-description: Fit row actions into data tables without crowding — three familiar icons visible, the rest in an overflow menu, tooltips and accessible names on every icon, pinned action column. Use when building or reviewing table row actions, data grids, or admin lists.
+description: Fit row actions into tables, three icons visible, rest in overflow. Use when building table row actions or admin lists.
 ---
 
 # Table row actions

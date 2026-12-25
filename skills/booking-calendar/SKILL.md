@@ -1,6 +1,6 @@
 ---
 name: booking-calendar
-description: Design booking calendars that work — taken days unpickable, times listed for the chosen day, selection stated in words, timezone explicit, light and dark. Use when building or reviewing appointment booking, scheduling pickers, or date-time selection.
+description: Design booking calendars — taken days unpickable, times per day, timezone explicit. Use for appointment or date-time pickers.
 ---
 
 # Booking calendar

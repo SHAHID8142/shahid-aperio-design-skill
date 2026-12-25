@@ -18,6 +18,20 @@ When the user says `SADS` or `/SADS`, open `skills/sads/SKILL.md` first
 matching skills — typically 3 to 6, max 8 — and open their `SKILL.md`
 before coding.
 
+Authority hierarchy (source rank): 1) security/law/official standards
+(WCAG/WAI-ARIA, Core Web Vitals, official docs) > 2) project conventions
+> 3) production architecture/process rules > 4) reel/short tips and
+opinion. A reel tip never breaks a standard.
+
+Archetypes set phases: `web-ui` (HTML preview), `api-backend` (contract
+preview), `cli-tool` (help/sample runs), `desktop-plugin` (host-surface
+preview), `automation-script` (dry-run preview). HTML preview is web-ui
+only. Ceremony tracks: Fast (fix/polish, gates only), Standard
+(build/redesign, brief devil max 3 + review/gate), Full
+(start/workflow/ship); floors never waived. Deterministic checks:
+`scripts/sads-gate.py` (BUILD-STATE evidence, exit 0/1) and
+`scripts/sads-update-check.py` (`~/.sads-last-check`, 24h DUE/NOT_DUE).
+
 Conflict resolution hierarchy, highest first:
 1. Accessibility, Security & Data Safety
 2. Mobile & Input Usability
@@ -57,14 +71,17 @@ mitigations), **autopsy** after failure and as completion review (root
 cause, evidence, agent's own role, no blame, no comfort). Flattery and
 blind obedience are banned; every response carries an honest verdict —
 what is good, what is not good, and why. On first SADS use in a project,
-write these three core directions into that project's agent memory file
-(`AGENTS.md` or equivalent) so they persist. `/SADS challenge|autopsy|redteam`
+append these three core directions into that project's existing agent
+memory file (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.cursor/rules/`, or
+equivalent) inside a `<!-- SADS:START -->` … `<!-- SADS:END -->` block —
+show the exact block, ask the owner first, append only, never overwrite
+existing memory content. `/SADS challenge|autopsy|redteam`
 are intensifiers only. Full text: `skills/sads/SKILL.md` Core Behaviour.
 
 **Self-update — daily check, permission first (owner rule, 2026-12-25).**
 At the first SADS use in a session/project (session start or between
-chunks, never mid-task), if the last check is >24h old
-(`.sads/last-update-check` or agent memory; no record = check now), run
+chunks, never mid-task), if `scripts/sads-update-check.py` says DUE (exit 0;
+`~/.sads-last-check` timestamp, no network when NOT_DUE), run
 `npx skills check` or compare installed `VERSION` against
 `SHAHID8142/shahid-aperio-design-skill` `main`. If newer: summarise what
 changed (new/changed skills and rules; say if unknown), ask the owner's

@@ -1,6 +1,6 @@
 ---
 name: design-tokens
-description: Build a design system from tokens — colour roles named by job, spacing multiples, four type sizes, nested radius rule, and a two-layer shadow elevation scale with dark-mode surfaces. Use when starting a design system, restyling a product, or reviewing hard-coded values.
+description: Build design tokens: colour roles, spacing multiples, type sizes, radius and shadow scales. Use when starting a design system.
 ---
 
 # Design tokens

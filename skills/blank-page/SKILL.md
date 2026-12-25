@@ -1,6 +1,6 @@
 ---
 name: blank-page
-description: Design blank-page and empty-editor states that invite writing — focus in title, chrome hidden until hover, one hint line, pale placeholder, starting points that fold away. Use when building or reviewing note/doc editors, empty states, or creation flows.
+description: Design blank-page and empty-editor states that invite writing, chrome hidden till hover. Use for note/doc editors and creation flows.
 ---
 
 # Blank page

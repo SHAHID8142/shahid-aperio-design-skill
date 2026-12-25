@@ -1,6 +1,6 @@
 ---
 name: booking-system-build
-description: Build a complete appointment booking system for a service business — owner interview and spec file, service-to-staff-to-time booking flow, database-enforced double-booking prevention, owner dashboard with row-level security, calendar/email automations, secrets handling, and a pre-launch security audit. Use when building or reviewing online booking for a salon, clinic, studio, tutor, repair shop, or any business that takes appointments.
+description: Build appointment booking systems — double-booking prevention, owner dashboard, automations. Use for salons, clinics or tutors.
 ---
 
 # Booking system build

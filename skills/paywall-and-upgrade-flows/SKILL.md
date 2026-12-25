@@ -1,6 +1,6 @@
 ---
 name: paywall-and-upgrade-flows
-description: Design paywalls and upgrades that convert without trapping: value before ask, honest pricing, trial terms, upgrade and downgrade paths, and graceful limits. Use when adding plans, trials, feature gates, or usage limits.
+description: Design paywalls that convert without trapping, honest trials and limits. Use when adding plans, trials, or feature gates.
 ---
 
 # Paywall and upgrade flows

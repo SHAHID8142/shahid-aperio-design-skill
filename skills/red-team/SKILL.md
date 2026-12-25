@@ -1,6 +1,6 @@
 ---
 name: red-team
-description: Attack a design, flow, or system as an adversary before real users and abusers do — attacker, abuser, scammer, and confused-user personas, concrete exploit paths, severity with proof, and mitigations. Use when money, accounts, sharing, uploads, AI features, or public claims are involved and the owner needs holes found honestly, not reassurance that it looks fine.
+description: Attack a design as abuser, scammer, or confused user before launch. Use when money, accounts, uploads, or AI features are involved.
 ---
 
 # Red team

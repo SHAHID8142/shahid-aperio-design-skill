@@ -19,10 +19,13 @@ Route work to installed domain skills by task phase. Keep all domain rules insid
 
 
 ## SADS Core Behaviour — Always On (write into project memory)
-On SADS install / first use in this project, the agent **must write these
-three core directions into this project's agent memory file** (`AGENTS.md`
-or the harness equivalent) if not already present, so they persist across
-sessions and agents. They are native behaviour on every task — never
+On SADS install / first use in this project, the agent **must append
+these three core directions into this project's existing agent memory
+file** (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.cursor/rules/`, or the
+harness equivalent) inside a `<!-- SADS:START -->` … `<!-- SADS:END -->`
+block if not already present: show the owner the exact block, ask first,
+append only, **never overwrite** existing memory content. If several
+memory files exist, ask which is canonical. They are native behaviour on every task — never
 opt-in, owner never has to ask:
 1. **Devil's advocate before building:** challenge the request/plan with
    evidence; it may be wrong, against best practice/law/standards, or
@@ -41,8 +44,8 @@ never switches the modes off.
 
 ## SADS Self-Update — Daily Check (write into project memory)
 At the first SADS use in a session/project — session start or between
-chunks only, **never mid-task** — if the last check is >24h old (state
-file `.sads/last-update-check` or agent memory; no record = check now),
+chunks only, **never mid-task** — if `scripts/sads-update-check.py` says
+DUE (exit 0, `~/.sads-last-check` timestamp; NOT_DUE = no network call),
 check for SADS updates: `npx skills check`, or compare installed
 `VERSION` against `SHAHID8142/shahid-aperio-design-skill` `main` on
 GitHub. If newer: report what changed in plain words (new/changed

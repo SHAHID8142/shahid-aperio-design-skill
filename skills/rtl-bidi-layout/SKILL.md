@@ -1,6 +1,6 @@
 ---
 name: rtl-bidi-layout
-description: Mirror interfaces correctly for right-to-left locales — logical properties, full layout mirroring, directional icon rules, bidi isolation, digit and punctuation discipline. Use when adding Arabic, Hebrew, Persian, or Urdu support or auditing RTL rendering.
+description: Mirror interfaces for RTL locales with logical properties and bidi rules. Use when adding Arabic, Hebrew, Persian, or Urdu support.
 ---
 
 # Rtl bidi layout

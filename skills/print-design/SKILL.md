@@ -1,6 +1,6 @@
 ---
 name: print-design
-description: Press-ready print design from a senior graphic designer's field practice: printer specs first, CMYK and spot colour, bleed, trim, safe area, effective resolution, embedded or outlined fonts, PDF/X preflight, proofing and sign-off, paper and finishing choices. Use for anything that will be printed commercially, not web pages printed at home.
+description: Press-ready print design, CMYK, bleed, safe area, PDF/X preflight, proofing. Use for anything printed commercially.
 ---
 
 # Print design — press-ready, no rework at press

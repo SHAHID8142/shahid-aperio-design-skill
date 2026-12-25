@@ -1,6 +1,6 @@
 ---
 name: layout-grid-system
-description: Design page-level responsive layout from tablet to ultrawide — container max-widths, breakpoint scale, CSS Grid card tracks, shared rhythm, aspect-ratio media, no page-level horizontal scroll. Use when building or reviewing page layouts, dashboards grids, or containers at 768px and above.
+description: Design responsive page layout: container widths, breakpoints, CSS Grid tracks, no horizontal scroll. Use when building page layouts.
 ---
 
 # Layout grid system

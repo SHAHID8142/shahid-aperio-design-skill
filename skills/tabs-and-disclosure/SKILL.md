@@ -1,6 +1,6 @@
 ---
 name: tabs-and-disclosure
-description: Design tabs, segmented controls, accordions, and disclosures within one screen — links vs ARIA tabs, URL-reflected active tab, APG keyboard mechanics, focused tab bars, native disclosure semantics. Use when building or reviewing in-page panel switching or collapsible sections.
+description: Design tabs, accordions, disclosures with APG keys and URL state. Use when building in-page panel switching or collapsible sections.
 ---
 
 # Tabs and disclosure

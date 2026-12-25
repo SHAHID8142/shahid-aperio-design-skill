@@ -1,6 +1,6 @@
 ---
 name: database-indexing-and-query-performance
-description: Keep database queries fast as data grows — indexes on filtered, joined, and sorted columns, slow-query logging, and query-plan verification. Use when an app slows down with row count, the host throttles the database, or reviewing schema and queries before launch.
+description: Keep queries fast as data grows: indexes, slow-query logging, query-plan checks. Use when an app slows with row count.
 ---
 
 # Database indexing and query performance

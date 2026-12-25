@@ -1,6 +1,6 @@
 ---
 name: footer-and-site-chrome
-description: Design public website headers and footers — uncluttered marketing nav, link columns, newsletter signup, legal bar, mobile collapse. Use when building or reviewing site chrome for public pages.
+description: Design website headers and footers: clear nav, link columns, legal bar, mobile collapse. Use when building public site chrome.
 ---
 
 # Footer and site chrome

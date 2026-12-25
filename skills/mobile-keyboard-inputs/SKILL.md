@@ -1,6 +1,6 @@
 ---
 name: mobile-keyboard-inputs
-description: Make the phone keyboard adapt to each input field — email keyboard with @ for email, phone pad for numbers, decimal pad for money, calculator keypad for calculation fields. Use when building or reviewing any mobile form, checkout, login, search, or data-entry screen.
+description: Match phone keyboards to each field, email, phone, decimal, or calculator. Use when building mobile forms, checkout, or login.
 ---
 
 # Mobile keyboard inputs

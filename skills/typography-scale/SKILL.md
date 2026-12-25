@@ -1,6 +1,6 @@
 ---
 name: typography-scale
-description: Set type on one ratio scale with readable line length and line height — few sizes, clear jumps, 45-75 character lines, max-width in ch on the text, left-aligned body. Use when building or reviewing typography, articles, landing pages, or design-system type tokens.
+description: Set type on one ratio scale, readable line length and height. Use when building typography or design-system type tokens.
 ---
 
 # Typography scale

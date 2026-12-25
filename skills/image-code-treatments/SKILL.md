@@ -1,6 +1,6 @@
 ---
 name: image-code-treatments
-description: Apply code-rendered image treatments and one showcase effect — glyph, halftone, dither, shader/noise, magnetic/spotlight hover — on one main visual within a strict canvas pixel budget. Use when a hero visual gets a canvas or shader treatment.
+description: Apply code image treatments: halftone, dither, shader, spotlight hover within pixel budget. Use when a hero gets canvas treatment.
 ---
 
 # Image code treatments

@@ -1,6 +1,6 @@
 ---
 name: research-and-testing
-description: Plan usability tests, heuristic evaluations, and UX analytics so design decisions rest on evidence: tasks, participants, metrics per flow, and reporting by impact. Use when validating a design, auditing usability, or deciding what to measure.
+description: Plan usability tests and UX analytics so decisions rest on evidence. Use when validating a design or deciding what to measure.
 ---
 
 # Research and testing

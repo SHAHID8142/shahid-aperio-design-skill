@@ -1,6 +1,6 @@
 ---
 name: auth-and-login-screens
-description: Design sign-in, sign-up, password reset, magic-link, OTP/2FA, passkey/OAuth, and re-auth screens that support password managers and never leak account existence. Use when building or reviewing authentication screens.
+description: Design sign-in, sign-up, reset, magic-link, OTP, passkey and OAuth screens safely. Use when building authentication screens.
 ---
 
 # Auth and login screens

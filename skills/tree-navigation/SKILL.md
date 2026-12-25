@@ -1,6 +1,6 @@
 ---
 name: tree-navigation
-description: Build tree/folder navigation people can trace four levels deep — 16px indent per level, guide lines, clear expanded state, keyboard support. Use when building or reviewing file trees, nested menus, or category hierarchies.
+description: Build tree navigation traceable four levels deep, guides and keys. Use when building file trees, nested menus, or hierarchies.
 ---
 
 # Tree navigation

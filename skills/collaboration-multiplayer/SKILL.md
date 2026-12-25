@@ -1,6 +1,6 @@
 ---
 name: collaboration-multiplayer
-description: Design shared workspaces: presence, live cursors, comments and mentions, conflict resolution, locking, version history, and permission-aware editing. Use when multiple people view or edit the same thing.
+description: Design shared workspaces — presence, live cursors, comments, conflicts, version history. Use when people edit together.
 ---
 
 # Collaboration and multiplayer

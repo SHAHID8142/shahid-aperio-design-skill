@@ -1,6 +1,6 @@
 ---
 name: database-schema-migrations
-description: Database schema design and safe migrations — keys and constraints, expand-contract changes, batched backfills, online indexes, rehearsed rollback or roll-forward. Use when creating tables, changing columns, or migrating live data without downtime or loss.
+description: Design schemas and safe migrations: constraints, expand-contract, batched backfills, rollback. Use when migrating live data.
 ---
 
 # Database schema and migrations

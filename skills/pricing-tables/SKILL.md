@@ -1,6 +1,6 @@
 ---
 name: pricing-tables
-description: Design public pricing comparison cards, billing-period toggles, recommended-tier highlights, comparison matrices, and pricing FAQs. Use when building or reviewing pre-signup pricing pages.
+description: Design pricing cards, billing toggles, recommended tiers, and FAQs. Use when building pre-signup pricing pages.
 ---
 
 # Pricing tables

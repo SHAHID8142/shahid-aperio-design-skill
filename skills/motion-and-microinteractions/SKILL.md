@@ -1,6 +1,6 @@
 ---
 name: motion-and-microinteractions
-description: Design UI motion with duration/easing tokens, compositor-only properties, faster exits, interruptible transitions, press feedback, and unconditional reduced-motion support. Use when building or reviewing transitions, hover/press feedback, or overlay choreography.
+description: Design UI motion with tokens, fast exits, press feedback, reduced motion. Use when building transitions or hover/press feedback.
 ---
 
 # Motion and microinteractions

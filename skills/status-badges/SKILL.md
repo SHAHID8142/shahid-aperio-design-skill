@@ -1,6 +1,6 @@
 ---
 name: status-badges
-description: Design status badges and pills people actually read — four meanings, tinted fills, one icon per status, state not verb, small enough to support the row. Use when building or reviewing status columns, badges, tags, or dashboard tables.
+description: Design status badges people read, four meanings, tinted fills, icons. Use when building status columns, tags, or dashboard tables.
 ---
 
 # Status badges

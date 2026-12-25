@@ -1,6 +1,6 @@
 ---
 name: sads
-description: SADS umbrella router. Trigger on "SADS" or "/SADS" for UI design/build/audit or development work (frontend, backend, APIs, architecture). Selects only matching sub-skills, resolves conflicts, reports applied skills and verdict.
+description: SADS router. Use when user says SADS or /SADS for UI, web, API, CLI, desktop, automation, build, audit, or fix work.
 ---
 
 # SADS — Shahid Aperio Design Skill Router
@@ -54,24 +54,72 @@ silent compliance, never refusal without alternative. Preferences are the
 owner's; floors (law/accessibility/security) are non-negotiable.
 
 **Verdict duty:** good / not good / why in audit block; "it works" is not
-a verdict. **Memory duty:** first SADS use in a project, write these three
-directions into its agent memory file if absent. Commands below only
-intensify modes.
+a verdict. Commands below only intensify modes; ceremony depth scales by
+track (below), floors never do.
+
+**Safe memory write (never overwrite):** on first SADS use, detect the
+project's existing memory file (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`,
+`.cursor/rules/`, or harness equivalent). If a `<!-- SADS:START -->` block
+already exists, leave it. Otherwise show the owner the exact block and ask
+permission; on yes, **append only** a `<!-- SADS:START -->` ...
+`<!-- SADS:END -->` block (core behaviour + update rule) at the end. Never
+overwrite, reorder, or delete existing memory content; if several memory
+files exist, ask which one is canonical instead of writing to all.
 
 **Self-update — daily check, never auto-update (owner rule, 2026-12-25).**
 Old installs silently miss new skills/rules. At **first SADS use in a
 session/project** (session start or between chunks, **never mid-task**),
-if last check >24h ago (`.sads/last-update-check` or agent memory; no
-record = check now): `npx skills check`, or compare installed `VERSION`
+if due per `scripts/sads-update-check.py` (timestamp in
+`~/.sads-last-check`; exit 0 = DUE, exit 1 = NOT_DUE, no network call when
+not due; script unavailable = fall back to `.sads/last-update-check` or
+agent memory, no record = check now): `npx skills check`, or compare installed `VERSION`
 against `SHAHID8142/shahid-aperio-design-skill` `main`. If newer, report
 what changed plainly (new/changed skills/rules from commits/`CHANGELOG.md`
 if available; say if unknown) and **ask permission** — never update
 without a yes. On yes: `npx skills update -g --source
 SHAHID8142/shahid-aperio-design-skill -y` (drop `-g` for project installs;
 manual installs copy newer folders over), verify count/catalog vs new
-`VERSION`, record check time + version. On no: record, snooze 24h, no
+`VERSION`, then `scripts/sads-update-check.py --record`. On no: `--record`
+(snooze 24h), no
 nagging that session. Offline/failure: one-line note, continue work,
 retry next day; a failed check never blocks a task.
+
+## Project archetypes (classify before phases)
+
+Step 0 project type is for web surfaces; archetype is the wider shape.
+Record `Archetype:` + `Track:` in `docs/BUILD-STATE.md`. HTML component
+preview exists **only** for `web-ui`.
+
+| Archetype | Phases / skills on | Skipped |
+|---|---|---|
+| `web-ui` (site, SaaS, e-commerce, full-stack) | Interview → Roadmap → HTML Preview → Chunk → Gate → Ship; UI tiers + backend/SEO as needed | Nothing by default |
+| `api-backend` | Interview → Roadmap → Contract preview (API/schema examples, no HTML) → Chunk → Gate → Ship; Tier 0/4, security, testing | HTML preview, UI Foundations/Components, SEO unless public docs |
+| `cli-tool` | Interview → Roadmap → Command/UX preview (`--help` text, sample runs) → Chunk → Gate → Ship; Tier 0, testing, packaging | HTML preview, web UI tiers, SEO |
+| `desktop-plugin` | Interview → Roadmap → Host-surface preview (mock/screenshot in host terms) → Chunk → Gate → Ship; Tier 0/4 + host UI rules | Web SEO, standard HTML preview, web-only patterns |
+| `automation-script` | Interview (short) → Roadmap → Dry-run preview (sample input/output) → Chunk → Gate → Ship; Tier 0, idempotency, logs, rollback | HTML preview, UI tiers, SEO |
+
+Wrong archetype = wrong phases. Reclassify in BUILD-STATE + DECISIONS if
+the project shape changes; never force web ceremony onto a non-web build.
+
+## Tiered ceremony (depth scales, floors do not)
+
+| Track | Commands | Ceremony |
+|---|---|---|
+| **Fast** | `fix`, `polish`, small `check` | Owning skill + `verification-gates` only: reproduce/fix, run relevant checks, show output, verdict. No full devil/red-team/autopsy unless the fix touches money, auth, data, accessibility, or law — then escalate. |
+| **Standard** | `build`, `redesign`, `audit` | Brief devil's advocate (max 3 risks, evidence) before, build, review + gate checklist after. Red team only if surface is abusable. |
+| **Full** | `start`, `workflow`, Ship/deploy, `challenge`/`redteam`/`autopsy` | Full interview/roadmap/preview/chunk/gate, red team before ship, autopsy at completion/failure. |
+
+Floors — accessibility, security, law, data safety — are never waived on
+any track. Fast is smaller ceremony, not weaker proof: checks still run
+and output is still shown. Escalate a track the moment risk appears;
+de-escalate only with owner agreement recorded.
+
+**Deterministic gate:** before advancing a phase or closing a Gate/Ship
+chunk, run `python3 scripts/sads-gate.py --project <project>` (reads
+`docs/BUILD-STATE.md` phase/checks/evidence/approval). Exit 1 blocks
+advance until the record is fixed with real evidence — never edit the
+record just to make the script pass. Script unavailable in the install:
+state that, apply the same checks by hand, show them.
 
 ## Commands
 
@@ -102,8 +150,9 @@ detect new (interview, one question at a time, defaults never block,
 output `docs/PROJECT.md`) vs old (scan files/docs/git/design first,
 report found, ask only missing, break/overwrite nothing, create
 missing record files) vs recorded phase (go straight there).
-Phases, no skipping: **Interview -> Roadmap -> Component preview ->
-Chunk build -> Gate -> (next chunk | Ship)**. Current phase + chunk
+Phases, no skipping: **Interview -> Roadmap -> Preview ->
+Chunk build -> Gate -> (next chunk | Ship)** (Preview form depends on
+archetype above; HTML only for `web-ui`). Current phase + chunk
 in `docs/BUILD-STATE.md`; advance only on the phase exit check
 (`orchestrator-first-run` rule 8); owner waiver + risk recorded,
 floors (accessibility/security/law) never waived. Load only the
@@ -120,7 +169,8 @@ versions + lockfile, small files, checks run with output shown,
 atomic commits, rollback named, gate checklist pass/fail. The
 builder never self-approves a gate — shown evidence + owner
 approval, or delegated independent check/CI. A FAIL line blocks
-phase advance.
+phase advance. `scripts/sads-gate.py` exit 0 is required evidence the
+record agrees; it never replaces owner approval.
 
 **Ship safely (owner rule, 2026-12-25).** The Ship phase and any
 deploy run through `ship-safely`: surface decisions the owner did
@@ -244,6 +294,18 @@ Trigger/skip tables + boundaries: [catalog.md](references/catalog.md)
 
 ## 4. Conflict resolution hierarchy
 
+**Authority hierarchy (source rank, checked first):** when sources
+disagree, higher rank wins regardless of which skill quoted it:
+1. **Security, law, and official standards/docs** — WCAG/WAI-ARIA, Core
+   Web Vitals, platform/store rules, current official documentation.
+2. **Project's existing conventions** — its tokens, components, recorded
+   decisions (old projects: do not restyle by stealth).
+3. **Production architecture rules** — SADS Tier 0/4 process and backend
+   rules, verification gates.
+4. **Reel/short tips and opinion** — useful, lowest rank; a trendy tip
+   never breaks accessibility, security, or a standard. Flag the clash,
+   keep the higher-ranked rule, record it in Conflicts Resolved.
+
 Strict priority when active skills clash:
 
 1. **Accessibility, Security & Data Safety** — WCAG contrast, keyboard
@@ -267,6 +329,7 @@ End every SADS response with:
 - **Command:** <audit | polish | redesign | fix | build | check | challenge | autopsy | redteam | explain | workflow | start | none>
 - **Phase:** <Interview | Roadmap | Preview | Chunk N | Gate | Ship | n/a single task>
 - **Project Type:** <Marketing Site | SaaS App | E-Commerce | Printable/Docs | Development/Backend & Process | Hybrid (Primary + Secondary)>
+- **Archetype / Track:** <web-ui | api-backend | cli-tool | desktop-plugin | automation-script> / <Fast | Standard | Full>
 - **Skills Applied:** `<sub-skills used>`
 - **Nearby Skills Skipped:** `<1–3 close skills excluded and why>`
 - **Conflicts Resolved:** `<clash resolved via Section 4, or "None">`
@@ -283,6 +346,7 @@ cards banned, RTL/CJK correctness beats Latin defaults.
 - [ ] 3–6 skills (max 8), tiers mixed deliberately; chosen files read first
 - [ ] Boundaries checked in catalog if neighbours overlap; non-matches skipped
 - [ ] Conflicts resolved by Section 4; command budget honoured, routing intact
+- [ ] Ceremony matched track; floors intact; archetype phases respected (HTML preview web-ui only)
 - [ ] Core Behaviour ran unasked; audit block included with honest Verdict
 
 ## Verify

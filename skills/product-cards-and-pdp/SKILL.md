@@ -1,6 +1,6 @@
 ---
 name: product-cards-and-pdp
-description: Design e-commerce product cards and detail pages — consistent image ratios, disciplined metadata, accessible variant selectors, keyboard galleries, sticky mobile add-to-cart. Use when building or reviewing catalogs and PDPs.
+description: Design product cards and PDPs, image ratios, variants, sticky mobile buy. Use when building catalogs or product detail pages.
 ---
 
 # Product cards and PDP

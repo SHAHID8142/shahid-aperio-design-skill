@@ -1,6 +1,6 @@
 ---
 name: testing-qa-automation
-description: Automated testing and QA strategy — risk-based unit, integration, contract and end-to-end tests, deterministic fixtures, flaky-test discipline, CI gates and plain-language pass/fail reporting. Use when adding tests, fixing bugs, or deciding what must be proven before shipping.
+description: Risk-based automated testing, unit to end-to-end, CI gates, flaky discipline. Use when adding tests or deciding pre-ship proof.
 ---
 
 # Testing and QA automation

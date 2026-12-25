@@ -1,6 +1,6 @@
 ---
 name: money-screens
-description: Design money screens that feel safe — balance as largest text, signed transactions, confirmation repeating recipient and amount, pending-to-complete status, freeze control on the card screen. Use when building or reviewing banking, payments, wallet, or checkout-confirmation UI.
+description: Design money screens that feel safe, balances, signed transactions. Use when building banking, wallet, or payment confirmation UI.
 ---
 
 # Money screens

@@ -1,6 +1,6 @@
 ---
 name: privacy-consent
-description: Privacy and consent UX that respects people and the law of their region: data minimisation, granular opt-in before tracking, reject as easy as accept, consent records with version and timestamp, withdrawal as easy as giving, and working access, export, and deletion paths. Use for cookie banners, tracking choices, and personal-data handling.
+description: Privacy consent UX, granular opt-in, reject as easy as accept, withdrawal. Use for cookie banners and personal-data handling.
 ---
 
 # Privacy and consent

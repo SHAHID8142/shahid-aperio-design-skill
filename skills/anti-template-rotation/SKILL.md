@@ -1,6 +1,6 @@
 ---
 name: anti-template-rotation
-description: Stop consecutive builds looking identical — log a design fingerprint per build and limit shared axes against recent work. Use when producing multiple sites or pages for different clients or briefs.
+description: Stop consecutive builds looking identical via design fingerprints and shared-axis limits. Use for multiple sites or clients.
 ---
 
 # Anti template rotation

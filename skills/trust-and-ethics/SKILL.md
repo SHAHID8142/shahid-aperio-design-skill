@@ -1,6 +1,6 @@
 ---
 name: trust-and-ethics
-description: Audit and design against dark patterns: consent, cookie banners, cancel flows, pricing honesty, and GDPR, DSA, and accessibility compliance surfaces. Use when reviewing growth tactics, consent, subscriptions, or anything users might call a trap.
+description: Audit against dark patterns, consent, cancel flows, pricing honesty. Use when reviewing growth tactics or subscriptions.
 ---
 
 # Trust and ethics
