@@ -4,7 +4,7 @@ Level 3 reference for the `sads` router. Load only when Step 0 pools and
 bundles do not settle a selection, two candidate skills overlap, or a
 trigger/skip boundary must be checked. Never load by default.
 
-## 1. Complete 115-Skill Routing Map
+## 1. Complete 116-Skill Routing Map
 
 ### Tier 0: Process (9 Skills)
 How work is run: challenge, workflow, gates, continuity, review, testing. Always-on behaviour lives here; load the full text only when the phase or a finding needs it.
@@ -58,11 +58,12 @@ Global visual language, layout geometry, navigation frame, motion physics, and c
 | `research-and-testing` | Usability testing, heuristic evaluation, UX metrics and instrumentation | Visual critique alone (`ux-laws`) |
 | `print-design` | Press-ready print design: CMYK, bleed/trim/safe area, resolution, fonts, PDF/X, proof, paper/finishing | Web @media print invoices (`print-and-invoice-views`) |
 
-### Tier 2: Components & Interactions (25 Skills)
+### Tier 2: Components & Interactions (26 Skills)
 Reusable UI controls, overlays, data widgets, and direct manipulation mechanics.
 
 | Skill | Use when (Triggers) | Do NOT use when (Skip) |
 |---|---|---|
+| `avatar-system` | Designing user/team avatars, initials fallback, stacks, presence dots, member lists | Uploading/cropping the photo (`media-and-file-upload`) |
 | `button-rules` | Designing buttons, CTAs, primary/secondary hierarchy, loading states, or disabled explanations | Plain inline text links |
 | `form-inputs` | Styling or building inputs, textareas, selects, labels, focus rings, borders, or blur validation | Multi-step wizard layout or submit summaries (`form-flows-and-validation`) |
 | `mobile-keyboard-inputs` | Mobile keyboards per field: email @ keys, phone/decimal/numeric pads, calculator keypad, enterkeyhint, autofill tokens | Desktop-only forms or field styling (`form-inputs`) |

@@ -3,7 +3,7 @@
 [![Validate skills](https://github.com/SHAHID8142/shahid-aperio-design-skill/actions/workflows/validate-skills.yml/badge.svg)](https://github.com/SHAHID8142/shahid-aperio-design-skill/actions/workflows/validate-skills.yml)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](./LICENSE)
 
-Shahid Aperio Design Skill — 115 UI/UX and development agent sub-skills plus the `sads`
+Shahid Aperio Design Skill — 116 UI/UX and development agent sub-skills plus the `sads`
 umbrella router, for vibe-coded projects.
 
 **The command is `SADS`.** In any agent or harness where these skills are
@@ -125,7 +125,7 @@ and open the linked `SKILL.md` when a task matches.
 
 ## Skills
 
-1 umbrella router + 115 sub-skills.
+1 umbrella router + 116 sub-skills.
 
 > **`sads` — the umbrella command.** Say `SADS` or `/SADS` and the agent
 > routes to the matching sub-skills below and applies them together.
@@ -185,6 +185,7 @@ and open the linked `SKILL.md` when a task matches.
 
 | Skill | What it does | Source |
 | --- | --- | --- |
+| [avatar-system](skills/avatar-system/SKILL.md) | Hashed-initial fallback, shape by entity, 30% stacks +N, status dot, 24/32/40/64 scale. | Design Motion reel, 2026-12-25 |
 | [button-rules](skills/button-rules/SKILL.md) | 44px target, action labels, one primary per screen, loading without jump, visible focus, disabled explains why. | Design Motion reel, 2026-11-08 |
 | [form-inputs](skills/form-inputs/SKILL.md) | Visible label, 44px height, 16px text, real focus ring, 3:1 border, errors after blur, right keyboard. | Design Motion reel, 2026-11-18 |
 | [mobile-keyboard-inputs](skills/mobile-keyboard-inputs/SKILL.md) | Phone keyboard adapts per field: email @ keys, phone pad, decimal pad, calculator keypad for calculation fields. | Owner request, 2026-12-24 |

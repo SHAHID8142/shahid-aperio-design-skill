@@ -128,6 +128,7 @@ auto-update without permission.
 
 | Skill | Path | Use when | Skip / See instead |
 | --- | --- | --- | --- |
+| `avatar-system` | skills/avatar-system/SKILL.md | Designing user/team avatars, initials fallback, stacks, presence dots, member lists | Uploading/cropping the photo (`media-and-file-upload`) |
 | `button-rules` | skills/button-rules/SKILL.md | Designing buttons, CTAs, primary/secondary hierarchy, loading states, or disabled explanations | Plain inline text links |
 | `form-inputs` | skills/form-inputs/SKILL.md | Styling or building inputs, textareas, selects, labels, focus rings, borders, or blur validation | Multi-step wizard layout or submit summaries (`form-flows-and-validation`) |
 | `mobile-keyboard-inputs` | skills/mobile-keyboard-inputs/SKILL.md | Mobile keyboards per field: email @ keys, phone/decimal/numeric pads, calculator keypad, enterkeyhint, autofill tokens | Desktop-only forms or field styling (`form-inputs`) |

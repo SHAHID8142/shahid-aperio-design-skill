@@ -29,6 +29,8 @@ Example: youtube shorts link format
 
 ## Processed (Agent-Managed Log)
 
+- https://www.facebook.com/share/r/1AnbJmWsuN/ | NEW avatar-system (Design Motion avatar rules, 2026-12-25)
+
 <!-- Archive of handled links so duplicate reels are skipped automatically -->
 
 | Date | Outcome | Target Skill | Source URL | Notes |

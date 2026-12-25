@@ -28,7 +28,7 @@ with reasons and examples — read
 3. **Itemised queue.** Thumbnail or type icon, filename truncated without losing extension, human-readable size, determinate progress (`role="progressbar"`, `aria-valuenow`), per-file Cancel/Retry/Remove at ≥44px touch targets (see `button-rules`).
 4. **Failures stay visible.** Failed files remain in queue with inline reason and single-click Retry; succeeded files never cleared by a neighbour's failure.
 5. **Zero CLS media.** Explicit `width`/`height` or CSS `aspect-ratio` on every image/thumbnail/video embed; `object-fit: cover` (contain for logos/documents). Skeletons per `perceived-performance`.
-6. **Broken media falls back cleanly.** Neutral fallback, never the browser broken-image icon; avatars fall back to high-contrast initials or neutral silhouette.
+6. **Broken media falls back cleanly.** Neutral fallback, never the browser broken-image icon; avatars fall back to high-contrast initials (see `avatar-system`), never a grey silhouette.
 7. **Loading priorities deliberate.** Below-fold `loading="lazy"`; hero/LCP eager with `fetchpriority="high"`; purposeful alt (`alt=""` decorative, concise description informative).
 8. [Enhancement] Upload progress and completion announced politely (`aria-live`) without stealing focus.
 
