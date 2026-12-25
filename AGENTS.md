@@ -1,8 +1,13 @@
 # AGENTS.md
 
-This repository is a collection of Agent Skills distilled from reels and
-shorts, for use in vibe-coded projects. It is harness-agnostic: skills live
-in `skills/<name>/SKILL.md` and contain no agent-specific tooling.
+This repository is SADS: 119 Agent Skills (1 router + 118 sub-skills,
+tiers 0–4: Process / Foundations / Components & Interactions / Screens,
+States & Flows / Whole-Builds & Backend Systems) for vibe-coded projects,
+distilled from reels/shorts, owner-curated standards, owner-requested
+process rules, and merges of the owner's own earlier skills. It is
+harness-agnostic: skills live in `skills/<name>/SKILL.md` and contain no
+agent-specific tooling. Current state, open items, and standing rules:
+`HANDOFF.md`; sources: `SOURCES.md`; inbox: `PENDING.md`.
 
 **Loading protocol (progressive disclosure):** never load the full SADS library. Level 0 names/descriptions only → Level 1 router → Level 2 selected 3–6 sub-skill `SKILL.md` files → Level 3 `references/` only when applying in detail or resolving a conflict. Never bulk-read `skills/`; re-select per task.
 
@@ -249,5 +254,11 @@ auto-update without permission.
 - Router discipline lives in `skills/sads/SKILL.md`: tiered catalog,
   3–6 skill context budget (max 8), conflict hierarchy, and reporting of
   applied/skipped skills and clash resolutions.
-- Run `python3 scripts/check-skills.py` before committing. It must pass.
+- Run `python3 scripts/check-skills.py --strict` before committing. It must
+  pass with 0 errors and 0 warnings; it verifies counts, tier placement,
+  pool reachability, bundle size, and required sections.
+- A single reel link from the owner is a complete instruction (extract,
+  conflict-check, NEW/MERGE/SKIP, register, checker, push, report). The
+  nightly run processes the complete `PENDING.md` inbox; empty inbox stays
+  silent; blocked items stay in Inbox/Hold with the reason, never dropped.
 - Keep skill names kebab-case and identical to their folder names.

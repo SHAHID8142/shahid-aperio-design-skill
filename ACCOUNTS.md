@@ -1,8 +1,12 @@
 # Tracked Source Accounts
 
-Accounts the owner follows for design reels/shorts. When checking for the
-latest videos, work from this list; add new accounts here as the owner
-provides them. Individual reel links extract reliably; account profile /
+Accounts the owner follows for design/development reels and shorts
+(33 tracked rows at 2026-12-25, plus the owner's saved collections below).
+When checking for the latest videos, work from this list; add new accounts
+here as the owner provides them. Sweep rule (owner, 2026-12-24): go
+through tracked accounts without manual links, extract UI/UX plus
+development/building instruction, skip only unrelated content, and report
+per account enumerated/new/extracted/skipped/blocked. Individual reel links extract reliably; account profile /
 timeline listing may return 403 (Profile Not Accessible) via the connector
 even when individual links work — that limit is noted per account.
 
@@ -32,7 +36,6 @@ even when individual links work — that limit is noted per account.
 | Cloud X Berry | Facebook | (via individual reel links) | App/API security reels | Individual links only so far | 2026-12-24 |
 | The Faction Group LLC | Facebook | (via individual reel links) | Production/dev engineering reels | QUEUED for full account sweep (Shahidul, 2026-12-24) | 2026-12-24 |
 | Harun R. Rayhan | Facebook | (via individual reel links) | Vibe-coding app security reels (Bengali) | QUEUED for full account sweep (Shahidul, 2026-12-24) | 2026-12-24 |
-
 | Edward Sturm | Facebook | (via individual reel links) | SEO reels | Individual links only so far | 2026-12-25 |
 | Borja Obeso | Facebook | (via individual reel links) | SEO reels | Individual links only so far | 2026-12-25 |
 | ChitChat Marketing LLC | Facebook | (via individual reel links) | SEO reels | Individual links only so far | 2026-12-25 |
@@ -41,9 +44,7 @@ even when individual links work — that limit is noted per account.
 | Den Kravchu | Facebook | https://facebook.com/deniskravchu | Web design / AI copy / showcase effects reels | Individual links only so far | 2026-12-25 |
 | Motion Ui Interface | Facebook | https://facebook.com/profile.php?id=61594927554160 | Micro-interaction / motion design reels | Individual links only so far | 2026-12-25 |
 | hayder.developer | Facebook | https://facebook.com/profile.php?id=61594963897275 | Vibe-coding app security reels | Individual links only so far | 2026-12-25 |
-
 | Artem Techman | Facebook | https://facebook.com/profile.php?id=61592622634077 | AI engineering / vibe-coding process reels | Individual links only so far | 2026-12-25 |
-
 | NextGOC | Facebook | https://facebook.com/profile.php?id=61597597967727 | UI rules / web design reels | Individual links only so far | 2026-12-25 |
 
 ## Owner accounts (saved collections)

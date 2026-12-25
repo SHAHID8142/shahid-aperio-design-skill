@@ -11,6 +11,14 @@ installed, say `SADS` (or `/SADS`) and the agent applies the sub-skills in
 this collection that match your task, together, naming which ones it used.
 That routing lives in [skills/sads/SKILL.md](skills/sads/SKILL.md).
 
+**Current state (2026-12-25):** 119 skills = 1 router + 118 sub-skills,
+tiers 0–4 (Process 9 / Foundations 31 / Components & Interactions 26 /
+Screens, States & Flows 36 / Whole-Builds & Backend Systems 16). The
+orchestrator runs Interview → Roadmap → Component preview → Chunk build →
+Gate → Ship; every chunk closes through `verification-gates`, and Ship
+runs `ship-safely`. See [CHANGELOG.md](CHANGELOG.md) and
+[HANDOFF.md](HANDOFF.md).
+
 
 **Core behaviour, always on:** wherever SADS is installed, the agent
 natively runs three modes on every task — **devil's advocate** before
@@ -58,13 +66,15 @@ the audit report still apply.
 No command means normal routing; an unknown command falls back to
 normal routing and says so.
 
-Skills come from two sources. Some distill concrete UI/UX lessons from
-short-form reels and shorts: the instruction is extracted, rewritten in our
-own words as a reusable rule with a checklist and verification steps, and
-credited in [SOURCES.md](SOURCES.md) — no verbatim transcripts, no creator
-endorsement claimed. The rest are owner-curated design-system skills
-grounded in web standards (WAI-ARIA APG, WCAG 2.2 AA, Core Web Vitals, and
-production UI), logged in SOURCES.md as Owner-curated (Web Standards).
+Skills come from several sources, all logged in [SOURCES.md](SOURCES.md):
+lessons distilled from short-form reels and shorts (extracted, rewritten in
+our own words as reusable rules with checklists and verification steps — no
+verbatim transcripts, no creator endorsement claimed); owner-curated skills
+grounded in web standards (WAI-ARIA APG, WCAG 2.2 AA, Core Web Vitals,
+production UI and backend practice); owner-requested process skills (the
+three always-on modes, verification gates, chunked workflow, handoff/logs,
+ship-safely); and merges of the owner's own earlier skills (`sps-cms` →
+`cms-build`, `sps-seo` → `seo-build`, originals untouched).
 
 Skills use the open Agent Skills format (`skills/<name>/SKILL.md` with
 `name` + `description` frontmatter), so they work in any agent or harness
@@ -131,7 +141,7 @@ and open the linked `SKILL.md` when a task matches.
 > routes to the matching sub-skills below and applies them together.
 > Router: [skills/sads/SKILL.md](skills/sads/SKILL.md).
 
-### Tier 0: Process
+### Tier 0: Process (9 skills)
 
 | Skill | What it does | Source |
 | --- | --- | --- |
@@ -145,7 +155,7 @@ and open the linked `SKILL.md` when a task matches.
 | [orchestrator-first-run](skills/orchestrator-first-run/SKILL.md) | SADS Orchestrator entry: first-run interview (one question, defaults, never blocks) or old-project scan (report found, ask missing, overwrite nothing), then a no-skip phase state machine with checkable exit checks a low-end model can follow. | Owner request, 2026-12-25 |
 | [testing-qa-automation](skills/testing-qa-automation/SKILL.md) | Testing that catches regressions: pyramid, fixtures, flaky control, honest coverage, CI gates. | Owner request, 2026-12-25 |
 
-### Tier 1: Foundations
+### Tier 1: Foundations (31 skills)
 
 | Skill | What it does | Source |
 | --- | --- | --- |
@@ -181,7 +191,7 @@ and open the linked `SKILL.md` when a task matches.
 | [research-and-testing](skills/research-and-testing/SKILL.md) | Evidence for decisions: usability tests, heuristic evaluation, UX analytics, findings by impact. | Owner-curated (gap research), 2026-12-24 |
 | [print-design](skills/print-design/SKILL.md) | Press-ready print design: CMYK, bleed, safe area, resolution, PDF/X, proofing. | Owner request, 2026-12-25 |
 
-### Tier 2: Components & Interactions
+### Tier 2: Components & Interactions (26 skills)
 
 | Skill | What it does | Source |
 | --- | --- | --- |
@@ -212,7 +222,7 @@ and open the linked `SKILL.md` when a task matches.
 | [image-code-treatments](skills/image-code-treatments/SKILL.md) | Code-rendered image treatments within a canvas pixel budget. | Unslop (CC BY 4.0) audit, 2026-12-20 |
 | [combobox-date-picker](skills/combobox-date-picker/SKILL.md) | Combobox and date-picker components: ARIA, keyboard, async options, date rules. | Owner request, 2026-12-25 |
 
-### Tier 3: Screens, States & Flows
+### Tier 3: Screens, States & Flows (36 skills)
 
 | Skill | What it does | Source |
 | --- | --- | --- |
@@ -253,7 +263,7 @@ and open the linked `SKILL.md` when a task matches.
 | [settings-admin-crud](skills/settings-admin-crud/SKILL.md) | Settings and admin CRUD screens: list-detail, dirty state, danger zone, audit. | Owner request, 2026-12-25 |
 | [privacy-consent](skills/privacy-consent/SKILL.md) | Privacy and consent implementation: consent gating, data rights, retention, deletion. | Owner request, 2026-12-25 |
 
-### Tier 4: Whole-Builds & Backend Systems
+### Tier 4: Whole-Builds & Backend Systems (16 skills)
 
 | Skill | What it does | Source |
 | --- | --- | --- |
@@ -278,8 +288,11 @@ and open the linked `SKILL.md` when a task matches.
 
 **From a reel/short:**
 
-1. The link is queued in [PENDING.md](PENDING.md) and triaged
-   (NEW / MERGE / SKIP) before any skill file is created.
+1. A single link from the owner is a complete instruction: it is decoded,
+   extracted, conflict-checked against existing skills, and triaged
+   (NEW / MERGE / SKIP). Queued links live in [PENDING.md](PENDING.md);
+   the nightly run processes the complete inbox without waiting for a
+   per-batch approval (owner rule, 2026-12-24).
 2. Caption, transcript, and on-screen text are extracted where possible;
    what could not be read is stated plainly, never invented.
 3. Claims are fact-checked before trusting. Mistakes or incomplete
@@ -297,9 +310,11 @@ and open the linked `SKILL.md` when a task matches.
 3. Written in the same `SKILL.md` + `references/do-and-dont.md` format and
    logged in [SOURCES.md](SOURCES.md) as `Owner-curated (Web Standards)`.
 
-Either way, the final gate is the same: `python3 scripts/check-skills.py`
-must pass before committing. Reels that could not yet be extracted are
-tracked in [PENDING.md](PENDING.md).
+Either way, the final gate is the same: `python3 scripts/check-skills.py
+--strict` must pass with 0 errors and 0 warnings before committing (it
+verifies skill counts, tier placement, pool reachability, bundle size, and
+required sections). Reels that could not yet be extracted are tracked in
+[PENDING.md](PENDING.md).
 
 ## License
 

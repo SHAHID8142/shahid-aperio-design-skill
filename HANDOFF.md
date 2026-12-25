@@ -35,10 +35,10 @@ Sweep all tracked accounts' reels/shorts without him sharing links manually. Ext
 - His saved-reels collection lives on his second Facebook account; the connector holds one account at a time.
 
 ## Open items (do not re-ask unprompted)
-- CHANGELOG.md v1.0.0 notes still describe 59 skills vs current 119; update-vs-v1.1.0 choice is his.
+- CHANGELOG.md now carries an Unreleased current-state entry (119 skills, 2026-12-25); the v1.0.0 notes below it still describe 59 skills and are marked stale there. Update-in-place vs publish v1.1.0 remains his choice; no new Release published.
 - `.github/workflows/validate-skills.yml` cannot be pushed by the GitHub integration (403, no workflow scope); he commits it via Actions tab, then verify first CI run green. README badge already points at it.
 - GitHub Release v1.0.0 publish and About description/topics are his manual UI steps.
-- `templates/workspace-agents-dispatcher.md` placeholders: backend/SEO/security slugs now exist in SADS (`backend-auth-rbac`, `seo-build`, `app-security-hardening`); fill on next dispatcher edit if owner confirms.
+- `templates/workspace-agents-dispatcher.md` placeholders (`<backend-skill>`, `<seo-skill>`, `<cloudflare-security-audit>`) are still unfilled by design: they name the *project's* installed domain skills. SADS equivalents now exist (`backend-auth-rbac`/`rest-api-design`, `seo-build`, `app-security-hardening`) and are noted in the template; fill the placeholders only with the owner's exact installed slugs.
 - ACCOUNTS.md "Owner accounts (saved collections)" section: his call to keep/trim/remove.
 - Install on his machine unverified: `npx skills add SHAHID8142/shahid-aperio-design-skill -g -y`; update: `npx skills update -g --source SHAHID8142/shahid-aperio-design-skill -y`.
 

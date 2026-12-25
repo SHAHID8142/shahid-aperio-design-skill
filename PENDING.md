@@ -3,7 +3,8 @@
 Fast inbox for design reels, shorts, and references waiting to be triaged into `shahid-aperio-design-skill`.
 
 - **Capture rule (Mobile / PC):** Paste each new link as a plain bullet under `## Inbox`. Optional: add a 2–4 word hint after `|`. No table formatting needed.
-- **Agent rule:** Process `## Inbox` top-to-bottom in batches of 5–10. Check `## Processed` first to catch duplicate URLs. Never create or edit skill files before triage approval. After approval, move handled items out of `## Inbox` into `## Processed` (with outcome `NEW`, `MERGE`, or `SKIP`) or `## Hold`.
+- **Agent rule (owner, updated 2026-12-24/25):** A single link from the owner is a complete instruction — decode, extract, conflict-check, triage NEW/MERGE/SKIP, build/merge, register, checker `--strict`, push, report. The nightly run (~23:30 Asia/Dhaka) processes the complete Inbox without per-batch approval; empty Inbox stays silent; blocked items stay in Inbox/`## Hold` with the reason, never dropped. Check `## Processed` first to catch duplicates. Move handled items to `## Processed` with outcome `NEW`, `MERGE`, or `SKIP`. (The older batches-of-5–10 / triage-approval rule is superseded by the nightly + single-link rules.)
+- **Current state (2026-12-25):** Inbox empty, Hold empty; latest processed items are listed at the top of `## Processed`.
 
 ---
 

@@ -1,5 +1,30 @@
 # Changelog
 
+## Unreleased — current state 2026-12-25 (119 skills)
+
+> The v1.0.0 notes below describe the 59-skill state of 2026-12-20 and are
+> **stale** against the current library. They are kept as the historical
+> release text; whether to update them in place or publish a v1.1.0 entry
+> is the owner's decision. No new GitHub Release has been published from
+> this entry.
+
+Current library: **119 skills = 1 router (`sads`) + 118 sub-skills**,
+tiers 0–4 (Process 9 / Foundations 31 / Components & Interactions 26 /
+Screens, States & Flows 36 / Whole-Builds & Backend Systems 16),
+re-tiered 2026-12-25. Since v1.0.0, in brief: external gap audit absorbed
+(Impeccable/Hallmark/Unslop concrete rules, credited in SOURCES.md);
+12 gap skills; nightly inbox processing and tracked-account sweeps;
+always-on devil's-advocate / red-team / autopsy modes; `/SADS` commands
+including `start` (orchestrator first run, Interview → Roadmap → Preview →
+Chunk → Gate → Ship); chunked-build workflow; `cms-build` merged from
+`sps-cms` and `seo-build` merged from `sps-seo` (originals untouched);
+daily self-update check (permission first); progressive-disclosure loading
+protocol with a slimmed router and Level-3 catalog; `verification-gates`;
+`ship-safely`; `component-reference`; checker hardened to verify counts,
+tier placement, pool reachability, bundle size, and required sections
+(`--strict` 0 errors / 0 warnings). Install/update commands are unchanged
+(see README).
+
 ## v1.0.0: Initial Public Release (59 Skills + SADS Router) — 2026-12-20
 
 The first stable release of **Shahid Aperio Design Skill (`SADS`)**, a modular library of **59 UI/UX agent skills** (1 umbrella router + 58 sub-skills) built to give AI coding agents concrete, testable interface rules across marketing sites, SaaS apps, e-commerce storefronts, and printable documents.

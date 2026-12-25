@@ -2,6 +2,16 @@
 
 Route work to installed domain skills by task phase. Keep all domain rules inside their own skills; never duplicate checklists here.
 
+> **Placeholder note (2026-12-25):** `<backend-skill>`, `<seo-skill>`, and
+> `<cloudflare-security-audit>` below are placeholders for the *project's*
+> installed domain-skill slugs — fill them with the exact folder names
+> installed in that project, never guess. If the project uses SADS for
+> these phases instead, the SADS equivalents are `backend-auth-rbac` /
+> `rest-api-design` / `database-schema-migrations` (backend), `seo-build`
+> (SEO), and `app-security-hardening` + `ship-safely` (security/pre-deploy);
+> SADS itself is invoked as `sads` for the UI phase. Unfilled placeholders
+> mean "not chosen yet", not "skip the phase".
+
 ## Project Context (Edit Per Repo)
 - **Stack:** `<framework, runtime, database>`
 - **Primitive UI Library:** `<single chosen library or custom>`

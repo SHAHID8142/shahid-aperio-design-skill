@@ -1,6 +1,6 @@
 # Sources
 
-Reel-sourced skills in this repo trace to a short-form video the owner provided; owner-curated skills are grounded in web standards and carry no creator credit.
+Reel-sourced skills in this repo trace to a short-form video the owner provided; owner-curated skills are grounded in web standards and carry no creator credit; owner-requested process skills and merges of the owner's own earlier skills (`sps-cms`, `sps-seo`) are logged as such. Current library: 119 skills (1 router + 118 sub-skills) at 2026-12-25; this log is append-only history, newest rows at the bottom.
 Instructions are rewritten in our own words; transcripts and captions are
 not copied verbatim. Listing a source credits the creator and does not
 imply endorsement.
