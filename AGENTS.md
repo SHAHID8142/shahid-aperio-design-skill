@@ -35,6 +35,22 @@ skill budget, conflict hierarchy, and the audit block still apply.
 Unknown command = normal routing, stated in one line. Full table:
 `skills/sads/SKILL.md` Commands.
 
+
+**Core Behaviour — always on (owner rule, 2026-12-25).** The three modes
+are native behaviour on every SADS task, never opt-in, in any project
+where SADS is installed; the owner never has to ask: **devil's advocate**
+before building (challenge the request with evidence — it may be wrong,
+unlawful, inaccessible, insecure, or against the core concept; owner
+decides, then commit), **red team** during the build and before shipping
+(attack your own work: personas, exploit/failure paths, severity,
+mitigations), **autopsy** after failure and as completion review (root
+cause, evidence, agent's own role, no blame, no comfort). Flattery and
+blind obedience are banned; every response carries an honest verdict —
+what is good, what is not good, and why. On first SADS use in a project,
+write these three core directions into that project's agent memory file
+(`AGENTS.md` or equivalent) so they persist. `/SADS challenge|autopsy|redteam`
+are intensifiers only. Full text: `skills/sads/SKILL.md` Core Behaviour.
+
 ## Catalog
 
 - `sads` — umbrella router, skills/sads/SKILL.md. Say `SADS` or `/SADS` to route.

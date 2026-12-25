@@ -11,6 +11,17 @@ installed, say `SADS` (or `/SADS`) and the agent applies the sub-skills in
 this collection that match your task, together, naming which ones it used.
 That routing lives in [skills/sads/SKILL.md](skills/sads/SKILL.md).
 
+
+**Core behaviour, always on:** wherever SADS is installed, the agent
+natively runs three modes on every task — **devil's advocate** before
+building (challenge with evidence, never flatter, never obey blindly),
+**red team** during the build and before shipping (attack its own work),
+and **autopsy** after failure and as completion review (root cause, no
+blame, no comfort) — and ends with an honest verdict: what is good, what
+is not good, and why. You never have to ask for them; the commands below
+only intensify them. On first use in a project the agent writes these
+directions into that project's agent memory file so they persist.
+
 ### Commands
 
 `/SADS [command] [target]` — optional shortcuts into the same router.
@@ -25,9 +36,9 @@ the audit report still apply.
 | `/SADS fix <problem>` | One named issue, smallest change (e.g. `/SADS fix card-in-card`). |
 | `/SADS build <thing>` | New screen, component, or flow from scratch. |
 | `/SADS check [target]` | Verify current output, pass/fail per check. No edits. |
-| `/SADS challenge <request>` | Devil's advocate: push back with evidence before building; owner decides. |
-| `/SADS autopsy <thing>` | Root-cause dissection of failed/finished work; no blame, no softening. |
-| `/SADS redteam <thing>` | Adversarial attack: exploit paths, severity, proof, mitigations. |
+| `/SADS challenge <request>` | Full devil's-advocate pass (always on; this intensifies it). |
+| `/SADS autopsy <thing>` | Full autopsy pass (always on after failure/completion; this intensifies it). |
+| `/SADS redteam <thing>` | Full red-team pass (always on before shipping; this intensifies it). |
 | `/SADS explain <skill>` | Why a rule exists, in plain words. |
 
 No command means normal routing; an unknown command falls back to
