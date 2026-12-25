@@ -4,9 +4,9 @@ Level 3 reference for the `sads` router. Load only when Step 0 pools and
 bundles do not settle a selection, two candidate skills overlap, or a
 trigger/skip boundary must be checked. Never load by default.
 
-## 5. Complete 99-Skill Routing Map
+## 5. Complete 104-Skill Routing Map
 
-### Tier 1: Foundations (26 Skills)
+### Tier 1: Foundations (27 Skills)
 Global visual language, layout geometry, navigation frame, and motion physics.
 
 | Skill | Use when (Triggers) | Do NOT use when (Skip) |
@@ -17,6 +17,7 @@ Global visual language, layout geometry, navigation frame, and motion physics.
 | `devils-advocate` | Challenging a request/plan before building: steelman opposite, evidence, category of wrong, alternative, owner decides | Post-failure dissection (`autopsy`) or adversarial attack (`red-team`) |
 | `autopsy` | Root-cause dissection of finished/failed work: timeline, cause vs symptom, evidence, fix list with guards | Pre-build challenge (`devils-advocate`) or fresh user research (`research-and-testing`) |
 | `red-team` | Adversarial attack: attacker/abuser/confused-user personas, exploit paths, severity, proof, mitigations | Building the controls (`app-security-hardening`) or conformance audit (`accessibility-audit`) |
+| `verification-gates` | Every chunk close: evidence-before-claims, docs-checked versions, dependency audit, small files, checks output shown, atomic commits, no self-approved gate | Pure design critique, no code/claims (`ux-laws`); attack pass (`red-team`) |
 | `color-system` | Setting palette proportions (60-30-10), tinted greys, accents, or checking WCAG contrast | Purely structural wireframes without color work |
 | `gradient-color` | Designing or fixing CSS gradients (OKLCH interpolation, hue paths, contrast across stops) | Flat solid surfaces without gradients |
 | `font-choice` | Selecting, loading, or pairing UI typefaces and tabular numerals | Adjusting existing type sizes only (`typography-scale`) |

@@ -84,6 +84,7 @@ auto-update without permission.
 | `devils-advocate` | skills/devils-advocate/SKILL.md | Challenging a request/plan before building with evidence; no flattery or blind obedience | Post-failure dissection (`autopsy`) or attack (`red-team`) |
 | `autopsy` | skills/autopsy/SKILL.md | Root-cause dissection of finished/failed work, cause vs symptom, fix guards | Pre-build challenge (`devils-advocate`) |
 | `red-team` | skills/red-team/SKILL.md | Adversarial attack: personas, exploit paths, severity, proof, mitigations | Building controls (`app-security-hardening`) |
+| `verification-gates` | skills/verification-gates/SKILL.md | Every chunk close: evidence-before-claims, docs-checked versions, dependency audit, small files, checks output shown, atomic commits, no self-approved gate | Pure design critique (`ux-laws`); attack (`red-team`) |
 | `color-system` | skills/color-system/SKILL.md | Setting palette proportions (60-30-10), tinted greys, accents, or checking WCAG contrast | Purely structural wireframes without color work |
 | `gradient-color` | skills/gradient-color/SKILL.md | Designing or fixing CSS gradients (OKLCH interpolation, hue paths, contrast across stops) | Flat solid surfaces without gradients |
 | `font-choice` | skills/font-choice/SKILL.md | Selecting, loading, or pairing UI typefaces and tabular numerals | Adjusting existing type sizes only (`typography-scale`) |
