@@ -66,6 +66,24 @@ clients without versioning or notice.
 breakage is discovered by users; a stated policy turns change into a
 migration instead of an outage.
 
+## Live-update transport
+
+**Do:** Match transport to direction and frequency — polling for
+slow-changing data, long polling as a simple/fallback path, SSE for
+server-to-client push (scores, notifications, progress), WebSockets only
+when both sides send frequently (chat, multiplayer). Authenticate the
+connection, authorise each channel, reconnect with backoff and resume
+from a cursor, dedupe by event ID. [Enhancement contract]
+
+**Don't:** Open a WebSocket for one-way data, poll every second and call
+it realtime, or let a guessed channel name subscribe to another user's
+events.
+
+**Why:** Each step up (poll → long-poll → SSE → socket) buys latency with
+connection state, scaling, and failure modes. Pay only for the direction
+and frequency the feature actually has; an unauthenticated live channel
+is a data leak with good latency.
+
 ## Bad vs Good
 
 Bad: `/getUserOrders`, deletes via GET, 200-with-error-body, three error
@@ -83,3 +101,5 @@ versioned breaking changes — guessable without docs.
 3. Errors from several endpoints share identical shape.
 4. GET mutates nothing; page size is capped; retried create with the same
    idempotency key makes one record; rate-limit response is clear.
+5. Live transport disconnect/reconnect resumes with no lost/duplicated
+   events; another tenant's channel is refused.

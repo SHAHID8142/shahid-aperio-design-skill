@@ -31,7 +31,7 @@ even when individual links work — that limit is noted per account.
 | Coding With Abdullah | Facebook | (via individual reel links) | Frontend/UX visual reels | Individual links only so far | 2026-12-24 |
 | Hamza Jilani | Facebook | (via individual reel links) | UI/UX design reels (Arabic) | Individual links only so far | 2026-12-24 |
 | Professor Glitch | Facebook | (via individual reel links) | AI app-building tutorials | Individual links only so far | 2026-12-24 |
-| CodeCupps | Facebook | (via individual reel links) | Backend/architecture reels (BFF, saga, sharding) | Individual links only; UI/UX+development filter applies | 2026-12-25 |
+| CodeCupps | Facebook | (via individual reel links) | Backend/architecture reels (BFF, saga, sharding, realtime transport) | Individual links only; UI/UX+development filter applies | 2026-12-25 |
 | KodeKloud | Facebook | (via individual reel links) | System design/backend reels (payment gateway, JWT/session, password hashing, background jobs/outbox) | Individual links only; UI/UX+development filter applies | 2026-12-25 |
 | Cloud X Berry | Facebook | (via individual reel links) | App/API security + spec-driven development reels | Individual links only so far | 2026-12-24 |
 | The Faction Group LLC | Facebook | (via individual reel links) | Production/dev engineering reels | QUEUED for full account sweep (Shahidul, 2026-12-24) | 2026-12-24 |

@@ -21,9 +21,12 @@ with reasons and examples — read
   response shapes.
 - Planning API changes, versioning, pagination, or rate limiting.
 
-**Do NOT use when:** the interface is not HTTP/REST (GraphQL, RPC, queues),
-or the work is only consuming someone else's API client-side. For securing
-endpoints, pair with `app-security-hardening`.
+**Do NOT use when:** the interface is GraphQL/RPC/queues, or the work is
+only consuming someone else's API client-side. Live-update transport
+choice (polling/SSE/WebSocket) is rule 14 here; chat/presence UX is
+`collaboration-multiplayer`, notification inbox is
+`notifications-and-activity-feeds`. For securing endpoints, pair with
+`app-security-hardening`.
 
 ## Rules
 
@@ -74,6 +77,26 @@ endpoints, pair with `app-security-hardening`.
 13. **[Enhancement] Publish a versioning and deprecation policy.** State how
     versions are named, how long old versions live, and how deprecation is
     announced, before the first breaking change forces the question.
+14. **Pick the simplest live-update transport that fits.** Polling (client
+    re-checks on a timer) wastes requests and delays updates — only for
+    slow-changing data or a fallback. Long polling (server holds the
+    request until an update, client immediately re-asks) cuts empty checks
+    but still costs a request per update. Server-Sent Events (one
+    connection, server pushes one-way) fit live scores, notifications, and
+    progress. WebSockets (one connection, both sides send anytime) fit
+    chat, multiplayer, and frequent two-way traffic. Direction and
+    frequency decide, not fashion: one-way never needs a socket.
+15. **[Enhancement] A live connection is a contract, not a demo.**
+    Authenticate the connection and authorise every channel/topic
+    server-side (a socket must not leak another tenant's events);
+    heartbeat/ping and proxy timeouts named; client reconnects with
+    backoff + jitter and resumes from a last-event cursor/sequence so
+    missed updates replay or trigger a refetch, never silently vanish;
+    events carry IDs so duplicates dedupe and ordering is checkable;
+    slow consumers get backpressure or disconnect, not unbounded buffers;
+    multiple server instances fan out via pub/sub, not memory. Test:
+    kill the connection mid-stream, reconnect, and prove no lost or
+    duplicated update and no cross-tenant event.
 
 ## Checklist
 
@@ -89,6 +112,8 @@ endpoints, pair with `app-security-hardening`.
 9. Lists paginate with a capped size; unsafe retries accept idempotency
    keys; rate limits are enforced and communicated.
 10. Versioning/deprecation policy written down before a breaking change.
+11. Live transport matches direction/frequency (poll/long-poll/SSE/
+    WebSocket); connection auth, reconnect+resume, dedupe proven.
 
 ## Anti-patterns
 
@@ -106,6 +131,12 @@ endpoints, pair with `app-security-hardening`.
   live clients; the breakage is discovered by users, not by you.
 - **Unbounded list responses:** one request returns the whole table as data
   grows.
+- **WebSocket for one-way updates:** socket state, scaling, and reconnect
+  complexity bought for data SSE or polling already serves.
+- **Polling every second for live data:** empty requests at scale, updates
+  still late; the timer is not a transport design.
+- **Unauthenticated channels:** anyone who guesses a topic name receives
+  another user's live events.
 
 ## Verify
 
@@ -122,6 +153,9 @@ endpoints, pair with `app-security-hardening`.
    and a retried create with the same idempotency key creates one record.
 5. Confirm rate-limit headers/response appear when limits are exceeded, and
    the versioning/deprecation policy is documented where clients look.
+6. Live transport: state direction/frequency and why this transport;
+   disconnect mid-stream, reconnect, and confirm resume with no lost or
+   duplicated events; attempt another tenant's channel and confirm refusal.
 
 ## Source
 
@@ -132,4 +166,10 @@ headings are restated as rules 1–8 in own words, softened from "laws" to
 conventions, and no per-law detail beyond the headings is attributed to the
 source. The guessability examples in Verify come from the caption. All
 concrete examples and rules marked [Enhancement] are additions beyond the
-source.
+source. Rule 14 merged 2026-12-25 from CodeCupps reel, posted 2026-12-19:
+https://www.facebook.com/reel/1610796600814132/ — caption and transcript
+both read; polling/long-polling/SSE/WebSocket selection restated in own
+words. Flagged simplification: the reel recommends long polling for
+"simple updates" without its per-update request cost at scale, and does
+not cover reconnect, auth, or fan-out — rule 15 [Enhancement] adds those;
+long polling is scoped here to fallback/simple cases, not a default.
