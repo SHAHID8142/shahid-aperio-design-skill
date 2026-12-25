@@ -122,6 +122,21 @@ choice (polling/SSE/WebSocket) is rule 14 here; chat/presence UX is
     carry a generic message plus correlation ID; stack traces, SQL,
     and file paths stay server-side (itself redacted).
 
+18. **Observable behaviour is the contract; idempotency depth
+   (Addy Osmani audit).** Clients depend on what they can observe —
+   field order, error text, timing, undocumented fields — so expose
+   deliberately, prefer addition over modification, and treat
+   "internal" leaks as commitments. Type the boundary where the stack
+   allows [Enhancement]: discriminated unions for variants, distinct
+   ID types so a user-id cannot pass as an order-id, separate input
+   and output shapes. Idempotency (rule 11) done fully: key derived
+   from the intent, stable across retries, different per intent;
+   claim atomically (check-then-act is a race); same key + different
+   body fails loudly, never serves the first response; decide what
+   an in-flight duplicate receives; record intent before calling
+   out, because timeout = unknown outcome, not failure; retain keys
+   longer than the longest retry/replay/dispute path.
+
 ## Checklist
 
 1. URLs name resources; methods supply the verbs; no action-named routes.
@@ -139,6 +154,8 @@ choice (polling/SSE/WebSocket) is rule 14 here; chat/presence UX is
 10. Versioning/deprecation policy written down before a breaking change.
 11. Live transport matches direction/frequency (poll/long-poll/SSE/
     WebSocket); connection auth, reconnect+resume, dedupe proven.
+
+12. Observable surface deliberate; idempotency key intent-derived, atomic claim, payload-guarded, retention > longest replay.
 
 ## Anti-patterns
 
@@ -190,6 +207,10 @@ choice (polling/SSE/WebSocket) is rule 14 here; chat/presence UX is
    disconnect mid-stream, reconnect, and confirm resume with no lost or
    duplicated events; attempt another tenant's channel and confirm refusal.
 
+7. Idempotency depth test: same key + different body is refused;
+   concurrent duplicates produce one effect; a timed-out call is
+   reconciled from recorded intent, not retried blind.
+
 ## Source
 
 Cloud X Berry reel, posted 2026-10-14:
@@ -213,3 +234,5 @@ token-bucket refill restated in own words. Flagged: the caption's claim
 that named large providers use this exact algorithm was not verified and
 is not repeated as fact; bucket keying, atomicity, and fail-open/closed
 choices are [Enhancement].
+Addy Osmani `agent-skills` re-audit 2026-12-25 @702dac3 (MIT,
+attributed; own words, nothing copied): merged rule above.

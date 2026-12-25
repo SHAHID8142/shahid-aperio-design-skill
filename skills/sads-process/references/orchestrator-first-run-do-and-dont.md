@@ -161,3 +161,16 @@ Bad:  "Approve the plan?" (auth, billing, hosting all undecided inside)
 Good: "Decision 1 of 3: who edits prices? Recommend CMS (you, no code).
        Pick, then we take hosting." Glossary: 'press job' everywhere.
 ```
+
+## Gap check (Karpathy audit, extended)
+
+**Do:** lookup before asking; ask only facts passing all four tests, one round of at most three, each naming what changes and your recommendation; wait on dependent work, keep reading.
+**Don't:** grill every branch on an ordinary prompt, ask what the repo/delegation already answers, announce the check when there is no gap, or write an assumption instead of asking an owed question.
+**Why:** intent decisions belong to the owner, facts belong to lookup; asking everything taxes the owner, asking nothing invents scope.
+
+```text
+Bad:  "Add delete button" -> silently hard-deletes records.
+Good: "Hide, mark inactive, or remove? Recommend inactive
+       (matches this table). Waiting on that; reading code meanwhile."
+       Rename with one reading -> just rename, no question.
+```

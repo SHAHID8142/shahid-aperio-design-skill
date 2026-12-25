@@ -9,6 +9,31 @@ native idioms, critique integrity, direction/pass order, render geometry,
 scroll/texture/export recipes, and new `sads-slop-check.mjs` static tier.
 Counts unchanged (merges only). Credits in SOURCES.md.
 
+Karpathy audit 2026-12-25 (multica-ai @2c60614, anshuxinha
+@8fe0d8d MIT, jokim1 @55b9f0a MIT): four principles mostly
+already absorbed; merged gap check (orchestrator rule 13),
+minimum/surgical/goal sharpening (verification-gates 7/9),
+diff trace test (ai-code-review rule 11), evidence-gated
+refactor (chunked rule 13), instruction-file audit
+(agent-cost rule 8), cited repo wiki (handoff rule 17).
+Counts unchanged (139 folders, merges only).
+
+Addy Osmani re-audit 2026-12-25 (`agent-skills` @702dac3, MIT):
+26 skills vs SADS; most already absorbed, missed concrete rules
+merged into ai-code-review (five axes/sizing/guard-the-bar),
+testing-qa (DAMP/sizes), devils-advocate (doubt cycle),
+design-system-governance (deprecation lifecycle), rest-api
+(observable contract/idempotency depth), cicd (telemetry
+cardinality/runbooks), web-performance (keep-or-revert),
+agent-cost (context packing), chunked (capability map/delta
+spec), autopsy (debugging triage), verification reference
+(constraint tiers/ratchet). Counts unchanged (139, merges only).
+
+Ponytail audit 2026-12-25 (DietrichGebert/ponytail @c018488, MIT):
+reuse ladder + shortcut record (verification reference),
+load-assumed case-proven review (ai-code-review rule 13).
+Counts unchanged (139 folders, merges only).
+
 > The v1.0.0 notes below describe the 59-skill state of 2026-12-20 and are
 > **stale** against the current library. They are kept as the historical
 > release text; whether to update them in place or publish a v1.1.0 entry

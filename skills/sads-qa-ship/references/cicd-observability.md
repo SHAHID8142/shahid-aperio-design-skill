@@ -166,6 +166,7 @@ queries (`database-indexing-and-query-performance`).
     when already on Kubernetes/multi-service — never adopt
     that machinery to copy this shape (rule 7 wins).
 - **Workflow trust boundary.** Untrusted code (fork PR/issue comment) never runs with protected secrets/write tokens; workflow expressions never reach a shell unquoted; cache/artifact/workspace never mix trust levels; private names must not resolve publicly; build inputs pinned; test/sign/publish bind one immutable digest; update metadata binds version/channel/expiry/rollback; install enforces the lockfile.
+21. **Telemetry that can reconstruct one request (Addy Osmani audit).** Correlation ID generated/accepted at the boundary and attached to every log line, span, and outbound call; where several entry points share a log, name the entry point too. Metric labels come only from small fixed sets (route template, status class, provider) — never user IDs, raw URLs, or error text; cardinality explosion is  the failure mode. Define "working" (the user-visible promise) before instrumenting, pick signal by question (log = what happened, metric = how much/how often, trace = where time went). Every alert links a minimum runbook: meaning, first check, escalation; update it when closing any incident that used it. Verify telemetry itself: fire a known event in staging and find it end-to-end before trusting dashboards in an incident.
 
 ## Checklist
 
@@ -188,6 +189,7 @@ queries (`database-indexing-and-query-performance`).
 - [ ] Incident → new check/alert/runbook, written postmortem
 - [ ] Small frequent PRs; parallel cached CI; red check blocks
 - [ ] Signed artifact verified; staged rollout thresholds predeclared
+
 
 ## Anti-patterns
 
@@ -230,6 +232,8 @@ queries (`database-indexing-and-query-performance`).
    state save and enqueue — job still runs exactly once in
    effect, poison job reaches DLQ with alert.
 
+   actually runs.
+
 ## Source
 
 Owner request (Shahidul, 2026-12-25): new skill in the
@@ -247,11 +251,5 @@ transactional outbox, visibility timeout, at-least-once
 idempotent workers, DLQ; relay/lease specifics [Enhancement].
 
 Merge 2026-12-25: Deploy Skool CI/CD pipeline reel
-(caption+transcript read) — trunk-based small PRs, parallel
-cached CI, signed immutable artifact, staging integration,
-staged canary with auto-rollback. Most stages already in
-rules 1/2/6/7/9/12/14; net-new merged as rule 20.
-Flagged: 20-minute/millions framing is marketing scale, tool
-names (Jenkins/SonarQube/Trivy/Argo/Kubernetes/Prometheus)
-are examples not mandates, and the CrowdStrike line is an
-oversimplification not copied as fact.
+(caption+transcript read) — trunk-based small PRs, parallel cached CI, signed immutable artifact, staging integration, staged canary with auto-rollback. Most stages already in rules 1/2/6/7/9/12/14; net-new merged as rule 20. Flagged: 20-minute/millions framing is marketing scale, tool names (Jenkins/SonarQube/Trivy/Argo/Kubernetes/Prometheus) are 
+examples not mandates, and the CrowdStrike line is an oversimplification not copied as fact. Addy Osmani `agent-skills` re-audit 2026-12-25 @702dac3 (MIT, attributed; own words): rule 21.

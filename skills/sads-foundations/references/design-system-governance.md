@@ -38,6 +38,24 @@ with reasons and examples — read
 
 - **The design document is the contract (merged from Design Motion reel, posted 2026-11-04):** identity decisions live as written rules in one document every screen is checked against, in both themes; a supplied existing system keeps its tokens. Token mechanics in `design-tokens`.
 
+11. **Deprecation lifecycle, advisory by default (Addy Osmani audit).**
+   Every observable behaviour is a commitment someone may depend on,
+   documented or not — design removal at design time. Default to
+   advisory deprecation (marked, replacement named, migration guide);
+   compulsory removal only when maintenance cost/risk justifies it,
+   and then the owner of the old thing supplies tooling, docs, and
+   support — announcing and abandoning consumers is not migration.
+   Patterns: strangler (new path grows beside old, traffic shifts
+   gradually), adapter (old surface translated to new core), flag-
+   gated cutover. Remove only after measured usage is zero (or the
+   agreed date + notice passed), in its own change.
+12. **No zombie components.** Unowned, unmaintained, still-shipped
+   pieces get exactly two futures: assign an owner and maintain, or
+   deprecate with a concrete plan and date. Limbo is the defect;
+   adoption/usage numbers (rule 9) decide which future.
+
+5. Deprecation advisory-first with migration path; zombie pieces owned or scheduled for removal.
+
 ## Anti-patterns
 
 - Unnamed variants and one-off overrides forked team by team.
@@ -54,6 +72,10 @@ with reasons and examples — read
 4. Adoption coverage is measured and trending up.
 5. No unnamed variants or silent overrides exist in product code.
 
+6. Lifecycle test: pick a deprecated component; usage is measured,
+   replacement + guide exist, removal date/condition is written, and
+   no consumer is forced without tooling/support.
+
 ## Source
 
 Owner-curated gap research, 2026-12-24 (SADS gap analysis): no existing skill covered this ground. Rules written from web standards and production UI practice, cross-linked to existing SADS skills.
@@ -64,3 +86,5 @@ Owner-curated gap research, 2026-12-24 (SADS gap analysis): no existing skill co
 2. Semantic versioning, dated deprecation with a path.
 3. Usage documentation and explicit contribution model.
 4. Adoption and drift measured on a schedule.
+Addy Osmani `agent-skills` re-audit 2026-12-25 @702dac3 (MIT,
+attributed; own words, nothing copied): merged rule above.

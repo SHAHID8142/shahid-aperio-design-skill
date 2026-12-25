@@ -118,3 +118,34 @@ the exception, not the product path.
 4. Check the next section: not built, not scaffolded, awaiting its gate.
 5. [Enhancement] New session test: a fresh agent resumes at the correct
    gate from the state file alone.
+
+## Evidence-gated refactor (Karpathy audit)
+
+**Do:** pick targets where history shows cost (churn, cross-boundary co-change, fix clusters); find the invariant before moving code; score impact/risk/verifiability/blast radius; auto-apply only behaviour-preserving, verifiable, local slices; ledger applied/reverted/rejected/deferred/do-not-refactor with commit, rejected needs new evidence to return.
+**Don't:** refactor cold code for taste, run ten-candidate cleanups, change behaviour under a refactor label, extract diverging concepts, or claim preservation against a red/missing baseline.
+**Why:** refactoring pays where complexity is already costing fixes; elsewhere it is risk with no payoff.
+
+```text
+Bad:  "Clean up this ugly module" (untouched 2 years, no tests).
+Good: "auth/session co-changes with billing in 9/12 commits,
+       6 fix commits/90d. Baseline 212 pass. Slice R1 inline
+       adapter -> verify 212 pass. R2 report-only: weak tests."
+```
+
+## Capability map, delta spec, simplification guard (Addy Osmani audit, MIT)
+
+**Do:** map bundled capabilities before specifying; write delta
+specs for follow-ups; before simplifying code, learn why it exists
+(Chesterton's fence: history, tests, callers) and preserve behaviour
+exactly, in small verified slices; over ~500 lines of refactor,
+automate (codemod/AST) instead of hand-editing.
+**Don't:** spec a bundle as one blob, rewrite spec history, delete
+"unnecessary" abstraction that carries extensibility/testability, or
+optimise for line count over comprehension.
+**Why:** module boundaries decided late cost rework; behaviour-
+preserving simplification is only safe when intent is understood.
+
+```text
+Bad:  one spec for billing+identity+notifications; rename ids mid-build
+Good: map identity → billing → notifications; delta spec per change
+```

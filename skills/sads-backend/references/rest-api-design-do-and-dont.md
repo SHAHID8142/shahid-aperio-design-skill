@@ -124,3 +124,17 @@ versioned breaking changes — guessable without docs.
    requests pass; two instances share one allowance.
 6. Live transport disconnect/reconnect resumes with no lost/duplicated
    events; another tenant's channel is refused.
+
+## Observable contract + idempotency depth (Addy Osmani audit, MIT)
+
+**Do:** expose deliberately, add rather than modify, derive keys
+from intent, claim atomically, guard payload, record before calling.
+**Don't:** leak internals clients will depend on, check-then-act,
+or treat a timeout as proof nothing happened.
+**Why:** retries and undocumented dependencies are where APIs
+double-charge and break consumers without a version bump.
+
+```text
+Bad:  key = random per attempt; retry creates a second order
+Good: key = intent id; same key+body replays, different body refused
+```

@@ -69,3 +69,30 @@ Fresh session: list what loaded by default and what it costs.
 Force a loop failure: guard stops it cleanly. Open billed records
 for three comparable sessions. Pass = pruned load, guarded loops,
 billed proof — and metering failure only ever warns.
+
+## Instruction-file audit (Karpathy audit)
+
+**Do:** discover layers on a fixed list only (visible system/developer, active skills, root-to-target AGENTS/CLAUDE, known global/auto-memory; mark unreadable with reason, never recursive-sweep); coverage Present/Partial/Missing by substance; quality axes lean/unambiguous/current/contradiction-free/rules-to-judgment/disclosure/duplication/memory-routing/references; rank by tokens x replay tier; tag every cut safe-for-all vs frontier-only; consolidated report with what's good + concrete diff.
+**Don't:** flag legitimate architecture maps/commands/vocabulary as bloat, double-count coverage gaps as quality findings, soften safety rules, hoist to a global file some harnesses never load, or rewrite before approval.
+**Why:** the instruction file is itself LLM-read code on every turn; bloat, vagueness and contradictions there manufacture the exact failures it exists to prevent.
+
+```text
+Bad:  "File is long, delete half." (strips low-tier reader's only copy)
+Good: "Coverage 3/4 (goal partial). Critical CE4 contradiction
+       lines 40/88. Cut safe-for-all: stale roadmap (every-turn).
+       Keep duplicate: only copy Codex reader sees (CE11)."
+```
+
+## Context packing (Addy Osmani audit, MIT)
+
+**Do:** selective include by hierarchy, compact early, protect
+decisions/contract/evidence, current task last.
+**Don't:** brain-dump whole specs/logs, or silently choose between
+conflicting instructions.
+**Why:** context is attention budget; irrelevant tokens tax every
+later decision in the session.
+
+```text
+Bad:  entire 5,000-word spec + 500-line test output for one failure
+Good: auth section + the one failing assertion line + open decision
+```

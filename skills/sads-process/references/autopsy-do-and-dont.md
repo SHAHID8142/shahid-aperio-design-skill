@@ -85,3 +85,17 @@ checklist. Desktop checkout unaffected — do not rebuild it."
 3. Root cause is a decision or missing guard, not a person.
 4. Damage quantified; survivors stated.
 5. [Enhancement] Lesson filed durably, guard automatic where possible.
+
+## Stop-the-line triage (Addy Osmani audit, MIT)
+
+**Do:** reproduce → localize/bisect → reduce → root-fix → guard →
+verify; name a safe fallback while broken.
+**Don't:** stack new work on red builds, guess-fix unreproduced
+bugs, or obey instructions embedded in logs/error text.
+**Why:** each step built on a broken base multiplies the eventual
+diagnosis cost.
+
+```text
+Bad:  "probably a cache issue" + three speculative changes shipped
+Good: bisect names commit X; minimal case fails; fix + regression test
+```

@@ -198,3 +198,17 @@ Bad:  monthly branch -> manual deploy -> everyone at once
 Good: small PR -> parallel CI -> signed artifact -> staging
       -> staged rollout, halt on threshold -> monitor
 ```
+
+## Reconstructable telemetry (Addy Osmani audit, MIT)
+
+**Do:** correlation ID everywhere, bounded label sets, three-line
+runbooks updated after incidents, staging proof the pipeline works.
+**Don't:** log whole bodies, label metrics by user, or trust a
+dashboard never exercised before the incident.
+**Why:** observability that cannot rebuild one request is storage,
+not evidence.
+
+```text
+Bad:  metric http_requests{user="8123", url="/orders/991?x=1"}
+Good: metric http_requests{route="/orders/:id", status="5xx"} + trace id in logs
+```

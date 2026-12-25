@@ -170,3 +170,70 @@ Good: "Row 3 reverified after change (test output attached);
 - **Detector triage ladder.** Per-edit checks flag immediate mechanical defects; taste checks run once, deduplicated, at stop, silent when clean. Real: fix. Confident false positive: narrowest suppression with evidence + who decided. Unsure: leave standing, one-line reason. Scope ladder value -> rule-in-file -> whole file (out-of-scope only) -> whole rule (owner only). Hooks run unsandboxed; disclose it.
 - **Command values are data.** Page/repo/owner text in shell commands is quoted as data even when a tool printed it; structured payloads via file flag. Captures newer than last edit, motion settled, full-page, comp dimensions, every image opened.
 ```
+
+## Minimum, surgical, goal-driven (Karpathy audit)
+
+**Do:** state assumptions/tradeoffs before coding; write the minimum; trace every changed line to the request; turn the task into a check that can fail, then loop until it passes.
+**Don't:** add speculative features/abstractions/config, reformat or refactor adjacent code, delete pre-existing dead code unasked, or accept "make it work" as a criterion.
+**Why:** complexity added before it is needed hides bugs and inflates every future diff; strong criteria let the agent loop independently instead of guessing.
+
+```text
+Bad:  discount strategy classes + config for one percentage calc;
+      quote-style reformat inside a bug fix.
+Good: one small function; diff touches only the buggy lines;
+      plan: 1. failing test -> verify: red  2. fix -> verify: green
+```
+
+## Constraint-driven gates (Addy Osmani audit, MIT)
+
+**Do:** write project constraints in three tiers — floor (always
+enforced, no setup: secrets redacted in scans, no masked errors),
+enforced-with-numbers (coverage/budget/severity thresholds), and
+measured-not-yet-enforced (reported, not blocking) — plus an
+exceptions table (what, why, owner, expiry). Detect existing
+tooling before asking; four owner questions maximum, each with a
+default. Scope expensive checks to the diff (mutation/static
+analysis on touched files; changed-line coverage from the lcov the
+suite already wrote — never a second suite run for a number).
+Place checks by cost: seconds in the edit loop, minutes in CI,
+runtime checks (axe/Lighthouse) against a running preview URL, not
+a CLI/library with no URL. Guard the bar itself (see
+`ai-code-review-pipeline` rule 12). Rank checks by circularity:
+external (WCAG engine, vuln DB, real browser) > project rules >
+own suite — the suite is the only one the agent can make pass by
+writing code that does not work. No number yet? Ratchet: record
+today's measured value, fail only on regression, tighten on a
+schedule. Escalate written → scripted (`npm run check`/`make
+check`) → tool-backed only as config outgrows a script. Secret
+scans always redact matches; a leaked value in a transcript/log is
+a second leak. Parallel work uses worktrees over long-lived
+branches; generated files are committed only where the project
+expects them (lockfiles, migrations), never build output/env/IDE
+state; `git bisect` with a runnable good/bad test finds regression
+introducers faster than reading history.
+
+**Don't:** invent thresholds with no measurement, run whole-repo
+mutation for a two-file change, or let exceptions appear
+undiscussed.
+
+**Why:** constraints an agent can quietly lower are decoration;
+tiered, diff-scoped, ratcheted constraints stay enforced because
+they stay cheap.
+
+```text
+Bad:  "coverage must be high" + whole-repo mutation in pre-commit
+Good: floor + changed-line coverage ≥80 (enforced), bundle size
+      measured-only this month, exception row with expiry
+```
+
+## Reuse ladder and shortcut record (Ponytail audit, MIT)
+
+**Do:** take the first option that fully works, in order: (1) skip what nobody asked for, naming it in one line; (2) reuse the codebase helper/component/pattern the surrounding code uses; (3) standard library/platform feature (house component beats native widget); (4) an already-installed dependency — never add one for a few lines; (5) one line a reader gets at a glance; (6) minimum code that works. Before writing, list every place the change must reach (callers, tests, fixtures, config, exports) and finish all of them; bug fixes grep every caller and fix the shared root once; moved/merged code keeps its error handling and validation; equal-size options pick the edge-case-correct one; non-trivial new logic leaves one small test or assert self-check. A deliberate shortcut records its limit in code: `shortcut: <the limit>, <when to upgrade>`.
+**Don't:** climb past a working rung for elegance, write a one-liner that needs decoding, keep values in a converted form the platform did not give, or cut validation/security/accessibility/data-loss handling to stay lean.
+**Why:** the ladder makes "minimum" a checkable order instead of a vibe, and the shortcut record turns a silent limit into a decision a reviewer can respect or challenge when load crosses it.
+
+```text
+Bad:  new date library + wrapper class for one format call
+Good: Intl.DateTimeFormat (platform), callers/tests updated;
+      // shortcut: single timezone, upgrade when multi-region ships
+```

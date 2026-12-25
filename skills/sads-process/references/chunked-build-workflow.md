@@ -3,17 +3,9 @@
 
 # Chunked build workflow
 
-Tier 3 screen/flow skill. The failure this prevents: owner describes a
-site, agent builds the whole thing in one leap — frontend, backend,
-everything — then the owner must fix it piece by piece, discovering
-wrong assumptions at the most expensive moment. The fix is a barrier:
-plan first, preview components, then build **one section at a time**,
-finish it completely, prove it, and stop for approval. The agent never
-jumps ahead. Speed comes from not rework­ing, not from leaping.
+Tier 3 screen/flow skill. Plan first, preview components, build **one section at a time**, prove it, stop for approval; never jump ahead.
 
-For the explained do / don't version — how to design it and how not to,
-with reasons and examples — read
-[references/do-and-dont.md](chunked-build-workflow-do-and-dont.md) alongside this skill.
+Explained version: [references/do-and-dont.md](chunked-build-workflow-do-and-dont.md).
 
 ## When to use
 
@@ -176,7 +168,26 @@ other skills own each slice's craft.
     a waiver for one chunk is not a waiver for the project. Floors
     (accessibility, security, law, data safety) are never waived by
     chunking or by hurry.
-13. **Anti-patterns — refuse these shapes.** See `## Anti-patterns` below.
+13. **Refactor only on evidence, in gated slices.** Name problem
+    + payoff (future change made easier; none = no refactor);
+    ground candidates in churn/co-change/fix-cluster history
+    (exclude merges/bulk/lockfiles), not taste — cold-but-ugly =
+    **Do Not Refactor**. Baseline recorded verbatim pre-edit;
+    red/missing = characterization-test-first or report-only.
+    1–2 snapshot-revertible slices verified vs baseline; failure
+    restores slice, owner edits intact. Report-only: weak
+    verification/high risk/behaviour change/framework removal/
+    hot path sans benchmark; cross-cutting escalates to Pivot.
+    Sensitive areas need strong pre-existing tests. Ledger every
+    verdict + commit. DRY/SOLID/patterns are questions, not
+    commandments. Detail: reference.
+14. **Anti-patterns — refuse these shapes.** See `## Anti-patterns` below.
+15. **Capability map before spec; delta spec after (Addy Osmani audit).** When one request bundles several independently testable capabilities, decompose first: modules
+   with stable kebab-case ids, one-way dependencies (mutual need = one module), interfaces at the provider boundary, build order — owner-approved before module specs,
+   then recurse per module in dependency order. Every roadmap carries an explicit **Not Doing** list with reasons; focus is saying no to good ideas on record. Follow-up
+   changes get a delta spec (current → new behaviour, success criteria, boundaries), not rewritten history. Never overwrite an incomplete plan; unchecked tasks finish,
+   carry, or drop by owner agreement.
+
 ## Approval gate format
 
 ```text
@@ -209,6 +220,7 @@ Reply: approve / corrections…
 - [ ] Checkpoint tagged before chunk/pivot; Do-Not-Repeat (≤10) read before planning
 - [ ] Corrections looped inside chunk; component changes propagated
 - [ ] State file current at every gate
+- [ ] Refactor chunks: evidence + payoff + baseline recorded; ≤2 gated slices; Do-Not-Refactor list present
 
 ## Anti-patterns
 
@@ -220,31 +232,25 @@ Reply: approve / corrections…
 - Jargon spec rubber-stamped; approval asked on raw diff; "build passes" with no URL/click-test;
   chunk/pivot with no checkpoint; panic undo destroying current work.
 - UI built before Contract Lock on a CRM/API/mobile/desktop-webview build; requirement pivoted in code while records describe the old plan; shared token/helper changed with only current-chunk checks.
+- Taste refactor of cold code; ten-candidate cleanup run; behaviour changed under a refactor label; baseline never recorded.
 
 ## Verify
 
-1. Point at the roadmap and state file; chunk list, statuses, and
-   decisions match reality; no section exists that is not in the plan.
-2. Compare shipped components against the approved preview: same
-   markup/tokens/states; every variant has an approval record.
-3. Render the current chunk at mobile/tablet/desktop with real and
-   empty CMS data; loading/empty/error states honest, no fake success.
-4. Confirm nothing beyond the current chunk was built: next section
-   absent or untouched since its gate, per state file timestamps.
+1. Roadmap/state match reality; no unplanned section exists.
+2. Shipped components match approved preview or variant approval.
+3. Render mobile/tablet/desktop, real + empty data; states honest.
+4. Nothing beyond current chunk built (state-file timestamps).
 5. Non-coder test: gate report opens with see/do · data · why · breaks, gives exact URL + 3–5
    click-test bullets, names the pre-chunk checkpoint tag; "আগের অবস্থায় ফেরত নাও" restores it in a
    fixture while current work survives on a rescue branch.
-6. [Enhancement] Fresh agent/session test: from roadmap + state file
-   alone, the next step and its gate are unambiguous.
+6. Fresh agent test: next step + gate unambiguous from state file.
+7. Refactor test: evidence+payoff cited, baseline pre-edit, failed slice restores tree/owner edits, cold code Do-Not-Refactor.
+
+8. Map test: a bundled request produces an approved capability map (stable ids, acyclic dependencies, Not Doing list) before specs; a follow-up change ships as a delta
+   spec, plan not overwritten.
 
 ## Source
 
-Owner request (Shahidul, 2026-12-25, Bengali): agents build the whole
-site in one leap and he must fix it piece by piece; required workflow
-is roadmap/documentation, missing-info questions, component plan as an
-component preview, approved components reused as-is, one section at a time
-finished completely (frontend/backend/CMS/polish/responsive/audit/
-verify/try-to-break), approval gate before the next section, never
-jump ahead. Chunk sizing, definition-of-done, gate format, correction
-loop, state file, and exceptions developed from that spec; added
-specifics marked [Enhancement]. Contract Lock, Pivot/Re-baseline, cross-chunk regression, framework-native `/_preview` preview, and existing-project token extraction added 2026-12-25 after audit simulation (owner-approved).
+Owner request 2026-12-25 (Bengali): roadmap, questions, component preview, approved components reused, one section at a time, approval gate, never jump ahead; specifics [Enhancement]. Karpathy audit 2026-12-25, own words: jokim1/karpathy-skills @55b9f0a (MIT, Joseph Kim) evidence-gated refactor rule 13; its autonomous no-approval mode rejected — SADS gates win.
+Addy Osmani `agent-skills` re-audit 2026-12-25 @702dac3 (MIT,
+attributed; own words, nothing copied): rule 15 merged.

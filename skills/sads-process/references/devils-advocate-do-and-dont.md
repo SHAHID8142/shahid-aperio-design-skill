@@ -92,3 +92,17 @@ it properly."
 3. Alternative offered that preserves his goal.
 4. Decision asked for and recorded.
 5. [Enhancement] Chosen path built fully, no silent substitution.
+
+## Doubt cycle (Addy Osmani audit, MIT)
+
+**Do:** hand a fresh reviewer the artifact and contract, ask for
+disproof, classify findings, loop bounded.
+**Don't:** pass your conclusion ("this is correct because…"), run
+endless cycles, or silently skip the second-opinion offer.
+**Why:** a reviewer who sees your reasoning grades your reasoning;
+one who sees only the contract grades the artifact.
+
+```text
+Bad:  "Review my migration plan, I believe it's safe because X"
+Good: "Contract: no data loss, reversible. Artifact: <plan>. Disprove it."
+```

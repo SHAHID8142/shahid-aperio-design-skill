@@ -3,15 +3,9 @@
 
 # Verification gates
 
-Tier 0 process skill. Prevents the agent answering version/API
-questions from stale training data, installing half-remembered
-dependencies, writing giant files, skipping checks, blob-committing,
-and declaring "done" on its own say-so — none of which a non-coder
-owner can catch by reading code. Every claim carries evidence, every
-chunk passes a gate with shown output, and the agent never approves
-its own gate.
+Tier 0 process skill. Evidence before claims, shown check output, no self-approved gate — a non-coder owner cannot catch theatre compliance by reading code.
 
-Explained do/don't version: [references/do-and-dont.md](verification-gates-do-and-dont.md).
+Reference: [references/do-and-dont.md](verification-gates-do-and-dont.md).
 
 ## When to use
 
@@ -85,12 +79,12 @@ Explained do/don't version: [references/do-and-dont.md](verification-gates-do-an
    it came from. Commented-out code is deleted, not kept "just
    in case" — git remembers. TODOs carry owner + date or are
    removed.
-7. **Cleanup is part of the chunk, not a later promise.** Dead
-   code, unused imports/exports/dependencies, debug logs, and
-   placeholder scaffolding introduced or exposed by the chunk
-   are removed in the same chunk. No drive-by refactors of
-   unrelated code inside a feature chunk — log them as their
-   own chunk instead.
+7. **Minimum, surgical, cleanup in-chunk.** Least code that solves
+   the asked problem: no speculative feature/single-use abstraction/
+   unrequested config/impossible-case handling. Every changed line
+   traces to the request; match existing style. Remove orphans
+   **your** change created; pre-existing dead code/adjacent fixes
+   are logged as their own chunk, never drive-by edited. Ref detail.
 8. **Checks run, output shown.** Before claiming done, run the
    project's own gates — formatter, linter, typechecker, tests,
    build — whichever exist; if none exist, say so and propose
@@ -99,11 +93,11 @@ Explained do/don't version: [references/do-and-dont.md](verification-gates-do-an
    "Should pass", "looks correct", and reading the code are not
    verification. A check that was not run is listed as
    `not run — reason`, never silently skipped.
-9. **Reproduce before fixing, verify after.** A bug fix starts
-   with a reproduction (failing test, script, or exact steps
-   with observed output) and ends with the same reproduction
-   passing plus the surrounding checks green. No reproduction =
-   the fix is a guess and is labelled as such.
+9. **Goal first, reproduce, verify.** Vague work becomes a runnable
+   check before coding (invalid-input tests; reproduction fails→
+   passes; refactor same checks before/after); plans read
+   `step → verify: check`. Weak criteria trigger the gap check
+   (`orchestrator-first-run` rule 13). No reproduction = labelled guess.
 10. **Atomic commits, proper messages.** Commit after each small
     finished unit, not one blob at day end. One commit = one
     logical change that leaves the project working. Message:
@@ -166,8 +160,7 @@ Mass edits only when the pattern is unambiguous, scope understood, diff inspecta
 
 15. **Acceptance ledger; reverify after change (unlazy merge).** Every acceptance criterion is a ledger row: criterion, evidence, status, verifier. Any later change touching a passed row voids its pass until reverified — stale evidence is FAIL, not PASS. Work ending incomplete/blocked carries a literal `HANDOFF REQUIRED` marker naming the exact reverify step; it cannot be reported done.
 16. **Extracted vs inferred; weakest hop wins (graphify merge).** Label claims/edges EXTRACTED (directly observed in source/output) or INFERRED (derived). A chain's confidence equals its weakest hop; inferred links are never presented as extracted, and one inferred hop caps the whole conclusion at inferred.
-17. **Anti-patterns — refuse these shapes.** See `## Anti-patterns` below.
-- **Detector triage; command values are data.** See reference.
+17. **Anti-patterns / detector triage.** See below + reference.
 
 ## Gate checklist (copy into every chunk report)
 
@@ -177,7 +170,7 @@ Gate — chunk <N> <name>
 [ ] Versions: latest stable checked, chosen version + why recorded
 [ ] Dependencies: audit + outdated run, findings fixed/accepted, lockfile committed, none unpinned
 [ ] Files: none over threshold unsplit; names clear; why-comments where non-obvious
-[ ] Cleanup: dead code/unused/debug removed; no unrelated drive-by refactor
+[ ] Minimum+surgical: no speculative code; every line traces; own orphans removed, pre-existing dead code only logged
 [ ] Checks run, output shown: format / lint / typecheck / tests / build (or not-run + reason)
 [ ] Bugfix only: reproduction before (fail) and after (pass) shown
 [ ] Diff reviewed: no secrets, no unrelated files, docs/records propagated
@@ -203,7 +196,7 @@ report. A shared change with only local checks is a FAIL line.
 - [ ] Latest stable + breaking changes checked before adopt/upgrade
 - [ ] Dependency audit/outdated run; pinned versions; lockfile in
 - [ ] Files under thresholds or split by responsibility
-- [ ] Why-comments on non-obvious code; dead code removed
+- [ ] Why-comments; minimum/surgical diff, own orphans removed
 - [ ] Format/lint/typecheck/test/build run, output shown
 - [ ] Atomic commits, readable messages, diff + secrets reviewed
 - [ ] Checkpoint tagged before chunk/pivot/risky change; panic undo preserves current work
@@ -234,8 +227,10 @@ report. A shared change with only local checks is a FAIL line.
 
 8. Masking test: diff contains no new suppression/disable/weakened validation without a recorded reasoned exception; unchecked lines read UNVERIFIED or BLOCKED.
 9. Ledger test: change one passed criterion's code; its row reverts to unverified until reverified, and an inferred-hop conclusion is labelled INFERRED, never EXTRACTED.
+10. Trace test: pick any changed line; it traces to the request or is logged separately. Speculative abstraction/config = FAIL.
 
 ## Source
 
-Owner request (Shahidul, 2026-12-25): harden SADS so the agent cannot rely on training data — official-docs checks, latest versions/dependencies, cleanup, small files, comments, atomic commits. Thresholds/checklist/tooling specifics marked [Enhancement].
+Owner request 2026-12-25: harden SADS against training-data answers; thresholds [Enhancement].
 Starred-repo audit merges 2026-12-25, own words: unlazy (acceptance ledger, reverify-after-change, `HANDOFF REQUIRED`) as rule 15; graphify (EXTRACTED vs INFERRED, weakest-hop confidence) as rule 16. Licence not stated in audit brief; no text/code copied.
+Karpathy audit 2026-12-25, own words: multica-ai/andrej-karpathy-skills @2c60614 (skill declares MIT; no LICENSE file in repo — credited, nothing copied) think/simplicity/surgical/goal sharpened into rules 7/9; most already covered by gates/ledger/reproduce rules.

@@ -161,3 +161,16 @@ Bad:  "Big update done, approve?" (40 files, 3 decisions buried inside)
 Good: "Chapter 2 of 4: pricing change. Why… Risk… Verify: click X.
        Decision inbox: 2 open, defaults named, 1 blocks Ship."
 ```
+
+## Cited repo wiki (Karpathy audit)
+
+**Do:** starter pages chosen from read sources (entrypoint, auth/data flow, test surface); concept pages short with type/title/description/source-commit/confidence; question mode answers wiki-first then source, with citations; update mode edits only mapped concepts + log.
+**Don't:** copy tracked source files into raw/, summarise the whole repo, claim behaviour from wiki alone, auto-stage wiki edits, or install hooks/instruction edits unapproved.
+**Why:** a cited map narrows search for the next agent; an uncited summary becomes confident drift.
+
+```text
+Bad:  wiki: "Auth uses sessions." (no source, code moved to tokens)
+Good: concept cites src/auth/session.ts @<commit>, verified_by
+       test command; brief lists invariant + risk + check, then
+       agent reads the cited file before editing.
+```

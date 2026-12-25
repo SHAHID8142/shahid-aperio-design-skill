@@ -63,6 +63,18 @@ with reasons and examples — read
    faster on the measured profile = not done, whatever
    was changed.
 
+9. **Keep-or-revert discipline (Addy Osmani audit).** Re-measure
+   exactly as baselined — same command, profile, cache state, sample
+   count; cold-vs-warm comparisons measure cache, not code. One
+   change at a time, or measure each in isolation before shipping
+   together. Beat the noise: repeat and compare the delta against
+   run-to-run variance; a gain inside variance is not a gain.
+   Neutral result = revert, not keep — complexity that bought
+   nothing still costs maintenance. Correctness gates the metric:
+   suite green and no needed work dropped (skipped validation,
+   stale-cache tricks). Log every attempt including reverted ones,
+   so the next agent does not re-try a measured dead end.
+
 ## Checklist
 
 - [ ] Split by route
@@ -74,6 +86,8 @@ with reasons and examples — read
 - [ ] Before/after timed same profile; both numbers shown
 - [ ] Images sized/format/lazy/reserved; CDN+compression+cache checked
 - [ ] Widgets deferred; DB/search/skeleton costs measured, not guessed
+
+- [ ] Keep-or-revert: same-condition re-measure, delta beats variance, neutral reverted, attempts logged
 
 ## Anti-patterns
 
@@ -92,6 +106,10 @@ with reasons and examples — read
    removed; no improvement means the audit is not done.
 4. Deletion test: every removed asset/font shows a reference search (imports/CSS/config/CMS/runtime) with zero live references.
 
+6. Revert test: last optimisation shows baseline, repeated
+   same-condition result, variance, and keep/revert decision;
+   a neutral change is absent from the shipped diff.
+
 ## Source
 
 Gap-audit adoption 2026-12-20, inspired by Impeccable (Apache-2.0) — gap-audit inspiration, rewritten; no endorsement. Rules rewritten in
@@ -102,3 +120,5 @@ SADS measurable format; no external text copied.
 rule 8. Flagged: 26s→1.2s and image-size figures are a
 deliberately slowed demo on one connection, not expected
 results; fix list applied only where measurement shows cost.
+Addy Osmani `agent-skills` re-audit 2026-12-25 @702dac3 (MIT,
+attributed; own words, nothing copied): merged rule above.

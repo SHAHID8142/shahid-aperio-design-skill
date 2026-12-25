@@ -99,3 +99,17 @@ before/after pair on identical conditions is the proof.
 Bad:  applied 19 fixes -> feels faster
 Good: 8.4s -> 2.1s, same throttled profile, fixes listed by cost removed
 ```
+
+## Keep or revert (Addy Osmani audit, MIT)
+
+**Do:** same-condition re-measure, repeat past variance, revert
+neutral changes, log dead ends.
+**Don't:** compare cold baseline to warm result, bundle three
+optimisations into one number, or keep unmeasured complexity.
+**Why:** performance work without attribution accretes code that
+never bought speed.
+
+```text
+Bad:  "feels faster" after caching + splitting + memoising together
+Good: baseline 2.40s±0.10 → 2.05s±0.08 same profile; kept, logged
+```

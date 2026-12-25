@@ -3,28 +3,20 @@
 
 # Agent handoff and logs
 
-Tier 0 process skill. Prevents agent B starting cold when agent A
-stops — re-asking, redoing, contradicting decisions, or trusting a
-stale summary. Chat memory dies with the session; repo files survive:
-continuity is a file discipline. Sibling failures: changes landing in
-code but not docs, and records growing until reading burns tokens —
-fixed by same-chunk propagation and tiered archiving below.
+Tier 0 process skill. Continuity is a file discipline: repo records survive sessions; propagation + tiered archiving stop drift and token burn.
 
-Explained do/don't version: [references/do-and-dont.md](agent-handoff-and-logs-do-and-dont.md).
+Reference: [references/do-and-dont.md](agent-handoff-and-logs-do-and-dont.md).
 
 ## When to use
 
 **Use when:**
 
-- Any project spanning more than one session or more than one agent
-  (switching tools, models, accounts, or people).
-- Resuming work another agent/session started, or handing work over.
-- Chunked builds (`chunked-build-workflow`) needing gates, sign-off,
-  and resume safety between chunks.
+- Multi-session/multi-agent projects (tools/models/people switch).
+- Resuming or handing over another agent's work.
+- Chunked builds needing gates/sign-off/resume safety.
 - Any change that other files describe: tokens/colours, names, prices,
   settings, routes, component behaviour (propagation, rule 12).
-- Long-term projects whose LOG/DECISIONS files keep growing
-  (archiving, rules 13–15).
+- Long-term projects with growing LOG/DECISIONS (rules 13–15).
 
 **Do NOT use when:** a single-session, single-file fix with nothing to
 resume (the diff is the record); choosing build sequence/gates (use
@@ -138,9 +130,8 @@ multiplayer product features for end users (use
     the grep + result count into the log entry. Any hit in current docs/code = chunk not
     done. Prevention beats grep: single-source values (tokens/settings file) and
     *generate* docs/previews from that source where possible (see `design-tokens`); a
-    hand-copied value in docs is a stale doc waiting for its date. Stale-doc check at
-    every gate/resume: spot-grep 2–3 current values (accent, product name, price) across
-    docs vs code; mismatch = fix in this chunk and log the drift as a correction.
+    hand-copied value in docs is a stale doc waiting for its date. Gate/resume:
+    spot-grep 2–3 current values docs vs code; mismatch fixed + logged.
 13. **Hot / warm / cold tiers — the record has a reading budget.** [Enhancement] **Hot**
     (read every resume, target ≤ ~2k tokens total): `docs/INDEX.md` (one-screen summary:
     goal, current state, active decisions one line each, archive pointers, last-
@@ -172,7 +163,17 @@ multiplayer product features for end users (use
     archiving exists to prevent. Same discipline as SADS loading: metadata/index first,
     detail on need.
 16. **Decision inbox + guided review chapters (plannotator merge).** Pending owner decisions live in one decision inbox (in HANDOFF/BUILD-STATE): each with options, recommendation/default, and what blocks on it — never scattered through chat. Large reviews are split into guided chapters (what changed / why / risk / how to verify), approved chapter by chapter, so the owner never faces one giant undifferentiated diff or report.
-17. **Anti-patterns — refuse these shapes.** See `## Anti-patterns` below.
+17. **Cited repo wiki (optional warm layer, never authority).**
+    Large repos may add a small concept wiki (component/workflow/
+    invariant/decision/test/recipe/failure pages): 2–5 cited
+    starters, every claim citing source path+commit, raw capture
+    only for non-git material, one bounded source at a time.
+    Brief tasks from it (files/invariants/risks/verification,
+    cited), but read cited source before any implementation
+    claim; stale/thin stated plainly. Update only diff-mapped
+    concepts; doctor checks links/citations/staleness. Hooks
+    remind only. Small repos: records suffice. Ref detail.
+18. **Anti-patterns — refuse these shapes.** See `## Anti-patterns` below.
 ## Handoff packet format
 
 ```text
@@ -206,7 +207,7 @@ Sign-off: <agent, date, verdict good/not good/why, untested list>
       log/decisions); old-value grep = 0 current, proof in LOG
 - [ ] Hot tier in budget; compaction on threshold; archive verbatim
 - [ ] Resume read hot only; archive opened on demand, named, justified
-- [ ] Decision inbox current (options/default/blocker each); large reviews split into guided chapters
+- [ ] Decision inbox current; large reviews chaptered; wiki (if any) cited, doctor-clean, never cited over source
 
 ## Anti-patterns
 
@@ -226,8 +227,10 @@ Sign-off: <agent, date, verdict good/not good/why, untested list>
 6. Propagation test: pick the last value change (accent/name/price); grep old value across code + current docs + preview: zero hits outside dated history; new value present in token source, docs, and preview; DECISIONS records old → new.
 7. Inbox test: every pending owner decision is in the inbox with options/default/blocker; last large review was chaptered, not one blob.
 8. Budget test: INDEX + BUILD-STATE + HANDOFF + latest LOG entries read in one sitting (~2k tokens); archives exist for closed periods, linked from INDEX, verbatim; nothing deleted.
+9. Wiki test: every concept claim cites source+commit, task brief cites pages+files, stale page flagged; no claim rests on wiki alone.
 
 ## Source
 
-Owner request (Shahidul, 2026-12-25): log/handoff/sign-off/multi-agent continuity; freeze/transfer/thaw, verify-before-write, structured packet, state/log/decisions separation. Follow-ups: code/docs drift (accent blue→red) and record token growth — single-source tokens, grep drift checks, hot/warm/cold tiers, threshold compaction, verbatim archive. Specifics/thresholds [Enhancement].
-Starred-repo audit merge 2026-12-25, own words: plannotator decision inbox + guided review chapters as rule 16. Licence not stated in audit brief; no text/code copied.
+Owner request 2026-12-25: log/handoff/sign-off continuity, propagation, hot/warm/cold archiving; specifics [Enhancement].
+plannotator merge 2026-12-25, own words: decision inbox + guided chapters rule 16; licence unstated in brief, nothing copied.
+Karpathy audit 2026-12-25, own words: jokim1/karpathy-skills @55b9f0a (MIT, Joseph Kim) cited repo-wiki merged as rule 17 (helper/manifest/hook machinery not adopted; SADS record files stay canonical).

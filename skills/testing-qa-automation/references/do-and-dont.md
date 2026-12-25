@@ -144,3 +144,18 @@ Bad:  "Tested on my phone, works." + raw HAR with session cookie attached.
 Good: "Persona matrix 12 cells replayed in CI (2 untested, named);
        interrupt/resize pass clean; trace attached, tokens redacted."
 ```
+
+## DAMP, state, sizes (Addy Osmani audit, MIT)
+
+**Do:** repeat small setup inline, assert end state, keep most tests
+in-process, run the repo's own wrapper command.
+**Don't:** hide setup in layered factories, assert mock call order,
+or re-run unchanged green suites as proof.
+**Why:** tests are documentation that executes; unreadable tests get
+deleted under pressure, and interaction tests break on refactors that
+changed nothing users see.
+
+```text
+Bad:  expect(service.save).toHaveBeenCalledTimes(1)  // internals
+Good: expect(await repo.find(id)).toMatchObject({ status: 'paid' })
+```

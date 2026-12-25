@@ -150,6 +150,23 @@ attacking the product as an adversary (`red-team`).
 18. **Mobile persona matrix: explore, compile, replay.** Define personas (device class, network, permissions, accessibility settings, account state) as a matrix; explore each cell manually once, compile the path into an automated replay, and replay the matrix in CI. Cells never explored are named as untested, not assumed covered.
 19. **Browser evidence with privacy (chrome-devtools merge).** For web defects capture trace/console/network evidence (performance trace, console errors, failed requests) attached to the report — after redacting tokens, cookies, PII, and payload secrets from traces/HAR. Evidence captured with production credentials is never shared raw.
 
+20. **Readable tests, state over interactions (Addy Osmani audit).**
+   Tests are DAMP, not DRY: a little repeated setup a reader can
+   follow beats a shared helper maze. Assert observable state/output,
+   not internal call sequences; prefer the real implementation, mock
+   only slow/non-deterministic/side-effecting boundaries (rule 7).
+   Arrange–Act–Assert, one concept per test, name = behaviour +
+   condition. Size by resources [Enhancement]: small = in-process, no
+   network/disk/sleep; medium = local DB/filesystem; large = real
+   services/browser — most tests small, large ones earn their place.
+   If a change breaks behaviour and no test goes red, the missing
+   test is part of the fix, not a follow-up. Discover the stack first:
+   checked-in wrappers (`./gradlew`, `make test`, repo scripts) beat
+   globally installed tools; do not re-run an unchanged green command
+   for confidence theatre.
+
+- [ ] DAMP readable tests; state asserted, not call order; sizes by resource; wrappers used
+
 ## Anti-patterns
 
 - Tests written after shipping, only for the happy path.
@@ -197,6 +214,10 @@ attacking the product as an adversary (`red-team`).
 6. Logic test: a calculation/workflow case with independently prepared expected values passes; reliability cases chosen by risk are named with results.
 7. Abuse test: interrupt an animation, resize mid-transition, double-submit — no stuck state, duplicate, or layout-shift breach; persona-matrix replay green in CI; attached trace/HAR greps clean of tokens/PII.
 
+8. Readability test: a new reader explains one failing test's setup
+   and assertion without chasing helpers; breaking the behaviour
+   turns exactly that test red.
+
 ## Source
 
 Owner request 2026-12-25 big-fixes: add the missing process and
@@ -206,3 +227,5 @@ marked [Enhancement] follow widely used testing standards and
 practice (test pyramid/trophy, behaviour-over-implementation,
 condition-based waiting); no source creator is quoted.
 Starred-repo audit merges 2026-12-25, own words: emil break-UI/interrupt/layout-shift as rule 17 (motion side in `motion-and-microinteractions`); mobile persona matrix explore-compile-replay as rule 18; chrome-devtools trace/console/network/privacy as rule 19. Licences not stated in audit brief; no text/code copied.
+Addy Osmani `agent-skills` re-audit 2026-12-25 @702dac3 (MIT,
+attributed; own words, nothing copied): merged rule above.

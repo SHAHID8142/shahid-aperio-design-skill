@@ -5,18 +5,18 @@ description: SADS first run: interview new projects, scan old ones, set archetyp
 
 # Orchestrator first run
 
-Tier 0 process skill. Prevents fifty-questions-at-once, guessing and building the wrong thing in one leap, and overwriting working code in an old project. One entry point, fixed phases, defaults that never block, checkable exits.
+Tier 0 process skill. Detect, interview/scan, fixed phases, defaults that never block, checkable exits.
 
-Explained do/don't version: [references/do-and-dont.md](references/do-and-dont.md).
+Reference: [references/do-and-dont.md](references/do-and-dont.md).
 
 ## When to use
 
 **Use when:**
 
 - `/SADS start`, or first SADS use in any project, new or old.
-- Owner states the want in one line with no brief yet.
+- One-line want, no brief yet.
 - No `docs/PROJECT.md`, or no phase in `docs/BUILD-STATE.md`.
-- Resuming with unclear phase: re-enter at recorded phase, never re-interview.
+- Unclear phase: re-enter recorded phase, never re-interview.
 
 **Do NOT use when:** PROJECT.md + recorded phase exist (continue it; sequence/gates =
 `chunked-build-workflow`); end-user onboarding (`first-run-onboarding`); single fix/polish; resuming
@@ -126,7 +126,16 @@ another agent's chunk (read record per `agent-handoff-and-logs` first).
     (`verification-gates`). Chunk briefs: context, task, constraints, expected proof. Destructive
     actions need explicit owner approval naming the target, every time. Ship needs CI + review and
     error monitoring; monitoring may open a fix PR, never auto-merge — re-enters at Gate. [Enhancement]
-13. **Grill one decision at a time; glossary + ADR 3-test (mattpocock merge).** When a plan has open decisions, grill them singly: one decision, options, recommendation, owner picks, record — never a bundle of unresolved choices waved through. Domain terms go in a project `CONTEXT` glossary (one canonical term per concept, used everywhere). A full ADR only when all three hold: hard to reverse, surprising without context, real trade-off weighed; otherwise a DECISIONS line suffices.
+13. **Gap check first; grill singly; glossary + ADR 3-test.** A
+   question is owed only if all four hold: owner didn't settle it;
+   repo/docs/tools can't answer (lookup first); >1 plausible
+   answer; choice changes files/behaviour/schema/copy/done-check.
+   Then one round, max 3, each with missing fact + impact +
+   recommendation; dependent work waits. No gap = proceed quietly.
+   Partial answer = recommendation for rest; never re-ask settled;
+   assumption never substitutes for an owed answer. Grill open
+   decisions singly; one term per concept in `CONTEXT`; ADR only
+   if hard-to-reverse + surprising + trade-off. Ref detail.
 14. **Anti-patterns — refuse these shapes.** See `## Anti-patterns` below.
 ## Phase table
 
@@ -141,7 +150,7 @@ Interview (no PROJECT) → PROJECT.md confirmed. Roadmap → chunk list + deploy
 - [ ] Every sign-off opened with plain summary (see/do · data · why · breaks); UI approval had URL + 3–5 click-test; no raw-diff approval asked
 - [ ] Checkpoint tag recorded before each chunk/pivot; Do-Not-Repeat list read, ≤10 bullets
 - [ ] Only current phase's skills loaded (3–6, max 8); exit check evidenced before advancing
-- [ ] Stack written before code; chunk brief structured; destructive actions owner-approved; CI + monitoring named; decisions grilled one at a time, `CONTEXT` glossary current, ADRs pass the 3-test
+- [ ] Stack before code; destructive actions owner-approved; gap check passed (4 tests) before asking; decisions grilled singly, glossary/ADR 3-test
 
 ## Anti-patterns
 
@@ -169,12 +178,13 @@ Interview (no PROJECT) → PROJECT.md confirmed. Roadmap → chunk list + deploy
    owner approval precede any code change; shared-token change triggers full tests + earlier-chunk smoke
    before the gate.
 9. Non-coder test: reports open see/do · data · why · breaks; UI approval has URL + 3–5 click-test, zero console/build errors; checkpoint exists and "আগের অবস্থায় ফেরত নাও" restores it preserving current work; Do-Not-Repeat ≤10.
-10. Grill test: open decisions are taken one at a time with a recommendation each; glossary terms match code/docs; a reversible unsurprising choice has a DECISIONS line, not an ADR.
+10. Grill/gap test: a repo-answerable or delegated choice is never asked; an outcome-changing unsettled choice gets ≤3 questions with recommendations and dependent work waits; decisions grill singly; reversible unsurprising choice = DECISIONS line, not ADR.
 11. Ladder test: ask "what stack is this on, where does it run, what breaks first?" — answers come from
    PROJECT/DECISIONS files, not the agent's memory; a vague "clean up unused tables" stops for named-target
    approval, drops nothing.
 
 ## Source
 
-Owner request (2026-12-25): interview first, old projects, low-end-robust Orchestrator; [Enhancement] specifics marked. Archetypes/Contract Lock/Pivot/regression/framework preview + Non-Coder Protocol added 2026-12-25 after audits (owner-approved). Engineer ladder: Artem Techman reel, 2026-12-25.
-Starred-repo audit merge 2026-12-25, own words: mattpocock grill-one-decision, `CONTEXT` glossary, ADR 3-test as rule 13. Licence not stated in audit brief; no text/code copied.
+Owner request 2026-12-25; audits added archetypes/Contract Lock/Pivot/Non-Coder Protocol. Engineer ladder: Artem Techman reel.
+mattpocock merge 2026-12-25, own words: grill/glossary/ADR rule 13; licence unstated in brief, nothing copied.
+Karpathy audit 2026-12-25, own words: anshuxinha/karpathy-skills-extended @8fe0d8d (MIT, Anshuman Sinha) four-test gap check merged into rule 13 — sharper than interview-only questioning; its four coding rules duplicate verification-gates.
