@@ -97,7 +97,7 @@ def main():
     # Umbrella packs are generated index skills (scripts/build-umbrellas.py)
     # bundling the canonical sub-skills as references. They are real
     # installable skills, but they are not sub-skills: tier tables, pools,
-    # and bundles cover the 125 canonical sub-skills only, and a separate
+    # and bundles cover the canonical sub-skills only, and a separate
     # sync check below verifies every generated copy.
     UMBRELLAS = {
         "sads-process", "sads-foundations", "sads-components", "sads-flows",
@@ -467,7 +467,7 @@ def main():
                         "remove it (value not shown)")
     # Deterministic scripts ship inside the router skill so `npx skills add`
     # installs them; root copies would not reach other projects.
-    for script in ("sads-gate.mjs", "sads-update-check.mjs"):
+    for script in ("sads-gate.mjs", "sads-update-check.mjs", "sads-steer.mjs"):
         if not (SKILLS / "sads" / "scripts" / script).exists():
             err("HYGIENE", f"skills/sads/scripts/{script}",
                 "deterministic script missing from router skill (packaging)")

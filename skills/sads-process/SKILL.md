@@ -8,7 +8,7 @@ description: SADS process pack. Use for challenge, workflow, handoff, review, an
 # SADS Process Pack
 
 Generated umbrella pack covering how work is challenged, sequenced, reviewed, and handed off. It bundles
-7 canonical SADS sub-skills as references so an
+8 canonical SADS sub-skills as references so an
 umbrella-mode install (`sads` router + seven packs = 8 Level 0
 headers) is self-contained without registering every sub-skill.
 The canonical sub-skills under `skills/<name>/` remain the source of
@@ -51,7 +51,7 @@ no rule in this pack overrides a member rule.
    sub-skill, then `python3 scripts/build-umbrellas.py` regenerates
    this pack; `scripts/check-skills.py --strict` verifies the sync.
 
-## Member index (7 sub-skills)
+## Member index (8 sub-skills)
 
 | Sub-skill | Reference | Trigger summary |
 |---|---|---|
@@ -62,6 +62,7 @@ no rule in this pack overrides a member rule.
 | `chunked-build-workflow` | [rules](references/chunked-build-workflow.md) · [do/don't](references/chunked-build-workflow-do-and-dont.md) | Build in approved chunks, never one leap — roadmap, component preview, approval gates. Use for multi-section builds for non-coders. |
 | `agent-handoff-and-logs` | [rules](references/agent-handoff-and-logs.md) · [do/don't](references/agent-handoff-and-logs-do-and-dont.md) | Append-only work logs, handoff packets, decisions, claim/locking and verified resume. Use on multi-session or multi-agent projects. |
 | `orchestrator-first-run` | [rules](references/orchestrator-first-run.md) · [do/don't](references/orchestrator-first-run-do-and-dont.md) | SADS first run: interview new projects, scan old ones, set archetype/track/phase. Use on /SADS start or first use. |
+| `live-steer` | [rules](references/live-steer.md) · [do/don't](references/live-steer-do-and-dont.md) | Point-and-instruct live steering. Owner clicks an element in the dev browser and writes what to do; agent gets the exact target. |
 
 ## Checklist
 
@@ -77,7 +78,7 @@ no rule in this pack overrides a member rule.
 - Editing a generated copy here instead of the canonical sub-skill
   (next regeneration silently reverts it; checker flags the drift).
 - Installing granular sub-skills **and** all packs, then claiming
-  the low-tax mode (133 headers is the highest-tax install).
+  the low-tax mode (134 headers is the highest-tax install).
 - Treating the pack index summary as the rule and never opening the
   member reference that carries the checkable detail.
 

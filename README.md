@@ -3,8 +3,8 @@
 [![Validate skills](https://github.com/SHAHID8142/shahid-aperio-design-skill/actions/workflows/validate-skills.yml/badge.svg)](https://github.com/SHAHID8142/shahid-aperio-design-skill/actions/workflows/validate-skills.yml)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](./LICENSE)
 
-Shahid Aperio Design Skill — 125 UI/UX and development agent sub-skills plus the `sads`
-router and seven generated umbrella packs (133 skill folders total),
+Shahid Aperio Design Skill — 126 UI/UX and development agent sub-skills plus the `sads`
+router and seven generated umbrella packs (134 skill folders total),
 for vibe-coded projects. One install command below installs the
 router + packs (8 headers); that is the only supported default.
 
@@ -13,8 +13,8 @@ installed, say `SADS` (or `/SADS`) and the agent applies the sub-skills in
 this collection that match your task, together, naming which ones it used.
 That routing lives in [skills/sads/SKILL.md](skills/sads/SKILL.md).
 
-**Current state (2026-12-25):** 133 skill folders = 1 router + 125 sub-skills + 7 umbrella packs,
-tiers 0–4 (Process 9 / Foundations 34 / Components & Interactions 26 /
+**Current state (2026-12-25):** 134 skill folders = 1 router + 126 sub-skills + 7 umbrella packs,
+tiers 0–4 (Process 10 / Foundations 34 / Components & Interactions 26 /
 Screens, States & Flows 37 / Whole-Builds & Backend Systems 19). The
 orchestrator runs Interview → Roadmap → Contract Lock (where the
 archetype requires) → Preview → Chunk build → Gate → Ship, with
@@ -170,11 +170,11 @@ rules from pack references (one extra index hop) and a single
 sub-skill is not triggered by name.
 
 Advanced/optional only (not a second supported mode): granular
-install registers router + all 125 sub-skills (~4.5k tokens/turn,
+install registers router + all 126 sub-skills (~4.5k tokens/turn,
 direct name triggers, router-bypass risk) via the interactive
 picker `npx skills add SHAHID8142/shahid-aperio-design-skill -g`
 (skipping the seven packs), or one skill via `--skill <name>`.
-**Never install both** — a no-filter `-g -y` install takes all 133
+**Never install both** — a no-filter `-g -y` install takes all 134
 folders (~4.8k tokens, duplicate triggers); if that happened, remove
 one set. List without installing: `npx skills add
 SHAHID8142/shahid-aperio-design-skill -l`.
@@ -238,13 +238,14 @@ no Python:
   confirmation in chat/tool/CI is the approval event. Exit 0 = record and
   facts agree, exit 1 = advance blocked. It never replaces owner
   approval, and the record must never be edited just to make it pass.
+- `node "<sads-skill-dir>/scripts/sads-steer.mjs" serve --project <project> [--target http://127.0.0.1:<dev-port>]` — `/SADS live` point-and-instruct overlay (dev/localhost only, token-guarded, CSP untouched) appending owner instructions to `.sads/steer.jsonl`; `list`/`claim`/`reply`/`resolve` manage the queue.
 - `node "<sads-skill-dir>/scripts/sads-update-check.mjs"` — 24h timestamp gate in
   `~/.sads-last-check`; exit 0 = DUE (run the update check, ask owner,
   then `--record`), exit 1 = NOT_DUE (no network call).
 
 ## Skills
 
-1 router + 125 sub-skills + 7 umbrella packs (133 skill folders).
+1 router + 126 sub-skills + 7 umbrella packs (134 skill folders).
 
 > **`sads` — the router command.** Say `SADS` or `/SADS` and the agent
 > routes to the matching sub-skills below and applies them together.
@@ -253,13 +254,13 @@ no Python:
 ### Umbrella packs (generated, umbrella-mode install)
 
 Each pack is a generated index; its `references/` carry full copies of
-its member sub-skills (partition of all 125, exactly once), regenerated
+its member sub-skills (partition of all 126, exactly once), regenerated
 by `scripts/build-umbrellas.py` and sync-verified by the checker.
 Canonical sub-skills below remain the source of truth.
 
 | Pack | Members | Covers |
 | --- | --- | --- |
-| [sads-process](skills/sads-process/SKILL.md) | 7 | Challenge, workflow, handoff, review, orchestrator |
+| [sads-process](skills/sads-process/SKILL.md) | 8 | Challenge, workflow, handoff, review, orchestrator |
 | [sads-foundations](skills/sads-foundations/SKILL.md) | 33 | Tokens, colour, type, layout, motion, accessibility, content |
 | [sads-components](skills/sads-components/SKILL.md) | 26 | Buttons, forms, menus, tables, overlays, search, media |
 | [sads-flows](skills/sads-flows/SKILL.md) | 39 | Screens, states, dashboards, auth, commerce, CMS, SEO, booking |
@@ -267,7 +268,7 @@ Canonical sub-skills below remain the source of truth.
 | [sads-nonweb](skills/sads-nonweb/SKILL.md) | 5 | Print, mobile, CLI, desktop/plugin |
 | [sads-qa-ship](skills/sads-qa-ship/SKILL.md) | 4 | Verification gates, testing, CI/observability, ship |
 
-### Tier 0: Process (9 skills)
+### Tier 0: Process (10 skills)
 
 | Skill | What it does | Source |
 | --- | --- | --- |
@@ -280,6 +281,7 @@ Canonical sub-skills below remain the source of truth.
 | [agent-handoff-and-logs](skills/agent-handoff-and-logs/SKILL.md) | Multi-agent continuity: append-only log, decisions, build-state, handoff packet, sign-off, verified resume, same-chunk change propagation to docs, hot/warm/cold log archiving — next agent starts exactly where the last stopped, cheaply. | Owner request, 2026-12-25 |
 | [orchestrator-first-run](skills/orchestrator-first-run/SKILL.md) | SADS Orchestrator entry: first-run interview (one question, defaults, never blocks) or old-project scan (report found, ask missing, overwrite nothing), then a phase state machine (phases set by archetype, no skipping active phases) with checkable exit checks a low-end model can follow. | Owner request, 2026-12-25 |
 | [testing-qa-automation](skills/testing-qa-automation/SKILL.md) | Testing that catches regressions: pyramid, fixtures, flaky control, honest coverage, CI gates. | Owner request, 2026-12-25 |
+| [live-steer](skills/live-steer/SKILL.md) | `/SADS live` point-and-instruct: owner clicks an element/section in the dev browser and writes the instruction in Bangla/plain words (fix/add-above/add-below/remove/replace/style); agent gets the exact target via append-only `.sads/steer.jsonl` (open→claimed→replied→resolved). Not variant generation. Dev/localhost only, CSP never weakened; plain HTML + Vite dev claimed. | Owner request, 2026-12-25 |
 
 ### Tier 1: Foundations (34 skills)
 

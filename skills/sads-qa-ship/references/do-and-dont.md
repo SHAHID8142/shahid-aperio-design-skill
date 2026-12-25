@@ -12,7 +12,7 @@ pack-level handling. [Enhancement] packaging guidance, SADS's own.
 open only those references, and name them in the audit block.
 **Don't:** bulk-read `references/`, or cite the pack name as if it
 were the applied rule.
-**Why:** umbrella mode trades 125 Level 0 headers for one index;
+**Why:** umbrella mode trades 126 Level 0 headers for one index;
 bulk-reading references spends the saved context anyway and buries
 the owning rule.
 
@@ -25,7 +25,7 @@ is either reverted on regeneration or flagged stale by the checker.
 **Do:** install one mode — umbrella (router + seven packs, 8
 headers) or granular (router + sub-skills) — and say which.
 **Don't:** install everything and claim low context tax.
-**Why:** both modes together register 133 headers, more than either
+**Why:** both modes together register 134 headers, more than either
 mode alone, with duplicate triggers for the same rules.
 
 ## Bad vs Good

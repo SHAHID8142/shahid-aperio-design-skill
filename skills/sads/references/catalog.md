@@ -4,9 +4,9 @@ Level 3 reference for the `sads` router. Load only when Step 0 pools and
 bundles do not settle a selection, two candidate skills overlap, or a
 trigger/skip boundary must be checked. Never load by default.
 
-## 1. Complete 125-Skill Routing Map
+## 1. Complete 126-Skill Routing Map
 
-### Tier 0: Process (9 Skills)
+### Tier 0: Process (10 Skills)
 How work is run: challenge, workflow, gates, continuity, review, testing. Always-on behaviour lives here; load the full text only when the phase or a finding needs it.
 
 | Skill | Use when (Triggers) | Do NOT use when (Skip) |
@@ -20,6 +20,7 @@ How work is run: challenge, workflow, gates, continuity, review, testing. Always
 | `agent-handoff-and-logs` | Multi-session/multi-agent continuity: log/decisions/state/handoff, sign-off, verified resume, same-chunk change propagation to docs (old-value grep proof), hot/warm/cold log archiving | Single-session fix; build sequence (`chunked-build-workflow`) |
 | `orchestrator-first-run` | First SADS use / `/SADS start`: new-project interview, old-project scan, phase state machine | Project already phased (`chunked-build-workflow`); end-user onboarding (`first-run-onboarding`) |
 | `testing-qa-automation` | Test strategy/automation: unit/integration/e2e pyramid, fixtures, flaky control, coverage honesty, CI gates | Manual usability research (`research-and-testing`); AI PR review (`ai-code-review-pipeline`) |
+| `live-steer` | `/SADS live`: owner clicks element/section in dev browser, writes Bangla/plain instruction (fix/add-above/add-below/remove/replace/style), agent claims exact target from `.sads/steer.jsonl` | Variant generation (`comp-before-build`); unambiguous chat fix; production sites (dev/localhost only) |
 
 ### Tier 1: Foundations (34 Skills)
 Global visual language, layout geometry, navigation frame, motion physics, and cross-cutting craft systems.
