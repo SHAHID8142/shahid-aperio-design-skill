@@ -61,6 +61,13 @@ even when individual links work — that limit is noted per account.
 
 | how2windows | Facebook | https://facebook.com/How2Windows | Web/payment integration reels (Hindi) | Individual links only so far | 2026-12-26 |
 
+| Java & AI Learning Hub | Facebook | https://facebook.com/profile.php?id=61595713576425 | Java / AI / system-design reels | Individual links only so far | 2026-12-26 |
+
+| thenadcoder | Facebook | https://facebook.com/profile.php?id=100086856636619 | AI/coding career resource reels | Individual links only so far | 2026-12-26 |
+| The SeniorDev Diaries | Facebook | https://facebook.com/profile.php?id=61595572351899 | AI engineering / system-design reels | Individual links only so far | 2026-12-26 |
+
+| Muhammad Dastgeer | Facebook | https://facebook.com/MuhammadDastgeer719 | Gen AI / agentic AI basics reels | Individual links only so far | 2026-12-26 |
+
 ## Owner accounts (saved collections)
 
 - Owner's second Facebook account holds saved reels/collections

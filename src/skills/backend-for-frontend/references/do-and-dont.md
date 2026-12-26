@@ -43,3 +43,16 @@ Add a dashboard-only field and diff the mobile response: it must be unchanged. T
 ## When not to split [Enhancement]
 
 One client, similar clients, or plain CRUD: keep one API. If over-fetching is the only pain, GraphQL or sparse fieldsets may solve it without new services. Split when aggregation, auth/session differences, versioning cadence, or team coupling — not fashion — demand it.
+
+## API gateway vs BFF vs load balancer
+
+**Do:** clients call one gateway address; it routes by path to services and centralises token validation, rate limiting, TLS termination, and logging/metrics; aggregate fan-out into one response where a screen needs several services; run multiple gateway instances behind a load balancer. Compose with BFFs (gateway = edge door, BFF = per-client shaping behind it).
+
+**Don't:** let the mobile app hard-code every service address with per-service auth/limits/logging; run one gateway instance as a single point of failure; put pricing/permission logic in the gateway; add a gateway in front of a monolith or single service [Enhancement].
+
+**Why:** direct-to-every-service couples clients to backend topology — every service re-implements edge concerns and any backend change can break shipped apps. A load balancer only spreads traffic across copies of one service; a gateway routes to different services and adds edge logic.
+
+Bad: `app -> users:443, orders:443, payments:443 ...` (50 addresses, 50 auth checks).
+Good: `app -> gateway /users /orders /payments -> services` (one address, edge rules once, gateway replicated).
+
+Quick test: grep client config for service hostnames — only the gateway remains; invalid token refused at gateway; kill one gateway instance, requests still succeed.

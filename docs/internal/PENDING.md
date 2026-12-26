@@ -30,6 +30,18 @@ Example: youtube shorts link format
 
 ## Processed (Agent-Managed Log)
 
+- https://www.facebook.com/share/r/1EMznFAHmz/ | MERGE orchestrator-first-run rule 12 (Muhammad Dastgeer structured brief role/context/task/format, 2026-12-26)
+
+- https://www.facebook.com/share/r/157kMMMJNBo/ | SKIP (janm_ux 3 tips UI with Claude; resource/skill list only, no transferable rule, 2026-12-26)
+
+- https://www.facebook.com/share/r/1Kh2PxYoZn/ | MERGE ai-ux-patterns rule 12 (The SeniorDev Diaries harness engineering loop, 2026-12-26)
+
+- https://www.facebook.com/share/r/1EaiMxkQxx/ | SKIP (janm_ux 3 Claude Skills part 2; skill list only, no transferable rule, 2026-12-26)
+
+- https://www.facebook.com/share/v/1AZ6pF3hMc/ | SKIP (thenadcoder five GitHub career repos list; resource list only, no transferable rule, 2026-12-26)
+
+- https://www.facebook.com/share/v/1c5VX6KGFX/ | MERGE backend-for-frontend rule 12 (Java & AI Learning Hub API gateway single entry point, 2026-12-26)
+
 - https://www.facebook.com/share/r/1K5mU2FSM2/ | MERGE payment-idempotency-and-ledger rule 14 (how2windows UPI gateway ad; total-cost selection/KYC/test mode, fee figures not copied, 2026-12-26)
 
 - https://www.facebook.com/share/v/1G9KUdEZKF/ | MERGE database-scaling-and-sharding rule 16 (Ananta Sahu database replication/lag/failover, 2026-12-26)

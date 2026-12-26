@@ -5,14 +5,11 @@ description: SADS first run: interview new projects, scan old ones, set archetyp
 
 # Orchestrator first run
 
-Tier 0 process skill. Detect, interview/scan, fixed phases, defaults that never block, checkable exits.
-
-Reference: [references/do-and-dont.md](references/do-and-dont.md).
+Tier 0 Detect, interview/scan, fixed phases, defaults, checkable exits. Reference: [references/do-and-dont.md](references/do-and-dont.md).
 
 ## When to use
 
 **Use when:**
-
 - `/SADS start`, or first SADS use in any project, new or old.
 - One-line want, no brief yet.
 - No `docs/PROJECT.md`, or no phase in `docs/BUILD-STATE.md`.
@@ -29,7 +26,7 @@ another agent's chunk (read record per `agent-handoff-and-logs` first).
    history? Empty or near-empty project = new-project interview (rule 2). Existing code/docs = old- project
    scan (rule 4). Recorded phase = go straight there. Existing design present:
    `existing-project-token-sync` extraction is mandatory before any section/component work. [Enhancement]
-   Detection is file checks, not a question: never ask the owner what the folder already answers.
+   Never ask what the folder already answers.
 2. **New project: interview, one question at a time.** Plain language, owner's language where known,
    exactly one question per message, each with a recommended default he can accept with "ok" / "your
    choice". Order: (a) what do you want to make — classify **archetype** first (`web-site`,
@@ -55,8 +52,7 @@ another agent's chunk (read record per `agent-handoff-and-logs` first).
    the owner's language; the same four lines open every Contract Lock, preview, chunk verdict, and
    gate/ship sign-off. Owner confirms or corrects it in one read; he is never asked to approve a raw
    code diff or schema. A spec he cannot restate is rewritten, not approved.
-   Every later phase reads this file instead of re-asking. Changes to it follow change propagation (old →
-   new recorded, per `agent-handoff-and-logs`).
+   Later phases read it instead of re-asking; changes follow change propagation.
 6. **State machine, no skipping.** **Interview → Roadmap → Contract Lock (where required) → Preview →
    Chunk → Gate → (next chunk | Ship)**; **Pivot** enterable any chunk (6c). Phase + chunk in
    BUILD-STATE, updated every transition; phase starts only when prior exit check passes (rule 8).
@@ -123,7 +119,10 @@ another agent's chunk (read record per `agent-handoff-and-logs` first).
     agent resumes at the exact phase, never re-interviewing.
 12. **Engineer ladder, not vibe leap.** Stack written in PROJECT/DECISIONS before code ("the AI tool"
     is never the stack); design follows tokens/preview; APIs follow current official docs
-    (`verification-gates`). Chunk briefs: context, task, constraints, expected proof. Destructive
+    (`verification-gates`). Briefs (chunk/delegation/AI feature) are structured: role, context
+    (for whom/why), task+limits, constraints, format, proof; first output is a draft, iterate
+    with named changes. [Enhancement] Role = scope label, not authority; code-consumed
+    output gets machine-checkable format. Destructive
     actions need explicit owner approval naming the target, every time. Ship needs CI + review and
     error monitoring; monitoring may open a fix PR, never auto-merge — re-enters at Gate. [Enhancement]
 13. **Gap check first; grill singly; glossary + ADR 3-test.** A
@@ -185,10 +184,11 @@ Interview → Roadmap → Contract Lock (where required) → Preview → Chunk �
 11. Ladder test: ask "what stack is this on, where does it run, what breaks first?" — answers come from
    PROJECT/DECISIONS files, not the agent's memory; a vague "clean up unused tables" stops for named-target
    approval, drops nothing.
+12. Brief test: role/context/task+limits/constraints/format/proof named; vague wish rewritten.
 
 ## Source
 
-Owner request 2026-12-25; archetypes/Contract Lock/Pivot/Non-Coder Protocol; ladder: Artem Techman reel.
-mattpocock merge 2026-12-25, own words: grill/glossary/ADR rule 13.
-mattpocock/skills re-audit 2026-12-25 @688f28b (MIT, Matt Pocock; attributed, own words): rule 13b; ask-whole-frontier rejected, SADS caps win.
-Karpathy audit 2026-12-25: anshuxinha/karpathy-skills-extended @8fe0d8d (MIT) four-test gap check, rule 13; coding rules duplicate verification-gates.
+Owner 2026-12-25; archetypes/Contract Lock/Pivot/Non-Coder Protocol; ladder: Artem Techman.
+mattpocock/skills 2026-12-25 @688f28b (MIT, attributed, own words): rules 13/13b; ask-whole-frontier rejected.
+Karpathy audit 2026-12-25: anshuxinha/karpathy-skills-extended @8fe0d8d (MIT) gap check, rule 13.
+Muhammad Dastgeer reel 2026-12-26: structured brief, rule 12.

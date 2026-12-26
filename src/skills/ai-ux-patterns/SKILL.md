@@ -34,6 +34,20 @@ with reasons and examples — read
 9. **Editing beats regenerating.** Users can fix a passage in place; regenerate keeps their edits unless they choose otherwise.
 10. **Cost and latency are surfaced.** Expensive or slow operations say so before running; quotas never surprise mid-task (see `paywall-and-upgrade-flows`).
 11. **Feedback improves visibly.** Thumbs, corrections, and reports have a stated effect; silent feedback buttons erode trust.
+12. **Harness loop: model proposes, gate authorises, tools execute,
+    verify decides.** An agent feature is a pipeline, not a prompt:
+    context builder assembles facts (docs, data, history) → model
+    only *proposes* an action → a deterministic policy gate checks
+    permissions, limits, and scope (small in-scope action passes,
+    mass/destructive action blocked) → approved action runs through
+    tools/APIs → result is verified (tests, state readback) before
+    it is accepted; failure feeds back for a bounded retry, never an
+    open-ended loop. Observability records every stage so a break is
+    locatable. The model is never the authorisation layer — a
+    guardrail prompt is advice, the gate is code. [Enhancement]
+    Cap retries/cost per task and escalate to a human when the cap
+    or a policy block is hit; log proposal, gate verdict, tool
+    result, and verification as one trace.
 
 - [Enhancement] Keep an AI action log per user: what ran, on what, approved by whom, undo available until when.
 - [Enhancement] Red-team prompts in QA: injection, leakage, and confident wrongness tested like security bugs (see `app-security-hardening`).
@@ -70,10 +84,13 @@ with reasons and examples — read
 3. AI edit can be undone and before/after compared.
 4. Streaming can be stopped; partial output marked partial.
 5. Scope and permissions visible, revocable, and honoured.
+6. Harness test: propose an out-of-scope mass action in staging; the policy gate blocks it before any tool runs, the block is logged, and a failed verification retries only up to the cap then escalates.
 
 ## Source
 
 Owner-curated gap research, 2026-12-24 (SADS gap analysis): no existing skill covered this ground. Rules written from web standards and production UI practice, cross-linked to existing SADS skills.
+
+Merge 2026-12-26: The SeniorDev Diaries reel (posted 2026-12-21, https://www.facebook.com/reel/1179811611577332/) — harness engineering loop (context builder, model proposes, policy gate, tools, verify, observability) merged as rule 12; retry/cost cap and trace logging [Enhancement]. Caption+full transcript read via connector; on-screen text not separately read. Interview-kit/comment offer not merged.
 
 ## Checklist
 
@@ -81,3 +98,4 @@ Owner-curated gap research, 2026-12-24 (SADS gap analysis): no existing skill co
 2. Approval before consequence, undo after.
 3. Streaming honest, errors admit limits.
 4. Generated content labelled, feedback has effect.
+5. Harness loop present: context → propose → policy gate → tool → verify, bounded retry, per-stage trace.

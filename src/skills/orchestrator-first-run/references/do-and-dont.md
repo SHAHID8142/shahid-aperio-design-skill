@@ -195,3 +195,16 @@ Bad:  Q1 hosting? Q2 database? Q3 auth? (Q2/Q3 depend on Q1) + "account" everywh
 Good: "First: who edits content — you or me? Recommend you (CMS)."
       -> settles hosting/auth branches; "Customer" vs "Login" split in glossary now
 ```
+
+## Structured brief (Muhammad Dastgeer merge)
+
+**Do:** brief any delegated agent or AI feature like a new teammate: role, context (for whom, why), exact task with limits, constraints, output format, expected proof. Treat the first output as a draft and iterate with named changes.
+**Don't:** send a bare wish ("write an email", "make it better") and blame the model, or re-ask vaguely when the draft misses.
+**Why:** most weak output is an underspecified brief; structure is cheaper than rework rounds. [Enhancement] Role labels scope, it does not grant authority; machine-consumed output gets a machine-checkable format.
+
+```text
+Bad:  "Write an email about the delay."
+Good: "Role: support writer. Context: customer waiting on a press job.
+       Task: apology + new date, under 120 words, calm tone.
+       Format: subject + 3 short paragraphs. Proof: date matches order."
+```

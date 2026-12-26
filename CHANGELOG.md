@@ -3,6 +3,9 @@
 ## Unreleased
 
 Post-v1.0.0 merges 2026-12-26 (counts unchanged, 8 installable + 131 source):
+- Structured brief (role/context/task/format, draft iteration) merged into `orchestrator-first-run` rule 12 (Muhammad Dastgeer reel).
+- Harness loop (propose → policy gate → tool → verify) merged into `ai-ux-patterns` rule 12 (The SeniorDev Diaries reel).
+- API gateway single-entry-point merged into `backend-for-frontend` rule 12 (Java & AI Learning Hub reel).
 - Gateway total-cost selection/KYC/test-mode merged into `payment-idempotency-and-ledger` (how2windows reel, ad figures not copied).
 - Backpressure/bounded queues/load shedding merged into `database-scaling-and-sharding` (Ananta Sahu reel).
 - Replication lag/failover into database-scaling-and-sharding (Ananta Sahu).
