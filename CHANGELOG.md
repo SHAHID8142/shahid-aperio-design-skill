@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+Post-v1.0.0 merges 2026-12-26 (counts unchanged, 8 installable + 131 source):
+monolith-first rule into fullstack-data-auth-contracts (JavaScript Mastery);
+native HTML element map into modern-web-platform (Html Css Js Developers);
+skill-per-repeated-job rule into agent-cost-control (Duncan Rogoff).
+Credits and read limits in SOURCES.md.
+
 ## v1.0.0 — 2026-12-26 (8 installable + 131 source)
 
 OpenScreen reference 2026-12-26 (getopenscreen/openscreen @8ac7801,
