@@ -70,6 +70,8 @@ even when individual links work — that limit is noted per account.
 
 | Techinsixty | Facebook | https://facebook.com/profile.php?id=61575681774412 | UI resource / icon library reels | Individual links only so far | 2026-12-26 |
 
+| Cookthecode | Facebook | https://facebook.com/profile.php?id=61597010857834 | System design / backend reels | Individual links only so far | 2026-12-26 |
+
 ## Owner accounts (saved collections)
 
 - Owner's second Facebook account holds saved reels/collections

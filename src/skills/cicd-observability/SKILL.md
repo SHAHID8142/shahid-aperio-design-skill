@@ -168,7 +168,8 @@ queries (`database-indexing-and-query-performance`).
     when already on Kubernetes/multi-service — never adopt
     that machinery to copy this shape (rule 7 wins).
 - **Workflow trust boundary.** Untrusted code (fork PR/issue comment) never runs with protected secrets/write tokens; workflow expressions never reach a shell unquoted; cache/artifact/workspace never mix trust levels; private names must not resolve publicly; build inputs pinned; test/sign/publish bind one immutable digest; update metadata binds version/channel/expiry/rollback; install enforces the lockfile.
-21. **Telemetry that can reconstruct one request (Addy Osmani audit).** Correlation ID generated/accepted at the boundary and attached to every log line, span, and outbound call; where several entry points share a log, name the entry point too. Metric labels come only from small fixed sets (route template, status class, provider) — never user IDs, raw URLs, or error text; cardinality explosion is  the failure mode. Define "working" (the user-visible promise) before instrumenting, pick signal by question (log = what happened, metric = how much/how often, trace = where time went). Every alert links a minimum runbook: meaning, first check, escalation; update it when closing any incident that used it. Verify telemetry itself: fire a known event in staging and find it end-to-end before trusting dashboards in an incident.
+21. **Telemetry that can reconstruct one request (Addy Osmani audit).** Correlation ID at the boundary, attached to every log/span/outbound call; name shared entry points. Metric labels only from small fixed sets (route template, status class, provider) — never user IDs, raw URLs, error text (cardinality explosion). Define "working" before instrumenting; signal by question (log = what, metric = how much, trace = where time went). Alerts link a minimum runbook, updated after incidents. Verify telemetry: fire a known staging event, find it end-to-end.
+22. **Queue vs event log by consumption shape, not brand.** One job done once by any worker (email, invoice, background task) = task queue: competing consumers, ack removes the message, work splits across workers. One fact needed independently by several services, now or later (order placed → restaurant, delivery, SMS) = event log: each consumer group tracks its own offset, events retained for a set period, new consumers replay retained history. Flagged simplification: brokers overlap (queue brokers can fan out, log consumer groups split partitions) — choose semantics, not the product name. [Enhancement] Ordering is scoped (per partition/key), consumers are idempotent in both shapes, retention is not an archive, event schema is versioned, consumer lag alerts; a small product starts with the database outbox queue (rule 19), never a log platform for fashion.
 
 ## Checklist
 
@@ -191,6 +192,7 @@ queries (`database-indexing-and-query-performance`).
 - [ ] Incident → new check/alert/runbook, written postmortem
 - [ ] Small frequent PRs; parallel cached CI; red check blocks
 - [ ] Signed artifact verified; staged rollout thresholds predeclared
+- [ ] Queue (one worker/job) vs log (independent groups/replay) chosen by shape
 
 
 ## Anti-patterns
@@ -226,15 +228,9 @@ queries (`database-indexing-and-query-performance`).
    alert reaches a person with its runbook, and the deploy
    marker shows which release introduced it.
 
-7. Pipeline test: a red required check blocks merge; staging
-   and production run the same signed artifact; canary halt
-   threshold is written before rollout, not invented mid-incident.
-
-6. Job test: kill the worker mid-job and crash between
-   state save and enqueue — job still runs exactly once in
-   effect, poison job reaches DLQ with alert.
-
-   actually runs.
+7. Pipeline test: red required check blocks merge; staging/production run the same signed artifact; canary halt threshold predeclared.
+6. Job test: kill worker mid-job, crash between save and enqueue — job runs exactly once in effect, poison job reaches DLQ with alert.
+8. Shape test: one job reaches exactly one worker; one event reaches every consumer group; new group replays retained events, existing offsets undisturbed.
 
 ## Source
 
@@ -247,12 +243,7 @@ mechanisms or thresholds are judgement calls. Provider limits
 and prices must be re-checked live per `verification-gates`.
 No source creator is quoted or paraphrased.
 
-Merge 2026-12-25: KodeKloud background job-processing reel
-(caption + media summary read, no transcript returned) —
-transactional outbox, visibility timeout, at-least-once
-idempotent workers, DLQ; relay/lease specifics [Enhancement].
+Merge 2026-12-25: KodeKloud background jobs reel (caption + media summary, no transcript) — outbox, visibility timeout, at-least-once idempotent workers, DLQ; relay/lease [Enhancement]. Deploy Skool CI/CD reel (caption+transcript) — rule 20; 20-minute/millions framing flagged marketing, tool names examples not mandates, CrowdStrike line oversimplified, not copied. Addy Osmani re-audit 2026-12-25 @702dac3 (MIT, own words): rule 21.
 
-Merge 2026-12-25: Deploy Skool CI/CD pipeline reel
-(caption+transcript read) — trunk-based small PRs, parallel cached CI, signed immutable artifact, staging integration, staged canary with auto-rollback. Most stages already in rules 1/2/6/7/9/12/14; net-new merged as rule 20. Flagged: 20-minute/millions framing is marketing scale, tool names (Jenkins/SonarQube/Trivy/Argo/Kubernetes/Prometheus) are 
-examples not mandates, and the CrowdStrike line is an oversimplification not copied as fact. Addy Osmani `agent-skills` re-audit 2026-12-25 @702dac3 (MIT, attributed; own words): rule 21.
 
+Merge 2026-12-26: Cookthecode Kafka vs RabbitMQ reel (caption+full transcript; on-screen text not separately read) — rule 22. Flagged simplification (fan-out queues, partition-split groups); semantics-not-brand, ordering/retention/schema/lag [Enhancement].

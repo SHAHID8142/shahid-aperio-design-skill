@@ -209,3 +209,26 @@ not evidence.
 Bad:  metric http_requests{user="8123", url="/orders/991?x=1"}
 Good: metric http_requests{route="/orders/:id", status="5xx"} + trace id in logs
 ```
+
+## Queue vs event log
+
+**Do:** name the consumption shape first. A task one worker
+must complete once goes on a queue with competing consumers
+and ack-on-done. A fact several services each need, including
+services that do not exist yet, goes on a retained event log
+where each consumer group keeps its own offset and can replay.
+
+**Don't:** pick by product name or fashion; assume a queue
+broker cannot fan out or a log delivers every event to every
+worker in one group; treat retention as permanent archive;
+or adopt a log platform when a database outbox queue suffices.
+
+**Why:** the wrong shape either duplicates work (every worker
+sends the same SMS) or loses audiences (first consumer deletes
+the event others needed). Semantics decide, brands follow.
+
+```text
+Bad:  order event on a task queue -> SMS worker acks, restaurant never sees it
+Good: task queue for "send SMS" job; event log for OrderPlaced fact,
+      restaurant/delivery/SMS groups each at their own offset
+```
