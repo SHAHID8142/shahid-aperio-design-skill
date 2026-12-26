@@ -42,6 +42,21 @@ or let trial code in without a gate entry.
 **Why:** fallbacks and trials are temporary by definition; without
 a budget and an expiry they become permanent unowned code.
 
+## Native element map
+
+**Do:** modal = `<dialog>` + `showModal()`; FAQ =
+`<details>`/`<summary>`; search controls wrapped in `<search>`
+(landmark only, results outside); formats via `<picture>` with
+`<img>` fallback; cloned cards from `<template>`.
+
+**Don't:** div-soup recreations of any of these, `show()` when
+you need modal focus containment, or indexed content hidden
+inside `<template>` where no-JS readers never see it.
+
+**Why:** the platform elements ship backdrop, Esc, focus,
+landmark, format selection, and inert cloning already tested;
+recreations reintroduce the bugs they solved.
+
 ## Bad vs Good
 
 ```js

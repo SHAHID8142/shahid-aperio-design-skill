@@ -58,6 +58,22 @@ backend skills).
    because focus handling, keyboard behaviour, and accessibility
    semantics come built in and tested. Recreate only when a named
    requirement the native feature cannot meet is written down.
+   Element map before reaching for div soup: modal →
+   `<dialog>` opened with `showModal()` (backdrop, Esc-to-close,
+   and focus containment come built in; plain `show()` is
+   non-modal and traps nothing); FAQ/disclosure →
+   `<details>`/`<summary>` (zero-JS toggle, see
+   `tabs-and-disclosure`); search controls → `<search>` wrapping
+   the form/controls, never the results, so screen readers get a
+   search landmark (it performs no searching itself); format or
+   art-direction choice → `<picture>` with modern formats first
+   and a plain `<img>` fallback the browser selects between;
+   reusable JS-cloned markup → `<template>`, whose content stays
+   inert and unrendered until cloned, instead of HTML strings.
+   [Enhancement] Caveats the map must carry: content that must
+   work without JS or be indexed never lives only inside
+   `<template>`; `<details>` animation and find-in-page
+   behaviour vary, so verify in the target browsers (rule 8).
 4. **Feature-detect, never browser-sniff.** Gate with `@supports`,
    `CSS.supports()`, or `'feature' in object` checks at the point
    of use. User-agent strings, version tables copied into code,
@@ -93,6 +109,7 @@ backend skills).
 - [ ] Current platform guidance checked before any legacy workaround; source + date logged
 - [ ] Baseline status stated per adopted feature; target browsers named
 - [ ] Native element/API used, or the unmet requirement written down
+- [ ] Div-soup check: dialog/details/search/picture/template map considered before custom markup
 - [ ] Feature detection at point of use; no UA sniffing
 - [ ] Fallback under ~50 lines, tested, with a removal trigger
 - [ ] Origin trial (if any) declared in `.mwgrc`-style gate with expiry + owner + exit plan
@@ -126,6 +143,10 @@ backend skills).
    owner, and exit plan, and expiry is in the future.
 5. Oldest target browser run: feature path and fallback path both
    console-clean, keyboard/focus behaviour intact.
+6. Native-element audit: every modal/disclosure/search/image/
+   cloned-card in the diff uses the element map or names the
+   unmet requirement; no indexed/no-JS content hides in
+   `<template>`.
 
 ## Source
 
@@ -138,3 +159,8 @@ removal-trigger discipline are [Enhancement] SADS conventions.
 Necessity Test: distinct trigger (platform-feature choice), distinct
 verification (Baseline + feature-off test), distinct domain
 (browser capability lifecycle) — no existing skill covers it.
+Element map in rule 3 merged 2026-12-26 from Html Css Js
+Developers reel (posted 2026-12-25, caption + transcript read;
+dialog/details/search/picture/template), rewritten in own words;
+show-vs-showModal, template/SEO, and details-variance caveats are
+[Enhancement].
