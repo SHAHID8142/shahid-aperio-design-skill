@@ -104,3 +104,33 @@ or shard raises a provider limit.
 Bad:  default auth email sender in production, resets vanish at volume
 Good: custom SMTP/provider configured, delivery tested, quota alert set
 ```
+
+## Backpressure (Ananta Sahu reel)
+
+**Do:** bound every queue and concurrency pool; when full, slow or
+refuse producers with retry guidance and shed low-priority work first.
+**Don't:** unbounded queue absorbing a spike until memory/connections
+collapse and every request fails together.
+**Why:** a queue absorbs temporary bursts; sustained overload needs
+refusal, not storage.
+
+```text
+Bad:  queue.push(job) forever; backlog grows 30k/s until OOM
+Good: queue cap 10k; full -> 429/503 + Retry-After, shed low priority
+```
+
+## Replication (Ananta Sahu reel)
+
+**Do:** writes to primary, stale-tolerant reads to replicas, sync vs
+async chosen per data class; read-your-writes via primary routing or
+lag wait; failover fences the old primary.
+**Don't:** send every read to replicas and show users their own
+update missing; promote a replica while the old primary still
+accepts writes.
+**Why:** replication buys read scale and availability; lag and
+split-brain are its standing costs.
+
+```text
+Bad:  update profile -> read replica -> old name shown, user retries
+Good: update -> own reads hit primary until lag token passes
+```

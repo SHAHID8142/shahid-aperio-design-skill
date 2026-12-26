@@ -3,6 +3,8 @@
 ## Unreleased
 
 Post-v1.0.0 merges 2026-12-26 (counts unchanged, 8 installable + 131 source):
+- Backpressure/bounded queues/load shedding merged into `database-scaling-and-sharding` (Ananta Sahu reel).
+- Replication lag/failover into database-scaling-and-sharding (Ananta Sahu).
 monolith-first rule into fullstack-data-auth-contracts (JavaScript Mastery);
 native HTML element map into modern-web-platform (Html Css Js Developers);
 skill-per-repeated-job rule into agent-cost-control (Duncan Rogoff);

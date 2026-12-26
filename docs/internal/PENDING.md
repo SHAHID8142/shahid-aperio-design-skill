@@ -30,6 +30,12 @@ Example: youtube shorts link format
 
 ## Processed (Agent-Managed Log)
 
+- https://www.facebook.com/share/v/1G9KUdEZKF/ | MERGE database-scaling-and-sharding rule 16 (Ananta Sahu database replication/lag/failover, 2026-12-26)
+
+- https://www.facebook.com/share/r/1LHk4aRVk3/ | SKIP (janm_ux 3 Claude Skills list part 4; resource list only, no transferable rule, 2026-12-26)
+
+- https://www.facebook.com/share/v/1AQbm6Cgdt/ | MERGE database-scaling-and-sharding rule 15 (Ananta Sahu backpressure/bounded queues/load shedding, 2026-12-26)
+
 - https://www.facebook.com/share/v/1EE6z3dwYz/ | MERGE database-indexing-and-query-performance (PyRuntime flash-sale atomic stock decrement, 2026-12-26)
 
 - https://www.facebook.com/share/r/154QGSfY9dj/ | SKIP (Digii Bro five design websites resource list; no transferable rule, unverified sites not added to owner-curated reference list, 2026-12-26)

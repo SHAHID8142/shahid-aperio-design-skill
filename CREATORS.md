@@ -57,6 +57,7 @@ even when individual links work — that limit is noted per account.
 | Braxton Bruzzy | Facebook | https://facebook.com/profile.php?id=61576853289082 | Vibe-coding / web design / SEO reels | Individual links only so far | 2026-12-26 |
 | Digii Bro | Facebook | https://facebook.com/profile.php?id=61595720053829 | Web design resource / free tools reels | Individual links only so far | 2026-12-26 |
 | PyRuntime | Facebook | https://facebook.com/profile.php?id=61594752216826 | Backend / system-design shorts | Individual links only so far | 2026-12-26 |
+| Ananta Sahu | Facebook | https://facebook.com/Anant8598 | Backend system-design reels | Individual links only so far | 2026-12-26 |
 
 ## Owner accounts (saved collections)
 

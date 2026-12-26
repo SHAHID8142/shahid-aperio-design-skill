@@ -138,6 +138,37 @@ product does not need this skill's answer yet, only its ladder.
     rule 17, rules 11-12 above, `rest-api-design`, and Verify 6 —
     not duplicated here.
 
+15. **Bounded queues, backpressure, load shedding (Ananta Sahu
+    reel).** When producers outrun consumers, an unbounded queue
+    only delays failure: backlog grows until memory, connections, or
+    latency collapse everything. Cap every queue/concurrency pool;
+    when full, apply backpressure upstream (slow, defer, or refuse
+    with retry guidance) and shed low-priority work first instead of
+    letting all requests fail together. Scaling app instances does
+    not fix a downstream bottleneck (database, payment, provider) —
+    protect the slowest component. [Enhancement] Monitor queue
+    depth, consumer lag, latency, and error rate with alerts;
+    rejected work gets an honest fast error (429/503 + retry hint),
+    never a silent hang; priority classes are named before the
+    spike, not invented during it.
+
+16. **Replication mechanics: lag and failover are the price (Ananta
+    Sahu reel).** Writes go to the primary; replicas serve reads and
+    take over on failover. Synchronous replication waits for replica
+    acknowledgement before confirming a write — stronger consistency,
+    higher write latency, availability risk when the network splits.
+    Asynchronous confirms first and copies after — faster, but
+    replication lag means a replica can return stale data (profile
+    updated, replica still shows the old value). Choose per data
+    class, not globally. [Enhancement] Read-your-writes: after a
+    user writes, route their next reads to the primary (or wait for a
+    lag/LSN token) until replicas catch up; stale-tolerant reads
+    (catalogue, feeds) go to replicas. Failover must fence the old
+    primary so two databases never accept writes at once
+    (split-brain), and async failover can lose the last unreplicated
+    writes — name that loss window before launch, monitor lag with
+    alerts, and rehearse promotion in staging.
+
 ## Checklist
 
 - [ ] Saturation measured, not assumed; cheaper rungs tried and recorded [Enhancement]
@@ -151,6 +182,8 @@ product does not need this skill's answer yet, only its ladder.
 - [ ] Per-shard backup/restore, migrations, and alerts budgeted [Enhancement]
 - [ ] Connections pooled (mode matches prepared-statement use); pool/`max_connections`/`work_mem` budgeted; idle-in-transaction timeout set
 - [ ] No external call inside a transaction; consistent lock order; queues claim via SKIP LOCKED; singletons via advisory lock
+- [ ] Queues/concurrency bounded; backpressure + load shedding shed low-priority work; queue depth/lag alerted
+- [ ] Replication: sync/async chosen per data class; read-your-writes routed to primary until lag clears; failover fences old primary, loss window named, lag alerted
 - [ ] Provider quotas audited: real email service configured (not demo sender), realtime/API/storage limits named with upgrade path + alert
 - [ ] If partitioned: queries carry partition key; future partitions created ahead; retention = partition drop
 
@@ -189,6 +222,15 @@ product does not need this skill's answer yet, only its ladder.
    connections to the plan limit in staging and confirm the failure
    mode is a graceful message, not a crash.
 
+8. Flood staging past consumer capacity: queue stops at its cap,
+   low-priority work is shed with fast retryable errors, core path
+   stays up, and depth/lag alerts fire.
+
+9. In staging, write then immediately read via replica path: own
+   update visible (primary routing or lag wait); kill primary:
+   exactly one new primary accepts writes, old primary fenced,
+   lag/loss reported.
+
 ## Source
 
 Distilled from CodeCupps Facebook reel "System Design Part 16 - Database
@@ -202,9 +244,4 @@ does not argue for sharding early, and that guardrail is SADS's.
 Starred-repo audit merge 2026-12-25, own words: rules 11–13 from
 supabase/agent-skills `supabase-postgres-best-practices` (MIT, Copyright
 2026 Supabase; attributed, nothing copied verbatim).
-Merge 2026-12-26: rule 14 from Vibecodingiseasy Facebook reel
-(posted 2026-11-21, https://www.facebook.com/reel/2406972653169874/),
-caption + full transcript read via connector, on-screen text not
-separately read. Own words; the reel's "two emails an hour" figure is
-provider- and plan-specific, so the rule says verify current docs
-rather than copying the number as permanent.
+Merges 2026-12-26, caption + full transcript via connector, on-screen text not separately read, own words: rule 14 Vibecodingiseasy (posted 2026-11-21, https://www.facebook.com/reel/2406972653169874/; "two emails an hour" is provider/plan-specific, verify docs); rule 15 Ananta Sahu backpressure (posted 2026-12-18, https://www.facebook.com/reel/1173026441783013/); rule 16 Ananta Sahu replication (posted 2026-12-01, https://www.facebook.com/reel/1687623756050799/; transcript's second "synchronous" read as asynchronous from context).
