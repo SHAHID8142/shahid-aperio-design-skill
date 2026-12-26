@@ -30,6 +30,8 @@ Example: youtube shorts link format
 
 ## Processed (Agent-Managed Log)
 
+- https://www.facebook.com/share/r/1EYFQzw5Mg/ | MERGE icon-system rule 8 (Techinsixty PulsoIcon animated icons, promo claims verify-live, 2026-12-26)
+
 - https://www.facebook.com/share/r/1EMznFAHmz/ | MERGE orchestrator-first-run rule 12 (Muhammad Dastgeer structured brief role/context/task/format, 2026-12-26)
 
 - https://www.facebook.com/share/r/157kMMMJNBo/ | SKIP (janm_ux 3 tips UI with Claude; resource/skill list only, no transferable rule, 2026-12-26)

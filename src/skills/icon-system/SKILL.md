@@ -55,6 +55,18 @@ with reasons and examples — read
    few brand-critical glyphs makes a set feel owned. Keep the licence
    terms with the project and credit where the licence requires it.
 
+8. **Animated icons earn their motion.** If the set offers animated
+   variants (for example PulsoIcon-style outline/solid pairs), animate
+   only where motion carries meaning — state change, confirmation,
+   direction — triggered by hover, keyboard focus, or code, never
+   looping decoration across a toolbar. Ship a static variant as the
+   default/fallback, honour `prefers-reduced-motion`, and import icons
+   individually (tree-shaken) so a huge library never lands whole in
+   the bundle. Verify current licence, framework support, and counts
+   live before committing; promo figures are not facts.
+   [Enhancement] Animation must not shift layout or delay the action;
+   the icon is feedback, not a gate.
+
 - [Enhancement] Icon stroke token is tied to font-weight token so the match survives theme changes.
 
 **External audit additions (2026-12-20):**
@@ -69,6 +81,7 @@ with reasons and examples — read
 - [ ] Icon sizes from a small grid set, optically centred
 - [ ] Icon-only controls have accessible names; decorative icons hidden
 - [ ] Licence recorded with the project
+- [ ] Animated icons (if any): meaningful trigger, static fallback, reduced-motion honoured, individual imports
 
 ## Anti-patterns
 
@@ -78,12 +91,14 @@ with reasons and examples — read
 - Icons scaled to 17px, 19px, 23px wherever they happen to fit.
 - Icon-only buttons with no accessible name.
 - Shipping a set whose licence was never checked.
+- Every icon animating on hover, or looping with no state meaning.
 
 ## Verify
 
 1. Audit three screens: one icon family, one stroke logic, sizes only from the grid set (16/20/24)
 2. Tab through icon-only controls: every one announces an accessible name; decorative icons are `aria-hidden`
 3. Active states use filled variant consistently; licence/credit recorded in repo
+4. With reduced-motion on, animated icons render static; bundle contains only imported icons
 
 ## Source
 
@@ -92,4 +107,7 @@ in our own words; see `SOURCES.md` in the repo root. Library counts are
 approximate as stated in the source and must be re-verified before use.
 Size-grid, accessibility, state-style, and licence-recording guidance
 were added as enhancements under the owner's standing enhanced-version
-rule.
+rule. Animated-icon guidance merged 2026-12-26 from a Techinsixty
+reel (posted 2026-11-21, PulsoIcon promo; caption read, transcript
+fragment only, on-screen text not read) — library size/licence/framework
+claims treated as promo and flagged verify-live, not copied as fact.

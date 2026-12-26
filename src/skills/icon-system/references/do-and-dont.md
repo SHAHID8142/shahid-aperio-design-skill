@@ -111,3 +111,26 @@ choice will.
 **Don't:** Treat it as taste; if the check cannot be shown, it is not applied.
 
 **Why:** Adopted from the Impeccable/Hallmark/Unslop gap audit, rewritten measurably; credits in `SOURCES.md`.
+
+## Animated icons
+
+**Do:** Animate an icon only when the motion says something — a check
+drawing itself on save, a chevron rotating on expand — triggered by
+hover, focus, or code, with a static variant as default and
+`prefers-reduced-motion` respected. Import each icon individually so
+the bundle carries only what ships.
+
+**Don't:** Make every toolbar icon bounce on hover, loop decorative
+motion, or import a whole multi-thousand-icon library for twelve glyphs.
+
+**Why:** Motion everywhere is noise everywhere; one meaningful animation
+reads as feedback, thirty read as a toy. Reduced-motion and static
+fallbacks keep the meaning for users who opt out of movement.
+
+```tsx
+// Bad: whole library, always animating
+import * as Icons from 'animated-icons'
+// Good: one icon, static by default, animates on state change
+import { CheckIcon } from 'animated-icons/check'
+<CheckIcon animate={saved} />
+```
