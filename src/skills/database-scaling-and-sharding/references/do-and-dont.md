@@ -134,3 +134,21 @@ split-brain are its standing costs.
 Bad:  update profile -> read replica -> old name shown, user retries
 Good: update -> own reads hit primary until lag token passes
 ```
+
+## Single-writer partition (KodeKloud reel)
+
+**Do:** sequence arrivals for one contended resource, apply them on a
+single writer per partition, write each command to a durable log
+before applying, shard the resource to scale, publish outcomes as
+events.
+**Don't:** let parallel threads read shared state, decide, then write
+— both see the last unit and both sell it; or keep the only copy of
+state in RAM with no log to replay after a crash.
+**Why:** ordering plus one writer removes lock contention and
+double-sell races; the log makes in-memory speed recoverable. It is
+overkill where one atomic conditional update already serialises.
+
+```text
+Bad:  two threads read stock=10, both sell 10, stock=-10
+Good: sequencer orders claims, one writer applies, WAL replay rebuilds
+```

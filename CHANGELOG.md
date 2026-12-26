@@ -3,6 +3,7 @@
 ## Unreleased
 
 Post-v1.0.0 merges 2026-12-26 (counts unchanged, 8 installable + 131 source):
+- Single-writer contended partition + WAL replay merged into `database-scaling-and-sharding` rule 17 (KodeKloud reel).
 - Queue vs event-log consumption shape merged into `cicd-observability` rule 22 (Cookthecode reel).
 - Animated-icon discipline merged into `icon-system` rule 8 (Techinsixty reel, promo claims verify-live).
 - Structured brief (role/context/task/format, draft iteration) merged into `orchestrator-first-run` rule 12 (Muhammad Dastgeer reel).

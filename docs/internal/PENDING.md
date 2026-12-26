@@ -30,6 +30,8 @@ Example: youtube shorts link format
 
 ## Processed (Agent-Managed Log)
 
+- https://www.facebook.com/share/v/1AMi7Rgyha/ | MERGE database-scaling-and-sharding rule 17 (KodeKloud matching engine single-writer/WAL replay, 2026-12-26)
+
 - https://www.facebook.com/share/r/1AfwA95fwX/ | MERGE cicd-observability rule 22 (Cookthecode Kafka vs RabbitMQ queue vs event log, 2026-12-26)
 
 - https://www.facebook.com/share/r/1EYFQzw5Mg/ | MERGE icon-system rule 8 (Techinsixty PulsoIcon animated icons, promo claims verify-live, 2026-12-26)
