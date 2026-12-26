@@ -88,3 +88,19 @@ slow" but no index or shard fixes them.
 Bad:  BEGIN; SELECT ... FOR UPDATE; call payment API (3s); UPDATE; COMMIT;
 Good: call payment API; UPDATE ... WHERE status='pending' RETURNING *;
 ```
+
+## Provider quotas (Vibecodingiseasy reel)
+
+**Do:** before launch, list every managed-platform quota (auth email
+sender, realtime connections, API rate, storage/egress, AI tokens),
+its current limit, and the plan/alert that raises it; configure a real
+email service for auth mail.
+**Don't:** launch on the demo email sender and discover the rate limit
+when password resets stop arriving.
+**Why:** quota ceilings fail silently and look like app bugs; no index
+or shard raises a provider limit.
+
+```text
+Bad:  default auth email sender in production, resets vanish at volume
+Good: custom SMTP/provider configured, delivery tested, quota alert set
+```

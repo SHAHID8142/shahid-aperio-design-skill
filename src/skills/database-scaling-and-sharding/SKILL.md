@@ -122,6 +122,22 @@ product does not need this skill's answer yet, only its ladder.
     partitions ahead (job/alert), never by hand at midnight. This is
     still one database — it precedes sharding on the ladder (rule 1).
 
+14. **Provider quotas are ceilings too (Vibecodingiseasy reel).** A
+    managed platform's defaults are sized for demos, not launch: the
+    built-in auth email sender is heavily rate-limited (verify the
+    current limit in provider docs), so configure a real email
+    service/custom SMTP before real signups or password resets
+    silently stop arriving. Same audit for every quota the launch
+    hits first — realtime/websocket concurrent connections, API rate
+    limits, storage/egress, AI provider tokens: name the limit, the
+    plan that raises it, and the alert before it bites.
+    [Enhancement] The reel's other items (index searched columns,
+    fast RLS, pooler, kill N+1, paginate, cache shared reads, retry
+    with backoff, queue slow jobs, load test) are already owned by
+    `database-indexing-and-query-performance`, `backend-auth-rbac`
+    rule 17, rules 11-12 above, `rest-api-design`, and Verify 6 —
+    not duplicated here.
+
 ## Checklist
 
 - [ ] Saturation measured, not assumed; cheaper rungs tried and recorded [Enhancement]
@@ -135,6 +151,7 @@ product does not need this skill's answer yet, only its ladder.
 - [ ] Per-shard backup/restore, migrations, and alerts budgeted [Enhancement]
 - [ ] Connections pooled (mode matches prepared-statement use); pool/`max_connections`/`work_mem` budgeted; idle-in-transaction timeout set
 - [ ] No external call inside a transaction; consistent lock order; queues claim via SKIP LOCKED; singletons via advisory lock
+- [ ] Provider quotas audited: real email service configured (not demo sender), realtime/API/storage limits named with upgrade path + alert
 - [ ] If partitioned: queries carry partition key; future partitions created ahead; retention = partition drop
 
 ## Anti-patterns
@@ -167,6 +184,11 @@ product does not need this skill's answer yet, only its ladder.
    concurrently and never receive the same job; no transaction in
    `pg_stat_activity` sits idle-in-transaction holding locks.
 
+7. Send auth emails (signup, reset) through the production sender at
+   expected launch volume and confirm delivery; open realtime
+   connections to the plan limit in staging and confirm the failure
+   mode is a graceful message, not a crash.
+
 ## Source
 
 Distilled from CodeCupps Facebook reel "System Design Part 16 - Database
@@ -180,3 +202,9 @@ does not argue for sharding early, and that guardrail is SADS's.
 Starred-repo audit merge 2026-12-25, own words: rules 11–13 from
 supabase/agent-skills `supabase-postgres-best-practices` (MIT, Copyright
 2026 Supabase; attributed, nothing copied verbatim).
+Merge 2026-12-26: rule 14 from Vibecodingiseasy Facebook reel
+(posted 2026-11-21, https://www.facebook.com/reel/2406972653169874/),
+caption + full transcript read via connector, on-screen text not
+separately read. Own words; the reel's "two emails an hour" figure is
+provider- and plan-specific, so the rule says verify current docs
+rather than copying the number as permanent.

@@ -6,7 +6,10 @@ Post-v1.0.0 merges 2026-12-26 (counts unchanged, 8 installable + 131 source):
 monolith-first rule into fullstack-data-auth-contracts (JavaScript Mastery);
 native HTML element map into modern-web-platform (Html Css Js Developers);
 skill-per-repeated-job rule into agent-cost-control (Duncan Rogoff);
-visual-center lift into alignment-edges (Design Motion).
+visual-center lift into alignment-edges (Design Motion);
+provider-quota ceiling audit into database-scaling-and-sharding
+(Vibecodingiseasy);
+AI-website tell instances into unslop-audit (Braxton Bruzzy).
 Credits and read limits in SOURCES.md.
 Automated agent feedback protocol (owner rule 2026-12-26): conflict/
 stale/gap findings file one sanitised, deduped GitHub issue automatically

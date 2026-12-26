@@ -136,22 +136,24 @@ Detection: **G** = grep/code search, **V** = visual/screenshot,
 | 1 | Fake stats, testimonials, logos, ratings, unsourced "10x" | S1 | B: grep numbers/claims, trace each to owner material | Remove or source it; blank slot if missing (`honest-promotions`) |
 | 2 | Fake urgency: resetting countdown, invented stock/viewers | S1 | B: grep countdown/stock, reload test | Real deadline/stock or delete (`trust-and-ethics`) |
 | 3 | Lorem/placeholder/fake success shipped as real | S1 | G: `lorem`, `placeholder`, TODO copy in UI | Real content or labelled slot; honest states (`ship-safely`) |
-| 4 | Cream + orange default palette, one metallic headline word | S2 | V + G: palette literals vs brand tokens | Real brand colours/fonts first (`color-system`) |
+| 4 | Cream + orange default palette, one metallic or random italic headline word | S2 | V + G: palette literals vs brand tokens | Real brand colours/fonts first (`color-system`) |
 | 5 | Purple/blue gradient default, gradient text, glow, neon, glass decoration | S2 | G: `background-clip:text`, gradient/glow count | Flat or one deliberate gradient (`gradient-color`) |
-| 6 | Identical generic cards: same shadow/radius/padding, pastel icon tiles, 4-up feature grid | S2 | V: squint test; G: repeated card markup | Vary mass/composition; concrete content (`landing-hero-and-conversion`, `container-discipline`) |
+| 6 | Identical generic cards: same shadow/radius/padding, pastel icon tiles, coloured edge/accent bar on every card, 4-up feature grid | S2 | V: squint test; G: repeated card markup | Vary mass/composition; concrete content (`landing-hero-and-conversion`, `container-discipline`) |
 | 7 | Card under card under card (nested containers) | S2 | V + DOM depth; padding math at 375px | Flatten: spacing, dividers, type (`container-discipline`) |
-| 8 | Emoji/unicode glyphs as icons; emoji + bold + vague feature rows | S2 | G: emoji range in markup | One real icon set, `currentColor` (`icon-system`) |
+| 8 | Emoji/unicode glyphs as icons, sparkle glyph on every AI button; emoji + bold + vague feature rows | S2 | G: emoji range in markup | One real icon set, `currentColor` (`icon-system`) |
 | 9 | Filler copy: unlock/elevate/seamless, era openers, "not just X, it's Y", adjective triplets | S2 | G: word list from `content-design` rule 11 | Concrete claim, sourced number, or delete (`content-design`) |
 | 10 | Same generic CTA everywhere ("Get Started" × N) | S2 | G: count identical CTA labels | Verb + noun per action (`ux-microcopy-and-labels`) |
-| 11 | Template hero: inert eyebrow pill, big-number block, numbered markers without sequence, dead first-screen band | S2 | V: first-screen capture, word count | Fact-carrying label or none; real subject (`landing-hero-and-conversion`) |
+| 11 | Template hero: inert eyebrow pill, tiny uppercase label above every heading, fake "new"/"beta" badge, big-number block, numbered markers without sequence, dead first-screen band | S2 | V: first-screen capture, word count | Fact-carrying label or none; real subject (`landing-hero-and-conversion`) |
 | 12 | Drawn browser chrome, device frame with fake UI, baked text/logos in hero image | S2 | V: inspect captures | Real capture, one frame max, no baked text (`imagery-and-proof-slots`) |
 | 13 | Framework default palette/font; colour literals outside tokens | S2 | G: hex literals outside token block | Tokens from brand; loaded chosen font (`design-tokens`, `font-choice`) |
 | 14 | Same fingerprint as last builds (hero/cards/footer rhythm) | S2 | B: fingerprint log compare, shared axes > 3 of 6 | Diverge axes deliberately (`anti-template-rotation`) |
 | 15 | Perfect symmetric AI-clean surface on a brand/hero surface, no human layer | S3 | V: squint test | One material/texture system (`human-texture`) |
 | 16 | Signal inflation: every surface bordered + filled + shadowed + rounded | S3 | V + G: radius/shadow literal count | Earn every signal; flatten (`container-discipline`, `elevation-shadow-system`) |
-| 17 | Motion theatre: bounce/parallax in utility UI, stacked signature effects | S3 | B: effect count per page, reduced-motion check | One effect max, utility stays calm (`motion-and-microinteractions`, `image-code-treatments`) |
+| 17 | Motion theatre: bounce/parallax in utility UI, typewriter text with no job, stacked signature effects | S3 | B: effect count per page, reduced-motion check | One effect max, utility stays calm (`motion-and-microinteractions`, `image-code-treatments`) |
 | 18 | Dead-centre everything, centred body text, halves instead of thirds | S3 | V: alignment scan | Editorial composition where it fits (`rule-of-thirds-layout`, `alignment-edges`) |
 | 19 | Em dashes in every paragraph, triplet density, pill/badge clutter | S3 | G: density counts per page | Thin to density, not zero (`content-design`) |
+| 20 | Fake live status: blinking green dot / "all systems online" not wired to a real health source | S1 | B: trace the status value to its data source; break the service, watch it change | Wire to real health with stale/unknown state, or delete (`dashboard-overview`, `status-badges`) |
+| 21 | Arrow glyph on every button regardless of action | S3 | G: count arrow glyphs vs buttons | Arrow only where it means go/next/external; label carries the action (`button-rules`) |
 
 ## Checklist
 
@@ -189,6 +191,9 @@ owning skill; sources in `SOURCES.md`): `color-system` cream-orange
 tell (Will Francis reel), `content-design` AI-copy tells (Den Kravchu
 reel), `anti-template-rotation` dashboard fingerprint (Design Motion
 reel), external gap-audit upgrades U1–U60 (Impeccable/Hallmark/Unslop,
-credited in `SOURCES.md`). Severity weights, direction-preview rule,
+credited in `SOURCES.md`); concrete tell instances (arrow on every
+button, sparkle AI button, coloured card edge, fake live-status dot,
+typewriter text, random italic word) from Braxton Bruzzy reel
+2026-12-26, most of whose 15 signs were already rows 1/4/5/6/9/11/19. Severity weights, direction-preview rule,
 and before/after gate are [Enhancement] additions; no external text
 copied.

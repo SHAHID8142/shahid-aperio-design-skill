@@ -68,6 +68,22 @@ against a different surface than the one audited.
 **Why:** The gate is the only thing separating unslop from opinion.
 Same score, new colours = re-skin; say so plainly.
 
+## 6. Named tells are instances, not bans
+
+**Do:** Count concrete instances — arrow on every button, sparkle
+glyph on the AI button, coloured edge bar on every card, tiny
+uppercase label above every heading, typewriter text, one random
+italic headline word — and judge them by density and job. A fake
+live-status dot is different: if "all systems online" is not wired
+to a real health source, it is S1 dishonesty, not decoration.
+
+**Don't:** Ban arrows, italics, or uppercase labels outright, or
+keep a green status dot because it "looks alive" while nothing
+feeds it.
+
+**Why:** Each instance is fine with a job; the cluster with no job
+is the AI-made read. Fake status crosses from taste into lying.
+
 ## Bad vs Good
 
 **Bad:** Owner says "এটা slop, redesign করো". Agent swaps cream/orange
