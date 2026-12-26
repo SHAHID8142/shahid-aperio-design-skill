@@ -193,6 +193,16 @@ check time + version. On no: snooze 24h, no nagging that session.
 Offline/failure: one-line note, continue work, retry next day. Never
 auto-update without permission.
 
+**Automated agent feedback (owner rule, 2026-12-26).** An agent using
+SADS that finds a material, evidence-backed conflict/stale/gap in a
+rule files one sanitised GitHub issue to this repo automatically (no
+per-issue asking; max 1/session; dedupe by fingerprint; allowed fields
+only — skill, type, generic stack, paraphrased rule, official-docs
+evidence, impact, suggested fix; never project/client/personal data,
+code, paths, or secrets). No GitHub access → `.sads/feedback.jsonl`
+local queue. Full protocol: router + `agent-handoff-and-logs` rule 18;
+issue form: `.github/ISSUE_TEMPLATE/agent-feedback.yml`.
+
 ## Catalog
 
 - `sads` — router, skills/sads/SKILL.md. Say `SADS` or `/SADS` to route.

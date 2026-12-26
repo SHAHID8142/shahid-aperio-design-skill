@@ -19,6 +19,7 @@ Reference: [references/do-and-dont.md](references/do-and-dont.md).
 - Any change that other files describe: tokens/colours, names, prices,
   settings, routes, component behaviour (propagation, rule 12).
 - Long-term projects with growing LOG/DECISIONS (rules 13–15).
+- SADS rule conflict/stale/gap found while working (rule 18).
 
 **Do NOT use when:** a single-session, single-file fix with nothing to
 resume (the diff is the record); choosing build sequence/gates (use
@@ -119,51 +120,30 @@ multiplayer product features for end users (use
     entry stays tight; old sections archive by tier (rules 13–15),
     never deleted. If resuming requires reading an hour of prose, the
     system has failed — fix the record, don't blame the reader.
-12. **Change propagation: one change, every record, same chunk.** A change is not done
-    when the code changes; it is done when every place that *describes* it agrees. Same
-    chunk, before sign-off, update all that apply: code; token/theme source; design-
-    system docs (`DESIGN.md`, component preview/HTML, Storybook); README; BUILD-STATE;
-    LOG entry; DECISIONS if it was a choice (accent blue → red is a decision, record old
-    → new + why + who approved); screenshots/preview images; settings/CMS defaults;
-    tests/fixtures naming the old value. [Enhancement] Proof, not promise: grep the repo
-    for the old value in all its spellings (hex, rgb/hsl, token name, colour word, old
-    name/route/price) — **zero results** outside dated history (LOG/DECISIONS/archive
-    entries describing the past stay, they are history, not current truth) — and paste
-    the grep + result count into the log entry. Any hit in current docs/code = chunk not
-    done. Prevention beats grep: single-source values (tokens/settings file) and
-    *generate* docs/previews from that source where possible (see `design-tokens`); a
-    hand-copied value in docs is a stale doc waiting for its date. Gate/resume:
-    spot-grep 2–3 current values docs vs code; mismatch fixed + logged.
-13. **Hot / warm / cold tiers — the record has a reading budget.** [Enhancement] **Hot**
-    (read every resume, target ≤ ~2k tokens total): `docs/INDEX.md` (one-screen summary:
-    goal, current state, active decisions one line each, archive pointers, last-
-    compacted date), BUILD-STATE, HANDOFF, latest ~10 LOG entries. **Warm** (read on
-    need): current-quarter LOG/DECISIONS detail, component preview, roadmap. **Cold**
-    (read only when a question points there): `docs/archive/LOG-YYYY-Qn.md`,
-    `docs/archive/DECISIONS-YYYY.md`, old handoffs — full verbatim history, indexed from
-    INDEX, never loaded by default. Budgets: INDEX ≤ 80 lines, BUILD-STATE ≤ 100,
-    HANDOFF ≤ 80, hot LOG section ≤ 200 lines; a file over budget triggers compaction
-    (rule 14), not a longer read.
-14. **Compaction protocol — summarise closed work, archive verbatim, delete nothing.**
-    Trigger: LOG or DECISIONS over ~300 lines / ~4k tokens, or monthly/quarterly,
-    whichever first; run it as its own small chunk between gates, never mid-chunk.
-    Steps: (a) copy the closed period verbatim to `docs/archive/LOG-YYYY-Qn.md`
-    (decisions likewise); (b) replace it in the hot file with a compact summary block:
-    per closed chunk 1–3 lines (what, verdict, commit/evidence pointer, owner approval
-    date), per decision one line (date, decision, status active/superseded, archive
-    link); (c) update INDEX (state, active decisions, archive pointers, last-compacted
-    date); (d) log the compaction itself as an entry (what moved where, line counts
-    before/after). [Enhancement] Summaries keep load-bearing facts — decisions,
-    approvals, evidence pointers, open risks — and drop process narration; anything a
-    future agent might dispute stays reachable verbatim in cold. Compaction that deletes
-    is data loss with good manners.
-15. **Reading protocol — index first, archive on demand.** Resume reads hot only: INDEX
-    → BUILD-STATE → HANDOFF → latest LOG entries → active-decisions lines. Open
-    warm/cold only when the task or a pointer demands it (a decision's why, a chunk's
-    evidence, a regression's origin), and say which archive file was opened and why.
-    Never bulk-read `docs/archive/` "for context"; that re-creates the token burn
-    archiving exists to prevent. Same discipline as SADS loading: metadata/index first,
-    detail on need.
+12. **Change propagation: one change, every record, same chunk.** Update all that
+    apply before sign-off: code; token/theme source; design-system docs/preview;
+    README; BUILD-STATE; LOG; DECISIONS if a choice (old → new + why + approver);
+    screenshots; settings/CMS defaults; tests/fixtures naming the old value.
+    [Enhancement] Grep the old value in all spellings (hex, rgb/hsl, token, word,
+    name/route/price): **zero** in current code/docs (dated history exempt), proof
+    pasted in LOG. Single-source values and generate docs/previews (`design-tokens`);
+    hand-copied values go stale. Gate/resume: spot-grep 2–3 values docs vs code.
+13. **Hot / warm / cold tiers — reading budget.** [Enhancement] **Hot** (every
+    resume, ≤~2k tokens): `docs/INDEX.md` (≤80 lines: state, active decisions,
+    archive pointers, last-compacted), BUILD-STATE (≤100), HANDOFF (≤80), latest
+    ~10 LOG entries (hot section ≤200 lines). **Warm** (on need): current-quarter
+    LOG/DECISIONS, preview, roadmap. **Cold** (only when pointed to):
+    `docs/archive/LOG-YYYY-Qn.md`, `DECISIONS-YYYY.md`, old handoffs — verbatim,
+    indexed, never bulk-loaded. Over budget → compaction (rule 14).
+14. **Compaction — summarise closed work, archive verbatim, delete nothing.**
+    Trigger: LOG/DECISIONS >~300 lines/~4k tokens, or monthly/quarterly; own chunk
+    between gates. Copy closed period verbatim to cold archive; hot file keeps
+    1–3 lines per chunk (what/verdict/evidence/approval) and one line per decision
+    (date/decision/status/archive link); update INDEX; log counts before/after.
+    [Enhancement] Keep decisions, approvals, evidence, risks; drop narration.
+15. **Reading protocol — index first, archive on demand.** Resume: INDEX →
+    BUILD-STATE → HANDOFF → latest LOG → active decisions. Open warm/cold only
+    when task/pointer demands; name file + why. Never bulk-read `docs/archive/`.
 16. **Decision inbox + guided review chapters (plannotator merge).** Pending owner decisions live in one decision inbox (in HANDOFF/BUILD-STATE): each with options, recommendation/default, and what blocks on it — never scattered through chat. Large reviews are split into guided chapters (what changed / why / risk / how to verify), approved chapter by chapter, so the owner never faces one giant undifferentiated diff or report.
 17. **Cited repo wiki (optional warm layer, never authority).**
     Large repos may add a small concept wiki (component/workflow/
@@ -175,7 +155,22 @@ multiplayer product features for end users (use
     claim; stale/thin stated plainly. Update only diff-mapped
     concepts; doctor checks links/citations/staleness. Hooks
     remind only. Small repos: records suffice. Ref detail.
-18. **Anti-patterns — refuse these shapes.** See `## Anti-patterns` below.
+18. **Automated SADS feedback — file the gap, leak nothing (owner rule
+    2026-12-26).** A material, evidence-backed conflict (SADS rule vs current
+    official docs/best practice/stack change), stale rule, or missing needed
+    rule found during SADS work is filed automatically — no per-issue asking;
+    preference/one-off/unverified findings are not. Follow the higher authority
+    now, collect the finding, file at task/chunk end to
+    `SHAHID8142/shahid-aperio-design-skill`: max 1 issue/session, related
+    findings batched, open+closed duplicate search by fingerprint first.
+    Allowed only: skill slug, type, generic stack/version, paraphrased rule,
+    official-docs evidence, generic impact, suggested fix. Never personal/
+    client/project names, code, paths, private URLs, logs, data, or secrets;
+    uncertain sanitisation = do not file. No GitHub access, duplicate, or cap
+    reached → append the sanitised record to `.sads/feedback.jsonl` and report.
+    Never ask/store tokens or bypass approval; `agent-feedback: off` in the
+    project SADS block opts out. Template/schema: reference.
+19. **Anti-patterns — refuse these shapes.** See `## Anti-patterns` below.
 ## Handoff packet format
 
 ```text
@@ -209,7 +204,8 @@ Sign-off: <agent, date, verdict good/not good/why, untested list>
       log/decisions); old-value grep = 0 current, proof in LOG
 - [ ] Hot tier in budget; compaction on threshold; archive verbatim
 - [ ] Resume read hot only; archive opened on demand, named, justified
-- [ ] Decision inbox current; large reviews chaptered; wiki (if any) cited, doctor-clean, never cited over source
+- [ ] Decision inbox current; large reviews chaptered; wiki cited, never over source
+- [ ] Feedback filed/queued once, deduped, sanitised; no project data in issue/queue
 
 ## Anti-patterns
 
@@ -217,7 +213,8 @@ Sign-off: <agent, date, verdict good/not good/why, untested list>
 - Log edited to look cleaner; "done" signed without evidence; approval assumed from silence.
 - Two agents editing one chunk; resume restarting from the brief, re-asking answered questions.
 - Decisions living only in chat; secrets pasted into the record "for convenience".
-- Value changed in code, docs updated "later", old value still greppable; compaction deleting instead of archiving.
+- Value changed in code, docs updated "later"; compaction deleting instead of archiving.
+- Feedback issue with project/client detail, code, paths, or secrets; duplicate/spam filing; asking owner per issue despite standing rule.
 
 ## Verify
 
@@ -229,10 +226,12 @@ Sign-off: <agent, date, verdict good/not good/why, untested list>
 6. Propagation test: pick the last value change (accent/name/price); grep old value across code + current docs + preview: zero hits outside dated history; new value present in token source, docs, and preview; DECISIONS records old → new.
 7. Inbox test: every pending owner decision is in the inbox with options/default/blocker; last large review was chaptered, not one blob.
 8. Budget test: INDEX + BUILD-STATE + HANDOFF + latest LOG entries read in one sitting (~2k tokens); archives exist for closed periods, linked from INDEX, verbatim; nothing deleted.
-9. Wiki test: every concept claim cites source+commit, task brief cites pages+files, stale page flagged; no claim rests on wiki alone.
+9. Wiki test: claims cite source+commit; stale flagged; none rests on wiki alone.
+10. Feedback test: seeded conflict yields one sanitised, deduped issue or local queue record; seeded secret/project name blocks filing.
 
 ## Source
 
 Owner request 2026-12-25: log/handoff/sign-off continuity, propagation, hot/warm/cold archiving; specifics [Enhancement].
 plannotator merge 2026-12-25, own words: decision inbox + guided chapters rule 16; licence unstated in brief, nothing copied.
-Karpathy audit 2026-12-25, own words: jokim1/karpathy-skills @55b9f0a (MIT, Joseph Kim) cited repo-wiki merged as rule 17 (helper/manifest/hook machinery not adopted; SADS record files stay canonical).
+Karpathy audit 2026-12-25 (MIT): cited repo-wiki rule 17, own words.
+Owner request 2026-12-26: automated agent feedback rule 18; guardrails [Enhancement].

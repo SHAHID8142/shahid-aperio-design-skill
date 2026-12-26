@@ -8,6 +8,11 @@ native HTML element map into modern-web-platform (Html Css Js Developers);
 skill-per-repeated-job rule into agent-cost-control (Duncan Rogoff);
 visual-center lift into alignment-edges (Design Motion).
 Credits and read limits in SOURCES.md.
+Automated agent feedback protocol (owner rule 2026-12-26): conflict/
+stale/gap findings file one sanitised, deduped GitHub issue automatically
+(max 1/session, no project/client/personal data, code, paths, or secrets;
+local `.sads/feedback.jsonl` queue fallback) — router + agent-handoff-
+and-logs rule 18 + dispatcher template + issue form. Counts unchanged.
 
 ## v1.0.0 — 2026-12-26 (8 installable + 131 source)
 

@@ -88,6 +88,7 @@ law, data safety.
 | **Deterministic gates** | Zero-dependency Node scripts; exit codes are the contract, not the agent's opinion |
 | **Memory that persists** | Canonical `AGENTS.md` SADS block, one-line pointers for other harnesses, max 10 Do-Not-Repeat rules |
 | **Self-update** | Daily check, summary of what changed, your permission first — never auto, never mid-task |
+| **Agent feedback** | Rule conflict/stale/gap found in the field → one sanitised, deduped GitHub issue filed automatically (no project data, max 1/session); local queue when offline |
 | **Harness-agnostic** | Plain `SKILL.md` folders; Claude Code, Codex, Gemini CLI, Antigravity, OpenCode, any skills host |
 
 ## Who it's for
