@@ -127,6 +127,22 @@ budget); project money/billing screens (use `billing-page`,
    context so the current task sits last (recency). Conflicting
    context is surfaced, never silently resolved by picking one.
 
+12. **Skill per repeated job, not agent per job.** A weekly
+   repeated job gets one skill folder (instructions, scripts,
+   examples) on the existing agent before any new agent/persona
+   is built. Author it in order: (a) write what done looks like
+   first, checkable, so the agent self-checks before the owner
+   sees output; (b) interview the person who does the job on how
+   they actually do it, and save that plus their best past
+   examples into the skill; (c) when a run gets something wrong,
+   fix the line in the skill, not just the chat — the correction
+   must reach every future run. [Enhancement] A separate agent
+   is justified only by isolation, different permissions, or
+   true parallelism, named explicitly; examples saved into a
+   skill are sanitised (no client/personal data, no secrets),
+   and a skill edit is versioned and re-tested on one past
+   example before it governs live work.
+
 ## Checklist
 
 - [ ] Instructions split into triggered micro-units; only matched units load
@@ -140,6 +156,7 @@ budget); project money/billing screens (use `billing-page`,
 - [ ] No gate/verification cut in the name of savings
 - [ ] Instruction files audited: coverage vs quality separate, cuts reader-tier tagged, report before edits
 
+- Repeated job = one skill (done-definition, interview, examples); errors fixed in the skill, not only chat
 - Context packed selectively (section/error line, not whole dump); compaction before limit; conflicts surfaced
 
 ## Anti-patterns
@@ -154,6 +171,7 @@ budget); project money/billing screens (use `billing-page`,
   fix-up rounds nobody counted.
 - Dozens of identical tool round trips, each re-sending full
   history and schemas, when one loop program would do.
+- A new agent/persona per repeated job when a skill folder on the existing agent would carry it; corrections repeated in chat that never reach the skill.
 - Instruction monolith: generic advice, stale state, contradictions, exhaustive catalogs replayed every turn; frontier-only trim applied to a shared file.
 
 ## Verify
@@ -180,6 +198,10 @@ budget); project money/billing screens (use `billing-page`,
    and exact failing lines only; a seeded spec-vs-code conflict is
    surfaced as a question, not silently picked.
 
+9. Skill-per-job test: a repeated-job fixture produces one skill
+   with a checkable done-definition and sanitised examples; a
+   seeded error is fixed in the skill and the re-run passes.
+
 ## Source
 
 Starred-repo audit, 2026-12-25: Microsoft's TokenEconomizer
@@ -201,3 +223,8 @@ domain (token/tool economics) — router budget alone does not
 cover it.
 Addy Osmani `agent-skills` re-audit 2026-12-25 @702dac3 (MIT,
 attributed; own words, nothing copied): merged rule above.
+Duncan Rogoff reel (posted 2026-12-26, caption+transcript read)
+merged 2026-12-26: skill-per-job authoring (rule 12). The reel's
+claim about Anthropic engineers' internal workflow is secondhand
+and unverified here — the method stands on its own, the claim is
+not copied as fact; comment-bait prompt offer not merged.

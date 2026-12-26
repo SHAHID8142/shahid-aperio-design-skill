@@ -96,3 +96,15 @@ later decision in the session.
 Bad:  entire 5,000-word spec + 500-line test output for one failure
 Good: auth section + the one failing assertion line + open decision
 ```
+
+## Skill per repeated job
+
+**Do:** one skill folder per repeated job on the existing agent; write the checkable done-definition first, interview the job's owner, save sanitised best examples; fix errors in the skill so future runs inherit the correction, then re-test on a past example.
+**Don't:** spin up a new agent/persona per job, or correct the same mistake in chat every run.
+**Why:** a skill is cheaper to load, version, and fix than an agent; chat corrections evaporate, skill lines persist.
+
+```text
+Bad:  new "report agent" persona; owner re-explains format weekly
+Good: report skill: done = 1 page, 3 sections, totals match source;
+      2 sanitised past reports attached; format fix edited into skill
+```

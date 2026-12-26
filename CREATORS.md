@@ -48,6 +48,7 @@ even when individual links work — that limit is noted per account.
 | NextGOC | Facebook | https://facebook.com/profile.php?id=61597597967727 | UI rules / web design reels | Individual links only so far | 2026-12-25 |
 
 | JavaScript Mastery | Facebook | https://facebook.com/javascriptmastery | Web development basics / architecture reels | Individual links only so far | 2026-12-26 |
+| Duncan Rogoff | Facebook | https://facebook.com/profile.php?id=61572336116493 | AI agents / Claude skills workflow reels | Individual links only so far | 2026-12-26 |
 | Deploy Skool | Facebook | https://facebook.com/profile.php?id=61594916625323 | DevOps/CI-CD/system-design reels | Individual links only so far | 2026-12-25 |
 
 ## Owner accounts (saved collections)
