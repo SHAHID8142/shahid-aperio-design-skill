@@ -8,7 +8,8 @@ native HTML element map into modern-web-platform (Html Css Js Developers);
 skill-per-repeated-job rule into agent-cost-control (Duncan Rogoff);
 HorizonX assets reel SKIP, already in component-reference list (Marcelo Design X);
 must-know sites list reel SKIP, resource list only (janm_ux);
-icon libraries reel SKIP, duplicate of icon-system source (Design Motion).
+icon libraries reel SKIP, duplicate of icon-system source (Design Motion);
+app design inspiration platforms reel SKIP, caption-only resource teaser (Aminul Islam).
 Credits and read limits in SOURCES.md.
 
 ## v1.0.0 — 2026-12-26 (8 installable + 131 source)

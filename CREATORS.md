@@ -52,6 +52,7 @@ even when individual links work — that limit is noted per account.
 | janm_ux | Facebook | https://facebook.com/janmuxui | UX/UI design resource reels | Individual links only so far | 2026-12-26 |
 | Duncan Rogoff | Facebook | https://facebook.com/profile.php?id=61572336116493 | AI agents / Claude skills workflow reels | Individual links only so far | 2026-12-26 |
 | Deploy Skool | Facebook | https://facebook.com/profile.php?id=61594916625323 | DevOps/CI-CD/system-design reels | Individual links only so far | 2026-12-25 |
+| Aminul Islam | Facebook | https://facebook.com/uiaminul.co | Mobile app design inspiration / UI resource reels | Individual links only so far | 2026-12-26 |
 
 ## Owner accounts (saved collections)
 

@@ -30,6 +30,8 @@ Example: youtube shorts link format
 
 ## Processed (Agent-Managed Log)
 
+- https://www.facebook.com/share/r/1AJ2wqU4rX/ | SKIP (Aminul Islam app design inspiration platforms; caption-only resource teaser, no transferable rule, 2026-12-26)
+
 - https://www.facebook.com/share/r/1LZx3hv15p/ | SKIP (Design Motion icon libraries; duplicate of icon-system source 2026-12-19, 2026-12-26)
 
 - https://www.facebook.com/share/r/1AJuvxnShx/ | SKIP (janm_ux must-know sites list; resource list, no transferable rule, 2026-12-26)
