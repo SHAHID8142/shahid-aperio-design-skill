@@ -46,3 +46,14 @@ Fire the same keyed request twice at once: exactly one provider charge, both res
 ## Screen-side companions
 
 Checkout screens: `cart-and-checkout-flow`. Subscription/billing page: `billing-page`. Balances and transaction display: `money-screens`. Bundle/API hardening: `app-security-hardening`.
+
+## Gateway selection
+
+**Do:** price flat-fee vs percentage-MDR gateways at your real order values (small orders favour percentage, large favour flat; include tax on fees), confirm the methods your customers actually use are supported, start KYC/live activation early, and prove the full flow in test mode before live keys.
+
+**Don't:** pick a gateway from a reel/ad fee claim — affiliate promotions quote best-case numbers that go stale; verify pricing, limits, and settlement in the provider's own docs.
+
+```text
+Bad:  "₹5 flat!" -> integrate -> customers want cards, gateway is UPI-only; KYC pending at launch
+Good: cost table at min/avg/max order + method coverage + KYC started + test-mode checkout proven
+```

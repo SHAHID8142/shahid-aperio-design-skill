@@ -59,6 +59,8 @@ even when individual links work — that limit is noted per account.
 | PyRuntime | Facebook | https://facebook.com/profile.php?id=61594752216826 | Backend / system-design shorts | Individual links only so far | 2026-12-26 |
 | Ananta Sahu | Facebook | https://facebook.com/Anant8598 | Backend system-design reels | Individual links only so far | 2026-12-26 |
 
+| how2windows | Facebook | https://facebook.com/How2Windows | Web/payment integration reels (Hindi) | Individual links only so far | 2026-12-26 |
+
 ## Owner accounts (saved collections)
 
 - Owner's second Facebook account holds saved reels/collections

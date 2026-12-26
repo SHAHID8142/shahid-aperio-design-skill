@@ -37,7 +37,8 @@ with reasons and examples — read
 11. **Verify and dedupe every webhook before appending.** Check the signature, then record the provider's event ID; an event ID already in the ledger is acknowledged and ignored, because providers retry deliveries and duplicates must not double-append state.
 12. **[Enhancement] Bound webhook replay and disorder.** Reject signatures outside a short timestamp window so captured webhooks cannot be replayed later, and handle out-of-order events (a refund event arriving before capture) by ordering on provider timestamps/state rules instead of arrival order.
 13. **[Enhancement] Reconcile on a schedule.** A periodic job compares ledger totals and states against the provider's records and flags mismatches for a human. Idempotency and webhooks reduce drift; reconciliation is how you find what still slipped through.
-14. **Do not promise flawless.** These mechanics make duplicate charges and lost history structurally hard; they do not make payments error-proof. Keep the pending, failed, and dispute paths designed and honest (see `error-and-recovery-states`).
+14. **Choose the gateway on total cost and coverage, not the headline fee.** Compare flat per-transaction fees against percentage MDR at your real average order value — a flat fee wins on large orders and loses on small ones, and taxes on the fee change the maths. Check which payment methods it actually supports (a UPI-only gateway cannot take cards or EMI), settlement timing, and what live activation needs (KYC/business documents take lead time — start before launch week). Verify current pricing and limits in the provider's own docs; reel/ad fee figures are marketing, often affiliate-paid, and go stale. Build and test in the provider's test/sandbox mode first, where no real money moves, then switch keys for live. [Enhancement: settlement timing and docs-verification emphasis]
+15. **Do not promise flawless.** These mechanics make duplicate charges and lost history structurally hard; they do not make payments error-proof. Keep the pending, failed, and dispute paths designed and honest (see `error-and-recovery-states`).
 
 ## Checklist
 
@@ -49,6 +50,7 @@ with reasons and examples — read
 - [ ] Ledger append-only: one immutable row per state change, no status overwrites
 - [ ] Webhooks signature-verified, event IDs deduped, replay window enforced [Enhancement]
 - [ ] Reconciliation job compares ledger against provider records [Enhancement]
+- [ ] Gateway chosen on total cost at real order value + method coverage; KYC/live activation started early; test mode proven before live keys
 
 ## Anti-patterns
 
@@ -67,7 +69,10 @@ with reasons and examples — read
 4. Replay a captured webhook and deliver the same event twice: signature window rejects the stale replay, duplicate event ID appends nothing [Enhancement].
 5. Walk one payment through authorize → capture → refund: three ledger rows, none edited, derived status correct at each step.
 6. Run reconciliation against provider records with one planted mismatch: the job flags exactly that payment [Enhancement].
+7. Price the gateway at your smallest, average, and largest order against the alternative: the cheaper one at your real mix is chosen, and a full test-mode checkout settles before any live key is used.
 
 ## Source
 
 Distilled from KodeKloud Facebook reel (posted 2026-05-27, https://www.facebook.com/reel/2217862142359829/), read 2026-12-24 from caption and media summary only — no transcript was available, so detail beyond those is not claimed as the source's. The source's "flawless" framing is an overclaim and is not repeated. Rewritten in own words; standards additions (key scoping/expiry, payload-mismatch rejection, atomic insert, in-flight handling, replay window, out-of-order events, reconciliation, server-enforcement emphasis) marked [Enhancement].
+
+Merged 2026-12-26 from how2windows Facebook reel (posted 2026-12-23, https://www.facebook.com/reel/1182797884333892/), caption + full transcript read via connector; on-screen text not separately read. The reel is a disclosed ad/affiliate promotion for one UPI gateway; its specific fee figures are not copied as fact — rule 14 keeps only the transferable selection method (flat vs percentage cost at real order value, method coverage, KYC lead time, test mode first) and requires verifying current provider docs.

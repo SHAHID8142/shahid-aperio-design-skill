@@ -30,6 +30,8 @@ Example: youtube shorts link format
 
 ## Processed (Agent-Managed Log)
 
+- https://www.facebook.com/share/r/1K5mU2FSM2/ | MERGE payment-idempotency-and-ledger rule 14 (how2windows UPI gateway ad; total-cost selection/KYC/test mode, fee figures not copied, 2026-12-26)
+
 - https://www.facebook.com/share/v/1G9KUdEZKF/ | MERGE database-scaling-and-sharding rule 16 (Ananta Sahu database replication/lag/failover, 2026-12-26)
 
 - https://www.facebook.com/share/r/1LHk4aRVk3/ | SKIP (janm_ux 3 Claude Skills list part 4; resource list only, no transferable rule, 2026-12-26)
