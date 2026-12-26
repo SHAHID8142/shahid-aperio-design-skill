@@ -1,7 +1,7 @@
 # Tracked Source Creators
 
 Creators the owner follows for design/development reels and shorts
-(33 tracked rows at 2026-12-25, plus the owner's saved collections below).
+(34 tracked rows at 2026-12-26, plus the owner's saved collections below).
 When checking for the latest videos, work from this list; add new creators
 here as the owner provides them. Sweep rule (owner, 2026-12-24): go
 through tracked creators without manual links, extract UI/UX plus
@@ -47,6 +47,7 @@ even when individual links work — that limit is noted per account.
 | Artem Techman | Facebook | https://facebook.com/profile.php?id=61592622634077 | AI engineering / vibe-coding process reels | Individual links only so far | 2026-12-25 |
 | NextGOC | Facebook | https://facebook.com/profile.php?id=61597597967727 | UI rules / web design reels | Individual links only so far | 2026-12-25 |
 
+| JavaScript Mastery | Facebook | https://facebook.com/javascriptmastery | Web development basics / architecture reels | Individual links only so far | 2026-12-26 |
 | Deploy Skool | Facebook | https://facebook.com/profile.php?id=61594916625323 | DevOps/CI-CD/system-design reels | Individual links only so far | 2026-12-25 |
 
 ## Owner accounts (saved collections)

@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased — current state 2026-12-26 (8 installable + 131 source)
+## v1.0.0 — 2026-12-26 (8 installable + 131 source)
 
 OpenScreen reference 2026-12-26 (getopenscreen/openscreen @8ac7801,
 MIT, verified live): product-demo-media merged into
@@ -57,12 +57,6 @@ reuse ladder + shortcut record (verification reference),
 load-assumed case-proven review (ai-code-review rule 13).
 Counts unchanged (139 folders, merges only).
 
-> The v1.0.0 notes below describe the 59-skill state of 2026-12-20 and are
-> **stale** against the current library. They are kept as the historical
-> release text; whether to update them in place or publish a v1.1.0 entry
-> is the owner's decision. No new GitHub Release has been published from
-> this entry.
-
 Current library: **139 skill folders = 1 router (`sads`) + 131 sub-skills + 7 umbrella packs**,
 tiers 0–4 (Process 12 / Foundations 37 / Components & Interactions 26 /
 Screens, States & Flows 37 / Whole-Builds & Backend Systems 19),
@@ -88,16 +82,12 @@ packs (`sads-process`, `sads-foundations`, `sads-components`,
 `sads-flows`, `sads-backend`, `sads-nonweb`, `sads-qa-ship`) partition
 the sub-skills exactly once (126 since live-steer), member rules copied into pack
 references by `scripts/build-umbrellas.py` and sync-verified by the
-checker, so umbrella install (router + packs, 8 headers, ~250
-tokens/turn) is self-contained alongside granular install (router +
-131 sub-skills, 132 headers, ~4.5k tokens/turn); canonical sub-skills
-unchanged. Also: deterministic `<sads-skill-dir>` resolver snippet in
+checker, so the single supported install `npx skills add SHAHID8142/shahid-aperio-design-skill -g -y` (router + packs, 8 headers, ~250 tokens/turn) is self-contained; canonical sub-skills unchanged. Also: deterministic `<sads-skill-dir>` resolver snippet in
 the router, `/_preview` production guard (404 + noindex) enforced by
 the Ship gate including built-output leaks, and multi-harness memory
-pointer lines to canonical `AGENTS.md`. Install/update commands: see
-README (choose one mode; no-filter install takes all 139 folders). `/SADS live` live-steer (owner request, explicitly not variant generation): zero-dependency `sads-steer.mjs` localhost overlay for plain HTML + Vite dev — owner clicks element/section, writes Bangla/plain instruction (fix/add-above/add-below/remove/replace/style), append-only `.sads/steer.jsonl` queue open→claimed→replied→resolved; dev-only, token-guarded, CSP never weakened. `human-copywriting-seo` added from owner's audited Natural Human Writing file (English+Bangla, honest SEO layer added). Five owner-collected files audited 2026-12-25 (two SEO, QA prompt, universal checklist, security prompts): only concrete non-duplicates merged into seo-build/web-performance-budget/verification-gates/testing-qa-automation/accessibility-audit/app-security-hardening/privacy-consent/backend-auth-rbac/rest-api-design/ship-safely; false claims (SEO score/90-second crawl/ranking estimates, Lighthouse gates, env fallback secrets, blanket headers, fixed IP rate limits) rejected and recorded in SOURCES.md. No new skill (Necessity Test). Starred-repo audit 2026-12-25: four NEW skills passing the Necessity Test — `modern-web-platform` (Tier 1; GoogleChrome modern-web-guidance, Apache-2.0/CC-BY pointer), `diagram-design` (Tier 1; cathrynlavery, MIT), `security-audit-workflow` (Tier 0; Cloudflare, MIT), `agent-cost-control` (Tier 0; Microsoft TokenEconomizer, MIT) — plus own-words merges: unlazy + graphify into `verification-gates`; emil break-UI, mobile persona matrix, chrome-devtools into `testing-qa-automation` (emil interrupt/layout-shift also into motion); mattpocock grill/glossary/ADR into `orchestrator-first-run`; plannotator into `agent-handoff-and-logs`; OpenWA into `backend-auth-rbac`; claude-seo (INP not FID, honest GEO, programmatic safeguards; llms.txt not a ranking factor) into `seo-build`. Library 127 → 131 sub-skills, 135 → 139 folders; umbrella packs regenerated.
+pointer lines to canonical `AGENTS.md`. Install: `npx skills add SHAHID8142/shahid-aperio-design-skill -g -y` (8 headers). Update: `npx skills update -g --source SHAHID8142/shahid-aperio-design-skill -y`. `/SADS live` live-steer (owner request, explicitly not variant generation): zero-dependency `sads-steer.mjs` localhost overlay for plain HTML + Vite dev — owner clicks element/section, writes Bangla/plain instruction (fix/add-above/add-below/remove/replace/style), append-only `.sads/steer.jsonl` queue open→claimed→replied→resolved; dev-only, token-guarded, CSP never weakened. `human-copywriting-seo` added from owner's audited Natural Human Writing file (English+Bangla, honest SEO layer added). Five owner-collected files audited 2026-12-25 (two SEO, QA prompt, universal checklist, security prompts): only concrete non-duplicates merged into seo-build/web-performance-budget/verification-gates/testing-qa-automation/accessibility-audit/app-security-hardening/privacy-consent/backend-auth-rbac/rest-api-design/ship-safely; false claims (SEO score/90-second crawl/ranking estimates, Lighthouse gates, env fallback secrets, blanket headers, fixed IP rate limits) rejected and recorded in SOURCES.md. No new skill (Necessity Test). Starred-repo audit 2026-12-25: four NEW skills passing the Necessity Test — `modern-web-platform` (Tier 1; GoogleChrome modern-web-guidance, Apache-2.0/CC-BY pointer), `diagram-design` (Tier 1; cathrynlavery, MIT), `security-audit-workflow` (Tier 0; Cloudflare, MIT), `agent-cost-control` (Tier 0; Microsoft TokenEconomizer, MIT) — plus own-words merges: unlazy + graphify into `verification-gates`; emil break-UI, mobile persona matrix, chrome-devtools into `testing-qa-automation` (emil interrupt/layout-shift also into motion); mattpocock grill/glossary/ADR into `orchestrator-first-run`; plannotator into `agent-handoff-and-logs`; OpenWA into `backend-auth-rbac`; claude-seo (INP not FID, honest GEO, programmatic safeguards; llms.txt not a ranking factor) into `seo-build`. Library 127 → 131 sub-skills, 135 → 139 folders; umbrella packs regenerated.
 
-## v1.0.0: Initial Public Release (59 Skills + SADS Router) — 2026-12-20
+## Pre-release draft (59 skills) — 2026-12-20, never published as a GitHub Release
 
 The first stable release of **Shahid Aperio Design Skill (`SADS`)**, a modular library of **59 UI/UX agent skills** (1 umbrella router + 58 sub-skills) built to give AI coding agents concrete, testable interface rules across marketing sites, SaaS apps, e-commerce storefronts, and printable documents.
 

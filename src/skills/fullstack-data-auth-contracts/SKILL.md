@@ -110,7 +110,20 @@ writing migrations for an agreed schema (use
     duplicate. A contract with no failing test when violated is a
     comment. Tests land with the first chunk that implements each
     rule, not at Ship.
-11. **Changing the contract is a Pivot.** New role, new state,
+11. **Architecture shape is a contract decision: monolith first.**
+    Default to one deployable application (a modular monolith:
+    clear internal module boundaries, one database) until a named,
+    measured problem forces a split. Split into separate services
+    only when at least one is proven, not predicted: a part must
+    scale or deploy independently, teams genuinely block each
+    other's releases, or a part needs a different runtime/compliance
+    boundary. Growth alone is not that proof. [Enhancement] Record
+    the decision and its trigger in the contract ("monolith until
+    X"); extracting a service later is a Pivot with its own
+    communication, deployment, monitoring, and data-consistency
+    costs named up front — see `saga-distributed-workflows` for
+    what distributed transactions then demand.
+12. **Changing the contract is a Pivot.** New role, new state,
     schema change after lock: stop, update `docs/CONTRACT.md` +
     `docs/PROJECT.md` + `docs/BUILD-STATE.md`, list impacted chunks,
     migrations, and screens, owner approves, then code. Silent
@@ -135,6 +148,8 @@ writing migrations for an agreed schema (use
 - Tenant isolation "added later"; queries without an owner scope.
 - Contract living in chat; chunk four quietly redefines chunk one.
 - Export endpoint with weaker permissions than the screen it exports.
+- Microservices chosen for fashion or predicted scale, paying
+  distributed-system costs before any measured need exists.
 - Paid/terminal records editable because no transition table exists.
 
 ## Verify
@@ -149,6 +164,8 @@ writing migrations for an agreed schema (use
    record, one charge.
 5. Contract version in BUILD-STATE matches `docs/CONTRACT.md`; last
    change shows a Pivot entry with impact list.
+6. Architecture decision names its split trigger; if services exist,
+   each one points at the measured problem it solved, not a forecast.
 
 ## Source
 
@@ -158,3 +175,7 @@ broke when data rules arrived late. Standards-based specifics
 (deny-by-default matrix, tenant scoping, idempotency, contract tests)
 marked [Enhancement]; enforcement mechanics live in
 `backend-auth-rbac` and `database-schema-migrations`.
+Architecture-shape rule merged 2026-12-26 from JavaScript Mastery
+reel (monolith vs microservices, posted 2026-12-21): start with one
+codebase, split only for proven independent scale/deploy/team needs;
+split-trigger recording marked [Enhancement].

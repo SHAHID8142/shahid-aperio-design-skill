@@ -30,6 +30,8 @@ Example: youtube shorts link format
 
 ## Processed (Agent-Managed Log)
 
+- https://www.facebook.com/reel/29239944075687217/ | MERGE fullstack-data-auth-contracts (JavaScript Mastery monolith vs microservices, 2026-12-26)
+
 - https://www.facebook.com/share/v/1ECL7w2aSg/ | MERGE agent-cost-control (KodeKloud MCP Code Mode batching, 2026-12-25)
 
 - https://www.facebook.com/share/v/1KszhWAHJJ/ | MERGE cicd-observability (KodeKloud background jobs/outbox, 2026-12-25)

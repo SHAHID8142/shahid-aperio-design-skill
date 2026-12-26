@@ -38,6 +38,20 @@ and an audit entry per move.
 **Why:** illegal moves (Paid → Draft, Void → Paid) corrupt money
 history silently. The table makes them rejected requests instead.
 
+## Monolith first, split on proof
+
+**Do:** ship one modular application; write the split trigger in the
+contract ("extract payments only if its deploy cadence or load
+provably diverges").
+
+**Don't:** start with five services for a small app because it might
+grow — every boundary adds network failure, deployment, and
+monitoring work from day one.
+
+**Why:** a monolith's pain (coupled deploys, team collisions) is
+visible and measurable when it arrives; microservice complexity is
+paid immediately whether the scale ever comes or not.
+
 ## Bad vs Good
 
 ```text
