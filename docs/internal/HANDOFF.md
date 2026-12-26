@@ -39,7 +39,7 @@ Sweep all tracked accounts' reels/shorts without him sharing links manually. Ext
 - His saved-reels collection lives on his second Facebook account; the connector holds one account at a time.
 
 ## Open items (do not re-ask unprompted)
-- Post-v1.0.0 changes go under a new Unreleased heading in CHANGELOG.md; next release number is his call at publish time, not before.
+- Post-v1.0.0 changes go under a new Unreleased heading in CHANGELOG.md (NEW/MERGE skill changes only; SKIP records stay in SOURCES/PENDING); next release number is his call at publish time, not before.
 - `templates/workspace-agents-dispatcher.md` placeholders (`<backend-skill>`, `<seo-skill>`, `<cloudflare-security-audit>`) are still unfilled by design: they name the *project's* installed domain skills. SADS equivalents now exist (`backend-auth-rbac`/`rest-api-design`, `seo-build`, `app-security-hardening`) and are noted in the template; fill the placeholders only with the owner's exact installed slugs.
 - CREATORS.md "Owner accounts (saved collections)" section: his call to keep/trim/remove.
 - Install on his machine unverified. One command: `npx skills add SHAHID8142/shahid-aperio-design-skill -g -y` (installs only the 8 in `skills/`). Update: `npx skills update -g --source SHAHID8142/shahid-aperio-design-skill -y`.

@@ -45,7 +45,15 @@ with reasons and examples — read
 6. **Optical alignment beats mathematical.** Icons, round shapes, and
    letterforms with curves or points (O, A, play triangles) often need a
    small nudge past the measured edge to look aligned. Align what the eye
-   sees, then check the numbers.
+   sees, then check the numbers. The same applies vertically: the visual
+   center sits above the measured one, so a lone centered block (empty
+   state, splash logo) lifts by roughly 5% of the container height, and a
+   dialog rests with its center near 45% from the top instead of 50%,
+   where it reads as sinking. A triangle balances about one third up
+   from its base, not halfway; framed art gets more margin below than
+   above. These are starting points to judge on screen, not laws —
+   [Enhancement] small viewports, keyboards, and scrollable dialogs
+   override the lift whenever space is tight.
 7. **Baselines for mixed text.** Text of different sizes on one line
    aligns on the baseline, not the top or center, so it reads as one
    line of type.
@@ -94,6 +102,7 @@ with reasons and examples — read
 - [ ] Table text left, numbers right, decimals aligned, tabular numerals
 - [ ] Every element shares an edge with at least one other
 - [ ] Icons/round shapes optically nudged where needed
+- [ ] Lone centered blocks/dialogs lifted to the visual center (~45–47%), judged on screen
 - [ ] Mixed-size text baseline-aligned
 - [ ] RTL layout mirrors the main edge
 - [ ] No near-miss differences under ~10% in size, colour, or spacing
@@ -118,6 +127,7 @@ with reasons and examples — read
 1. Draw verticals through left edges in a screenshot: ≤3 distinct edges; no pair 1–4px apart
 2. Numbers right-aligned with tabular figures; decimals align in tables
 3. RTL check: edges mirror without near-miss offsets; sidebar titles at icons' edge (0px)
+4. Screenshot the empty state/dialog: block sits at the visual center, not sinking at measured 50%
 
 ## Source
 
@@ -129,3 +139,8 @@ the owner's standing merge rule, with type-ratio, accessibility-contrast,
 and weight-step guidance added.
 
 Sidebar-title alignment merged from a ReUI reel (posted 2026-12-16) under the owner's standing merge rule.
+
+Visual-center numbers merged from a Design Motion reel (posted
+2026-12-26) under the owner's standing merge rule; caption and full
+transcript read, on-screen text not separately read; the reel's plugin
+pitch not merged.

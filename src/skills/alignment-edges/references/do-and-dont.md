@@ -148,3 +148,27 @@ near-miss this skill exists to prevent.
 ```
 
 **Why the bad pattern fails:** A 2px near-miss reads as a rendering bug, not a design choice.
+
+## Visual center, not measured center
+
+**Do:** Lift a lone centered block about 5% of the height; rest a dialog
+near 45% from the top; balance a triangle one third up from its base;
+give framed art more margin below than above. Judge on screen.
+
+**Don't:** Park everything at exact 50% and call it centered — it reads
+as sinking. Don't apply the lift on small screens where space is tight.
+
+**Why:** The eye's center sits above the measured one; optical placement
+is what users actually perceive as centered.
+
+**Bad:**
+
+```css
+.dialog { top: 50%; transform: translateY(-50%); } /* reads as sinking */
+```
+
+**Good:**
+
+```css
+.dialog { top: 45%; transform: translateY(-50%); }
+```
