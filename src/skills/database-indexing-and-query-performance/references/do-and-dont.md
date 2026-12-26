@@ -93,3 +93,21 @@ the right shape makes the database do the work once, atomically.
 Bad:  ... ORDER BY created_at LIMIT 20 OFFSET 199980  -- scans 200k rows
 Good: WHERE (created_at, id) > ($1, $2) ORDER BY created_at, id LIMIT 20
 ```
+
+## Finite counters: conditional decrement
+
+**Do:** Claim stock/seats/quota with one conditional atomic update and
+branch on affected rows; `CHECK (stock >= 0)` backstop; release failed
+reservations idempotently.
+**Don't:** Read stock in app code, check `> 0`, then write; add a second
+check or a delay and call the race fixed.
+**Why:** Concurrent requests read the same value before any writes, so
+every check passes and the counter oversells below zero. The database
+serialises the single statement; exactly the available quantity wins.
+
+```sql
+-- Bad:  SELECT stock; if stock > 0 then UPDATE stock = stock - 1
+-- Good:
+UPDATE inventory SET stock = stock - $qty
+WHERE id = $id AND stock >= $qty;  -- 1 row = claimed, 0 = sold out
+```

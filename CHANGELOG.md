@@ -9,7 +9,9 @@ skill-per-repeated-job rule into agent-cost-control (Duncan Rogoff);
 visual-center lift into alignment-edges (Design Motion);
 provider-quota ceiling audit into database-scaling-and-sharding
 (Vibecodingiseasy);
-AI-website tell instances into unslop-audit (Braxton Bruzzy).
+AI-website tell instances into unslop-audit (Braxton Bruzzy);
+conditional atomic stock decrement into
+database-indexing-and-query-performance (PyRuntime).
 Credits and read limits in SOURCES.md.
 Automated agent feedback protocol (owner rule 2026-12-26): conflict/
 stale/gap findings file one sanitised, deduped GitHub issue automatically

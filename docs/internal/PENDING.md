@@ -30,6 +30,8 @@ Example: youtube shorts link format
 
 ## Processed (Agent-Managed Log)
 
+- https://www.facebook.com/share/v/1EE6z3dwYz/ | MERGE database-indexing-and-query-performance (PyRuntime flash-sale atomic stock decrement, 2026-12-26)
+
 - https://www.facebook.com/share/r/154QGSfY9dj/ | SKIP (Digii Bro five design websites resource list; no transferable rule, unverified sites not added to owner-curated reference list, 2026-12-26)
 
 - https://www.facebook.com/share/r/1DZ6ktakBD/ | MERGE unslop-audit (Braxton Bruzzy 15 AI-website signs; concrete tell instances only, 2026-12-26)
