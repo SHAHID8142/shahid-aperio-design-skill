@@ -30,6 +30,8 @@ Example: youtube shorts link format
 
 ## Processed (Agent-Managed Log)
 
+- https://www.facebook.com/share/r/1FE6e7f697/ | SKIP (Marcelo Design X HorizonX assets promo; already in component-reference reference list, 2026-12-26)
+
 - https://www.facebook.com/share/r/1EiBm6Yxc9/ | MERGE agent-cost-control (Duncan Rogoff skill-per-job, 2026-12-26)
 
 - https://www.facebook.com/share/r/1AM7kPYCbf/ | MERGE modern-web-platform (Html Css Js Developers five native HTML elements, 2026-12-26)
