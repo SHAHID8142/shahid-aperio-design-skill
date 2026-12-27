@@ -30,6 +30,8 @@ Example: youtube shorts link format
 
 ## Processed (Agent-Managed Log)
 
+- https://www.facebook.com/share/v/1FpGMmEqgE/ | MERGE landing-hero-and-conversion rule 8 design-guide pattern (AyzZthedesinger subject-as-scene scroll journey, 2026-12-27)
+
 - https://www.facebook.com/share/r/1TzDDW2zkD/ | MERGE chunked-build-workflow rule 5 safety net + owner commit/push discipline (Mindset Affiliates, 2026-12-27)
 
 - https://www.facebook.com/share/v/1AMi7Rgyha/ | MERGE database-scaling-and-sharding rule 17 (KodeKloud matching engine single-writer/WAL replay, 2026-12-26)

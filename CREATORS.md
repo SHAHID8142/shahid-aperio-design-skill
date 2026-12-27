@@ -72,6 +72,8 @@ even when individual links work — that limit is noted per account.
 
 | Cookthecode | Facebook | https://facebook.com/profile.php?id=61597010857834 | System design / backend reels | Individual links only so far | 2026-12-26 |
 
+| AyzZthedesinger | Facebook | https://facebook.com/profile.php?id=61562112651150 | Web design redesign / hero design reels | Individual links only so far | 2026-12-27 |
+
 ## Owner accounts (saved collections)
 
 - Owner's second Facebook account holds saved reels/collections

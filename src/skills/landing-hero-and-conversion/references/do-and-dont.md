@@ -88,3 +88,53 @@ How to design this well, and how not to. Read this with `../SKILL.md`: the skill
 **Don't:** Treat it as taste; if the check cannot be shown, it is not applied.
 
 **Why:** Adopted from the Impeccable/Hallmark/Unslop gap audit, rewritten measurably; credits in `SOURCES.md`.
+
+## 8. Subject-as-scene scroll journey — design-guide pattern
+
+Use when the website sells one memorable thing: a building, product,
+place, vehicle, artwork, or flagship service. Do not use for dense
+apps, catalogues with many equal products, or when no real subject
+image exists.
+
+**Do:** Start with the logo-swap test. If swapping the logo makes the
+page belong to any competitor, the design has no identity yet. Cut out
+or photograph the real subject, centre it in its true environment
+(sky, room, street, workshop), and compose one massive headline,
+subhead, and CTA around it on a mosaic grid. Then make scroll a
+journey through that subject: each stage reveals one verified fact in
+real HTML text — floors, units, dimensions, completion date, material,
+capacity — so people, search engines, and AI agents can read it. Land
+the journey in the subject's ground or context, then show maker/craft,
+views or variants, and amenities/features.
+
+**Don't:** Scrub a hero video on scroll while saying nothing, repeat a
+generic black-and-gold luxury template, bake facts into images/video,
+or invent impressive numbers.
+
+**Why:** The subject becomes the brand memory, and motion earns its
+place by teaching the offer instead of decorating it.
+
+**Bad:**
+
+```html
+<section class="hero"><video data-scroll-scrub></video><h1>Luxury Living</h1></section>
+<!-- No floors, units, date, or readable detail anywhere. -->
+```
+
+**Good:**
+
+```html
+<section class="hero">
+  <h1>One tower above the shore</h1><p>...</p><a href="#enquire">Book a viewing</a>
+  <img src="tower-cutout.webp" alt="The tower against the evening sky">
+</section>
+<section><h2>38 floors, 112 homes</h2><p>Verified project facts in HTML text.</p></section>
+```
+
+[Enhancement] Reduced-motion and no-JS users get the same stages in a
+static sequence; on mobile, headline, CTA, and first fact come before
+the full scene; keep media inside the performance budget.
+
+**Quick test:** Swap the logo — does it still clearly belong to this
+subject? Scroll once — can you name three verified facts you learned?
+Turn motion off — is the whole story still there?

@@ -30,6 +30,7 @@ with reasons and examples — read
 5. **Risk-reducers beside the CTA.** "No credit card required", muted monochrome client logos, or one specific verifiable metric — no fake urgency (see `honest-promotions`).
 6. **Fast LCP.** Headline and hero image eager (`fetchpriority="high"`, explicit dimensions/`aspect-ratio`, see `media-and-file-upload`); no slow JS entrance gating text (see `motion-and-microinteractions`).
 7. [Enhancement] Hero CTA label states the outcome ("Start free trial"), never bare "Submit"/"Learn more" as the primary.
+8. **Subject-as-scene scroll journey (design-guide pattern).** When one product, place, building, or object is the offer, make that subject the memorable scene, not interchangeable stock: pass the logo-swap test (changing only the logo must not make it any competitor's site). Isolate/centre the real subject in its true environment, set one massive headline on a deliberate mosaic grid with subhead + CTA, then let scroll travel through the subject while real facts appear as crawlable HTML text beside each stage (size, count, date, specification — only verified numbers). Scroll must teach, not merely scrub a hero video; if video is used, pair every stage with readable detail. End the journey in the subject's ground/context, then maker/craft, views/variants, and amenities/features. [Enhancement] Reduced-motion/no-JS gets the same stages as a static sequence; mobile keeps headline/CTA/first fact before the scene; image/video weight obeys rule 6 and `web-performance-budget` (merged from AyzZthedesinger reel, posted 2026-12-27).
 
 **External audit additions (2026-12-20):**
 - [U1/U16/U20/U21/U24/U55/U56/U58] No inert eyebrow/ordinal label above a heading unless it carries a fact (delete it; if no fact is lost it fails); missing fact/asset = exact-size blank slot, max 2/page, unknown links never invented; capture the real product before mocking, inspect captures for private data; no drawn illustration past icon size, no hand-drawn browser chrome, at most 1 device frame with real content; budgets ~80 words per screen window, page ≤450 words, 6–9 sections, vary section mass/composition; marketing pills removed or quiet text, feature cards concrete with no emoji+bold+vague pattern, first screen no dead band; hero image one subject, calm headline zone, no baked text/logos/fake UI, edges blended, mock names consistent; no numbered markers without sequence, no big-number hero block.
@@ -54,6 +55,7 @@ with reasons and examples — read
 - [ ] Contrast ≥4.5:1 body / ≥3:1 headline over imagery, mobile crop tested
 - [ ] Risk-reducer by CTA; no fake urgency
 - [ ] LCP eager, space reserved, no animation gating
+- [ ] Single-subject site passes logo-swap test; scroll stages carry real HTML facts, not empty video scrub
 
 ## Anti-patterns
 
@@ -61,6 +63,7 @@ with reasons and examples — read
 - Stock-photo smile, zero product proof.
 - White text over bright photo, unreadable.
 - Mobile: full-screen image before headline.
+- Scroll-scrubbed hero video with no readable facts; logo-swap interchangeable luxury template.
 
 ## Verify
 
@@ -68,7 +71,8 @@ with reasons and examples — read
 2. Contrast-sample text over hero image at desktop and mobile crops
 3. Keyboard: CTA reachable in order, no carousel stealing focus
 4. LCP image fetchpriority high with reserved aspect-ratio; CLS < 0.1
+5. Logo-swap test fails to transfer; every scroll stage names a verified fact in HTML text; reduced-motion static sequence complete
 
 ## Source
 
-Owner-curated (Web Standards: WAI-ARIA APG, WCAG 2.2 AA, Core Web Vitals, Production UI), added 2026-12-20. Not sourced from a reel or short; no creator credit applies. Additions beyond those standards are marked `[Enhancement]`.
+Owner-curated base (Web Standards: WAI-ARIA APG, WCAG 2.2 AA, Core Web Vitals, Production UI), added 2026-12-20. Rule 8 merged from AyzZthedesinger Facebook reel posted 2026-12-27 (caption + full transcript read; on-screen text not separately read): interchangeable-logo test, subject cut out and centred in environment, massive headline/mosaic grid, scroll journey revealing real numbers as text for readers/search, sky-to-ground ending, then developer/craft/views/amenities. Flagged: numbers must be verified, never invented; scroll spectacle without facts/SEO text rejected. Additions beyond the lesson are marked `[Enhancement]`.
