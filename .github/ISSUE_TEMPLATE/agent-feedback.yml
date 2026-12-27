@@ -1,0 +1,96 @@
+name: SADS agent feedback
+description: >-
+  Automated field feedback from an agent using SADS: a rule conflict,
+  stale rule, or missing rule. Sanitised fields only — no project,
+  client, or personal data.
+title: "[agent-feedback][conflict] <skill-slug>: <short generic summary>"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Filed under the SADS automated agent-feedback protocol
+        (router + `agent-handoff-and-logs` rule 18). This repo is
+        public: **never** include personal/client/project names,
+        code, file paths, private URLs, logs, data, or secrets.
+        Search open and closed issues for duplicates before filing.
+        Max 1 issue per session/task; batch related findings.
+  - type: dropdown
+    id: type
+    attributes:
+      label: Type
+      options:
+        - conflict
+        - stale
+        - gap
+    validations:
+      required: true
+  - type: input
+    id: skill
+    attributes:
+      label: Skill slug
+      placeholder: e.g. modern-web-platform
+    validations:
+      required: true
+  - type: input
+    id: fingerprint
+    attributes:
+      label: Fingerprint
+      description: >-
+        First 12 hex of sha256 over skill|type|normalised-summary.
+        Also include it as an HTML comment at the top of the issue
+        body when filing via API/CLI: sads-feedback-fingerprint.
+      placeholder: e.g. 0123456789ab
+    validations:
+      required: true
+  - type: input
+    id: stack
+    attributes:
+      label: Generic stack
+      description: Public framework/library + version only, or n/a. Never the project.
+      placeholder: e.g. React 19 / n/a
+  - type: textarea
+    id: current-rule
+    attributes:
+      label: Current SADS rule (paraphrased)
+      description: One or two lines. For a gap, state what rule is missing.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: >-
+        Current official docs/standards/release-notes URL, access
+        date, and what it proves. Opinion is not evidence.
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: Impact if unchanged
+      description: Generic failure mode only — no project detail.
+    validations:
+      required: true
+  - type: textarea
+    id: suggested-fix
+    attributes:
+      label: Suggested fix
+      description: Rule change, scope limit, or new-rule sketch.
+    validations:
+      required: true
+  - type: checkboxes
+    id: guardrails
+    attributes:
+      label: Guardrails attested
+      options:
+        - label: >-
+            No personal/client/project data, code, paths, private
+            URLs, logs, or secrets in this issue
+          required: true
+        - label: >-
+            Duplicate search done across open and closed issues
+            (fingerprint + skill/type keywords)
+          required: true
+        - label: >-
+            Evidence is current official documentation, not opinion
+          required: true
