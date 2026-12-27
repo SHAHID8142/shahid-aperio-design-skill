@@ -43,6 +43,13 @@ with reasons and examples — read
   which regions code draws before page code, then the assembled
   first viewport. After three failed hero/responsive attempts, stop
   and put the current build in front of the owner.
+- **Design-tool comps (Stitch/Figma MCP).** A generated screen
+  (Google Stitch MCP) or an existing Figma frame (Figma MCP) is a
+  comp source, not an approval bypass: two variants/one axis and the
+  owner gate still apply, generated content/numbers are placeholders
+  until verified, and the build is a native rebuild in project
+  tokens — never shipped generated code. Tool choice, setup,
+  security, and fallback: `component-reference` rule 12.
 - **Comp prompt and judging.** Prompt carries only what the image
   model cannot know: surface kind and viewport, product and visitor
   job in plain words, real content (names, numbers with units,
@@ -64,6 +71,7 @@ with reasons and examples — read
 ## Anti-patterns
 
 - Five variants differing in everything at once.
+- Treating a Stitch/generated screen as approved production design, or shipping its code/skin without the gate and native rebuild.
 - Build drifting from the approved comp unchecked.
 
 ## Verify

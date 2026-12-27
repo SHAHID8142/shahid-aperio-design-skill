@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Design MCP/tool guidance (owner field experience 2026-12-27, Kotlin Compose app: Figma MCP + Google Stitch MCP materially improved design; SADS had none): merged into `component-reference` rule 12 + detailed do-and-dont table (which tool/when/how/why, proactive suggestion, official-source verify-live, least permission, secret in env never repo, owner-approved connect, fallback comp), `comp-before-build` generated-screen gate, router design-tool trigger + bundle. Counts unchanged.
+
 - Light-source mesh-gradient pattern merged into `gradient-color` rule 8 (AyzZthedesinger reel): blurred light-to-dark shapes, code translation + performance/contrast guardrails. Counts unchanged.
 
 - Subject-as-scene scroll-journey design pattern merged into `landing-hero-and-conversion` rule 8 (AyzZthedesinger reel): logo-swap test, real subject centred in environment, scroll stages reveal verified facts as HTML text, not empty video scrub. Counts unchanged.

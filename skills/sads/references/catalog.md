@@ -32,7 +32,7 @@ Global visual language, layout geometry, navigation frame, motion physics, and c
 | `design-tokens` | Defining CSS variables, color roles, spacing/type scales, nested radius, shadows, or dark surfaces | One-off copy or behavior fixes with existing tokens |
 | `elevation-shadow-system` | Shadow direction, elevation scale, blur/drop tokens | Flat hairline-only surfaces |
 | `container-discipline` | Card-under-card nesting, container budget, flattening with spacing/dividers/type | Page grid/tracks (`layout-grid-system`) or shadow values (`elevation-shadow-system`) |
-| `component-reference` | Study mature library/APG reference before building a component; extract aspect checklist, adapt concept to project tokens, licence check | Existing project component (reuse it); token values (`design-tokens`) |
+| `component-reference` | Study mature library/APG reference before building a component; extract aspect checklist, adapt concept to project tokens, licence check; design MCP/tool choice (Figma/Stitch: which/when/how/why, official-source + secret + fallback guardrails) for design improvement/direction/design-to-code | Existing project component (reuse it); token values (`design-tokens`); direction approval gate (`comp-before-build`) |
 | `color-system` | Setting palette proportions (60-30-10), tinted greys, accents, or checking WCAG contrast | Purely structural wireframes without color work |
 | `gradient-color` | Designing or fixing CSS gradients (OKLCH interpolation, hue paths, contrast across stops) | Flat solid surfaces without gradients |
 | `font-choice` | Selecting, loading, or pairing UI typefaces and tabular numerals | Adjusting existing type sizes only (`typography-scale`) |
