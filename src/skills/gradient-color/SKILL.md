@@ -47,6 +47,15 @@ with reasons and examples — read
    readable across the whole span; wide lightness travel behind text
    makes some words vanish.
 
+8. **Light-source mesh, not flat linear.** When a surface should feel lit
+   rather than striped, place blurred colour shapes from light to dark
+   (highlight, mid hue, deep base) so colour spreads like light from a
+   source. In code, reproduce with layered radial gradients / blurred
+   pseudo-elements clipped to the surface, or export a raster from the
+   design tool; never ship a huge live blur over scrolling content.
+   [Enhancement] Keep it one deliberate surface, check text contrast at
+   the lightest blob, and provide a flat fallback colour.
+
 - [Enhancement] Animated gradients respect `prefers-reduced-motion` (static end state).
 
 **External audit additions (2026-12-20):**
@@ -61,6 +70,7 @@ with reasons and examples — read
 - [ ] Middle of the gradient inspected, not just the endpoints
 - [ ] Grain layer on large dark gradients to hide banding
 - [ ] Stops behind text close in lightness
+- [ ] Mesh/light gradient: light-to-dark shapes, clipped, flat fallback, no costly live blur
 
 ## Anti-patterns
 
@@ -68,12 +78,14 @@ with reasons and examples — read
 - Gradient approved from endpoint swatches without viewing the middle.
 - White text over a gradient whose centre washes it out.
 - OKLCH with no fallback for older browsers in the support matrix.
+- Flat two-stop linear gradient where a lit, dimensional surface was intended; or blurred blobs as decoration on every card.
 
 ## Verify
 
 1. Sample gradient midpoint: deliberate hue, not grey-brown mud; complementary pairs interpolate in OKLCH
 2. Text over gradient: contrast ≥4.5:1 at the lightest point under text, light and dark themes
 3. Fallback: sRGB declaration precedes OKLCH; large dark gradient shows grain, no banding stripes
+4. Mesh gradient: highlight/mid/base read as one light source at mobile crop, text contrast passes at lightest blob, scroll performance unaffected
 
 ## Source
 
@@ -84,3 +96,5 @@ matrix. Hue-path, fallback, and contrast guidance added as enhancements
 under the owner's standing enhanced-version rule.
 
 Vivid-gradient rules merged from a second Design Motion reel (posted 2026-11-12) under the owner's standing merge rule: middle stop, grain against banding, lightness discipline behind text.
+
+Light-source mesh-gradient rule merged from AyzZthedesinger reel (posted 2026-11-28) under the owner's standing merge rule; performance, contrast, and fallback guardrails are [Enhancement].

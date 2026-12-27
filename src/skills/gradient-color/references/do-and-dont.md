@@ -53,6 +53,22 @@ grain dithers them away. Text contrast is decided by the worst point
 under the words, so lightness travel behind text guarantees some words
 fail.
 
+## 5. Light-source mesh gradient
+
+**Do:** Arrange blurred shapes light → mid → dark so colour spreads
+from an implied light source; in code use layered radial gradients or
+an exported raster, clipped to one surface, with a flat fallback.
+
+**Don't:** Use a flat two-stop linear gradient and call it dimensional,
+or scatter blurred colour blobs on every card as decoration.
+
+**Why:** A linear ramp reads as a stripe; overlapping soft shapes read
+as light falling on a surface. Live large-radius blur over scrolling
+content is expensive, so bake or layer it instead. [Enhancement]
+
+**Quick test:** Squint at the mobile crop — one light source should be
+obvious, text still readable at the brightest point.
+
 ## Bad vs Good
 
 **Bad:**

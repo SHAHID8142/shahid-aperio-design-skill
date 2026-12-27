@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Light-source mesh-gradient pattern merged into `gradient-color` rule 8 (AyzZthedesinger reel): blurred light-to-dark shapes, code translation + performance/contrast guardrails. Counts unchanged.
+
 - Subject-as-scene scroll-journey design pattern merged into `landing-hero-and-conversion` rule 8 (AyzZthedesinger reel): logo-swap test, real subject centred in environment, scroll stages reveal verified facts as HTML text, not empty video scrub. Counts unchanged.
 
 - Agent-feedback hardening (Gemini audit, owner-approved best practice): filing is now script-gated through new `sads-feedback.mjs` (schema allowlist, secret/PII/path/URL regex blocking, fingerprint dedupe open+closed, 1/session cap, gh identity check, fail-closed; never raw `gh`); queue moved outside projects to `~/.sads/feedback-queue.jsonl`. Contract Lock mandatory also for `desktop-native-plugin` (host SDK/command contract) and `print-docs` (trim/bleed/CMYK/font/imposition). README: 3–6 sub-skill references clarified, token claim softened to 8 compact headers. Counts unchanged.

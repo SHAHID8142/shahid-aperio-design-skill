@@ -72,7 +72,7 @@ even when individual links work — that limit is noted per account.
 
 | Cookthecode | Facebook | https://facebook.com/profile.php?id=61597010857834 | System design / backend reels | Individual links only so far | 2026-12-26 |
 
-| AyzZthedesinger | Facebook | https://facebook.com/profile.php?id=61562112651150 | Web design redesign / hero design reels | Individual links only so far | 2026-12-27 |
+| AyzZthedesinger | Facebook | https://facebook.com/profile.php?id=61562112651150 | Web design redesign / hero design / gradient reels | QUEUED for full account sweep (Shahidul, 2026-12-27); profile/timeline 403 via connector, individual reel links extract fine — sweep needs browser enumeration | 2026-12-27 |
 
 ## Owner accounts (saved collections)
 
