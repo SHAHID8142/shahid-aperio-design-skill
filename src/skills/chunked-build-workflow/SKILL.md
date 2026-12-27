@@ -61,8 +61,9 @@ other skills own each slice's craft.
    Contract Lock → Preview): `full-stack-app`, `api-backend`,
    `desktop-webview`, `mobile-app` lock schema/ERD, RBAC matrix,
    state transitions, API/IPC contract first
-   (`fullstack-data-auth-contracts`), owner-approved, version in
-   BUILD-STATE; no UI/endpoint code before the lock. Preview forms:
+   (`fullstack-data-auth-contracts`); `desktop-native-plugin` locks host
+   SDK/API, entry points, command IDs, thread/UI; `print-docs` locks
+   trim/bleed/CMYK/fonts/imposition. Owner-approved, in BUILD-STATE; no build code before lock. Preview forms:
    `web-site`/`full-stack-app`/`desktop-webview` on a framework
    (React/Next/Astro/Tauri): temporary `/_preview` route/story page
    rendering the **real components** with real tokens and demo data

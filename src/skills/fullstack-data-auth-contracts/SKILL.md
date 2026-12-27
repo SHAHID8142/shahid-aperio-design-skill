@@ -42,7 +42,9 @@ writing migrations for an agreed schema (use
 ## Rules
 
 1. **Contract Lock is a phase, not a vibe.** For `full-stack-app`,
-   `api-backend`, `desktop-webview`, and `mobile-app`, no UI or
+   `api-backend`, `desktop-webview`, and `mobile-app` (this skill's
+   contract shape; `desktop-native-plugin` and `print-docs` lock their
+   host/print contracts under the same phase), no UI or
    endpoint code before the contract document exists and the owner
    approved it. The contract lives in the repo (e.g.
    `docs/CONTRACT.md`) and names: entities, fields, relations,

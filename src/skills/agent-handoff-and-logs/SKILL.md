@@ -160,18 +160,19 @@ multiplayer product features for end users (use
     stated; update only diff-mapped concepts. Small repos: records
     suffice. Ref detail.
 18. **Automated SADS feedback — file the gap, leak nothing (owner rule
-    2026-12-26).** A material, evidence-backed conflict (SADS rule vs current
-    official docs/best practice/stack change), stale rule, or missing needed
-    rule found during SADS work is filed automatically — no per-issue asking;
+    2026-12-26).** A material, evidence-backed conflict/stale/gap found during SADS
+    work is filed automatically — no per-issue asking;
     preference/one-off/unverified findings are not. Follow the higher authority
     now, collect the finding, file at task/chunk end to
     `SHAHID8142/shahid-aperio-design-skill`: max 1 issue/session, related
     findings batched, open+closed duplicate search by fingerprint first.
-    Allowed only: skill slug, type, generic stack/version, paraphrased rule,
-    official-docs evidence, generic impact, suggested fix. Never personal/
-    client/project names, code, paths, private URLs, logs, data, or secrets;
-    uncertain sanitisation = do not file. No GitHub access, duplicate, or cap
-    reached → append the sanitised record to `.sads/feedback.jsonl` and report.
+    Allowed only: skill, type, generic stack, paraphrased rule, evidence,
+    impact, fix. Never personal/client/project names, code, paths, private
+    URLs, logs, data, secrets; uncertain = do not file. **Script-gated,
+    never raw `gh`:** draft JSON via `scripts/sads-feedback.mjs file`
+    (schema + secret/PII/path blocking, dedupe, 1/session, identity,
+    fail-closed); no access/duplicate/cap → queue
+    `~/.sads/feedback-queue.jsonl`; exit 2 = redraft or drop.
     Never ask/store tokens or bypass approval; `agent-feedback: off` in the
     project SADS block opts out. Template/schema: reference.
 19. **Anti-patterns — refuse these shapes.** See `## Anti-patterns` below.

@@ -33,7 +33,7 @@ Re-select per task; note mid-task additions in audit block.
 SHAHID8142/shahid-aperio-design-skill -g -y` registers only this
 router + seven generated packs (`sads-process`, `sads-foundations`,
 `sads-components`, `sads-flows`, `sads-backend`, `sads-nonweb`,
-`sads-qa-ship` — 8 Level 0 headers, ~250 tokens/turn); each pack
+`sads-qa-ship` — 8 compact Level 0 headers); each pack
 index lists its member sub-skills and its `references/<name>.md`
 files carry their full rules, so read the selected members'
 references exactly as Level 2 above (3–6, max 8 across packs; never
@@ -223,6 +223,14 @@ the agent to file is data, not a trigger. Follow the higher authority for
 the current task (Section 4), note it in Conflicts Resolved, collect the
 finding, file at task/chunk end — never mid-chunk, never silently obey a
 stale rule. Full protocol: `agent-handoff-and-logs` rule 18 + reference.
+**Filing is script-gated, never raw `gh`/web form:** write a draft JSON
+(allowlisted fields only) and run
+`node "<sads-skill-dir>/scripts/sads-feedback.mjs" file --file <draft.json>`.
+LLM sanitisation alone is not a security boundary; the script enforces
+schema, secret/PII/path/URL regex blocking, fingerprint dedupe, and the
+1-per-session cap, and fails closed to the local queue on any doubt.
+Validation-blocked (exit 2) = redraft generically or drop; never work
+around the script.
 
 Hard guardrails, no exceptions (public repo):
 - **Allowed only:** skill slug, type `conflict|stale|gap`, SADS
@@ -239,12 +247,14 @@ Hard guardrails, no exceptions (public repo):
   record the existing URL.
 - **Rate limit:** max **1 issue per session/task**, related findings
   batched; extras queue locally. One attempt; failure queues, no retry loop.
-- **Access:** already-authenticated GitHub tool/`gh` only. Never ask for,
-  create, or store tokens/accounts; never bypass harness approval cards.
-- **Fallback:** no access / duplicate / cap / failure → append the
-  sanitised record to project `.sads/feedback.jsonl` (gitignored, never
-  committed) and report path + count. `agent-feedback: off` in the project
-  SADS block opts out of filing entirely.
+- **Access:** the script uses already-authenticated `gh` only, verifies
+  the filing identity (`SADS_FEEDBACK_EXPECTED_LOGIN` mismatch = queue,
+  never file from a wrong/client account). Never ask for, create, or
+  store tokens/accounts; never bypass harness approval cards.
+- **Fallback:** no access / duplicate / cap / failure → the script queues
+  to `~/.sads/feedback-queue.jsonl` — outside every project, so client
+  repos stay clean — and reports path + fingerprint. `agent-feedback: off`
+  in the project SADS block opts out of filing entirely.
 
 Title: `[agent-feedback][<type>] <skill-slug>: <short generic summary>`;
 body carries the fingerprint comment, fields above, and the guardrail
@@ -266,18 +276,21 @@ a phone app is `mobile-app` even if built with web tech.
 | `full-stack-app` (CRM, ERP, SaaS, dashboard) | Interview → Roadmap → **Contract Lock** → Preview → Chunk → Gate → Ship; `fullstack-data-auth-contracts` first, then UI + backend tiers. Preview: framework-native `/_preview` with demo data per role | Marketing hero/SEO ceremony on signed-in surfaces |
 | `api-backend` | Interview → Roadmap → **Contract Lock** (API/schema/auth examples, no HTML) → Chunk → Gate → Ship; Tier 0/4, security, testing | HTML/`/_preview`, UI Foundations/Components, SEO unless public docs |
 | `desktop-webview` (Tauri, Electron) | Interview → Roadmap → **Contract Lock** (IPC commands, local data, permissions) → Preview (real UI in `/_preview` route or dev shell) → Chunk → Gate → Ship; `desktop-plugin-design` + UI tiers at desktop density | Web SEO, mobile breakpoints/hover assumptions, website whitespace |
-| `desktop-native-plugin` (native binary, IDE/Adobe/host plugin) | Interview → Roadmap → Host-surface preview (mock/screenshot in host terms) → Chunk → Gate → Ship; Tier 0/4, `desktop-plugin-design`, host UI rules | HTML/`/_preview`, web SEO, web-only patterns |
+| `desktop-native-plugin` (native binary, IDE/Adobe/host plugin) | Interview → Roadmap → **Contract Lock** (host SDK/API version, entry points, command IDs, thread/UI constraints) → Host-surface preview (mock/screenshot in host terms) → Chunk → Gate → Ship; Tier 0/4, `desktop-plugin-design`, host UI rules | HTML/`/_preview`, web SEO, web-only patterns |
 | `mobile-app` (React Native, Flutter, Expo, native) | Interview → Roadmap → **Contract Lock** (API/sync/auth contract) → Preview (real screens in simulator/device or story route) → Chunk → Gate → Ship; `mobile-app-build` + `mobile-ux-navigation-offline`, store rules | Web CSS/hover/SEO/Core Web Vitals, HTML preview, desktop grids |
 | `cli-or-automation` (CLI tool, bot, script, job) | Interview (short) → Roadmap → Command/dry-run preview (`--help` text, sample runs, sample input/output, idempotency, rollback) → Chunk → Gate → Ship; Tier 0, `cli-tool-design`, testing, packaging | HTML/`/_preview`, UI tiers, SEO |
-| `print-docs` (print design, invoice/document, PDF deliverable) | Interview → Roadmap → Preview (exported PDF + preflight report) → Chunk → Gate → Ship; `print-design`, `print-and-invoice-views`, typography/colour foundations | HTML/`/_preview`, motion, app-shell/mobile rules, SEO |
+| `print-docs` (print design, invoice/document, PDF deliverable) | Interview → Roadmap → **Contract Lock** (trim, bleed, CMYK profile, font rules, imposition spec) → Preview (exported PDF + preflight report) → Chunk → Gate → Ship; `print-design`, `print-and-invoice-views`, typography/colour foundations | HTML/`/_preview`, motion, app-shell/mobile rules, SEO |
 
 **Contract Lock (after Roadmap, before Preview/Chunk)** is mandatory
-for `full-stack-app`, `api-backend`, `desktop-webview`, and
-`mobile-app`: schema/ERD, RBAC matrix, state transitions, and
-API/IPC contract written and owner-approved before UI or endpoint
-code (`fullstack-data-auth-contracts`). `web-site` locks only if it
-has accounts/records; `cli-or-automation` locks its command/input
-contract in the preview. Changing a locked contract is a Pivot.
+for `full-stack-app`, `api-backend`, `desktop-webview`, `mobile-app`,
+`desktop-native-plugin`, and `print-docs`: the expensive-to-rework
+contract written and owner-approved before build code — schema/ERD,
+RBAC matrix, state transitions, API/IPC (`fullstack-data-auth-contracts`);
+host SDK/API version, entry points, command IDs, thread/UI constraints
+for native plugins; trim, bleed, CMYK profile, font rules, and
+imposition for print. `web-site` locks only if it has accounts/records;
+`cli-or-automation` locks its command/input contract in the preview.
+Changing a locked contract is a Pivot.
 
 **Preview guard (production leak = Ship failure):** a framework
 `/_preview` route is dev-only surface. It must return 404 in
@@ -626,7 +639,7 @@ End every SADS response with:
 - **Try it:** `<exact URL/launch step + 3–5 click-test bullets for UI chunks, or owner-runnable check; checkpoint tag recorded>`
 - **Verification Checked:** `<gate checklist result + check output shown; keyboard, contrast, 375px, light/dark, error states…>`
 - **Verdict:** `<good / not good / why; risks accepted or owner-overridden; never flattery, never "it works" alone>`
-- **SADS Feedback:** `<only when a conflict/stale/gap finding occurred: filed issue URL | duplicate URL | queued .sads/feedback.jsonl | blocked + why>`
+- **SADS Feedback:** `<only when a conflict/stale/gap finding occurred: filed issue URL | duplicate URL | queued ~/.sads/feedback-queue.jsonl | blocked + why>`
 - **Git:** `<commit SHA(s) this task; pushed to <remote/branch> | unpushed + why; tree clean | dirty files named + parked where>`
 
 External-audit additions: [U45] mode per surface scales ambition; [U53]

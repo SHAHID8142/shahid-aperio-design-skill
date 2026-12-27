@@ -208,10 +208,16 @@ never interrupt a chunk to file, never silently obey a stale rule.
   tokenised URLs; screenshots; logs; customer/business data; secrets, keys,
   tokens, env values; internal domains; exact business logic. Examples are
   synthetic and generic, or omitted.
-- **Sanitisation gate:** re-read the drafted title/body against the
-  forbidden list before sending. Anything forbidden — or uncertain —
-  blocks filing; queue only the sanitised fields locally, or drop the
-  finding and report why. Deleting a leaked issue does not un-leak it.
+- **Sanitisation gate (deterministic):** LLM self-check is not a boundary.
+  Draft JSON with allowlisted fields only (`skill`, `type`, `summary`,
+  `rule`, `evidence_url`, `evidence_date`, `impact`, `suggested_fix`,
+  optional `stack`, `sads_version`) and file ONLY via
+  `node "<sads-skill-dir>/scripts/sads-feedback.mjs" file --file draft.json`.
+  The script rejects unknown fields and blocks secret/token/email/path/
+  URL/IP/mention shapes by regex, fingerprints, dedupes open+closed,
+  enforces 1/session, verifies gh identity, and fails closed to the
+  queue. Exit 2 = redraft generically or drop; never raw `gh`, never
+  work around the script. Deleting a leaked issue does not un-leak it.
 - **Duplicate check:** fingerprint = first 12 hex of sha256 over
   `skill|type|normalised-summary` (lowercase, words only). Search
   `SHAHID8142/shahid-aperio-design-skill` open **and** closed issues for
@@ -249,10 +255,10 @@ the SADS agent-feedback protocol; maintainer verifies before acting.
 
 ### Local queue fallback
 
-No GitHub access, duplicate, rate cap reached, or filing failed → append
-one sanitised JSON line to `.sads/feedback.jsonl` in the project (ensure
-`.sads/` is gitignored; create the entry, never commit it) and report
-path + count in the audit block:
+No GitHub access, duplicate, rate cap reached, or filing failed → the
+script appends one sanitised JSON line to `~/.sads/feedback-queue.jsonl`
+(outside every project, so client repos and gate clean-tree checks stay
+clean) and reports path + fingerprint in the audit block:
 
 ```json
 {"date":"YYYY-MM-DD","fingerprint":"<12-hex>","skill":"<slug>","type":"conflict|stale|gap","summary":"<generic>","evidence":"<official-docs URL>","suggested_fix":"<generic>","status":"queued|duplicate|blocked","issue":"<existing URL or null>"}

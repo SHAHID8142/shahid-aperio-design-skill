@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Agent-feedback hardening (Gemini audit, owner-approved best practice): filing is now script-gated through new `sads-feedback.mjs` (schema allowlist, secret/PII/path/URL regex blocking, fingerprint dedupe open+closed, 1/session cap, gh identity check, fail-closed; never raw `gh`); queue moved outside projects to `~/.sads/feedback-queue.jsonl`. Contract Lock mandatory also for `desktop-native-plugin` (host SDK/command contract) and `print-docs` (trim/bleed/CMYK/font/imposition). README: 3–6 sub-skill references clarified, token claim softened to 8 compact headers. Counts unchanged.
+
 - Commit/push discipline (owner rule 2026-12-27): commit at approved chunk/gate, before risky change, after verified fix; push at gate when remote exists + owner authorised; conventional message, no secrets/`.sads/`, no force-push, session-end dirty tree named/parked — `chunked-build-workflow` rule 5, `agent-handoff-and-logs` rule 4, router summary + Git report line. Safety-net checklist merged from Mindset Affiliates reel (Git/remote, branch, restore-proven backups, separate test DB, ask before delete/drop/migration, practise rollback). Counts unchanged.
 
 Post-v1.0.0 merges 2026-12-26 (counts unchanged, 8 installable + 131 source):

@@ -35,7 +35,7 @@ A non-coder owner cannot catch any of it by reading diffs.
 
 | Failure | SADS control |
 | --- | --- |
-| Wrong skills, bloated context | Project-type routing, 3–6 skills per task (max 8), loaded on need |
+| Wrong skills, bloated context | Project-type routing, 3–6 sub-skill references per task (max 8), loaded on need |
 | Building the wrong thing | Interview → roadmap → Contract Lock before UI/endpoint code |
 | AI-slop design | Tell-count audit, direction previews you pick, before/after gate |
 | Theatre compliance | Deterministic gate script: git, lockfile, real checks, evidence |
@@ -51,7 +51,7 @@ A non-coder owner cannot catch any of it by reading diffs.
         │
         ▼
   Classify ──► Route ──► Challenge ──► Contract ──► Preview
-  archetype    3–6 skills  devil's      Lock*       framework-
+  archetype    3–6 refs    devil's      Lock*       framework-
   + track      named       advocate     schema/RBAC  native
                                                      │
                                                      ▼
@@ -73,7 +73,8 @@ A non-coder owner cannot catch any of it by reading diffs.
 ```
 
 \* Contract Lock is mandatory for full-stack, API, desktop-webview,
-and mobile archetypes. Floors never waived: accessibility, security,
+mobile, desktop-native-plugin (host SDK/command contract), and
+print-docs (trim/bleed/CMYK/font/imposition) archetypes. Floors never waived: accessibility, security,
 law, data safety.
 
 ## Features
@@ -88,7 +89,7 @@ law, data safety.
 | **Deterministic gates** | Zero-dependency Node scripts; exit codes are the contract, not the agent's opinion |
 | **Memory that persists** | Canonical `AGENTS.md` SADS block, one-line pointers for other harnesses, max 10 Do-Not-Repeat rules |
 | **Self-update** | Daily check, summary of what changed, your permission first — never auto, never mid-task |
-| **Agent feedback** | Rule conflict/stale/gap found in the field → one sanitised, deduped GitHub issue filed automatically (no project data, max 1/session); local queue when offline |
+| **Agent feedback** | Rule conflict/stale/gap found in the field → one GitHub issue filed automatically through `sads-feedback.mjs` only (schema allowlist, secret/PII/path regex blocking, dedupe, max 1/session, fail-closed); queue in `~/.sads/` outside any project when offline |
 | **Harness-agnostic** | Plain `SKILL.md` folders; Claude Code, Codex, Gemini CLI, Antigravity, OpenCode, any skills host |
 
 ## Who it's for
@@ -103,7 +104,7 @@ instruction and verification layer; your agent executes.
 
 ## Quickstart
 
-One command. Router + 7 packs = 8 headers (~250 tokens/turn),
+One command. Router + 7 packs = 8 compact skill headers,
 self-contained: each pack carries its member rules in `references/`.
 `skills/` contains only these 8, so the standard install is safe by
 construction — the 131 sources in `src/skills/` are never registered.
@@ -168,7 +169,8 @@ backend/ship, and dedicated platform skills. Loading is progressive:
 router first, sub-skills and references only on need, never bulk.
 
 Scripts ship inside the router skill (`sads-gate.mjs`,
-`sads-steer.mjs`, `sads-update-check.mjs`, `sads-slop-check.mjs`) —
+`sads-steer.mjs`, `sads-update-check.mjs`, `sads-slop-check.mjs`,
+`sads-feedback.mjs`) —
 zero-dependency Node, fact checks over agent-written claims, strict
 approval parsing, commit-bound evidence, preview and Live Steer
 overlay leak failure at Ship. Live Steer binds 127.0.0.1 only, checks

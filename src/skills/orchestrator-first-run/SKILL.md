@@ -58,21 +58,22 @@ another agent's chunk (read record per `agent-handoff-and-logs` first).
    BUILD-STATE, updated every transition; phase starts only when prior exit check passes (rule 8).
    Explicit owner waiver + risk recorded; floors (accessibility/security/law) never waived.
    [Enhancement] Record vs files disagree: trust verified files, fix record, tell owner.
-6b. **Archetype sets phases; preview form follows archetype** (full table: router). Contract Lock
-    after Roadmap for `full-stack-app`/`api-backend`/`desktop-webview`/`mobile-app` (schema/ERD, RBAC,
-    transitions, API/IPC — `fullstack-data-auth-contracts`, owner-approved). Preview: framework
+6b. **Archetype sets phases/preview form** (table: router). Contract Lock
+    after Roadmap for `full-stack-app`/`api-backend`/`desktop-webview`/`mobile-app`
+    (schema/RBAC/transitions/API — `fullstack-data-auth-contracts`),
+    `desktop-native-plugin` (host SDK/commands/thread-UI), `print-docs`
+    (trim/bleed/CMYK/fonts/imposition). Preview: framework
     web/desktop-webview = real components on temporary `/_preview` route (static HTML only for static
     sites; remove/gate before Ship); api = contract examples; cli = `--help`/sample/dry-run;
     desktop-native = host-surface mock; mobile = real screens on simulator/device, web CSS/hover/SEO
-    never apply. Record `Archetype:` + `Track:` in BUILD-STATE. Non-web forced through HTML preview,
+    never apply. Record archetype/track. Non-web forced through HTML preview,
     mobile through web rules, or CRM as plain web-site = routing failure. Track depth: Fast gates only,
     Standard brief devil (max 3) + review/gate, Full complete machine; floors never waived.
 6c. **Pivot / Re-baseline — requirement change mid-build.** From any chunk: auto-checkpoint first
     (rule 6e), stop coding, update
     `docs/PROJECT.md`, contract, roadmap, and `docs/BUILD-STATE.md` first, list impacted
     chunks/migrations/screens and cost, owner approves, then resume at the named chunk. Schema/role/state
-    changes after Contract Lock always pivot. The record must never describe the old plan while code follows
-    the new one.
+    changes after Contract Lock always pivot; record never describes the old plan.
 6d. **Cross-chunk regression.** Changing shared tokens, components, helpers, schema, or auth rules
     re-opens earlier chunks: full test suite + smoke pass over every approved chunk using the shared piece,
     same chunk, before its gate.

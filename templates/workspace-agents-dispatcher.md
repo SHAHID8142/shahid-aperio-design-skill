@@ -100,7 +100,8 @@ first 12 hex) before filing; duplicate = no issue/comment. Max 1 issue
 per session/task, related findings batched. Already-authenticated
 GitHub tool/`gh` only; never ask/store tokens, never bypass approval
 cards. No access/duplicate/cap/failure → append sanitised record to
-`.sads/feedback.jsonl` (gitignored) and report. Title:
+`~/.sads/feedback-queue.jsonl` (outside the project) and report.
+Filing only via `sads-feedback.mjs`, never raw `gh`. Title:
 `[agent-feedback][<type>] <skill>: <generic summary>`. Full protocol:
 router + `agent-handoff-and-logs` rule 18. Opt out per project with
 `agent-feedback: off` in the SADS block.
