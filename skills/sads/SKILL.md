@@ -113,6 +113,19 @@ or jargon to approve work.
    words, restore, re-run checks, report. Git checkpoints restore
    code, not live data — migrations/data changes need their own
    backup named before they run (`verification-gates` rule 11).
+   **Commit/push discipline (owner rule 2026-12-27):** commit at
+   every approved chunk/gate, before risky changes, after each
+   verified fix; push at the gate when a remote exists and the
+   owner authorised pushing (ask once, record it; otherwise
+   report unpushed commits — never invent a remote or make a
+   repo public to push). Conventional message, diff reviewed,
+   never secrets/`.env`/`.sads/`, never force-push. Session end:
+   clean tree or dirty files named + parked in BUILD-STATE/
+   HANDOFF; silent dirty tree = FAIL. Safety net on first run:
+   Git + remote checked, separate test database, restore-proven
+   backups, plan before destructive work, ask before delete/
+   drop/migration, rollback practised. Detail:
+   `chunked-build-workflow` rule 5, `agent-handoff-and-logs` 4.
 4. **Do-Not-Repeat rules:** project memory (`AGENTS.md`, inside or
    directly under the SADS block) carries a capped list, **max 10
    bullets**, of this project's proven mistakes ("never do X — it
@@ -614,6 +627,7 @@ End every SADS response with:
 - **Verification Checked:** `<gate checklist result + check output shown; keyboard, contrast, 375px, light/dark, error states…>`
 - **Verdict:** `<good / not good / why; risks accepted or owner-overridden; never flattery, never "it works" alone>`
 - **SADS Feedback:** `<only when a conflict/stale/gap finding occurred: filed issue URL | duplicate URL | queued .sads/feedback.jsonl | blocked + why>`
+- **Git:** `<commit SHA(s) this task; pushed to <remote/branch> | unpushed + why; tree clean | dirty files named + parked where>`
 
 External-audit additions: [U45] mode per surface scales ambition; [U53]
 floor never waivable, exceptions logged (>3 = house style); [U60] inventory
@@ -629,6 +643,7 @@ cards banned, RTL/CJK correctness beats Latin defaults.
 - [ ] Core Behaviour ran unasked; audit block included with honest Verdict
 - [ ] Any SADS conflict/stale/gap filed once (deduped, sanitised, ≤1/session) or queued locally; no project data in issue/queue
 - [ ] Sign-off was plain-language (see/do · data · why · breaks) + click-test for UI; checkpoint tagged before chunk/pivot; Do-Not-Repeat ≤10 read/updated
+- [ ] Committed at gate/before risky/after verified fix; pushed if remote+authorised else unpushed reported; tree clean or dirty parked+named; no secrets/`.sads/` committed
 
 ## Verify
 
@@ -641,6 +656,7 @@ cards banned, RTL/CJK correctness beats Latin defaults.
 
 Owner-curated router; slimmed 2026-12-25. Sources in `SOURCES.md`.
 Owner rule 2026-12-26: automated agent feedback protocol above.
+Owner rule 2026-12-27: commit/push discipline above.
 vercel-labs/skills `find-skills` audit 2026-12-25 @cf40f6e (MIT,
 Vercel Inc.; attributed, own words, nothing copied): external
 skill discovery/vetting/install-confirmation above; leaderboard

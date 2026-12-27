@@ -268,3 +268,22 @@ Bad:  Issue titled with the client project name, pasting its component
 Good: [agent-feedback][stale] modern-web-platform: dialog rule predates
       current spec behaviour; official docs URL; generic impact; fix.
 ```
+
+## Commit/push discipline at freeze (owner rule 2026-12-27)
+
+**Do:** Before stopping, commit approved/verified work (gate,
+pre-risky, post-fix commits already made along the way), push if
+remote + owner authorisation exist, and write the SHA(s) +
+pushed/unpushed state into LOG/HANDOFF. Dirty remainder is named
+file by file and parked (branch/stash) with where it lives.
+**Don't:** Hand off a silent dirty tree, unpushed commits nobody
+mentioned, or a diff containing secrets/`.env`/`.sads/`; never
+force-push to tidy history for the next agent.
+**Why:** The next agent trusts the record; unrecorded uncommitted
+work is indistinguishable from debris and gets lost or redone.
+
+```text
+Bad:  "Done, see chat" — 14 modified files, no commit, no note.
+Good: "HEAD abc1234 pushed origin/main; dirty: notes.md parked
+       on stash@{0}, named in HANDOFF; next action: chunk 3."
+```

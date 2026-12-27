@@ -149,3 +149,43 @@ preserving simplification is only safe when intent is understood.
 Bad:  one spec for billing+identity+notifications; rename ids mid-build
 Good: map identity → billing → notifications; delta spec per change
 ```
+
+## Commit/push discipline + safety net (owner rule 2026-12-27; Mindset Affiliates reel)
+
+**Do:** Commit when a chunk is approved, before a risky change
+(refactor, migration, mass edit, dependency upgrade), and after a
+verified fix. Push at the gate if a remote exists and the owner
+authorised pushing — ask once on first run, record the answer in
+BUILD-STATE/DECISIONS. Work risky or multi-chunk changes on a
+branch; keep live/main deployable. Review the diff before every
+commit; message in conventional form with plain what/why. End
+every session with a clean tree, or name dirty files and park
+them (branch/stash) in BUILD-STATE/HANDOFF. Before building on a
+real project, check the safety net: Git present, remote present
+(private by default for client/personal work — visibility is the
+owner's call), separate test database (agent never experiments
+on live data), backups with one restore actually proven, plan
+shown before destructive work, explicit ask before delete/drop/
+migration, rollback practised once before it is needed.
+**Don't:** Accumulate a day of uncommitted work; commit secrets,
+`.env`, `.sads/` queues, or unrelated files; force-push or
+rewrite shared history; push to a remote the owner never
+authorised; make a repo public just to push; claim "backed up"
+from a backup job nobody restored; run migrations/deletes on the
+live database because staging was inconvenient.
+**Why:** Uncommitted work has no rollback point and dies with the
+session/machine; unpushed commits die with the laptop. Small
+commits make panic undo precise. A backup never restored is a
+hope, not a backup. [Enhancement] Backup frequency follows data
+loss tolerance (hourly for payments, daily may suffice for a
+brochure CMS) — the reel's fixed daily rule is a starting point,
+not a law; branch-per-tiny-fix is ceremony, branch-per-risk is
+protection.
+
+```text
+Bad:  Three chunks built, nothing committed; session ends, tree
+      dirty, next agent cannot tell approved from experiment.
+Good: Chunk approved -> commit "feat: hero section with booking
+      CTA" -> push origin feature/site -> gate report names SHA;
+      risky migration next: checkpoint tag + branch first.
+```

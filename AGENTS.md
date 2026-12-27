@@ -193,6 +193,18 @@ check time + version. On no: snooze 24h, no nagging that session.
 Offline/failure: one-line note, continue work, retry next day. Never
 auto-update without permission.
 
+**Commit/push discipline (owner rule 2026-12-27).** Commit at every
+approved chunk/gate, before risky changes, after verified fixes;
+push at the gate when a remote exists and owner authorised pushing
+(ask once, record it; otherwise report unpushed commits, never make
+a repo public to push). Conventional message, diff reviewed, never
+secrets/`.env`/`.sads/`, never force-push. Session end: clean tree
+or dirty files named + parked; silent dirty tree is a FAIL. First
+run safety net: Git/remote, separate test database, restore-proven
+backups, plan + ask before delete/drop/migration, rollback
+practised. Detail: `chunked-build-workflow` rule 5,
+`agent-handoff-and-logs` rule 4, router Non-Coder protocol.
+
 **Automated agent feedback (owner rule, 2026-12-26).** An agent using
 SADS that finds a material, evidence-backed conflict/stale/gap in a
 rule files one sanitised GitHub issue to this repo automatically (no

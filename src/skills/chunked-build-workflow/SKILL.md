@@ -36,31 +36,25 @@ other skills own each slice's craft.
    challenge them — never silently contradict recorded decisions.
    [Enhancement] Keep the roadmap in the repo (e.g. `docs/ROADMAP.md`)
    so any agent/session resumes from the same plan.
-   Spec before code (spec-driven development): each feature/chunk
-   gets a concise spec first — who it is for, normal behaviour,
-   missing/invalid input, constraints, explicit out-of-scope, and
-   how completion is verified; then plan fit, break into reviewable
-   tasks, implement against the spec. Unanswered questions become
-   agent guesses (bugs, security gaps, rework), so surface them in
-   the spec, not in code review. Structure scales with risk:
-   disposable prototype = conversational prompt is fine; payments,
-   private data, security, shared codebase = spec mandatory, but
-   concise decisions, never a 30-page unread document. "Looks
-   right" is not a completion rule; verifiable behaviour is.
+   Spec before code: each chunk gets a concise spec — who for,
+   normal behaviour, missing/invalid input, constraints,
+   out-of-scope, verification; then tasks, then implement.
+   Unanswered questions become agent guesses; surface them in the
+   spec. Disposable prototype = prompt is fine; payments/private
+   data/security/shared code = spec mandatory, concise, never a
+   30-page unread document. Verifiable behaviour, not "looks right".
    **Non-coder sign-off:** every spec, Contract Lock, preview, and
    gate report opens with four plain lines — **You will see/do /
    Data saved / Why this way / What could break** — in the owner's
    language, jargon-free. Approval is asked on that summary plus
    visual proof, never on a raw code diff/schema the owner cannot
    judge; a spec he cannot restate is rewritten, not approved.
-2. **Ask the missing-info questions before building.** Batch them once,
-   plain words, grouped: audience/users, target/conversion goal,
-   content (real text/images or placeholders?), deploy where, domain,
-   backend/CMS choice, SEO plan, languages, budget/deadline, must-have
-   vs later. [Enhancement] Offer a recommended default per question so
-   the owner can answer "your choice" fast; record every answer and
-   every default taken in the roadmap. Never invent content, prices,
-   testimonials, or credentials to fill gaps — label placeholders.
+2. **Ask missing-info questions before building.** Batch once,
+   plain words: audience, goal, content (real or placeholder?),
+   deploy/domain, backend/CMS, SEO, languages, budget/deadline,
+   must-have vs later. [Enhancement] Recommended default per
+   question; record answers/defaults. Never invent content,
+   prices, testimonials, credentials — label placeholders.
 3. **Preview by archetype — form follows archetype.**
    Record archetype + track in BUILD-STATE (router). Before Preview,
    archetypes that require it pass **Contract Lock** (Roadmap →
@@ -107,6 +101,20 @@ other skills own each slice's craft.
    **Do-Not-Repeat rules (max 10 bullets)** from real failures in
    this project; read them before planning a chunk, add/prune
    after autopsy, never generic advice.
+   **Commit/push discipline (owner rule 2026-12-27):** commit at
+   every approved chunk/gate, before risky changes, after each
+   verified fix — never one session-end blob. Push at gate when
+   remote exists + owner authorised (ask once, record; else
+   report unpushed, never invent remote/make repo public).
+   Risky/multi-chunk on a branch, not live/main. Conventional
+   message + plain what/why; diff reviewed; never secrets/
+   `.env`/`.sads/`; never force-push/shared-history rewrite.
+   Session end: clean tree or dirty named+parked in BUILD-STATE/
+   HANDOFF; silent dirty = gate FAIL. **Safety net (reel):**
+   first run checks Git+remote, separate test DB (never live
+   data), restore-proven backups, plan before destructive work,
+   ask before delete/drop/migration, rollback practised; backup
+   frequency fits loss tolerance. Detail: reference.
 6. **Build one section at a time, in page order.** Navbar, then hero,
    then trust strip, then each section, footer last (or the roadmap's
    order). One chunk = one section/screen/flow the owner can see and
@@ -127,15 +135,11 @@ other skills own each slice's craft.
    keyboard only, double submit). Fix what breaks. Report what was
    checked with evidence, what is untested, and the honest verdict.
 9. **Approval gate: stop and wait.** Run
-   `node "<sads-skill-dir>/scripts/sads-gate.mjs" --project <project>` when closing a
-   Gate/Ship chunk (`<sads-skill-dir>` = installed router folder,
-   scripts ship inside it); exit 1 blocks advance until BUILD-STATE
-   and the facts (git state, lockfile, check command run) match
-   real evidence. End each chunk with the gate
-   format below and **stop**. Owner approves, or gives corrections.
-   Never start the next section without approval — not "while waiting",
-   not scaffolding it, not "just the structure". The barrier is the
-   point: owner attention is spent on one finished thing at a time.
+   `node "<sads-skill-dir>/scripts/sads-gate.mjs" --project <project>`
+   at Gate/Ship; exit 1 blocks advance until BUILD-STATE matches
+   facts (git, lockfile, checks run). End with gate format, **stop**.
+   Never start next section without approval — not "while waiting",
+   not scaffolding. Owner attention: one finished thing at a time.
 10. **Correction loop stays inside the chunk.** Corrections are applied
    to the current section, re-verified, re-reported at the same gate. A Pivot
    starts with an auto-checkpoint (rule 5) before records change.
@@ -157,19 +161,14 @@ other skills own each slice's craft.
    After two correction rounds on the same point, stop guessing:
    show 2–3 concrete options (rendered, not described) and let the
    owner pick.
-11. **State file makes resume safe.** [Enhancement] Keep a build state
-    file (e.g. `docs/BUILD-STATE.md`): roadmap link, chunk list with
-    status (pending / in progress / awaiting approval / approved /
-    corrected), decisions and defaults taken, approved component list,
-    open questions. Update it at every gate. A new session/agent reads
-    it first and continues from the gate, never restarts or re-leaps.
-12. **Exceptions are narrow and named.** Tiny fixes (typo, broken link,
-    one-line bug) skip the full workflow but still get verified and
-    reported. Owner may explicitly waive a gate ("build all, I'll
-    review after") — record the waiver and its risk in the state file;
-    a waiver for one chunk is not a waiver for the project. Floors
-    (accessibility, security, law, data safety) are never waived by
-    chunking or by hurry.
+11. **State file makes resume safe.** [Enhancement] `docs/BUILD-STATE.md`:
+    roadmap link, chunk statuses, decisions/defaults, approved
+    components, open questions; update every gate. New session
+    reads it first, continues from gate, never restarts.
+12. **Exceptions narrow and named.** Tiny fixes skip workflow,
+    still verified/reported. Owner gate waiver recorded + risk;
+    one chunk's waiver ≠ project's. Floors (accessibility,
+    security, law, data safety) never waived.
 13. **Refactor only on evidence, in gated slices.** Name problem
     + payoff (future change made easier; none = no refactor);
     ground candidates in churn/co-change/fix-cluster history
@@ -184,11 +183,7 @@ other skills own each slice's craft.
     verdict + commit. DRY/SOLID/patterns are questions, not
     commandments. Detail: reference.
 14. **Anti-patterns — refuse these shapes.** See `## Anti-patterns` below.
-15. **Capability map before spec; delta spec after (Addy Osmani audit).** When one request bundles several independently testable capabilities, decompose first: modules
-   with stable kebab-case ids, one-way dependencies (mutual need = one module), interfaces at the provider boundary, build order — owner-approved before module specs,
-   then recurse per module in dependency order. Every roadmap carries an explicit **Not Doing** list with reasons; focus is saying no to good ideas on record. Follow-up
-   changes get a delta spec (current → new behaviour, success criteria, boundaries), not rewritten history. Never overwrite an incomplete plan; unchecked tasks finish,
-   carry, or drop by owner agreement.
+15. **Capability map before spec; delta spec after (Addy Osmani audit).** Bundled capabilities decompose first: stable kebab-case module ids, one-way dependencies, provider-boundary interfaces, build order — owner-approved, then recurse per module. Roadmap carries **Not Doing** with reasons. Follow-ups get delta specs (current → new, success, boundaries), never rewritten history; unchecked tasks finish, carry, or drop by owner agreement.
 
 ## Approval gate format
 
@@ -220,6 +215,7 @@ Reply: approve / corrections…
 - [ ] Audited, verified by rendering, try-to-break attempted
 - [ ] Gate report sent (plain summary + URL + 3–5 click-test + checkpoint tag); stopped; waiting for approval
 - [ ] Checkpoint tagged before chunk/pivot; Do-Not-Repeat (≤10) read before planning
+- [ ] Committed at gate/before risky/after verified fix; pushed if remote+authorised, else unpushed reported; tree clean or dirty parked+named
 - [ ] Corrections looped inside chunk; component changes propagated
 - [ ] State file current at every gate
 - [ ] Refactor chunks: evidence + payoff + baseline recorded; ≤2 gated slices; Do-Not-Refactor list present
@@ -248,11 +244,14 @@ Reply: approve / corrections…
 6. Fresh agent test: next step + gate unambiguous from state file.
 7. Refactor test: evidence+payoff cited, baseline pre-edit, failed slice restores tree/owner edits, cold code Do-Not-Refactor.
 
-8. Map test: a bundled request produces an approved capability map (stable ids, acyclic dependencies, Not Doing list) before specs; a follow-up change ships as a delta
-   spec, plan not overwritten.
+8. Map test: bundled request → approved capability map (stable ids, acyclic deps, Not Doing) before specs; follow-up = delta spec, plan intact.
+9. Git test: approved chunk ends committed (+pushed if remote/authorised); seeded secret/`.sads/` file excluded; session-end dirty tree named/parked, never silent.
 
 ## Source
 
 Owner request 2026-12-25 (Bengali): roadmap, questions, component preview, approved components reused, one section at a time, approval gate, never jump ahead; specifics [Enhancement]. Karpathy audit 2026-12-25, own words: jokim1/karpathy-skills @55b9f0a (MIT, Joseph Kim) evidence-gated refactor rule 13; its autonomous no-approval mode rejected — SADS gates win.
 Addy Osmani `agent-skills` re-audit 2026-12-25 @702dac3 (MIT,
 attributed; own words, nothing copied): rule 15 merged.
+Owner rule 2026-12-27: commit/push discipline in rule 5 (agent had
+not committed regularly on a real project). Mindset Affiliates reel
+2026-12-26 safety-net checklist merged into rule 5, own words.
