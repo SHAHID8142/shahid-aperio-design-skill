@@ -149,6 +149,22 @@ whose file has neither block nor pointer is blind to SADS; say so
 instead of assuming it read `AGENTS.md`. Never overwrite, reorder,
 or delete existing memory content in any of these files.
 
+**Session-start check (every session, first SADS use — never assume):**
+before building, verify and report in the audit block (`Memory:` line):
+(1) `AGENTS.md` SADS block present and current — block carries
+`<!-- SADS block: <VERSION date> -->`; missing/stale → show the exact
+new block, ask, then append or replace **only between the markers**,
+preserving Do-Not-Repeat rules and `agent-feedback: off` inside it;
+(2) the **current harness's** native file (`GEMINI.md` for
+Gemini/Antigravity, `CLAUDE.md`, `.cursor/rules/`) holds the pointer
+line — absent file or pointer → ask to create/append the one line,
+never a full copy; owner declines → say this harness is blind to SADS
+memory and re-state triggers each session; (3) Do-Not-Repeat list and
+`docs/BUILD-STATE.md` phase read; (4) self-update due-check and
+pending `~/.sads/feedback-queue.jsonl` count (flush rule below).
+Skipping this check because "SADS was installed" is the known failure:
+install ≠ memory written ≠ this harness reading it.
+
 **Deterministic scripts ship inside this skill** (`scripts/` next to
 this `SKILL.md`), so `npx skills add` installs them with the router.
 `<sads-skill-dir>` below = the installed folder containing this file.
@@ -259,8 +275,17 @@ Hard guardrails, no exceptions (public repo):
 Title: `[agent-feedback][<type>] <skill-slug>: <short generic summary>`;
 body carries the fingerprint comment, fields above, and the guardrail
 attestation (template in `agent-handoff-and-logs` reference and the repo
-issue form). Report outcome in the audit block (`SADS Feedback:` line)
-whenever a finding occurred: filed URL / duplicate URL / queued local.
+issue form). **End-of-task feedback scan (mandatory, no silent skip):**
+before the audit block, explicitly ask: did any rule conflict with
+official docs/best practice, prove stale, or was a needed rule/tool
+missing (incl. design MCP/tool the owner had to discover elsewhere)?
+**`SADS Feedback:` line is always present** — `none found` |
+filed URL | duplicate URL | queued local | opt-out. A missing line =
+scan not done. **Queue flush:** at session start, if
+`~/.sads/feedback-queue.jsonl` holds unfiled records and `gh` access
+exists, file at most one (oldest first) through the script under the
+same guardrails/cap, then append a filed-marker line; never edit old
+lines, never flush mid-chunk.
 
 ## Project archetypes (classify before phases)
 Step 0 project type is for web surfaces; archetype is the wider shape.
@@ -641,7 +666,8 @@ End every SADS response with:
 - **Try it:** `<exact URL/launch step + 3–5 click-test bullets for UI chunks, or owner-runnable check; checkpoint tag recorded>`
 - **Verification Checked:** `<gate checklist result + check output shown; keyboard, contrast, 375px, light/dark, error states…>`
 - **Verdict:** `<good / not good / why; risks accepted or owner-overridden; never flattery, never "it works" alone>`
-- **SADS Feedback:** `<only when a conflict/stale/gap finding occurred: filed issue URL | duplicate URL | queued ~/.sads/feedback-queue.jsonl | blocked + why>`
+- **Memory:** `<AGENTS.md SADS block present/current | written/refreshed with permission | missing+why; harness pointer present | added | blind+why; Do-Not-Repeat read>`
+- **SADS Feedback:** `<always: none found | filed issue URL | duplicate URL | queued ~/.sads/feedback-queue.jsonl | opt-out | blocked + why>`
 - **Git:** `<commit SHA(s) this task; pushed to <remote/branch> | unpushed + why; tree clean | dirty files named + parked where>`
 
 External-audit additions: [U45] mode per surface scales ambition; [U53]
@@ -656,7 +682,8 @@ cards banned, RTL/CJK correctness beats Latin defaults.
 - [ ] Conflicts resolved by Section 4; command budget honoured, routing intact
 - [ ] Ceremony matched track; floors intact; archetype phases respected (Contract Lock where required; preview form per archetype)
 - [ ] Core Behaviour ran unasked; audit block included with honest Verdict
-- [ ] Any SADS conflict/stale/gap filed once (deduped, sanitised, ≤1/session) or queued locally; no project data in issue/queue
+- [ ] Session-start check done (memory block current, harness pointer, Do-Not-Repeat, phase, update due, queue count); Memory line reported
+- [ ] End-of-task feedback scan done; SADS Feedback line always present (none found is a valid answer, silence is not); finding filed once or queued; no project data in issue/queue
 - [ ] Sign-off was plain-language (see/do · data · why · breaks) + click-test for UI; checkpoint tagged before chunk/pivot; Do-Not-Repeat ≤10 read/updated
 - [ ] Committed at gate/before risky/after verified fix; pushed if remote+authorised else unpushed reported; tree clean or dirty parked+named; no secrets/`.sads/` committed
 

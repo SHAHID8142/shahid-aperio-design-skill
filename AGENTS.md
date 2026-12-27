@@ -30,11 +30,13 @@ Authority hierarchy (source rank): 1) security/law/official standards
 > 3) production architecture/process rules > 4) reel/short tips and
 opinion. A reel tip never breaks a standard.
 
-Archetypes set phases (7): `web-site`, `full-stack-app`,
+Archetypes set phases (8): `web-site`, `full-stack-app`,
 `api-backend`, `desktop-webview`, `desktop-native-plugin`,
-`mobile-app`, `cli-or-automation`. Contract Lock (schema/ERD, RBAC
+`mobile-app`, `cli-or-automation`, `print-docs`. Contract Lock (schema/ERD, RBAC
 matrix, state transitions, API/IPC contract, owner-approved) runs
-after Roadmap for full-stack/api/desktop-webview/mobile before UI or
+after Roadmap for full-stack/api/desktop-webview/mobile/
+desktop-native-plugin (host SDK/command contract)/print-docs
+(trim/bleed/CMYK/font/imposition) before UI or
 endpoint code. Preview is framework-native `/_preview` route
 (React/Next/Astro/Tauri); static HTML preview only for static sites.
 Preview routes must 404 in production (`NODE_ENV` guard) and carry
@@ -105,7 +107,7 @@ dissection after failure), `redteam <thing>` (adversarial attack),
 (chunked build: roadmap, questions, component preview, one section per
 approval gate), `start [project]` (orchestrator first run: new-project
 interview / old-project scan, phase state machine, phases set by
-archetype, no skipping active phases). Commands pre-set mode and starter bundle only; Step 0,
+archetype, no skipping active phases), `live` (point-and-instruct). Commands pre-set mode and starter bundle only; Step 0,
 skill budget, conflict hierarchy, and the audit block still apply.
 Unknown command = normal routing, stated in one line. Full table:
 `skills/sads/SKILL.md` Commands.
@@ -119,7 +121,10 @@ redesign করো / অন্য ডিজাইন → redesign path loading `
 2–3 direction previews owner picks, before/after gate score must
 drop); নতুন ফিচার যোগ করো / add a feature / build X → build path
 (Step 0 pool + bundle named in audit block, existing design system
-reused, not a redesign). Ambiguous look-vs-function: ask one short
+reused, not a redesign). design improve করো / new direction /
+Figma-Stitch-MCP → design-tool path (`component-reference` rule 12 +
+`comp-before-build`). এই জায়গাটা / নাম জানি না → `/SADS live`.
+Ambiguous look-vs-function: ask one short
 question. Full mapping: `skills/sads/SKILL.md` Owner phrase triggers.
 "reference দেখাও" / animation library / link দাও → present the owner's
 nine animation reference libraries with links + use per library
@@ -213,7 +218,11 @@ only — skill, type, generic stack, paraphrased rule, official-docs
 evidence, impact, suggested fix; never project/client/personal data,
 code, paths, or secrets). Filing is script-gated only
 (`skills/sads/scripts/sads-feedback.mjs`, never raw `gh`); no access →
-`~/.sads/feedback-queue.jsonl` outside any project. Full protocol: router + `agent-handoff-and-logs` rule 18;
+`~/.sads/feedback-queue.jsonl` outside any project. No silent skip:
+end-of-task scan + always-present `SADS Feedback:` line; session
+start flushes ≤1 queued record and checks memory (AGENTS.md block
+current, harness pointer, Do-Not-Repeat, phase, update, queue —
+`Memory:` line). Full protocol: router + `agent-handoff-and-logs` rule 18;
 issue form: `.github/ISSUE_TEMPLATE/agent-feedback.yml`.
 
 ## Catalog

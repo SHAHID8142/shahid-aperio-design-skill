@@ -152,7 +152,7 @@ multiplayer product features for end users (use
 15. **Reading protocol — index first, archive on demand.** Resume: INDEX →
     BUILD-STATE → HANDOFF → latest LOG → active decisions. Open warm/cold only
     when task/pointer demands; name file + why. Never bulk-read `docs/archive/`.
-16. **Decision inbox + guided review chapters (plannotator merge).** Pending owner decisions live in one decision inbox (in HANDOFF/BUILD-STATE): each with options, recommendation/default, and what blocks on it — never scattered through chat. Large reviews are split into guided chapters (what changed / why / risk / how to verify), approved chapter by chapter, so the owner never faces one giant undifferentiated diff or report.
+16. **Decision inbox + guided review chapters (plannotator merge).** Pending decisions live in one inbox (HANDOFF/BUILD-STATE): options, recommendation, blocker — never scattered in chat. Large reviews split into guided chapters (what/why/risk/verify), approved chapter by chapter.
 17. **Cited repo wiki (optional warm layer, never authority).**
     Large repos may add a cited concept wiki: 2–5 starters, every
     claim citing path+commit, one bounded source at a time; brief
@@ -174,7 +174,9 @@ multiplayer product features for end users (use
     fail-closed); no access/duplicate/cap → queue
     `~/.sads/feedback-queue.jsonl`; exit 2 = redraft or drop.
     Never ask/store tokens or bypass approval; `agent-feedback: off` in the
-    project SADS block opts out. Template/schema: reference.
+    project SADS block opts out. **No silent skip:** end-of-task scan +
+    always-present `SADS Feedback:` line (`none found` valid); session
+    start flushes ≤1 queued record via script. Detail: reference.
 19. **Anti-patterns — refuse these shapes.** See `## Anti-patterns` below.
 ## Handoff packet format
 
@@ -210,7 +212,7 @@ Sign-off: <agent, date, verdict good/not good/why, untested list>
 - [ ] Hot tier in budget; compaction on threshold; archive verbatim
 - [ ] Resume read hot only; archive opened on demand, named, justified
 - [ ] Decision inbox current; large reviews chaptered; wiki cited, never over source
-- [ ] Feedback filed/queued once, deduped, sanitised; no project data in issue/queue
+- [ ] Feedback scan + line present; queue flushed ≤1; no project data in issue/queue
 
 ## Anti-patterns
 

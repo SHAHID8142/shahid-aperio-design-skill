@@ -264,9 +264,20 @@ clean) and reports path + fingerprint in the audit block:
 {"date":"YYYY-MM-DD","fingerprint":"<12-hex>","skill":"<slug>","type":"conflict|stale|gap","summary":"<generic>","evidence":"<official-docs URL>","suggested_fix":"<generic>","status":"queued|duplicate|blocked","issue":"<existing URL or null>"}
 ```
 
-A later session with access may file queued records under the same
-guardrails, dedupe, and 1-per-session cap, then mark them filed by
-appending a new line with the issue URL — never edit old lines.
+**Queue flush (session start, mandatory check):** count unfiled
+records; with `gh` access, file at most one, oldest first, through
+the script under the same guardrails/dedupe/cap, then mark it filed
+by appending a new line with the issue URL — never edit old lines,
+never flush mid-chunk. No access → report the pending count in the
+audit block; a queue nobody drains is a silent drop.
+
+**End-of-task scan (no silent skip):** before reporting, ask
+explicitly — rule conflict with official docs? stale rule? needed
+rule/tool missing (including a design MCP/tool the owner discovered
+outside SADS)? The audit block always carries `SADS Feedback:`
+(`none found` | filed | duplicate | queued | opt-out). Silence
+means the scan never ran — the exact failure this protocol exists
+to prevent.
 
 ```text
 Bad:  Issue titled with the client project name, pasting its component

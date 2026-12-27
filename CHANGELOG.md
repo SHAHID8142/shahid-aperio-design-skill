@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Full polish pass (owner-requested 2026-12-27): mandatory session-start memory check (AGENTS.md SADS block present/current with version marker, current-harness pointer incl. GEMINI.md/Antigravity, Do-Not-Repeat/phase/update/queue, `Memory:` report line — install ≠ memory written); feedback reliability (end-of-task scan, always-present `SADS Feedback:` line, session-start queue flush ≤1); dispatcher template gains session-start/commit-push/design-MCP/feedback-scan block; AGENTS.md stale fixes (8 archetypes, Contract Lock list, `live` command, design/live triggers). Counts unchanged.
+
 - Design MCP/tool guidance (owner field experience 2026-12-27, Kotlin Compose app: Figma MCP + Google Stitch MCP materially improved design; SADS had none): merged into `component-reference` rule 12 + detailed do-and-dont table (which tool/when/how/why, proactive suggestion, official-source verify-live, least permission, secret in env never repo, owner-approved connect, fallback comp), `comp-before-build` generated-screen gate, router design-tool trigger + bundle. Counts unchanged.
 
 - Light-source mesh-gradient pattern merged into `gradient-color` rule 8 (AyzZthedesinger reel): blurred light-to-dark shapes, code translation + performance/contrast guardrails. Counts unchanged.

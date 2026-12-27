@@ -136,7 +136,7 @@ another agent's chunk (read record per `agent-handoff-and-logs` first).
    assumption never substitutes for an owed answer. Grill open
    decisions singly; one term per concept in `CONTEXT`; ADR only
    if hard-to-reverse + surprising + trade-off. Ref detail.
-13b. **Decision frontier + domain sharpening (mattpocock audit).** Dependency-order owed questions, recompute per answer (rule 2/13 caps win); facts looked up, decisions owner's, build after confirmed shared understanding. Sharpen terms live (glossary conflicts, canonical/qualified terms, edge scenario, stated-vs-code asked); glossary updated immediately, domain-only, lazy files; load-bearing rejections recorded. Detail: reference.
+13b. **Decision frontier + domain sharpening (mattpocock audit).** Dependency-order owed questions, recompute per answer (rule 2/13 caps win); facts looked up, decisions owner's. Sharpen terms live; glossary updated immediately, domain-only; rejections recorded. Detail: reference.
 14. **Anti-patterns — refuse these shapes.** See `## Anti-patterns` below.
 ## Phase table
 
@@ -144,6 +144,7 @@ Interview → Roadmap → Contract Lock (where required) → Preview → Chunk �
 
 ## Checklist
 
+- [ ] Session-start check: memory block/pointer, Do-Not-Repeat/phase, update, queue
 - [ ] Detected new/old/recorded-phase before asking; interview one question at a time, default each time
 - [ ] Unknowns defaulted + recorded, nothing invented; old project scanned, nothing broken; `docs/PROJECT.md` owner-confirmed
 - [ ] Archetype + track recorded; Contract Lock done where required; preview form per archetype (/_preview framework, HTML static only)

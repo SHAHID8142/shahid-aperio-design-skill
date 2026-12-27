@@ -106,6 +106,23 @@ Filing only via `sads-feedback.mjs`, never raw `gh`. Title:
 router + `agent-handoff-and-logs` rule 18. Opt out per project with
 `agent-feedback: off` in the SADS block.
 
+## SADS Session-Start + Commit/Push + Design Tools (write into project memory)
+Every session, first SADS use: verify `AGENTS.md` SADS block present
+and current (stale → show new block, ask, replace only between
+markers, preserve Do-Not-Repeat/opt-out), current harness pointer
+(`GEMINI.md`/`CLAUDE.md`/`.cursor/rules/`, one line only), read
+Do-Not-Repeat + BUILD-STATE phase, self-update due-check, feedback
+queue count; report a `Memory:` line. Install ≠ memory written.
+Commit at approved chunk/gate, before risky change, after verified
+fix; push at gate if remote + owner authorised; report `Git:` line.
+Design improve / new direction: proactively suggest fitting design
+MCP by name+why (Stitch = direction comp, Figma = exact context),
+official source verified live, least permission, owner approves
+connect, secret never in repo, generated design = comp behind
+approval gate, fallback comp if unavailable. End of every task:
+feedback scan with always-present `SADS Feedback:` line — `none
+found` is valid, silence is not.
+
 ## Phase Routing
 | Phase / Touchpoint | Skill to Load | Trigger Scope |
 |---|---|---|
