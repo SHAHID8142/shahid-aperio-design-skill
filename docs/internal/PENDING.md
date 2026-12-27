@@ -30,6 +30,8 @@ Example: youtube shorts link format
 
 ## Processed (Agent-Managed Log)
 
+- https://www.facebook.com/share/r/1HGofXhvto/ | SKIP resource list, no transferable rule (Den Kravchu sixteen design tools, posted 2026-12-27, processed 2026-12-27)
+
 - https://www.facebook.com/share/r/18YSnuJfoU/ | MERGE gradient-color rule 8 (AyzZthedesinger light-source mesh gradient, posted 2026-11-28, 2026-12-27). Account QUEUED for full sweep per owner 2026-12-27; profile/timeline listing 403 via connector, browser enumeration needed, no reel list invented.
 
 - https://www.facebook.com/share/v/1FpGMmEqgE/ | MERGE landing-hero-and-conversion rule 8 design-guide pattern (AyzZthedesinger subject-as-scene scroll journey, 2026-12-27)
