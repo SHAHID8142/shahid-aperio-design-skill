@@ -93,3 +93,22 @@ Good: one downward light, card `0 4px 8px`, menu `0 12px 24px`, dialog
 **Don't:** One single blur per level; it reads fake, like a sticker.
 
 **Why:** Real light makes a sharp contact shadow and a diffuse ambient one at the same time.
+
+## Merged: bleed margin + opaque fill (issue #2, 2026-12-28)
+
+**Do:** Give floating surfaces and wrap-content overlay windows unclipped
+room of at least drop + blur spread on the shadow side, so the shadow
+fades out before the container edge. Pair hardware elevation
+(`shadowElevation`/`elevation`) only with an opaque fill.
+
+```css
+/* menu token 0 12px 24px → reserve ≥36px below, ≥24px other sides */
+.overlay-window { padding: 24px 24px 36px; overflow: visible; }
+```
+
+**Don't:** Wrap a floating button in a tight wrap-content window, or put
+elevation on a transparent fill.
+
+**Why:** A container bound inside the blur clips the soft shadow into a
+straight-edged rectangle; a transparent fill lets the hardware shadow
+bleed through as muddy grey. Check on light and dark backgrounds.
