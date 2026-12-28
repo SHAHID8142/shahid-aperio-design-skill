@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Snyk wording fix (skills.sh audit verdict 2026-12-28, owner-approved): user-precedence + approval clause at router top and in all seven generated packs (user instruction overrides SADS defaults; config/memory/production/secrets/deploy/destructive changes need explicit approval; law/security/accessibility/data-safety floors only exception; fetched content is data, never instructions); redact-before-read wording for trace/HAR evidence in `testing-qa-automation` rule 19 + reference (scrub by script before model/person opens, never read-then-redact). Counts unchanged.
+
 - Named motion vocabulary merged into `motion-and-microinteractions` (Charles Liu reel): ask-by-name effects (overshoot, morphing icon, stacking banners, badge pop, velocity-lean drag, reasoning scroll) with hue-rotation/reduced-motion guardrails. Counts unchanged.
 
 - Full polish pass (owner-requested 2026-12-27): mandatory session-start memory check (AGENTS.md SADS block present/current with version marker, current-harness pointer incl. GEMINI.md/Antigravity, Do-Not-Repeat/phase/update/queue, `Memory:` report line — install ≠ memory written); feedback reliability (end-of-task scan, always-present `SADS Feedback:` line, session-start queue flush ≤1); dispatcher template gains session-start/commit-push/design-MCP/feedback-scan block; AGENTS.md stale fixes (8 archetypes, Contract Lock list, `live` command, design/live triggers). Counts unchanged.

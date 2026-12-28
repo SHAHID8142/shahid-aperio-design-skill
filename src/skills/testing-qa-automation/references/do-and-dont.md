@@ -133,16 +133,18 @@ Good: fixture cart + known tax/discount -> expected 1,240.00 prepared by hand
 
 ## Break the UI, persona matrix, browser evidence (starred-repo merges)
 
-**Do:** abuse the UI on purpose — interrupt motion, resize mid-transition, oversized/empty input, double-submit — and assert layout shift and state stay sane. Explore each mobile persona cell once, compile it to an automated replay, run the matrix in CI. Attach trace/console/network evidence with tokens/PII redacted.
+**Do:** abuse the UI on purpose — interrupt motion, resize mid-transition, oversized/empty input, double-submit — and assert layout shift and state stay sane. Explore each mobile persona cell once, compile it to an automated replay, run the matrix in CI. Scrub trace/HAR files of tokens/cookies/PII/secrets with a script/tool step before anyone — model included — opens them, then attach only the redacted copy.
 
-**Don't:** test only the happy path at desktop size, claim mobile coverage from one device, or share raw HAR/traces carrying credentials.
+**Don't:** test only the happy path at desktop size, claim mobile coverage from one device, share raw HAR/traces carrying credentials, or read a raw trace first and redact afterwards.
 
-**Why:** real users interrupt, rotate, and paste chaos; unredacted evidence turns a bug report into a credential leak.
+**Why:** real users interrupt, rotate, and paste chaos; unredacted evidence turns a bug report into a credential leak, and read-then-redact still puts the raw secret into model context/logs — redaction after reading does not undo the exposure.
 
 ```text
-Bad:  "Tested on my phone, works." + raw HAR with session cookie attached.
+Bad:  "Tested on my phone, works." + raw HAR with session cookie attached;
+      agent opens HAR, then promises to redact what it saw.
 Good: "Persona matrix 12 cells replayed in CI (2 untested, named);
-       interrupt/resize pass clean; trace attached, tokens redacted."
+       interrupt/resize pass clean; HAR scrubbed by script before
+       opening, redacted trace attached."
 ```
 
 ## DAMP, state, sizes (Addy Osmani audit, MIT)
