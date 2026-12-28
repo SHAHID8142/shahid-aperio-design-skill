@@ -49,6 +49,8 @@ with reasons and examples — read
 **Pull-to-refresh (merged from Design Motion reel, posted 2026-08-13, on-screen text read 2026-12-24; no numeric thresholds returned).** Refresh triggers only after the pull passes a clear threshold; the pull has resistance so the gesture feels weighted; the stretched state hands off directly into the loading indicator as one continuous motion; haptic feedback fires at the threshold, before release; on return, a small overshoot then settle; the list never freezes during refresh — scrolling stays live. Framing: a pull is a promise, the gesture commits the app to actually refreshing. [Enhancement] Provide a non-gesture refresh path (button/menu) and an error state when refresh fails; respect reduced-motion by removing overshoot; guard against a second pull while already refreshing. Gesture mechanics: `gesture-and-drag-controls`.
 
 **Six confirmation micro-interactions (merged from Motion Ui Interface reel, posted 2026-11-04, caption read 2026-12-25; no transcript returned, on-screen motion not read).** Small moments carry perceived quality: (1) add-to-cart item arcs toward the cart and the badge bumps on arrival; (2) submit control morphs pill → spinner → tick as one continuous shape; (3) list rows arrive staggered; (4) swipe-dismiss follows the finger with a slight tilt, then flicks away; (5) card flip turns through with a small lift at the midpoint; (6) notification bell swings and settles. [Enhancement] Guardrails, because the reel's showcase numbers clash with the rules above: the 500ms flight and 760ms bell exceed the ≤400ms routine band, so treat them as rare confirmation moments, never routine feedback, and shorten on frequent actions; never animate the submit pill's width (260→64px in the reel) — morph with `transform`/`clip-path` and fade the label, per rule 1 and `button-rules`; stagger stays ≤6 rows at 40–60ms (the reel's 70ms is a ceiling, not a target) and never gates reading; swipe tilt/flip lift are transform-only, interruptible, with a non-gesture path (`gesture-and-drag-controls`); badge bump and tick fire only on confirmed success, not on tap; reduced motion replaces flight/swing/flip with an instant badge/tick/state change. Pick at most one signature confirmation per surface; stacking all six is theatre.
+- **Named motion vocabulary — ask by name, apply by job (Charles Liu reel, posted 2026-12-28).** Naming the effect ("give this toggle an overshoot") gets the intended motion from an agent faster than describing physics. Vocabulary: velocity-lean drag (dragged item tilts more the faster it moves), flipping chevron (disclosure arrow rotates as panel opens), morphing icon (menu↔close shapes transform, not swap), overshoot toggle (knob passes then settles — already rule above), stacking banners (new banner on top, older shrinks/fades behind), diagonal badge pop (badge slides from corner + pops, host icon still), ease-out resize (fast start, slow settle — rule 3), reasoning scroll (streaming AI text advances in small steps, edges fade), dot-reveal loading (dots blink out of sync, content fades in). [Enhancement] Guardrails: hue-rotation rainbow cycling from the reel is decoration only — never on text/controls, never looping in utility UI, contrast holds at every hue, reduced-motion stops it; velocity lean is transform-only, capped, settles flat on drop, non-drag path exists (`gesture-and-drag-controls`); stacking banners cap visible stack, older ones stay reachable/dismissible (`toast-feedback`); badge pop fires only on real new count; dot-reveal is a loading state, not a skeleton replacement (`perceived-performance`); every named effect still obeys duration bands + reduced-motion rule 5. Pick names to communicate, not to stack effects.
+
 - **Scroll choreography implementation.** Never on body text; no
   element carries both entrance and scroll pattern; static end-state
   in base CSS, choreography only inside
@@ -83,6 +85,7 @@ with reasons and examples — read
 - [ ] Reduced-motion: no slide/zoom/parallax/loop, ≤150ms fades
 - [ ] Interruptible transitions reverse from current position; :active feedback present; motion causes zero layout shift (space reserved)
 - [ ] No staggered entrance gating app screens
+- [ ] Named effects (overshoot, morph, badge pop, stacking) fire on real state change only; no looping hue/decoration in utility UI
 
 ## Anti-patterns
 
@@ -98,6 +101,7 @@ with reasons and examples — read
 3. Enable reduced-motion: sliding/zoom/loop gone, fades ≤150ms, progress still visible
 4. Interrupt mid-transition (hover off, re-click): reverses cleanly from current position, input never locked
 5. Layout-shift test: trigger every animation with content around it; surrounding elements do not move (shift measured, not eyeballed)
+6. Named-effect test: trigger each named effect; it fires only on its real state change, stays in duration bands, and reduced-motion replaces it with instant state
 
 ## Source
 
@@ -105,3 +109,4 @@ Owner-curated (Web Standards: WAI-ARIA APG, WCAG 2.2 AA, Core Web Vitals, Produc
 Starred-repo audit merge 2026-12-25, own words: emil interrupt/layout-shift discipline folded into rule 6 (test side in `testing-qa-automation`). Licence not stated in audit brief; no text/code copied.
 Audit merge 2026-12-25: Vercel `web-design-guidelines` (MIT, repo README), attributed in `SOURCES.md`; own words, nothing copied.
 Leonxlnx `taste-skill` audit 2026-12-25 @bada7b7 (MIT, attributed; own words, nothing copied): merged rule above.
+Charles Liu reel, posted 2026-12-28 (caption + full transcript read via connector; on-screen text not separately read): named motion vocabulary merged above; hue-rotation guardrails [Enhancement]. Reel credits David Feldman and Jakub Antalik as inspiration.

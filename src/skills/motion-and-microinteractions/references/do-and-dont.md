@@ -161,3 +161,18 @@ How to design this well, and how not to. Read this with `../SKILL.md`: the skill
 **Don't:** restart from the beginning on re-click, lock input until motion ends, or animate size/position in ways that shove surrounding layout.
 
 **Why:** users interrupt constantly; a snap, lock, or jump reads as broken even when the animation itself is pretty.
+
+## Merged: named motion vocabulary (Charles Liu, 2026-12-28)
+
+**Do:** Name the effect when briefing an agent — overshoot toggle, morphing icon, flipping chevron, stacking banners, diagonal badge pop, velocity-lean drag, reasoning scroll, dot-reveal loading. Each name maps to one job and one real state change.
+
+**Don't:** Stack named effects for show, loop hue-rotation rainbow text in utility UI, pop a badge with no new count, or let velocity lean leave the item tilted after drop.
+
+**Why:** A shared name communicates intent in one word; the guardrails keep the effect a state signal, not decoration. [Enhancement] Reduced motion replaces every named effect with instant state; duration bands in `../SKILL.md` still apply.
+
+```css
+/* Good: overshoot on the knob only, transform-only, reduced-motion safe */
+.toggle-knob { transition: transform 250ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+@media (prefers-reduced-motion: reduce) { .toggle-knob { transition: none; } }
+/* Bad: looping hue cycle on a label — decoration, contrast risk, never settles */
+```

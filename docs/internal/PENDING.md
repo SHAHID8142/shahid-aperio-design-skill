@@ -4,7 +4,7 @@ Fast inbox for design reels, shorts, and references waiting to be triaged into `
 
 - **Capture rule (Mobile / PC):** Paste each new link as a plain bullet under `## Inbox`. Optional: add a 2–4 word hint after `|`. No table formatting needed.
 - **Agent rule (owner, updated 2026-12-24/25):** A single link from the owner is a complete instruction — decode, extract, conflict-check, triage NEW/MERGE/SKIP, build/merge, register, checker `--strict`, push, report. The nightly run (~23:30 Asia/Dhaka) processes the complete Inbox without per-batch approval; empty Inbox stays silent; blocked items stay in Inbox/`## Hold` with the reason, never dropped. Check `## Processed` first to catch duplicates. Move handled items to `## Processed` with outcome `NEW`, `MERGE`, or `SKIP`. (The older batches-of-5–10 / triage-approval rule is superseded by the nightly + single-link rules.)
-- **Current state (2026-12-27):** Inbox empty, Hold empty; latest processed items are listed at the top of `## Processed`.
+- **Current state (2026-12-28):** Inbox empty, Hold empty; latest processed items are listed at the top of `## Processed`.
 
 ---
 
@@ -29,6 +29,8 @@ Example: youtube shorts link format
 
 
 ## Processed (Agent-Managed Log)
+
+- https://www.facebook.com/share/r/1FStBmexky/ | MERGE motion-and-microinteractions named motion vocabulary (Charles Liu, posted 2026-12-28, processed 2026-12-28)
 
 - https://www.facebook.com/share/r/1HGofXhvto/ | SKIP resource list, no transferable rule (Den Kravchu sixteen design tools, posted 2026-12-27, processed 2026-12-27)
 
