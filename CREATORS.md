@@ -74,6 +74,8 @@ even when individual links work — that limit is noted per account.
 
 | AyzZthedesinger | Facebook | https://facebook.com/profile.php?id=61562112651150 | Web design redesign / hero design / gradient reels | QUEUED for full account sweep (Shahidul, 2026-12-27); profile/timeline 403 via connector, individual reel links extract fine — sweep needs browser enumeration | 2026-12-27 |
 
+| Greg Isenberg Social | Facebook | https://facebook.com/profile.php?id=100088487846220 | Startup / AI product growth reels | Individual links only so far | 2026-12-28 |
+
 ## Owner accounts (saved collections)
 
 - Owner's second Facebook account holds saved reels/collections

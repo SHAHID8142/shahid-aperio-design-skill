@@ -30,6 +30,8 @@ Example: youtube shorts link format
 
 ## Processed (Agent-Managed Log)
 
+- https://www.facebook.com/share/r/1EMiigHr7U/ | SKIP startup customer-acquisition/marketing strategy, no UI/UX or building rule (Greg Isenberg Social, posted 2026-12-03, processed 2026-12-28)
+
 - https://www.facebook.com/share/r/1E4TTyhGZf/ | SKIP ten polish notes already owned, no new rule (Den Kravchu, posted 2026-12-28, processed 2026-12-28)
 
 - https://www.facebook.com/share/r/1H2dmE4Wor/ | SKIP inspiration websites list behind comment gate, no transferable rule, caption only/no transcript (Aminul Islam, posted 2026-11-11, processed 2026-12-28)
