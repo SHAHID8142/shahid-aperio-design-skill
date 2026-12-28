@@ -112,3 +112,53 @@ elevation on a transparent fill.
 **Why:** A container bound inside the blur clips the soft shadow into a
 straight-edged rectangle; a transparent fill lets the hardware shadow
 bleed through as muddy grey. Check on light and dark backgrounds.
+
+## Merged: layer order + state matrix (issue #3, enhanced 2026-12-28)
+
+**Do:** State layer outside bleed padding, padding outside shadow/clip/fill.
+
+```kotlin
+// Good: alpha layer bounds include padding + shadow
+Modifier
+    .graphicsLayer { alpha = idleAlpha }        // outermost: fade
+    .padding(bleed)                              // > 2× ambient blur + drop
+    .shadow(elevation, shape)                    // shadow takes the shape
+    .clip(shape)                                 // clip rounds content only
+    .background(opaqueFill, shape)
+```
+
+**Don't:** Fade inside the padding, or clip outside the shadow.
+
+```kotlin
+// Bad: alpha < 1 forces an offscreen layer bounded by the inner box;
+// the circular shadow square-clips only while idle/dimmed
+Modifier.padding(bleed).graphicsLayer { alpha = idleAlpha }.shadow(elevation, shape)
+// Bad: clip amputates everything outside it, shadow included
+Modifier.clip(shape).shadow(elevation)
+```
+
+**Why:** Alpha below 1 (and blur/render effects, blend, mask) rasterises
+into an offscreen layer whose bounds are whatever the chain/tree gives
+it at that position. Web mirror: `opacity < 1` / `transform` / `filter`
+/ `clip-path` create a stacking context, and any ancestor
+`overflow: hidden/auto` clips the shadow — wrapper outside the bleed
+padding, overflow chain visible, or `overflow-clip-margin`.
+
+### State matrix — check every row, not just rest
+
+| State | Shadow behaviour | Trap |
+| --- | --- | --- |
+| Idle/dimmed | Fades with surface | Alpha layer inside padding square-clips it |
+| Mid-fade | Crosses alpha = 1 | Offscreen toggles; edge appears only in transit |
+| Pressed | Drops or goes inset | Ripple clipped to shadow instead of shape |
+| Hover/focus | Rises one level | Bleed sized for rest, max elevation clips |
+| Disabled | Flattened + dimmed | Shadow still implies tappable; label illegible |
+| Dragged/lifted | Grows with scale | Scale also scales drop/blur past the margin |
+| Rotated | Rotates or stays world-aligned — choose | Diagonal footprint exceeds resting bleed |
+| Dark / reduced transparency | Weaker, fill/border carries | Copied light shadow vanishes or muddies |
+
+[Enhancement] Bleed padding is transparent but still a window: restrict
+the touchable region to the surface so padding never eats taps meant
+for the app beneath. `box-shadow` follows the border box;
+`filter: drop-shadow()` follows the alpha mask and creates a stacking
+context — pick per shape, knowingly.

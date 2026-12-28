@@ -100,6 +100,52 @@ with reasons and examples — read
     opaque fill, or drop hardware elevation and draw layered contact +
     ambient shadows (rule 7) under an opaque shape. Verify floating
     surfaces on both light and dark backgrounds.
+16. **Layer order is part of the shadow (issue #3).** Any effect that
+    forces an offscreen/stacking layer — Compose `graphicsLayer`/`alpha`
+    below 1, `renderEffect`/blur, blend mode, mask; web `opacity < 1`,
+    `transform`, `filter`, `clip-path` — captures only the bounds at its
+    position in the modifier chain/tree. Put the state layer (fade,
+    scale, rotation) **outside** the bleed padding, and padding outside
+    shadow + shape + clip + opaque fill: `graphicsLayer(alpha) →
+    padding(bleed) → shadow(shape) → clip(shape) → background`. Reversed
+    (padding, then alpha inside it), the offscreen layer shrinks to the
+    inner box and the shadow clips into a square — only while dimmed,
+    which is why resting-state checks miss it. `clip` outside `shadow`
+    likewise amputates the shadow; shadow takes the shape first, clip
+    rounds content inside it, same shape both. Switching compositing
+    strategy (e.g. `ModulateAlpha`) to hide the clip is not a fix: it
+    breaks overlapping translucent content. Overlay-window padding must
+    exceed twice the ambient blur radius plus the vertical drop.
+17. [Enhancement] **Verify the shadow in every state, not at rest.**
+    State matrix: idle/dimmed (alpha layer bounds, rule 16), pressed
+    (elevation drops or goes inset, ripple/indication clipped to the
+    shape, never to the shadow), hover/focus (elevation rises — bleed
+    sized for the maximum), disabled (flattened + dimmed, no shadow
+    implying tappability, label still legible), dragged/lifted (scale
+    and shadow grow together), selected, dark mode, reduced
+    transparency/motion. Test mid-animation frames too: crossing
+    alpha = 1 toggles the offscreen layer, so a square shadow edge can
+    appear only during the fade. Animate elevation and alpha on the
+    same layer so they cannot disagree.
+18. [Enhancement] **Transforms change the shadow footprint.** Bleed is
+    computed at the worst case — maximum scale, rotation diagonal,
+    translation — not the resting box. Decide deliberately whether the
+    shadow rotates/scales with the element (transform outside shadow)
+    or stays world-aligned (shadow outside transform); scaling also
+    scales drop and blur, so compensate or size the token for max
+    scale. Set `transformOrigin` explicitly; a wrong origin moves the
+    surface out of its own bleed margin.
+19. [Enhancement] **Bleed padding must not steal touches; web mirrors
+    the same traps.** Transparent overlay padding enlarges the window:
+    restrict the touchable/clickable region to the surface (or pass
+    touches through the padding), or the floating button silently eats
+    taps meant for the app beneath. On web, an ancestor `overflow:
+    hidden/auto` clips descendant shadows (no z-index fixes clipping);
+    put fade/transform on a wrapper outside the bleed padding, keep the
+    overflow chain visible, or use `overflow: clip` +
+    `overflow-clip-margin`. `box-shadow` follows the border box;
+    `filter: drop-shadow()` follows the alpha mask but creates a
+    stacking context/containing block — choose per shape, knowingly.
 
 ## Checklist
 
@@ -120,6 +166,14 @@ with reasons and examples — read
 9. Floating surfaces/overlay windows have unclipped bleed margin ≥ drop +
    blur spread; no straight shadow edge at any container bound.
 10. No hardware elevation on transparent fill; elevated surfaces opaque.
+11. Layer order: state layer (alpha/transform) outside bleed padding,
+    padding outside shadow(shape) → clip(shape) → opaque fill; overlay
+    padding > 2× ambient blur + drop.
+12. [Enhancement] Shadow checked in every state (dimmed, pressed,
+    hover/focus, disabled, dragged, selected, dark, reduced settings)
+    and mid-fade; bleed sized for max elevation/scale/rotation.
+13. [Enhancement] Bleed padding does not intercept touches/clicks meant
+    for content beneath; web overflow chain cannot clip the shadow.
 
 ## Anti-patterns
 
@@ -141,6 +195,14 @@ with reasons and examples — read
   clipped into a rectangular mask with a straight edge.
 - Hardware elevation shadow on a transparent fill: muddy grey bleed
   through the surface.
+- Alpha/fade layer inside the bleed padding: shadow square-clips only
+  while idle/dimmed, invisible in resting screenshots.
+- `clip` outside `shadow`, or shadow without the surface shape:
+  amputated or rectangular shadow on a rounded surface.
+- [Enhancement] Bleed sized for the resting state, then hover/drag/
+  scale grows the shadow past the container edge.
+- [Enhancement] Transparent overlay padding eating touches meant for
+  the app beneath the floating surface.
 
 ## Verify
 
@@ -157,6 +219,12 @@ with reasons and examples — read
 5. Every floating surface/overlay window on light and dark backgrounds:
    shadow reaches zero alpha before all container edges (no straight
    clipped edge), and no grey bleed shows through the surface fill.
+6. Force each state — dimmed/idle fade (including a mid-fade frame),
+   pressed, hover/focus, disabled, dragged/lifted at max scale and
+   rotation: shadow unclipped and shape-true in all of them; grep the
+   modifier chain/tree order against rule 16.
+7. [Enhancement] Tap/click through the transparent bleed padding:
+   content beneath the overlay still receives it.
 
 ## Source
 
@@ -168,4 +236,11 @@ lesson are marked [Enhancement]. Layered contact+ambient shadow
 composition merged from NextGOC reel https://www.facebook.com/reel/1152977117654116/
 posted 2026-12-25, caption+transcript read. Rules 14–15 merged from
 agent-feedback issue #2 (field gap, Compose/WindowManager/CSS; evidence
-developer.android.com Compose graphics, accessed 2026-12-28).
+developer.android.com Compose graphics, accessed 2026-12-28). Rule 16
+merged from agent-feedback issue #3 (alpha `graphicsLayer` inside
+padding clips overlay shadow while dimmed; same evidence), enhanced
+beyond the issue at owner direction (2026-12-28) with the adjacent
+state-matrix, transform-footprint, touch-region, and web-equivalent
+rules 17–19, checked against Android Developers `graphicsLayer`
+reference (offscreen under alpha/renderEffect, compositing strategies)
+and CSS stacking-context/overflow behaviour.
