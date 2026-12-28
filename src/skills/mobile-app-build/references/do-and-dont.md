@@ -78,6 +78,24 @@ halt criteria; old versions keep working.
 **Why:** Users update on their schedule; you support the versions in
 the wild, not the one you just shipped.
 
+**Do (Compose/M3):** Commit the full colour scheme — every
+container/surface/outline role in light and dark, or a generated
+scheme whole; let `Surface(shape, onClick)` own shape, shadow and
+click together (or choose flat deliberately: `shadowElevation = 0.dp`
++ 1.dp hairline border); re-sync system-bar icon style every time the
+in-app theme toggles.
+**Don't:** Set only `primary`/`secondary`/`tertiary` and leave
+`secondaryContainer`/`surfaceContainer*` at Material defaults
+(purple leaks into segmented buttons, filter chips, time picker);
+wrap an elevated surface in an outer `.clip(...).clickable()` or
+`animateContentSize()` in a list (shadow corners clip into dark
+triangles); call `enableEdgeToEdge()` once in `onCreate` and forget
+it while the app has its own Light/Dark switch (black status icons
+on dark).
+**Why:** All three are silent: the main screens look on-brand while
+secondary components, card corners and system icons betray the
+template. Test with system theme opposite to in-app theme.
+
 ## Bad vs Good
 
 Bad: agent builds both platforms, login screen with UI-only checks,
@@ -98,6 +116,7 @@ Pre-submission gate (all must be true):
 [ ] No secrets in binary; user B cannot read user A's data
 [ ] Offline, denied-permission, expired-session paths honest
 [ ] Spend caps + rate limits on AI/upload/sign-up endpoints
+[ ] M3 roles complete light+dark; no purple leak; card corners clean; bar icons readable after in-app toggle
 ```
 
 ## Quick test
@@ -110,3 +129,6 @@ Pre-submission gate (all must be true):
 4. SDK list vs privacy declarations: identical data story everywhere.
 5. [Enhancement] Kill app mid-upload/mid-purchase: relaunch state
    correct, no duplicate charge, no lost work.
+6. System theme opposite, toggle in-app theme: bar icons readable,
+   chips/segmented/time-picker on-brand, card corners clean while
+   scrolling — both modes.
