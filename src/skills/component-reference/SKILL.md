@@ -161,6 +161,19 @@ govern how it looks and where it sits.
       source verified, permission scope, what was taken (direction /
       tokens / structure) and what was rebuilt natively.
 
+13. **Negative references: study what NOT to build, and why (owner
+    rule, 2026-12-29).** Positive references teach the target;
+    negative ones stop default reflexes. Before building, name 2–4
+    anti-patterns for this surface, each with why it fails here —
+    card-boxing every section, hairline spray, generic hero + three
+    feature cards, purple-gradient AI look, shadow/animation as
+    decoration. Sources: owner corrections / Do-Not-Repeat list,
+    `unslop-audit` tells, rejected-version screenshots. Log them as
+    "NOT this, because …" and check the built screenshot against
+    each (`comp-before-build` loop). A ban without the why gets
+    routed around (cards banned → hairlines everywhere); the why
+    generalises. [Enhancement] Short and surface-specific — a
+    40-item global ban list is ignored like long rule files.
 ## Checklist
 
 1. Reference checked and named before building.
@@ -174,7 +187,9 @@ govern how it looks and where it sits.
 9. Double-fire impossible on submit/redirect actions.
 10. Reference + decision cited in chunk log.
 11. Owner asked for references: the nine-library list shown with links + use per library.
-12. Design bottleneck: fitting design MCP/tool suggested by name + why before text-only building; official source verified live, least permission, owner approved install/connect, secret outside repo; fallback comp used if unavailable.
+12. Negative references named (2–4, each with why) before building;
+    built screenshot checked against each.
+13. Design bottleneck: fitting design MCP/tool suggested by name + why before text-only building; official source verified live, least permission, owner approved install/connect, secret outside repo; fallback comp used if unavailable.
 
 ## Anti-patterns
 
@@ -191,6 +206,9 @@ govern how it looks and where it sits.
 - Building design-improvement work from text alone while a fitting
   design MCP/tool exists unsuggested — or installing/connecting one
   silently, from a community lookalike, with a key committed to the repo.
+- Only positive references studied, so default reflexes (card-boxing,
+  hairline spray, generic hero) ship unchecked; or bans without the
+  why, which the agent routes around instead of understanding.
 - Shipping Stitch/generated design code or a Figma paste as-is:
   foreign skin, wrong platform idiom, invented content.
 

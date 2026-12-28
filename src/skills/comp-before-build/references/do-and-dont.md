@@ -36,6 +36,19 @@ credited in `../SKILL.md` Source and `SOURCES.md`, rewritten, not copied.
 
 **Why:** Measurable in a browser, DOM, or keyboard check; vague intent fails review.
 
+## 5. Screenshot loop before the owner sees it.
+
+**Do:** Render at real viewport, screenshot, judge against comp +
+negative references, name defects, fix, re-screenshot to confirm.
+Max 3 passes, then show owner with evidence either way.
+
+**Don't:** Ship from compiling code and let owner corrections be
+the first visual QA.
+
+**Why:** The agent can see its own card-boxing/hairline-spray/
+spacing defects in a screenshot; without the loop those defects
+cost the owner a correction round every time.
+
 ## Bad vs Good
 
 **Bad:** Shipping the anti-pattern above and calling it done.

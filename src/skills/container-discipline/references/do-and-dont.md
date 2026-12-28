@@ -117,6 +117,30 @@ cards on a board.
 **Why:** Exceptions work because they are visibly different from the
 flat norm. If everything is nested, nothing is exceptional.
 
+## Seamless default: the separation ladder
+
+**Do:** Start with content directly on the background. Separate by
+spacing first, then a type step, then one tint step. Add a hairline
+only when rows are dense/homogeneous or tappable boundaries are
+unclear without it; add a card only for a distinct actionable object
+or a floating layer. For each line/box, say what breaks without it.
+
+**Don't:** Card every section; or, told to drop cards, put a hairline
+under every group instead. Both are boxing by reflex.
+
+**Why:** Human-made native design reads as one continuous surface
+organised by space and type. Lines and boxes are punctuation: used
+everywhere, they stop meaning anything and the screen looks assembled
+from parts instead of designed as a whole.
+
+```text
+Bad:  [card: title+rows] [card: title+rows] [card: button]
+      or title/row/hairline/row/hairline/title/hairline/row…
+Good: Title (type step)   rows spaced tight inside, wide gap between
+      groups, one tint region where a tool surface is real,
+      hairline only between dense tappable rows.
+```
+
 ## Bad vs Good
 
 Bad: section card → panel card → stat cards, each bordered, rounded,

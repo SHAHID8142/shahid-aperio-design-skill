@@ -128,7 +128,25 @@ decide how it is built.
     - [Enhancement] A quick mechanical pass helps: outline every element
       with a border or non-page background in the browser/devtools and
       look at the frame count before looking at the content.
-15. **Exceptions are real but narrow.** A modal/dialog over a page is a
+15. **Seamless is the default; card/hairline must pass a necessity
+    test (owner rule, 2026-12-29).** Content sits on the screen
+    background and blends with it — the native-app feel — unless a
+    surface earns separation. Separate in this order, stopping at the
+    first step that reads clearly: (1) spacing/proximity, (2)
+    typography (size/weight/colour step, overline label), (3) one
+    background tint step, (4) hairline divider, (5) card. A hairline
+    is justified only when spacing + type cannot separate (dense
+    homogeneous rows, adjacent tappable rows needing a boundary);
+    a card only for a distinct actionable object (rule 10) or a
+    truly floating layer. Banning cards then spraying hairlines
+    everywhere is the same failure in thinner form: if every group
+    needs a line, the spacing/type system is broken — fix that.
+    Before adding either, state in one line what breaks without it;
+    "structure" / "looks empty" fails the test. [Enhancement]
+    Native idiom check: compare against the platform's own apps
+    (Settings, Mail, Files) — they separate mostly by space, type,
+    and background, with lines/cards as the exception.
+16. **Exceptions are real but narrow.** A modal/dialog over a page is a
     genuine second layer (it floats; see `modals-and-drawers`). A selected
     or dragging state may add a border/ring temporarily. Media cards in a
     feed, kanban cards on a board, and map pins/cards are distinct
@@ -148,6 +166,8 @@ decide how it is built.
 7. Dashboard widgets and form/settings groups are flat inside their panel.
 8. Nested radii concentric; shadow only on the topmost floating layer.
 9. Detection checklist run on the generated output before shipping.
+10. Seamless default: separation tried spacing → type → tint before
+    any hairline/card; each hairline/card names what breaks without it.
 
 ## Anti-patterns
 
@@ -160,6 +180,8 @@ decide how it is built.
 - Solving the crowding by shrinking padding and font size instead of
   removing a frame.
 - Tint stacks that force contrast re-checks and still look muddy.
+- Hairline spray: cards banned, so every group gets a divider line —
+  same boxing reflex, thinner. Fix spacing/type instead.
 - [Enhancement] "Glass"/blur panels nested inside panels, where each
   layer also costs compositing performance on low-end phones.
 
@@ -176,11 +198,18 @@ decide how it is built.
    vertical padding.
 4. Scan repeated siblings: list/settings rows share one container with
    hairlines; true cards are distinct objects, not rows in disguise.
-5. [Enhancement] Check nested radii are concentric and only the topmost
+5. Necessity test: hide every hairline and card border; groups that
+   still read from spacing/type lose the line/box for real. Each
+   survivor names what breaks without it.
+6. [Enhancement] Check nested radii are concentric and only the topmost
    layer carries a shadow; re-check text contrast on any tinted surface.
 
 ## Source
 
+Owner rule 2026-12-29: seamless native blend is the default;
+card/hairline only when truly needed (separation ladder + necessity
+test, rule 15) — field failure: agent card-boxed every section of a
+mobile app, then sprayed hairlines when cards were banned.
 Owner request (Shahidul, 2026-12-25): agents very often produce
 card-under-card nesting that wastes space; create a robust skill against
 it. Rules beyond the literal request — nesting budget numbers, padding

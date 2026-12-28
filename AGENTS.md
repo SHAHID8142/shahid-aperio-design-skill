@@ -35,6 +35,20 @@ secrets/production/destructive steps, scope growth, unfound
 file/API/name (never invent), or lost context. Floors and gates
 never shrink. Full text: router Small-model mode.
 
+Design guardrails (owner rule 2026-12-29): seamless native blend is
+the default — separate by spacing → typography → one tint step
+before any hairline, and a card only for a distinct actionable
+object or floating layer; each hairline/card must name what breaks
+without it (`container-discipline` rule 15). Before building, name
+2–4 negative references for the surface, each with why it fails
+(`component-reference` rule 13). Animation is specced before code
+(trigger/property/from-to/duration/easing/interrupt/reduced-motion/
+purpose) and smoothness verified on throttled/real device with
+frame-budget evidence (`motion-and-microinteractions`). Every
+screen/section runs the mandatory screenshot loop — render,
+screenshot, judge vs comp + negative references, fix, re-screenshot
+— before the owner sees it (`comp-before-build`).
+
 Authority hierarchy (source rank): 1) security/law/official standards
 (WCAG/WAI-ARIA, Core Web Vitals, official docs) > 2) project conventions
 > 3) production architecture/process rules > 4) reel/short tips and
