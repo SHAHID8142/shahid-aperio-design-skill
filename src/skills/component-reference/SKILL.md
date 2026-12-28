@@ -174,6 +174,7 @@ govern how it looks and where it sits.
     routed around (cards banned → hairlines everywhere); the why
     generalises. [Enhancement] Short and surface-specific — a
     40-item global ban list is ignored like long rule files.
+    Starter examples, any project (illustrations to adapt, never a template/absolute ban; detail in `container-discipline` rule 15): NOT a transparent/cutout visual boxed in a card (needs no backdrop, blends with background); NOT hairline spray under every list row/group (spacing + type already separate); NOT card-on-card (only one level is a real object); positive counterpart — one hero/summary surface IS justified by distinct state/data/actions, flat inside, never licensing boxes below it.
 ## Checklist
 
 1. Reference checked and named before building.
@@ -256,3 +257,4 @@ design-tool sourcing is this skill's job; direction approval stays
 Tool facts checked against official Figma/Google documentation
 2026-12-27; endpoints/plans/limits are verify-live, never memorised
 as permanent.
+Owner rule 2026-12-29: negative references with the why (rule 13); starter examples generalised from field screenshots — globally usable, not project-specific.

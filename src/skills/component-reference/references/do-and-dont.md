@@ -100,6 +100,27 @@ the reference's weak defaults (tiny targets, invisible focus).
 **Why:** Users learn one system per product. The reference is a floor
 for completeness, not a new design direction.
 
+## Negative references: starter examples
+
+**Do:** Before building, name 2–4 "NOT this, because …" for the
+surface and check the built screenshot against each. Globally
+usable starters (illustrations to adapt per surface, never a
+project template or absolute ban; container detail in
+`container-discipline` rule 15):
+
+- NOT a transparent/cutout visual boxed in a card — it blends with
+  the background; a frame claims separation nothing needs.
+- NOT hairline spray under every list row/group — spacing and type
+  already separate; lines everywhere mean nothing.
+- NOT card-on-card nesting — only one level is a real object.
+- Positive counterpart: one hero/summary surface IS justified by
+  distinct state/data/actions, flat inside — and never licences
+  boxing every section below it.
+
+**Don't:** Bans without the why, or a long global ban list.
+**Why:** The why generalises to surfaces the example never showed;
+a bare ban gets routed around (cards banned → hairlines sprayed).
+
 ## Quick test
 
 Pick the component. Can you name: the reference checked, three aspects
