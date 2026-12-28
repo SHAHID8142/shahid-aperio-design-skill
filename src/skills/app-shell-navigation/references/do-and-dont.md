@@ -66,6 +66,28 @@ How to design this well, and how not to. Read this with `../SKILL.md`: the skill
 
 **Why:** One shell, every page: landmarks, a skip link, and an active state nobody has to guess. Applied consistently this becomes invisible; skipped, it becomes the friction users feel without naming.
 
+## 9. Sidebar anatomy: identity top, account bottom, middle scrolls.
+
+**Do:** Workspace/organisation switcher at the top; settings and account pinned at the bottom outside the scrolling list; only the middle destination list scrolls. Active item: filled background plus ~2px accent bar, never colour alone. Collapsed-rail tooltips on keyboard focus as well as hover (400–600ms delay); nav icons one size, 16–20px, one stroke width.
+
+**Don't:** Settings/account as ordinary items inside the scrolling list where a long list pushes them off-screen; hover-only tooltips keyboard users never see; mixed icon sizes/strokes down the rail.
+
+**Why:** Users look top-first for "which workspace am I in" and bottom for account/settings by convention; pinning both ends keeps wayfinding stable no matter how long the destination list grows.
+
+```css
+/* Good: pinned ends, scrolling middle */
+.sidebar { display: flex; flex-direction: column; }
+.sidebar nav { flex: 1; overflow-y: auto; }
+.sidebar .account { margin-top: auto; }
+.sidebar a[aria-current="page"] { background: var(--fill); box-shadow: inset 2px 0 var(--accent); }
+```
+
+```css
+/* Bad: everything in one scroll, active by colour only */
+.sidebar { overflow-y: auto; }
+.sidebar a.active { color: var(--accent); }
+```
+
 ## Bad vs Good
 
 **Bad:**

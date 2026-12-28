@@ -30,6 +30,8 @@ Example: youtube shorts link format
 
 ## Processed (Agent-Managed Log)
 
+- https://www.facebook.com/share/r/1CgkxQfakm/ | MERGE app-shell-navigation rule 9 sidebar anatomy (Design Motion, posted 2026-12-28, processed 2026-12-28)
+
 - https://www.facebook.com/share/r/1EMiigHr7U/ | SKIP startup customer-acquisition/marketing strategy, no UI/UX or building rule (Greg Isenberg Social, posted 2026-12-03, processed 2026-12-28)
 
 - https://www.facebook.com/share/r/1E4TTyhGZf/ | SKIP ten polish notes already owned, no new rule (Den Kravchu, posted 2026-12-28, processed 2026-12-28)

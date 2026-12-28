@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Sidebar anatomy merged into `app-shell-navigation` rule 9 (Design Motion reel): workspace switcher top, settings/account pinned bottom, only middle list scrolls, ~2px accent bar, focus tooltips, 16–20px single-stroke icons. Counts unchanged.
+
 - Shadow layer-order + state-matrix rules merged into `elevation-shadow-system` rules 16–19 (agent-feedback issue #3, enhanced beyond the issue at owner direction 2026-12-28): alpha/transform state layer outside bleed padding (offscreen layer bounds), clip/shadow order, overlay padding > 2× ambient blur + drop; shadow verified in every state incl. mid-fade; transform footprint at worst case; bleed padding must not steal touches; web stacking-context/overflow equivalents. Counts unchanged.
 
 - Shadow bleed margin + opaque-surface rules merged into `elevation-shadow-system` rules 14–15 (agent-feedback issue #2): unclipped margin ≥ drop + blur spread around floating surfaces/wrap-content overlay windows, no hardware elevation on transparent fill, verify on light + dark. Counts unchanged.
