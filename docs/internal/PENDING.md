@@ -30,6 +30,8 @@ Example: youtube shorts link format
 
 ## Processed (Agent-Managed Log)
 
+- https://www.facebook.com/share/r/1H2dmE4Wor/ | SKIP inspiration websites list behind comment gate, no transferable rule, caption only/no transcript (Aminul Islam, posted 2026-11-11, processed 2026-12-28)
+
 - https://www.facebook.com/share/r/1NLtvfSHGn/ | SKIP inspiration studio list, no transferable rule, caption only/no transcript (AyzZthedesinger five design studios, posted 2026-12-27, processed 2026-12-28)
 
 - https://www.facebook.com/share/r/1FStBmexky/ | MERGE motion-and-microinteractions named motion vocabulary (Charles Liu, posted 2026-12-28, processed 2026-12-28)
