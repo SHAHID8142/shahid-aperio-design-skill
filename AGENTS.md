@@ -25,6 +25,16 @@ When the user says `SADS` or `/SADS`, open `skills/sads/SKILL.md` first
 matching skills — typically 3 to 6, max 8 — and open their `SKILL.md`
 before coding.
 
+Small-model mode (owner rule 2026-12-29): on small/weak models or
+tight context, load 2–4 references (max 5), checklist-first (one
+line, one job), one file/section per chunk, re-read BUILD-STATE +
+Do-Not-Repeat + checklist before each chunk and after compaction,
+self-verify against evidence before claiming, and stop-and-ask on
+ambiguity, unresolved conflict, repeated identical failure,
+secrets/production/destructive steps, scope growth, unfound
+file/API/name (never invent), or lost context. Floors and gates
+never shrink. Full text: router Small-model mode.
+
 Authority hierarchy (source rank): 1) security/law/official standards
 (WCAG/WAI-ARIA, Core Web Vitals, official docs) > 2) project conventions
 > 3) production architecture/process rules > 4) reel/short tips and

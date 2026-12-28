@@ -57,6 +57,43 @@ bulk-read a pack). The 131 canonical sources live in the repo's
 register them or duplicate triggers. Never copy sources into an
 install alongside the packs.
 
+## Small-model mode — low-end hardening (owner rule, 2026-12-29)
+
+For small/weak models or tight context (owner says so, harness
+reports a small window, or the agent notices rule loss, repeated
+mistakes, or compaction mid-task). Floors, gates, and approval
+rules never shrink — only step size and load do. Declare
+`Model mode: small` in the report when active.
+
+1. **Lower load:** 2–4 sub-skill references, hard max 5 (not
+   3–6/max 8). Start with the one owning skill; add another only
+   when a concrete blocker names it. Read the needed section of
+   a reference, not the whole file, unless applying it in detail.
+2. **Checklist first:** before coding, write the task as a short
+   numbered checklist — goal, files to touch, done-check per
+   item. One line, one job, one expected result. Tick items as
+   they finish; never batch unrelated edits into one step.
+3. **Smaller chunks:** one file or one section per chunk, diff
+   reviewed and the declared check run after each. No multi-file
+   refactor in a single pass; split it and gate each part.
+4. **Re-read state, never trust memory:** before each chunk
+   re-read BUILD-STATE phase, Do-Not-Repeat, and the current
+   checklist. After compaction, interruption, or a long tool
+   output, re-read this section and the selected skills' rules
+   before continuing. State lives in files, not in the head.
+5. **Self-verify before claiming:** re-read the diff, run the
+   declared check, and match every checklist item to evidence
+   (output shown). A check not run is reported "not verified",
+   never implied passed. Grep for leftovers/banned patterns.
+6. **Stop-and-ask triggers:** ambiguous target; two rules
+   conflict and Section 4 does not settle it; same check fails
+   twice the same way; secrets/production/destructive step;
+   scope grows past the chunk; a file/API/name/version cannot
+   be found (never invent it — search docs or ask); context
+   lost. Park state in BUILD-STATE, ask one short question
+   with options, wait. Guessing is the failure this mode exists
+   to prevent.
+
 ## Core Behaviour — Always On (owner rule, 2026-12-25)
 
 Not opt-in, every task, depth scaled by ceremony track (below);
@@ -520,6 +557,7 @@ watch. "It works" is not a launch.
 
 1. **3–6 sub-skills** per task, hard cap **max 8** (exceed 6 only on
    full-page builds spanning shell, data controls, responsive states).
+   Small-model mode lowers this to 2–4, hard max 5 (above).
 2. Mix tiers deliberately: Tier 0 process as phase requires, 1–2 Foundations,
    2–4 Components, 1–2 Screens/Flows; Tier 4 only for whole-build/backend scope.
 3. Read chosen `SKILL.md` files before coding; open
@@ -684,6 +722,7 @@ End every SADS response with:
 - **Memory:** `<AGENTS.md SADS block present/current | written/refreshed with permission | missing+why; harness pointer present | added | blind+why; Do-Not-Repeat read>`
 - **SADS Feedback:** `<always: none found | filed issue URL | duplicate URL | queued ~/.sads/feedback-queue.jsonl | opt-out | blocked + why>`
 - **Git:** `<commit SHA(s) this task; pushed to <remote/branch> | unpushed + why; tree clean | dirty files named + parked where>`
+- **Model mode:** `<small (only when Small-model mode active) | omit otherwise>`
 
 External-audit additions: [U45] mode per surface scales ambition; [U53]
 floor never waivable, exceptions logged (>3 = house style); [U60] inventory
@@ -692,7 +731,8 @@ cards banned, RTL/CJK correctness beats Latin defaults.
 
 ## Checklist
 
-- [ ] 3–6 skills (max 8), tiers mixed deliberately; chosen files read first
+- [ ] 3–6 skills (max 8; small-model 2–4, max 5), tiers mixed deliberately; chosen files read first
+- [ ] Small-model mode if triggered: checklist-first, one line one job, state re-read per chunk, self-verified, stop-and-ask triggers honoured
 - [ ] Boundaries checked in catalog if neighbours overlap; non-matches skipped
 - [ ] Conflicts resolved by Section 4; command budget honoured, routing intact
 - [ ] Ceremony matched track; floors intact; archetype phases respected (Contract Lock where required; preview form per archetype)
@@ -704,7 +744,7 @@ cards banned, RTL/CJK correctness beats Latin defaults.
 
 ## Verify
 
-1. Selected count within 3–6, never above max 8.
+1. Selected count within 3–6, never above max 8 (small-model: 2–4, max 5).
 2. Every selected skill is in its tier list above and catalog triggers match.
 3. Report names command, applied, skipped, conflicts, verification, Verdict.
 4. `audit`/`check`/`explain` edited nothing; `fix` changed only its problem.
@@ -714,6 +754,7 @@ cards banned, RTL/CJK correctness beats Latin defaults.
 Owner-curated router; slimmed 2026-12-25. Sources in `SOURCES.md`.
 Owner rule 2026-12-26: automated agent feedback protocol above.
 Owner rule 2026-12-27: commit/push discipline above.
+Owner rule 2026-12-29: small-model mode above.
 vercel-labs/skills `find-skills` audit 2026-12-25 @cf40f6e (MIT,
 Vercel Inc.; attributed, own words, nothing copied): external
 skill discovery/vetting/install-confirmation above; leaderboard

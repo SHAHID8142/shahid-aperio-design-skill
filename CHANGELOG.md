@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Small-model mode / low-end hardening (owner rule 2026-12-29): router section for small/weak models or tight context — 2–4 references (hard max 5), checklist-first one line one job, one file/section per chunk, re-read BUILD-STATE/Do-Not-Repeat/checklist per chunk and after compaction, self-verify against evidence, stop-and-ask triggers (ambiguity, unresolved conflict, repeated identical failure, secrets/production/destructive, scope growth, unfound file/API/name never invented, lost context); floors/gates unchanged; `Model mode: small` report line; AGENTS.md summary. Counts unchanged.
+
 - Sidebar anatomy merged into `app-shell-navigation` rule 9 (Design Motion reel): workspace switcher top, settings/account pinned bottom, only middle list scrolls, ~2px accent bar, focus tooltips, 16–20px single-stroke icons. Counts unchanged.
 
 - Shadow layer-order + state-matrix rules merged into `elevation-shadow-system` rules 16–19 (agent-feedback issue #3, enhanced beyond the issue at owner direction 2026-12-28): alpha/transform state layer outside bleed padding (offscreen layer bounds), clip/shadow order, overlay padding > 2× ambient blur + drop; shadow verified in every state incl. mid-fade; transform footprint at worst case; bleed padding must not steal touches; web stacking-context/overflow equivalents. Counts unchanged.
