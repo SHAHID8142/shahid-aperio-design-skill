@@ -32,6 +32,7 @@ with reasons and examples — read
 7. **Destructive actions look destructive** and sit apart from the primary path, with confirmation naming the consequence (see `share-dialog-safety`).
 8. **Enforce primary `min-width` floor (`#43` C5).** Give primary buttons a sensible `min-width` so short labels (`OK`, `Go`, `Add`, `Save`) never look visually collapsed next to wider sibling buttons.
 9. **Context-scaled button heights (`#45` C9).** Scale visual heights deliberately by context (`48 / 40 / 32 / 28 / 24px` from hero CTAs down to dense desktop toolbars) while keeping `[Enhancement]` invisible hit-area padding `>= 44×44px` on touch/coarse pointers (rule 1).
+10. **Unambiguous button affordance & paired-card hierarchy (`#64` C8, C9).** Interactive buttons require clear clickable affordance beyond an ambiguous flat fill (contrast, padding, hover/focus/active state delta). Equal-width paired action buttons in compact profile/action cards keep at most ONE primary-emphasis fill (rule 3; see `container-discipline`).
 
 - [Enhancement] Loading buttons set `aria-busy="true"` and keep their accessible name stable.
 
@@ -44,7 +45,7 @@ with reasons and examples — read
 
 - [ ] Target at least 44px tall (hit-area expansion on dense 24–32px variants on touch) and primary button obeys a sensible `min-width` floor
 - [ ] Label names the specific action
-- [ ] Exactly one primary per screen; secondaries quiet
+- [ ] Exactly one primary per screen (and at most one primary-emphasis fill in equal-width card pairs); secondaries quiet; clear affordance cues beyond flat fill
 - [ ] Loading state same width, double-click ignored
 - [ ] Visible keyboard focus ring
 - [ ] Disabled state explained, or enabled with explanation on tap
@@ -60,11 +61,11 @@ with reasons and examples — read
 
 ## Verify
 
-1. Measure targets: ≥44px tall hit-area on coarse pointers (even on 24–32px compact visual variants); primary `min-width` holds on short 2–4 char labels; exactly one primary per screen
+1. Measure targets: ≥44px tall hit-area on coarse pointers (even on 24–32px compact visual variants); primary `min-width` holds on short 2–4 char labels; exactly one primary per screen (and in equal-width paired cards); interactive state/padding affordances distinct from flat labels.
 2. Double-click primary on slow request: one submission, width unchanged while loading
 3. Keyboard: visible focus ring; disabled state explains why or stays enabled with explanation
 
 ## Source
 
 Design Motion reel, posted 2026-11-08, extracted 2026-12-19 and rewritten in our own words; see `SOURCES.md` in the repo root. Destructive-action and enabled-with-explanation guidance added as enhancements under the owner's standing enhanced-version rule.
-Memorisely primary `min-width` floor (`#43` C5) and context height ladder 48/40/32/28/24px (`#45` C9), 2026-12-30.
+Memorisely primary `min-width` floor (`#43` C5) and context height ladder 48/40/32/28/24px (`#45` C9); Zander clickable affordance + equal-width paired card hierarchy (`#64` C8, C9), 2026-12-30.

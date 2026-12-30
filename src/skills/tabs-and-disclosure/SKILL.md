@@ -34,6 +34,7 @@ with reasons and examples — read
 9. **Zero hover/pointer dead zones (`#31` C1).** Pad interactive tab hit-boxes so moving the pointer smoothly between adjacent tabs causes no dead flicker gap.
 10. **Reserve active bold label width (`#32` C9).** When active tabs shift to bold weight, reserve bold width (e.g., hidden bold `attr(data-label)` pseudo-element or fixed label metrics) so toggling tabs never shifts neighbouring tabs horizontally.
 11. **Direction-matched tab indicator motion (`#40` C5).** Animate sliding active tab indicators in the same spatial direction as the switched tab content (see `motion-and-microinteractions`) to reinforce orientation.
+12. **Accessible carousel controls (`#64` C15).** Where carousels appear (never unrequested hero auto-sliders), provide explicit accessible prev/next chevron buttons, indicator dots capped at `<= 5` items, and a visible pause/stop control whenever auto-advancing — no auto-advance without pause (see `accessibility-audit`).
 
 **External audit additions (2026-12-20):**
 - [U30] CSS-only radio tabs never position panels absolute at top:0; switching tabs must not jump page scroll.
@@ -47,6 +48,7 @@ with reasons and examples — read
 - [ ] Segmented = 2–4 modes; accordion semantics + 44px headers
 - [ ] Multiple accordion panels can stay open
 - [ ] Adjacent tabs share zero hover dead zones; bold active tab causes zero horizontal layout shift; sliding indicator matches content switch direction
+- [ ] Carousels carry prev/next chevrons, `<=5` indicator dots, and pause control if auto-advancing
 
 ## Anti-patterns
 
@@ -63,8 +65,9 @@ with reasons and examples — read
 3. Accordion: headers are buttons/details, aria-expanded correct, two panels open together
 4. 375px: tab bar scrolls with cue or adapts; headers ≥44px
 5. Pointer sweep & bold-toggle test: zero hover dead zones between tabs, and switching active tab produces 0px horizontal shift across siblings with directional indicator tracking content travel.
+6. Carousel control test: keyboard/screen reader activates prev/next chevrons, `<=5` indicator dots, and pauses auto-advance immediately.
 
 ## Source
 
 Owner-curated (Web Standards: WAI-ARIA APG, WCAG 2.2 AA, Production UI), added 2026-12-20. Not sourced from a reel or short; no creator credit applies. Rules grounded in the WAI-ARIA Authoring Practices Guide patterns, WCAG 2.2 AA criteria, and production frontend practice; additions beyond those standards are marked `[Enhancement]`.
-Charles Liu zero dead zones (`#31` C1) and bold active width reservation (`#32` C9); Memorisely direction-matched indicator (`#40` C5), 2026-12-30.
+Charles Liu zero dead zones (`#31` C1) and bold active width reservation (`#32` C9); Memorisely direction-matched indicator (`#40` C5); Zander accessible carousel controls (`#64` C15), 2026-12-30.

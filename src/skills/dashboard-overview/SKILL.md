@@ -46,13 +46,14 @@ with reasons and examples — read
   totals reconcile with the visible rows (or the difference is
   labelled), and count-vs-share views state which denominator
   each uses — a share can fall while the count rises.
+7. **KPI metric weight & size over muted label (`#65` C10).** Clearly separate each KPI figure's weight and size from its muted secondary label so values scan first and labels never compete with primary numbers.
 
 ## Checklist
 
 - [ ] Status dot + word, no alarm-coloured cards
 - [ ] Last-shipped commit/branch/time shown
 - [ ] Exactly one primary action; controls quiet
-- [ ] Copyable values in mono
+- [ ] Copyable values in mono; KPI metric values clearly outweigh muted secondary labels
 - [ ] Card actions in overflow menus
 
 ## Anti-patterns
@@ -64,7 +65,7 @@ with reasons and examples — read
 
 ## Verify
 
-1. One primary action; search/sort/view controls visually quiet; status = dot + word
+1. One primary action; search/sort/view controls visually quiet; status = dot + word; KPI values scan clearly before muted labels
 2. Each card shows last-shipped commit/branch/relative time; per-card actions in overflow, ~0 visible icons
 3. Empty and loading states designed; 375px cards stack without overflow; keyboard reaches every card action
 
@@ -72,3 +73,4 @@ with reasons and examples — read
 
 Design Motion reel, posted 2026-11-01, extracted 2026-12-19/20 from on-screen text in the browser (no transcript exists); see `SOURCES.md`. The source used one vendor's dashboard as example; rules generalised, no endorsement.
 Leonxlnx `taste-skill` audit 2026-12-25 @bada7b7 (MIT, attributed; own words, nothing copied): merged rule above.
+Zander KPI value vs muted label hierarchy (`#65` C10, 2026-12-30).

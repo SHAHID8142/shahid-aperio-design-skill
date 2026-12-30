@@ -32,7 +32,7 @@ with reasons and examples — read
 
 - [Enhancement] Calendar grid uses `role="grid"`, arrow-key navigation, and `aria-selected` on the chosen day.
 
-- **Temporal for date/time when supported.** Prefer the Temporal API's explicit date/time types over legacy Date arithmetic for booking logic; feature-detect and fall back, checking browser support before production (merged from Html Css Js Developers JS-2026 reel, 2026-12-18; rest of that reel skipped as language features, not UI rules).
+- **Temporal for date/time when supported (`#62` C3).** Prefer `Temporal` (`PlainDate`, `ZonedDateTime`) explicit immutable date/time types over legacy `Date` arithmetic for booking logic; Baseline Newly Available (live verified Dec 2026: Chrome/Edge 144+, Firefox 139+, Safari 27.3+), so still feature-detect or polyfill when supporting older browsers (reject overstated "every browser natively" claims).
 
 ## Checklist
 
@@ -58,3 +58,4 @@ with reasons and examples — read
 ## Source
 
 ReUI reel, posted 2026-12-18, extracted 2026-12-19 and rewritten in our own words; see `SOURCES.md` in the repo root. The source promoted a specific component; rules are generalised here with no endorsement. Timezone and licence guidance added as enhancements.
+Live MDN/Baseline check (2026-12-30, `#62` C3): updated `Temporal` note to Baseline Newly Available with feature-detection/polyfill boundary.

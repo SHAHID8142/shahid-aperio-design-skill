@@ -115,6 +115,22 @@ backend skills).
 11. **Bounded native CSS `&` nesting (`#61` C8).** Use native CSS `&`
     nesting only within verified project browser support targets (rule 2)
     and `[Enhancement]` cap selector nesting depth at `<= 3` levels.
+12. **CSS Anchor Positioning, Subgrid, `light-dark()` & scoped `:has()` (`#62` C5/6/8/9).**
+    - **Anchor Positioning (`anchor-name` / `position-anchor` / `position-area`):**
+      Baseline Newly Available (Dec 2026: Chrome/Edge 125+, Safari 26+, Firefox 147+).
+      Gate with `@supports (anchor-name: --a)` and ship a positioning fallback
+      when older browsers remain in target (`menus-and-popovers`).
+    - **CSS `subgrid`:** Baseline Widely Available (since 2023). Use
+      `grid-template-rows: subgrid` / `subgrid` tracks to align nested
+      card headers, bodies, and footers across sibling grid items
+      (`layout-grid-system`).
+    - **`color-scheme` + `light-dark()`:** Baseline Widely Available.
+      `color-scheme: light dark` adapts native browser controls and resolves
+      `light-dark()` pairs, but never replaces an audited semantic token
+      palette (`dark-mode-craft`).
+    - **Scoped `:has()`:** Baseline Widely Available (since 2023). Scope
+      `:has()` narrowly to local component/parent selectors rather than
+      broad `:root:has(...)` queries to avoid layout/style-recalculation spikes.
 
 ## Checklist
 
@@ -129,6 +145,7 @@ backend skills).
 - [ ] Feature-on and feature-off both verified in oldest target browser
 - [ ] Carousels/scroll reveals prefer CSS scroll-snap / `@supports`-gated `animation-timeline: view()` over heavy JS scroll listeners
 - [ ] Base selector defaults use `:where()` cleanly; native CSS `&` nesting verified against browser target and capped at `<=3` levels
+- [ ] Anchor positioning gated with fallback; `subgrid` aligns nested card rows; `color-scheme`/`light-dark()` paired with semantic tokens; `:has()` narrowly scoped
 
 ## Anti-patterns
 
@@ -162,6 +179,7 @@ backend skills).
    unmet requirement; no indexed/no-JS content hides in
    `<template>`.
 7. Modern CSS pass: carousels/reveals rely on CSS scroll-snap or gated `animation-timeline: view()`; base overrides use `:where()`; `&` nesting depth `<= 3` within browser target.
+8. `#62` baseline pass: `anchor-name` gated with `@supports`/fallback; `subgrid` rows align across sibling cards; `light-dark()` backs native/simple pairs inside semantic palette; `:has()` selectors avoid `:root` scope.
 
 ## Source
 
@@ -180,3 +198,4 @@ dialog/details/search/picture/template), rewritten in own words;
 show-vs-showModal, template/SEO, and details-variance caveats are
 [Enhancement].
 Batch 1B additions (2026-12-30): Ania Kubow CSS `scroll-snap`/`animation-timeline: view()` (`#50` C11); Html Css Js `:where()`/`:is()` specificity & bounded native `&` nesting (`#61` C7, C8).
+Batch 3 additions (2026-12-30, live MDN/Baseline verified): `#62` C5/6/8/9 (CSS Anchor Positioning, `subgrid`, `color-scheme`/`light-dark()`, narrowly scoped `:has()`).

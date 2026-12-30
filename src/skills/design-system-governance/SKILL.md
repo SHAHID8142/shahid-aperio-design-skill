@@ -61,6 +61,11 @@ with reasons and examples — read
    exports + concise AI-agent consumption rules) so downstream teams and
    coding agents consume the exact same palette, spacing, and type without
    drifting back to defaults.
+14. **Design-file pre-handoff hygiene (`#63` C8).** Lint design source
+   files for missing/detached styles and tokens before engineering handoff;
+   never run destructive hidden-layer cleanup blindly on a production file
+   (hidden layers often hold component states/variants — duplicate or
+   scope the selection first).
 
 ## Anti-patterns
 
@@ -84,12 +89,13 @@ with reasons and examples — read
 7. Token delivery test: downstream app/agent imports the exported token
    pack (`DESIGN.md` / `tokens.json` / CSS vars) directly with zero manual
    hex/px translation.
+8. Design-file handoff test: pre-handoff lint reports zero missing/detached styles, and no destructive hidden-layer deletion ran un-scoped on the production design file.
 
 ## Source
 
 Owner-curated gap research, 2026-12-24 (SADS gap analysis): no existing skill covered this ground. Rules written from web standards and production UI practice, cross-linked to existing SADS skills.
 Addy Osmani `agent-skills` re-audit 2026-12-25 @702dac3 (MIT, attributed; own words, nothing copied): merged rule above.
-AyzZthedesinger brand-tool/token delivery format (GitHub `#5` Lesson 4, 2026-12-30).
+AyzZthedesinger brand-tool/token delivery format (GitHub `#5` Lesson 4) and Memorisely pre-handoff lint/hidden-layer guard (`#63` C8), 2026-12-30.
 
 ## Checklist
 
@@ -99,3 +105,4 @@ AyzZthedesinger brand-tool/token delivery format (GitHub `#5` Lesson 4, 2026-12-
 4. Adoption and drift measured on a schedule.
 5. Deprecation advisory-first with migration path; zombie pieces owned or scheduled for removal.
 6. Downstream token/brand delivery bundle machine-readable and consumer-tested.
+7. Design source files linted before handoff; hidden-layer cleanup duplicated/scoped, never blind.

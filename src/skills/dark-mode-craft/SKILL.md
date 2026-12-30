@@ -33,6 +33,7 @@ with reasons and examples — read
 8. [Enhancement] Dark tokens named by elevation role (`--surface-1/2/3`), never by raw colour, so steps stay systematic (see `design-tokens`).
 9. **Dark accent opacity calibration (`#43` C14).** As a starting calibration for saturated accent tints/fills on dark surfaces, test ~70% opacity for warm hues and ~60% opacity for cool hues, then verify against WCAG contrast floors (rule 3) before shipping.
 10. **Cross-engine contrast-checked scrollbars (`#39` C11).** Style custom scrollbars for contrast in both light and dark modes using standard `scrollbar-width`/`scrollbar-color` alongside `-webkit-scrollbar` fallbacks (see `accessibility-audit`).
+11. **Translucent/blurred dark chrome contrast (`#65` C13).** Whenever dark surfaces layer over translucent or blurred backdrops, explicitly test WCAG contrast for both light primary actions and dark input fields across light, busy, and dark underlying content.
 
 **External audit additions (2026-12-20):**
 - [U41/U49] Dark derivation by numbers: paper lightness 12–18, +3% lightness per elevation level, accent chroma/lightness shifted not hue, hue fixed across modes, body weight reduced ~50; light-on-dark text gets extra leading/tracking.
@@ -50,7 +51,7 @@ with reasons and examples — read
 
 - [ ] Tinted canvas + off-white text, no pure pairing
 - [ ] Elevation lightness steps + hairlines
-- [ ] Accents desaturated (calibrated ~70% warm / ~60% cool opacity starting point) and contrast verified
+- [ ] Accents desaturated (calibrated ~70% warm / ~60% cool opacity starting point) and contrast verified (including actions/inputs on blurred dark chrome)
 - [ ] color-scheme set; native controls and cross-engine custom scrollbars contrast-checked in light and dark
 - [ ] Zero-FOUC persistence, System option
 - [ ] Media adapted; dark audited independently
@@ -65,7 +66,7 @@ with reasons and examples — read
 ## Verify
 
 1. Reload with dark persisted: no flash, native controls dark
-2. Contrast-sample text/icons/borders, custom scrollbars, and calibrated dark accent surfaces (~70% warm / ~60% cool starting test) in dark mode.
+2. Contrast-sample text/icons/borders, custom scrollbars, light/dark controls over blurred dark chrome, and calibrated dark accent surfaces (~70% warm / ~60% cool starting test) in dark mode.
 3. Elevation steps distinguishable without shadows
 4. Disabled/placeholder/hover/gridline audit in dark only
 
@@ -73,4 +74,4 @@ with reasons and examples — read
 
 Owner-curated (Web Standards: WAI-ARIA APG, WCAG 2.2 AA, Production UI), added 2026-12-20. Not sourced from a reel or short; no creator credit applies. Additions beyond those standards are marked `[Enhancement]`.
 Audit merge 2026-12-25: Vercel `web-design-guidelines` (MIT, repo README), attributed in `SOURCES.md`; own words, nothing copied.
-Memorisely dark accent opacity calibration (`#43` C14) and Html Css Js cross-engine scrollbar contrast (`#39` C11), 2026-12-30.
+Memorisely dark accent opacity calibration (`#43` C14) and Html Css Js cross-engine scrollbar contrast (`#39` C11); Zander translucent dark-chrome contrast (`#65` C13), 2026-12-30.
