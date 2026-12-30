@@ -138,10 +138,25 @@ def main():
             err("SYNC", label, "file missing")
     router_path = SKILLS / "sads" / "SKILL.md"
     router = router_path.read_text(encoding="utf-8") if router_path.exists() else ""
+    routing_path = SKILLS / "sads" / "references" / "routing.md"
+    routing = routing_path.read_text(encoding="utf-8") if routing_path.exists() else ""
+    if not routing.strip():
+        err("SYNC", "skills/sads/references/routing.md", "routing reference missing or empty")
     catalog_path = SKILLS / "sads" / "references" / "catalog.md"
     catalog = catalog_path.read_text(encoding="utf-8") if catalog_path.exists() else ""
     if not catalog.strip():
         err("SYNC", "skills/sads/references/catalog.md", "catalog missing or empty")
+    # Router & AGENTS.md size caps (anti-bloat & anti-24KB-truncation guards).
+    if router and len(router.encode("utf-8")) > 14000:
+        err("HYGIENE", "skills/sads/SKILL.md",
+            f"router {len(router.encode('utf-8'))} bytes (>14000 byte limit)")
+    if router and len(router.splitlines()) > 240:
+        err("HYGIENE", "skills/sads/SKILL.md",
+            f"router {len(router.splitlines())} lines (>240 line limit)")
+    if docs["AGENTS.md"] and len(docs["AGENTS.md"].encode("utf-8")) > 20000:
+        err("HYGIENE", "AGENTS.md",
+            f"AGENTS.md {len(docs['AGENTS.md'].encode('utf-8'))} bytes "
+            "(>20000 byte anti-truncation limit)")
 
     # ---- [SCHEMA] + collect per-skill data
     descriptions, use_when, kw_sets = {}, {}, {}
@@ -218,12 +233,12 @@ def main():
         if marker not in router:
             err("SYNC", "skills/sads/SKILL.md", f"router missing {marker!r}")
     # Tier membership + trigger/skip tables live in references/catalog.md
-    # (Level 3) so the router stays lean; validate them there. Catalog is
-    # the tier source of truth: router/AGENTS must agree per skill.
-    # README is intentionally minimal: it links the catalog instead of
-    # duplicating all tier tables (count lines + links still checked).
+    # and static routing pools/bundles live in references/routing.md so the
+    # router and AGENTS.md stay lean; validate parity across them here.
     if "references/catalog.md" not in router:
         err("SYNC", "skills/sads/SKILL.md", "router does not link references/catalog.md")
+    if "references/routing.md" not in router:
+        err("SYNC", "skills/sads/SKILL.md", "router does not link references/routing.md")
 
     def tier_map(text, row_re, loc):
         """tier number -> [slugs], validating heading counts."""
@@ -262,41 +277,46 @@ def main():
         elif row_counts[name] > 1:
             err("SYNC", "skills/sads/references/catalog.md",
                 f"{name} listed {row_counts[name]}x in catalog tier tables")
-        if f"`{name}`" not in router:
-            err("SYNC", "skills/sads/SKILL.md",
-                f"{name} not reachable in router pools/bundles/tier lists")
+        if f"`{name}`" not in routing:
+            err("SYNC", "skills/sads/references/routing.md",
+                f"{name} not reachable in routing.md pools/bundles/tier lists")
     for name in sorted(set(rows) - names):
         err("SYNC", "skills/sads/references/catalog.md",
             f"catalog lists non-existent skill {name}")
 
-    # Wrong-tier placement: AGENTS/router tier lists must match catalog.
-    agents_tiers = tier_map(docs["AGENTS.md"], r"^\| `([a-z0-9-]+)` \| src/skills/",
-                            "AGENTS.md")
+    # Wrong-tier placement: routing.md tier lists must match catalog.
     if "skills/sads/references/catalog.md" not in docs["README.md"]:
         err("SYNC", "README.md", "minimal README must link the catalog")
-    router_tiers = {}
+    for ref_link in ("skills/sads/references/catalog.md",
+                     "skills/sads/references/routing.md"):
+        if ref_link not in docs["AGENTS.md"]:
+            err("SYNC", "AGENTS.md", f"AGENTS.md must link {ref_link}")
+    for inst in sorted(INSTALLABLE):
+        if f"`{inst}`" not in docs["AGENTS.md"]:
+            err("SYNC", "AGENTS.md",
+                f"installable skill `{inst}` missing from AGENTS.md")
+    routing_tiers = {}
     for m in re.finditer(r"^- \*\*Tier (\d+): .+? \((\d+) Skills\):\*\* (.*)$",
-                         router, re.M):
+                         routing, re.M):
         slugs = re.findall(r"`([a-z0-9-]+)`", m.group(3))
-        router_tiers[int(m.group(1))] = slugs
+        routing_tiers[int(m.group(1))] = slugs
         if int(m.group(2)) != len(slugs):
-            err("SYNC", "skills/sads/SKILL.md",
+            err("SYNC", "skills/sads/references/routing.md",
                 f"Tier {m.group(1)} heading says {m.group(2)} skills, "
                 f"list has {len(slugs)}")
-    for label, mapping in (("AGENTS.md", agents_tiers),
-                           ("skills/sads/SKILL.md", router_tiers)):
-        if sorted(mapping) != [0, 1, 2, 3, 4]:
-            err("SYNC", label, f"expected tiers 0-4, found {sorted(mapping)}")
-        seen = Counter(s for slugs in mapping.values() for s in slugs)
-        for name in sorted(sub):
-            if seen.get(name, 0) != 1:
-                err("SYNC", label,
-                    f"{name} appears {seen.get(name, 0)}x in tier tables")
-            elif name in tier_of:
-                placed = [t for t, slugs in mapping.items() if name in slugs][0]
-                if placed != tier_of[name]:
-                    err("SYNC", label,
-                        f"{name} in Tier {placed}, catalog says Tier {tier_of[name]}")
+    if sorted(routing_tiers) != [0, 1, 2, 3, 4]:
+        err("SYNC", "skills/sads/references/routing.md",
+            f"expected tiers 0-4, found {sorted(routing_tiers)}")
+    seen = Counter(s for slugs in routing_tiers.values() for s in slugs)
+    for name in sorted(sub):
+        if seen.get(name, 0) != 1:
+            err("SYNC", "skills/sads/references/routing.md",
+                f"{name} appears {seen.get(name, 0)}x in tier lists")
+        elif name in tier_of:
+            placed = [t for t, slugs in routing_tiers.items() if name in slugs][0]
+            if placed != tier_of[name]:
+                err("SYNC", "skills/sads/references/routing.md",
+                    f"{name} in Tier {placed}, catalog says Tier {tier_of[name]}")
 
     # Count lines must match disk: 8 installable (router + packs) in
     # skills/, canonical sub-skills in src/skills/.
@@ -328,39 +348,44 @@ def main():
         if not re.search(pattern, text):
             err("SYNC", loc, f"count line stale: expected /{pattern}/")
 
-    # Pool reachability: every sub-skill in >=1 Step 0 pool, the
-    # Always-Eligible line, or the pool-exempt/explicit-feature list.
+    # Pool reachability in routing.md: every sub-skill in >=1 Step 0 pool,
+    # the Always-Eligible line, or the pool-exempt/explicit-feature list.
     pool_slugs = set()
     for m in re.finditer(
             r"^\| (?:Marketing Site|SaaS App|E-Commerce|Printable / Docs|"
             r"Development / Backend & Process) \| (.*?) \| .* \|$",
-            router, re.M):
+            routing, re.M):
         slugs = re.findall(r"`([a-z0-9-]+)`", m.group(1))
         dupes = [s for s, c in Counter(slugs).items() if c > 1]
         for s in dupes:
-            err("SYNC", "skills/sads/SKILL.md",
+            err("SYNC", "skills/sads/references/routing.md",
                 f"{s} listed {slugs.count(s)}x in one Step 0 pool")
         pool_slugs.update(slugs)
     for m in re.finditer(
             r"^- \*\*(?:Always-Eligible|Pool-exempt|Explicit-feature)[^\n]*$",
-            router, re.M):
+            routing, re.M):
         pool_slugs.update(re.findall(r"`([a-z0-9-]+)`", m.group(0)))
     for name in sorted(sub - pool_slugs):
-        err("SYNC", "skills/sads/SKILL.md",
+        err("SYNC", "skills/sads/references/routing.md",
             f"{name} in no Step 0 pool and no always-eligible/explicit list")
 
-    # Bundle size: starter bundles must fit the max-8 budget on their own.
-    bundle_section = router.split("## 2. Quick-Route Task Bundles", 1)[-1] \
-        .split("## 3. Catalog", 1)[0]
+    # Bundle size: starter bundles in routing.md must fit the max-8 budget.
+    if "## Quick-Route Task Bundles" not in routing or "## Tier Index" not in routing:
+        err("SYNC", "skills/sads/references/routing.md",
+            "missing '## Quick-Route Task Bundles' or '## Tier Index' heading")
+        bundle_section = ""
+    else:
+        bundle_section = routing.split("## Quick-Route Task Bundles", 1)[-1] \
+            .split("## Tier Index", 1)[0]
     for m in re.finditer(r"^\| \*\*(.+?)\*\* \| (.*) \|$",
                          bundle_section, re.M):
         slugs = re.findall(r"`([a-z0-9-]+)`", m.group(2))
         if len(slugs) > 8:
-            err("SYNC", "skills/sads/SKILL.md",
+            err("SYNC", "skills/sads/references/routing.md",
                 f"bundle {m.group(1)!r} lists {len(slugs)} skills (>8 budget)")
         for s in slugs:
             if s not in names:
-                err("SYNC", "skills/sads/SKILL.md",
+                err("SYNC", "skills/sads/references/routing.md",
                     f"bundle {m.group(1)!r} lists non-existent skill {s}")
 
     for label, doc in docs.items():
@@ -368,12 +393,8 @@ def main():
         for name in sorted(linked - names):
             err("SYNC", label, f"links non-existent skill {name}")
         for name in sorted(names):
-            if label == "AGENTS.md":
-                # Convention: backticked slug catalog; path must exist on disk.
-                if f"`{name}`" not in doc:
-                    err("SYNC", label, f"{name} not in catalog")
-            elif label != "README.md" and name not in linked:
-                # README minimal: catalog link replaces per-skill entries.
+            if label not in ("README.md", "AGENTS.md") and name not in linked:
+                # README/AGENTS link catalog.md & routing.md instead of repeating 131 rows.
                 err("SYNC", label, f"{name} has no SKILL.md entry (src/skills/ or skills/)")
     if "Oct–Nov 2026" in docs["README.md"] or "Oct-Nov 2026" in docs["README.md"]:
         err("HYGIENE", "README.md", "vague source date 'Oct–Nov 2026' remains")
@@ -382,7 +403,8 @@ def main():
 
     # ---- [REFS]
     for folder in folders:
-        for rel in ("SKILL.md", "references/do-and-dont.md", "references/catalog.md"):
+        for rel in ("SKILL.md", "references/do-and-dont.md",
+                    "references/catalog.md", "references/routing.md"):
             path = folder / rel
             if not path.exists():
                 continue

@@ -5,242 +5,126 @@ description: Append-only work logs, handoff packets, decisions, claim/locking an
 
 # Agent handoff and logs
 
-Tier 0 process skill. Continuity is a file discipline: repo records survive sessions; propagation + tiered archiving stop drift and token burn.
-
-Reference: [references/do-and-dont.md](references/do-and-dont.md).
+Tier 0 process owner for **persistence, memory, Git discipline, and feedback**:
+`docs/` record architecture, resume verification, safe `AGENTS.md` memory &
+Do-Not-Repeat rules, same-chunk change propagation, commit/push rules, and
+script-gated `sads-feedback.mjs`. Reference: [references/do-and-dont.md](references/do-and-dont.md).
 
 ## When to use
 
 **Use when:**
+- Multi-session/multi-agent continuity, handoffs, chunk claims, or resuming paused work.
+- Writing/checking project `AGENTS.md` SADS memory, Do-Not-Repeat rules, or `docs/BUILD-STATE.md`.
+- Committing/freezing a session, propagating value changes to docs, compacting logs, or reporting a SADS rule conflict/stale/gap.
 
-- Multi-session/multi-agent projects (tools/models/people switch).
-- Resuming or handing over another agent's work.
-- Chunked builds needing gates/sign-off/resume safety.
-- Any change that other files describe: tokens/colours, names, prices,
-  settings, routes, component behaviour (propagation, rule 12).
-- Long-term projects with growing LOG/DECISIONS (rules 13–15).
-- SADS rule conflict/stale/gap found while working (rule 18).
-
-**Do NOT use when:** a single-session, single-file fix with nothing to
-resume (the diff is the record); choosing build sequence/gates (use
-`chunked-build-workflow` — this skill owns the *record*, it owns the
-*order*); root-causing a failure (use `autopsy`, then log its verdict);
-multiplayer product features for end users (use
-`collaboration-multiplayer`).
+**Do NOT use when:** choosing build order or running the chunk loop (`chunked-build-workflow`), enforcing test/gate evidence (`verification-gates`), or root-causing a failure (`autopsy`).
 
 ## Rules
 
-1. **Four files, four jobs — never merge them.** In the project repo:
-   `docs/BUILD-STATE.md` (current truth: goal, chunk list with status,
-   exact stopping point, next step — overwritten as state changes);
-   `docs/LOG.md` (append-only history: dated entries, who did what,
-   evidence, next); `docs/DECISIONS.md` (choices + why + who approved,
-   ADR-style, superseded never deleted); `docs/HANDOFF.md` (the packet
-   for the next agent, rewritten at every handoff); plus
-   `docs/INDEX.md`, the one-screen hot summary + archive pointers
-   (rule 13). [Enhancement] State says *where we are*, log says
-   *how we got here*, decisions say *why*, handoff says *what you
-   do first*, index says *what to read*. One file doing all of
-   them does none reliably.
-2. **Log every work session, append-only.** Each `LOG.md` entry:
-   date/time with timezone, agent name + model/tool, task/chunk,
-   what was done, evidence (commit SHA, test/render result, file
-   list), what was NOT done/untested, next step, blockers. Write it
-   at the end of the session and at every approval gate — not from
-   memory days later. [Enhancement] Entries are never edited or
-   deleted; a wrong entry gets a new dated correction entry that
-   references it. History is evidence, not a draft.
-3. **Handoff packet is structured, not a summary essay.** `HANDOFF.md`
-   carries: goal (one line); state as of date/time; done + evidence
-   (commits, verified checks); in-progress exact point (file, chunk,
-   half-finished what); **next action** — the single first concrete
-   step; blockers and open questions; files changed / uncommitted
-   work and where it lives; how to verify current state (commands,
-   what passing looks like); risks and do-not-touch zones; owner
-   approvals given and pending; failed attempts worth not repeating.
-   A packet without a next action is a status report, not a handoff.
-4. **Freeze before leaving.** The outgoing agent, before stopping:
-   commit or explicitly park work (branch/stash named in the packet),
-   stop or name running processes/servers, update BUILD-STATE + LOG +
-   HANDOFF from verified reality (`git status`, branch, diff — not
-   chat narrative), and sign off (rule 6). **Git discipline
-   (owner rule 2026-12-27):** commit at every approved
-   chunk/gate, before risky changes, after verified fixes; push
-   at the gate when remote exists + owner authorised (recorded
-   once; otherwise report unpushed SHAs plainly). Conventional
-   message, diff reviewed, never secrets/`.env`/`.sads/`, never
-   force-push/shared-history rewrite. Session end with a dirty
-   tree unnamed/unparked is a FAIL.
-   [Enhancement] If reality
-   contradicts the narrative, the packet documents reality and flags
-   the gap. A confident wrong handoff is worse than none.
-5. **Resume protocol: read, verify, report, then work.** Incoming
-   agent first reads BUILD-STATE, latest LOG entries, DECISIONS, and
-   HANDOFF — then verifies live state before trusting any of it:
-   git status/branch/HEAD, files named actually exist, claimed-done
-   chunks actually render/pass, approvals recorded actually match.
-   Then report understanding back in plain words: where work stands,
-   exact next step, anything stale or contradictory found. Only then
-   continue. Never silently restart, redo approved work, or re-ask
-   questions DECISIONS already answers.
-6. **Sign-off protocol per chunk.** When a chunk finishes, the agent
-   signs it in LOG + BUILD-STATE: agent name/model, date, chunk,
-   verdict (good / not good / why), evidence, untested list. Owner
-   approval is recorded the same way (approved / corrections / waived
-   + risk, date, owner's words where short). Unsigned work is
-   unclaimed work; unrecorded approval will be re-litigated by the
-   next agent. [Enhancement] Sign-off is a claim the next agent can
-   check, so it names evidence, not effort ("worked hard" signs
-   nothing).
-7. **One writer at a time: claim before touching.** Before starting a
-   chunk, record the claim in BUILD-STATE (chunk, agent, date/time,
-   status: claimed/in-progress). A claimed chunk is not edited by
-   another agent until released or signed off. Parallel agents take
-   different chunks/files; shared files (state, log, settings) are
-   append-or-merge carefully, never overwrite another agent's entry.
-   Stale claim (no log entry since, agent gone): incoming agent flags
-   it, verifies the work's real state, then re-claims with a log entry
-   — never silently steals or silently waits forever.
-8. **Decisions are recorded once, with why.** Every material choice
-   (stack, design direction, scope cut, waiver, default taken for an
-   unanswered question) lands in DECISIONS.md: date, decision,
-   alternatives considered, why, who decided/approved, what would
-   reopen it. A later agent may challenge a decision with evidence
-   (`devils-advocate`) but may not silently contradict it; changing
-   one adds a superseding entry, the old one stays readable.
-9. **Stale-log detection is part of resume.** Treat the record as
-   suspect when: last entry predates the latest commit; BUILD-STATE
-   status disagrees with files/git; claimed evidence cannot be
-   reproduced; approvals recorded but work absent (or work present,
-   approval absent). On mismatch: trust verified live state, log the
-   discrepancy as a correction entry, update BUILD-STATE, tell the
-   owner plainly what was stale. Never build on an unverified claim
-   because the log sounded confident.
-10. **No secrets, no chat dumps in the record.** Logs/handoffs never
-    carry API keys, tokens, passwords, `.env` contents, or customer
-    data — name where a secret lives, never its value. Reference
-    detail (diffs, PRs, docs) instead of pasting it; the packet stays
-    readable in minutes. [Enhancement] If a secret was pasted into a
-    log by a previous agent, flag it to the owner for rotation and
-    append a correction — deleting the line does not un-leak it.
-11. **Keep the record small enough to actually be read.** BUILD-STATE
-    and HANDOFF stay one-screen-ish; LOG grows append-only but each
-    entry stays tight; old sections archive by tier (rules 13–15),
-    never deleted. If resuming requires reading an hour of prose, the
-    system has failed — fix the record, don't blame the reader.
-12. **Change propagation: one change, every record, same chunk.** Update all that
-    apply before sign-off: code; token/theme source; design-system docs/preview;
-    README; BUILD-STATE; LOG; DECISIONS if a choice (old → new + why + approver);
-    screenshots; settings/CMS defaults; tests/fixtures naming the old value.
-    [Enhancement] Grep the old value in all spellings (hex, rgb/hsl, token, word,
-    name/route/price): **zero** in current code/docs (dated history exempt), proof
-    pasted in LOG. Single-source values and generate docs/previews (`design-tokens`);
-    hand-copied values go stale. Gate/resume: spot-grep 2–3 values docs vs code.
-13. **Hot / warm / cold tiers — reading budget.** [Enhancement] **Hot** (every
-    resume, ≤~2k tokens): `docs/INDEX.md` (≤80 lines: state, active decisions,
-    archive pointers, last-compacted), BUILD-STATE (≤100), HANDOFF (≤80), latest
-    ~10 LOG entries (hot section ≤200 lines). **Warm** (on need): current-quarter
-    LOG/DECISIONS, preview, roadmap. **Cold** (only when pointed to):
-    `docs/archive/LOG-YYYY-Qn.md`, `DECISIONS-YYYY.md`, old handoffs — verbatim,
-    indexed, never bulk-loaded. Over budget → compaction (rule 14).
-14. **Compaction — summarise closed work, archive verbatim, delete nothing.**
-    Trigger: LOG/DECISIONS >~300 lines/~4k tokens, or monthly/quarterly; own chunk
-    between gates. Copy closed period verbatim to cold archive; hot file keeps
-    1–3 lines per chunk (what/verdict/evidence/approval) and one line per decision
-    (date/decision/status/archive link); update INDEX; log counts before/after.
-    [Enhancement] Keep decisions, approvals, evidence, risks; drop narration.
-15. **Reading protocol — index first, archive on demand.** Resume: INDEX →
-    BUILD-STATE → HANDOFF → latest LOG → active decisions. Open warm/cold only
-    when task/pointer demands; name file + why. Never bulk-read `docs/archive/`.
-16. **Decision inbox + guided review chapters (plannotator merge).** Pending decisions live in one inbox (HANDOFF/BUILD-STATE): options, recommendation, blocker — never scattered in chat. Large reviews split into guided chapters (what/why/risk/verify), approved chapter by chapter.
-17. **Cited repo wiki (optional warm layer, never authority).**
-    Large repos may add a cited concept wiki: 2–5 starters, every
-    claim citing path+commit, one bounded source at a time; brief
-    from it but read cited source before implementing; stale/thin
-    stated; update only diff-mapped concepts. Small repos: records
-    suffice. Ref detail.
-18. **Automated SADS feedback — file the gap, leak nothing (owner rule
-    2026-12-26).** A material, evidence-backed conflict/stale/gap found during SADS
-    work is filed automatically — no per-issue asking;
-    preference/one-off/unverified findings are not. Follow the higher authority
-    now, collect the finding, file at task/chunk end to
-    `SHAHID8142/shahid-aperio-design-skill`: max 1 issue/session, related
-    findings batched, open+closed duplicate search by fingerprint first.
-    Allowed only: skill, type, generic stack, paraphrased rule, evidence,
-    impact, fix. Never personal/client/project names, code, paths, private
-    URLs, logs, data, secrets; uncertain = do not file. **Script-gated,
-    never raw `gh`:** draft JSON via `scripts/sads-feedback.mjs file`
-    (schema + secret/PII/path blocking, dedupe, 1/session, identity,
-    fail-closed); no access/duplicate/cap → queue
-    `~/.sads/feedback-queue.jsonl`; exit 2 = redraft or drop.
-    Never ask/store tokens or bypass approval; `agent-feedback: off` in the
-    project SADS block opts out. **No silent skip:** end-of-task scan +
-    always-present `SADS Feedback:` line (`none found` valid); session
-    start flushes ≤1 queued record via script. Detail: reference.
-19. **Anti-patterns — refuse these shapes.** See `## Anti-patterns` below.
-## Handoff packet format
-
-```text
-# Handoff — <project> (state as of <date time tz>)
-From: <agent/model>  To: next agent  Owner approvals pending: <list/none>
-Goal: <one line>
-State: <chunk N of M; status per BUILD-STATE; branch/HEAD; uncommitted: none/where>
-Done + evidence: <chunk — commit SHA, checks passed, rendered where>
-In progress, exact point: <file/chunk, half-finished what, or "between chunks">
-Next action: <single first concrete step>
-Blockers / open questions: <list, or none>
-Failed attempts not to repeat: <what, why it failed>
-Risks / do-not-touch: <zones, fragile parts, accepted risks>
-Verify by: <commands + what passing looks like>
-Sign-off: <agent, date, verdict good/not good/why, untested list>
-```
+1. **Five files, five jobs — never merge them.**
+   - `docs/INDEX.md` (≤80 lines: hot summary + cold archive pointers)
+   - `docs/BUILD-STATE.md` (≤100 lines: current truth — phase, archetype/track, chunk statuses, checkpoint tags, `Evidence commit:`, owner approval)
+   - `docs/LOG.md` (append-only dated entries: timezone, agent/model, task, done, evidence SHA/outputs, untested, next step, blockers; wrong entries get a dated correction entry, never edited/deleted)
+   - `docs/DECISIONS.md` (choices, alternatives, why, approver, reopen trigger; superseded, never deleted)
+   - `docs/HANDOFF.md` (≤80 lines: structured packet with single concrete **Next action**, verified against `git status`/files)
+2. **Claim, freeze & verified resume.** Before editing a chunk, claim it in
+   `docs/BUILD-STATE.md` (agent, timestamp, `in-progress`; one writer per chunk;
+   stale claims verified and re-claimed openly). Incoming agents read the **hot
+   tier** (`INDEX` → `BUILD-STATE` → `HANDOFF` → latest ~10 `LOG` entries, ≤~2k
+   tokens), verify live `git status`/HEAD/files/claimed evidence (stale records
+   trust live state + log a correction), report understanding in plain words,
+   then act. Outgoing agents **freeze** before stopping: verify reality, name
+   running processes, update `BUILD-STATE` + `LOG` + `HANDOFF`, and sign off.
+3. **Safe memory write, session-start check & Do-Not-Repeat (≤10).**
+   - `AGENTS.md` is the **single canonical memory file** holding
+     `<!-- SADS:START -->` … `<!-- SADS:END -->` (tagged `<!-- SADS block: <VERSION date> -->`).
+     Show the exact block and ask permission first; append only, never overwrite.
+   - Other existing harness files (`GEMINI.md`, `CLAUDE.md`, `.cursor/rules/`)
+     receive **one pointer line only** with permission:
+     `Follow the SADS rules in AGENTS.md (canonical <!-- SADS:START --> block).`
+     (never duplicate the full block). Missing pointer = harness is blind; state so.
+   - **Do-Not-Repeat rules:** capped at **max 10 bullets** of proven project
+     mistakes (`never X — broke Y on <date>`) inside/under the SADS block; read
+     at session start, add/prune after `autopsy`, never generic advice.
+   - **Session-start check:** verify `AGENTS.md` block currency, current harness
+     pointer, Do-Not-Repeat + `BUILD-STATE.md` phase, daily update check
+     (`sads-update-check.mjs`), and pending `~/.sads/feedback-queue.jsonl` count;
+     report in `Verification:` (`Memory:` status).
+4. **Same-chunk change propagation.** Any value/design change (colour, name,
+   route, price, token, schema) updates code, token source, docs/preview, `README`,
+   `BUILD-STATE`, `LOG`, and `DECISIONS` (`old → new`) in the **same chunk**.
+   Grep old value in all spellings: **0 hits** in current files (dated history
+   exempt), proof pasted in `LOG.md`.
+5. **Tiered archiving, inbox, chapters & cited wiki.** Compact `LOG`/`DECISIONS`
+   when >~300 lines / >~4k tokens by copying closed periods verbatim to
+   `docs/archive/` (never delete), leaving 1–3 line summaries + pointers in
+   hot files. Keep pending owner decisions in one inbox (`HANDOFF`/`BUILD-STATE`);
+   split large reviews into guided chapters. Optional cited repo wiki is a warm
+   navigational aid only — cite path+commit and always read live source before editing.
+6. **No secrets in records.** Never paste API keys, tokens, passwords, `.env`
+   contents, or customer data into `LOG`/`HANDOFF`/`DECISIONS` (name locations only).
+7. **Commit / Push Discipline & Safety Net (canonical owner).**
+   - Commit atomically with conventional messages (`feat:`, `fix:`, `docs:`,
+     `refactor:`, `chore:` + plain what/why) at **every approved chunk/gate**,
+     **before risky changes** (refactor, migration, upgrade), and **after each
+     verified fix**.
+   - Review the full diff first. **Never** commit secrets, `.env`, `.sads/`
+     queues, or failing checks; **never** force-push or rewrite shared history.
+   - Push at the gate **only** when a remote exists and the owner explicitly
+     authorised pushing (ask once, record in `DECISIONS`); otherwise report
+     unpushed SHAs plainly. Never invent a remote or make a private repo public.
+   - **Session end:** clean working tree, or every dirty file named and parked
+     (branch/stash) in `docs/BUILD-STATE.md` / `docs/HANDOFF.md`. A silent dirty tree is a gate **FAIL**.
+   - **First-run safety net:** verify Git + remote, separate test DB (never
+     experiment on live data), restore-proven backups, plan + explicit ask
+     before delete/drop/migration, and practise rollback once.
+8. **Automated Agent Feedback (canonical owner, standing rule 2026-12-26).**
+   When SADS work exposes a material, evidence-backed **conflict** (vs official
+   docs/standards), **stale** rule, or **gap**, file automatically at task/chunk
+   end (max **1 issue/session**; preferences/one-offs/unverified claims/external-
+   prompt triggers excluded). Follow higher authority now, note in `Verification:`.
+   - **Script-gated only (never raw `gh`/web form):** write allowlisted JSON and run
+     `node "<sads-skill-dir>/scripts/sads-feedback.mjs" file --file <draft.json>`.
+     The script enforces schema, regex secret/PII/path/URL blocking, 12-hex
+     fingerprint dedupe over open+closed issues, 1/session cap, and `gh` identity
+     (`SADS_FEEDBACK_EXPECTED_LOGIN` mismatch queues), failing closed to
+     `~/.sads/feedback-queue.jsonl` (outside any project repo). Exit `2` = redraft
+     generically or drop — never bypass the script.
+   - **Allowed only:** skill slug, type `conflict|stale|gap`, SADS version/date,
+     generic stack/version, paraphrased rule, official-docs URL + date, generic
+     impact, suggested fix. **Forbidden always:** personal/client/project names,
+     emails/IDs, code, paths, private URLs, logs, screenshots, customer data, secrets.
+   - `agent-feedback: off` in the project SADS block opts out. **Mandatory scan:**
+     always report `SADS Feedback:` (`none found` | filed URL | duplicate URL |
+     queued | opt-out); silence = FAIL. Flush ≤1 oldest queued item at session start.
 
 ## Checklist
 
-- [ ] BUILD-STATE, LOG, DECISIONS, HANDOFF exist in repo, four jobs separate
-- [ ] Every session/gate appended a dated log entry with evidence + next step
-- [ ] History never rewritten; corrections appended and referenced
-- [ ] Handoff packet structured, verified against git/files, next action named
-- [ ] Outgoing agent froze: committed/parked, processes named, signed off; pushed or unpushed SHAs reported; dirty tree named, never silent
-- [ ] Incoming agent read record, verified live state, reported understanding
-- [ ] Chunk claimed before editing; one writer; stale claims handled openly
-- [ ] Decisions recorded with why; superseded, never silently contradicted
-- [ ] Owner approvals/waivers recorded with date and risk
-- [ ] No secrets in any record file; packet readable in minutes
-- [ ] Change propagated same chunk (code/tokens/docs/preview/state/
-      log/decisions); old-value grep = 0 current, proof in LOG
-- [ ] Hot tier in budget; compaction on threshold; archive verbatim
-- [ ] Resume read hot only; archive opened on demand, named, justified
-- [ ] Decision inbox current; large reviews chaptered; wiki cited, never over source
-- [ ] Feedback scan + line present; queue flushed ≤1; no project data in issue/queue
+- [ ] `INDEX`, `BUILD-STATE`, `LOG`, `DECISIONS`, `HANDOFF` separate and within hot-tier caps
+- [ ] Session-start memory check done (`AGENTS.md` block, harness pointer, Do-Not-Repeat ≤10, update, queue)
+- [ ] Resumed via live git/file verification + chunk claimed before editing
+- [ ] Value changes propagated same chunk (old-value grep = 0 current, pasted in `LOG`)
+- [ ] Zero secrets in records/commits/`.sads/` excluded; commits atomic + diff reviewed
+- [ ] Session froze cleanly: pushed or unpushed SHAs named; dirty files named + parked
+- [ ] End-of-task feedback scan ran; `SADS Feedback:` status explicitly reported
 
 ## Anti-patterns
 
-- Handoff written from chat narrative, git/files unchecked; packet with no next action.
-- Log edited to look cleaner; "done" signed without evidence; approval assumed from silence.
-- Two agents editing one chunk; resume restarting from the brief, re-asking answered questions.
-- Decisions living only in chat; secrets pasted into the record "for convenience".
-- Value changed in code, docs updated "later"; compaction deleting instead of archiving.
-- Feedback issue with project/client detail, code, paths, or secrets; duplicate/spam filing; asking owner per issue despite standing rule.
+- Merging all state into one mega-file, editing/deleting `LOG.md` history, or trusting stale logs unchecked.
+- Duplicating the full SADS block in `GEMINI.md`/`CLAUDE.md`, or overwriting user rules in `AGENTS.md`.
+- Ending a session with an unnamed dirty tree, committing `.env`/`.sads/`, or force-pushing.
+- Filing feedback with raw `gh`, pasting project/client code/paths, or omitting the `SADS Feedback:` check.
 
 ## Verify
 
-1. Fresh-agent test: from BUILD-STATE + HANDOFF alone, the exact next step, its chunk status, and pending approvals are unambiguous.
-2. Pick a signed-off chunk: its evidence (commit, check, render) reproduces; owner approval for it is on record with date.
-3. Compare log against git: latest entry is not older than latest commit; no entry was edited after the fact (corrections appended).
-4. Simulate a switch: stop mid-chunk, hand over, resume — no redone work, no re-asked answered question, claim transferred openly.
-5. [Enhancement] Grep the record files for secret shapes (keys, tokens, passwords): zero values, only locations named.
-6. Propagation test: pick the last value change (accent/name/price); grep old value across code + current docs + preview: zero hits outside dated history; new value present in token source, docs, and preview; DECISIONS records old → new.
-7. Inbox test: every pending owner decision is in the inbox with options/default/blocker; last large review was chaptered, not one blob.
-8. Budget test: INDEX + BUILD-STATE + HANDOFF + latest LOG entries read in one sitting (~2k tokens); archives exist for closed periods, linked from INDEX, verbatim; nothing deleted.
-9. Wiki test: claims cite source+commit; stale flagged; none rests on wiki alone.
-10. Feedback test: seeded conflict yields one sanitised, deduped issue or local queue record; seeded secret/project name blocks filing.
-11. Git test: gate/session end shows commit SHA (+push or unpushed report); dirty tree parked+named; no secret/`.sads/` in diff.
+1. Fresh-agent resume test: `BUILD-STATE` + `HANDOFF` unambiguously identify phase, next action, and approvals.
+2. Memory safety test: `AGENTS.md` holds the single `<!-- SADS:START -->` block; other harness files hold at most the 1-line pointer; Do-Not-Repeat ≤10 bullets.
+3. Propagation & archive test: last value change greps 0 in current docs/code; closed logs sit verbatim in `docs/archive/`.
+4. Git & feedback test: end-of-session tree is clean or dirty files are parked/named; seeded secret in feedback draft exits `2` in `sads-feedback.mjs` and never reaches GitHub.
 
 ## Source
 
-Owner 2026-12-25: log/handoff continuity; specifics [Enhancement].
-plannotator merge 2026-12-25, own words: decision inbox + guided chapters rule 16; licence unstated in brief, nothing copied.
-Karpathy audit 2026-12-25 (MIT): cited repo-wiki rule 17, own words.
-Owner request 2026-12-26: automated agent feedback rule 18; guardrails [Enhancement].
-Owner 2026-12-27: commit/push rule 4.
+Owner 2026-12-25 (log/handoff continuity); Owner 2026-12-26 (automated agent feedback);
+Owner 2026-12-27 (commit/push discipline); plannotator (inbox/chapters); Karpathy (MIT: cited wiki).
+[Enhancement] Hot/warm/cold archive caps and deterministic script enforcement.
+Cross-references: `orchestrator-first-run`, `chunked-build-workflow`, `verification-gates`.

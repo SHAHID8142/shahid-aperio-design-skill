@@ -258,7 +258,7 @@ the SADS agent-feedback protocol; maintainer verifies before acting.
 No GitHub access, duplicate, rate cap reached, or filing failed → the
 script appends one sanitised JSON line to `~/.sads/feedback-queue.jsonl`
 (outside every project, so client repos and gate clean-tree checks stay
-clean) and reports path + fingerprint in the audit block:
+clean) and reports path + fingerprint in `Verification:`:
 
 ```json
 {"date":"YYYY-MM-DD","fingerprint":"<12-hex>","skill":"<slug>","type":"conflict|stale|gap","summary":"<generic>","evidence":"<official-docs URL>","suggested_fix":"<generic>","status":"queued|duplicate|blocked","issue":"<existing URL or null>"}
@@ -268,16 +268,16 @@ clean) and reports path + fingerprint in the audit block:
 records; with `gh` access, file at most one, oldest first, through
 the script under the same guardrails/dedupe/cap, then mark it filed
 by appending a new line with the issue URL — never edit old lines,
-never flush mid-chunk. No access → report the pending count in the
-audit block; a queue nobody drains is a silent drop.
+never flush mid-chunk. No access → report the pending count in
+`Verification:`; a queue nobody drains is a silent drop.
 
 **End-of-task scan (no silent skip):** before reporting, ask
 explicitly — rule conflict with official docs? stale rule? needed
 rule/tool missing (including a design MCP/tool the owner discovered
-outside SADS)? The audit block always carries `SADS Feedback:`
-(`none found` | filed | duplicate | queued | opt-out). Silence
-means the scan never ran — the exact failure this protocol exists
-to prevent.
+outside SADS)? The `Verification:` line of the 5-Line Director Card always carries
+`SADS Feedback:` (`none found` | filed | duplicate | queued | opt-out).
+Silence means the scan never ran — the exact failure this protocol
+exists to prevent.
 
 ```text
 Bad:  Issue titled with the client project name, pasting its component

@@ -40,8 +40,9 @@ owner confirmation read.
 the file instead of re-interviewing.
 
 **Do:** Run the state machine in order — Interview → Roadmap →
-Preview → Chunk → Gate → Ship — phase recorded in BUILD-STATE,
-advance only on passing exit checks, waivers recorded with risk.
+Contract Lock (where required) → Preview → Chunk → Gate → Ship —
+phase recorded in BUILD-STATE, advance only on passing exit checks,
+waivers recorded with risk.
 **Don't:** Build during interview, preview after building, or
 claim a phase done because the chat sounded finished.
 **Why:** Skipped phases are where wrong assumptions get expensive;
