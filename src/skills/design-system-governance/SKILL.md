@@ -55,8 +55,12 @@ with reasons and examples — read
    pieces get exactly two futures: assign an owner and maintain, or
    deprecate with a concrete plan and date. Limbo is the defect;
    adoption/usage numbers (rule 9) decide which future.
-
-5. Deprecation advisory-first with migration path; zombie pieces owned or scheduled for removal.
+13. **Downstream token/brand delivery format (`#5` Lesson 4).** Ship tokens
+   and design rules in machine- and human-readable formats together
+   (`DESIGN.md` / `tokens.json` in W3C DTCG shape + framework CSS/theme
+   exports + concise AI-agent consumption rules) so downstream teams and
+   coding agents consume the exact same palette, spacing, and type without
+   drifting back to defaults.
 
 ## Anti-patterns
 
@@ -77,10 +81,15 @@ with reasons and examples — read
 6. Lifecycle test: pick a deprecated component; usage is measured,
    replacement + guide exist, removal date/condition is written, and
    no consumer is forced without tooling/support.
+7. Token delivery test: downstream app/agent imports the exported token
+   pack (`DESIGN.md` / `tokens.json` / CSS vars) directly with zero manual
+   hex/px translation.
 
 ## Source
 
 Owner-curated gap research, 2026-12-24 (SADS gap analysis): no existing skill covered this ground. Rules written from web standards and production UI practice, cross-linked to existing SADS skills.
+Addy Osmani `agent-skills` re-audit 2026-12-25 @702dac3 (MIT, attributed; own words, nothing copied): merged rule above.
+AyzZthedesinger brand-tool/token delivery format (GitHub `#5` Lesson 4, 2026-12-30).
 
 ## Checklist
 
@@ -88,5 +97,5 @@ Owner-curated gap research, 2026-12-24 (SADS gap analysis): no existing skill co
 2. Semantic versioning, dated deprecation with a path.
 3. Usage documentation and explicit contribution model.
 4. Adoption and drift measured on a schedule.
-Addy Osmani `agent-skills` re-audit 2026-12-25 @702dac3 (MIT,
-attributed; own words, nothing copied): merged rule above.
+5. Deprecation advisory-first with migration path; zombie pieces owned or scheduled for removal.
+6. Downstream token/brand delivery bundle machine-readable and consumer-tested.

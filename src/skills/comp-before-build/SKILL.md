@@ -50,6 +50,10 @@ with reasons and examples — read
   until verified, and the build is a native rebuild in project
   tokens — never shipped generated code. Tool choice, setup,
   security, and fallback: `component-reference` rule 12.
+- **Taste calibration gate (`#56`).** If `docs/TASTE.md` exists (from
+  `component-reference` Love-vs-Pass calibration), read and apply its
+  owner-approved Do/Avoid rules before drafting comps or previews, and
+  supply `docs/TASTE.md` to the Isolated Critic when judging renders.
 - **Comp prompt and judging.** Prompt carries only what the image
   model cannot know: surface kind and viewport, product and visitor
   job in plain words, real content (names, numbers with units,
@@ -83,6 +87,7 @@ with reasons and examples — read
 
 - [ ] Two comps, one axis
 - [ ] Approval gate
+- [ ] `docs/TASTE.md` applied to comps/preview and Critic review (when present)
 - [ ] Exact-size reproduction
 - [ ] Name the divergence
 - [ ] Screenshot loop run: render → judge vs comp + negative refs → fix → re-screenshot, defects named and confirmed gone
@@ -102,9 +107,11 @@ with reasons and examples — read
 2. Largest divergence named in handoff.
 3. Handoff names the measured result
 4. Final screenshot(s) at real viewport attached; defect list from
-   the loop shown with each item confirmed fixed or still open. for each check above.
+   the loop shown with each item confirmed fixed or still open.
+5. When `docs/TASTE.md` exists, verify comp and Critic check cite compliance with its Do/Avoid rules.
 
 ## Source
 
 Gap-audit adoption 2026-12-20, inspired by Hallmark (MIT) — gap-audit inspiration, rewritten; no endorsement. Rules rewritten in
 SADS measurable format; no external text copied.
+Josh Blatchford taste calibration (GitHub `#56`, extracted 2026-12-30): `docs/TASTE.md` read-before-comp and Critic-review gate.

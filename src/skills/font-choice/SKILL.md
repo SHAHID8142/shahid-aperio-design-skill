@@ -29,6 +29,7 @@ with reasons and examples — read
 4. **Tabular numbers for data.** Figures keep a fixed edge instead of proportional digits wobbling in tables and balances — same font, one setting (`font-variant-numeric: tabular-nums`).
 5. **Know the candidates' character.** A ubiquitous default reads as already-seen; tighter tracking suits UI text with mono for IDs; larger x-height holds up dense; rounder faces pair with larger corner radius; geometric faces feel premium. Verify current licence terms (OFL, Fontshare, commercial) before shipping, including redistribution limits.
 6. **Mono for copyable values.** Domains, hashes, IDs in monospace; prose in sans. Neither everywhere.
+7. **Evaluate UI faces at 12–16px copy sizes (`#42` C9).** Judge candidate UI typefaces at actual body/label sizes (12–16px) by x-height, open counters/apertures (c/e/s/a distinctness), and stem weight clarity — never pick a UI font from display/headline specimens alone.
 
 - [Enhancement] `font-display: swap` with metric-compatible fallback to limit layout shift (CLS).
 
@@ -51,6 +52,7 @@ with reasons and examples — read
 - [ ] Font loading verified on a clean profile, fallback intentional
 - [ ] One family, two weights, small scale
 - [ ] Tabular numbers in data contexts
+- [ ] Candidate evaluated at 12–16px UI sizes (x-height, open counters/apertures, stem weight)
 - [ ] Licence verified including redistribution
 
 ## Anti-patterns
@@ -64,9 +66,10 @@ with reasons and examples — read
 
 1. Clean browser profile: intended font actually loads (Network panel shows font files, no fallback flash to system-ui)
 2. Numeric column: tabular figures keep a fixed digit edge
-3. Licence terms recorded, including redistribution limits; one family, two weights
+3. Licence terms recorded, including redistribution limits; one family, two weights; 12–16px dense-label legibility checked (counters/apertures open, x-height legible).
 
 ## Source
 
 Two Design Motion reels merged as one skill under the owner's standing merge rule, extracted 2026-12-19/20 from on-screen text in the browser (no transcript exists); see `SOURCES.md`. App-voice reel posted 2026-11-02 and font-swap reel posted 2026-10-30. Font examples are the source's; licence terms must be re-verified.
 Leonxlnx `taste-skill` audit 2026-12-25 @bada7b7 (MIT, attributed; own words, nothing copied): merged rule above.
+Memorisely 12–16px typeface evaluation (`#42` C9, 2026-12-30).

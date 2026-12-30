@@ -30,6 +30,7 @@ with reasons and examples — read
 5. **Focus ring stays visible** for keyboard users. Never ship `outline: none` without a replacement ring.
 6. **Disabled says why.** Name your workspace first — a disabled button with an explanation nearby, or better, keep it enabled and explain on tap when the reason is not obvious.
 7. **Destructive actions look destructive** and sit apart from the primary path, with confirmation naming the consequence (see `share-dialog-safety`).
+8. **Enforce primary `min-width` floor (`#43` C5).** Give primary buttons a sensible `min-width` so short labels (`OK`, `Go`, `Add`, `Save`) never look visually collapsed next to wider sibling buttons.
 
 - [Enhancement] Loading buttons set `aria-busy="true"` and keep their accessible name stable.
 
@@ -40,7 +41,7 @@ with reasons and examples — read
 
 ## Checklist
 
-- [ ] Target at least 44px tall
+- [ ] Target at least 44px tall and primary button obeys a sensible `min-width` floor
 - [ ] Label names the specific action
 - [ ] Exactly one primary per screen; secondaries quiet
 - [ ] Loading state same width, double-click ignored
@@ -54,13 +55,15 @@ with reasons and examples — read
 - Button shrinking to spinner width and shifting the layout.
 - Double-submit creating duplicates.
 - Grey disabled button with no hint what unlocks it.
+- Short-label primary button collapsing into a tiny pill beside wide secondary actions.
 
 ## Verify
 
-1. Measure targets: ≥44px tall on coarse pointers; exactly one primary per screen
+1. Measure targets: ≥44px tall on coarse pointers; primary `min-width` holds on short 2–4 char labels; exactly one primary per screen
 2. Double-click primary on slow request: one submission, width unchanged while loading
 3. Keyboard: visible focus ring; disabled state explains why or stays enabled with explanation
 
 ## Source
 
 Design Motion reel, posted 2026-11-08, extracted 2026-12-19 and rewritten in our own words; see `SOURCES.md` in the repo root. Destructive-action and enabled-with-explanation guidance added as enhancements under the owner's standing enhanced-version rule.
+Memorisely primary `min-width` floor (`#43` C5, 2026-12-30).

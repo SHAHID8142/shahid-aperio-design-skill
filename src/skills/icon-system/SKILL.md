@@ -44,9 +44,15 @@ with reasons and examples — read
    active or selected states where the set provides them — never random
    mixing within one screen. Duotone and decorative weights belong to
    marketing surfaces, not dense product UI.
-5. **Sizes on a grid.** Use a small set of icon sizes (for example 16,
-   20, 24) aligned to the spacing grid, optically centred in their
-   targets. Do not scale icons to arbitrary sizes per instance.
+5. **Sizes on a grid + optical balance (`#16`, `#44`).** Use a small set
+   of icon sizes (16, 20, 24) aligned to the spacing grid, optically
+   centred in their targets. On a 24px icon grid, pair an ~18px square
+   with an ~20px circle and give triangles larger bounding area than
+   squares so silhouettes match visual weight (`alignment-edges`).
+   For inline icon+text lockups, size and align icons optically to the
+   text `line-height` or cap-height so icons never float off-centre.
+   Do not scale icons to arbitrary sizes per instance. `[Enhancement]`
+   Verify optical balance in rendered screenshots at 1x/2x sizes.
 6. **Icons support labels; they rarely replace them.** Icon-only
    controls need an accessible name and, for anything uncommon, a
    tooltip or visible label. Decorative icons are hidden from assistive
@@ -97,13 +103,13 @@ with reasons and examples — read
 
 1. Audit three screens: one icon family, one stroke logic, sizes only from the grid set (16/20/24)
 2. Tab through icon-only controls: every one announces an accessible name; decorative icons are `aria-hidden`
-3. Active states use filled variant consistently; licence/credit recorded in repo
-4. With reduced-motion on, animated icons render static; bundle contains only imported icons
+3. Active states use filled variant consistently; licence/credit recorded in repo.
+4. Optical check at 1x/2x screenshots: square/circle/triangle icons carry equal visual mass and inline icon+text lockups align cleanly to cap/line-height without floating.
+5. With reduced-motion on, animated icons render static; bundle contains only imported icons.
 
 ## Source
 
-Design Motion reel, posted 2026-12-04, extracted 2026-12-19 and rewritten
-in our own words; see `SOURCES.md` in the repo root. Library counts are
+Design Motion reel, posted 2026-12-04, plus optical overshoot/grid balance (`#16`, Design Motion; plugin skipped) and inline icon+text lockup (`#44` Card 5, Memorisely), rewritten in our own words; see `SOURCES.md` in the repo root. Library counts are
 approximate as stated in the source and must be re-verified before use.
 Size-grid, accessibility, state-style, and licence-recording guidance
 were added as enhancements under the owner's standing enhanced-version

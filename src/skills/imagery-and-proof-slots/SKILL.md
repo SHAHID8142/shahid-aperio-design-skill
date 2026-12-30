@@ -30,7 +30,7 @@ with reasons and examples — read
 5. **Proof near claims.** Screenshots, logos, and quotes sit beside the claim they support, not in a distant strip.
 
 6. [Enhancement] State the check result in handoff with the measured value, not an adjective.
-- **Generated visual workflow.** Prompt order: subject, setting,
+- **Generated visual workflow & provenance (`#14`).** Prompt order: subject, setting,
   light/palette, style, composition, exclusions, format at 2x. Show
   prompt, model, and size; ask on cost even when told to just do it;
   generate in parallel with early passes; change the prompt rather
@@ -39,7 +39,10 @@ with reasons and examples — read
   not on the page. Grain in the prompt bakes checker pattern — add
   grain in code. Object moments use exact page-colour background and
   named angle; straight-on device with HTML overlay rotated together
-  so text stays real; same-story data across elements.
+  so text stays real; same-story data across elements. Log every
+  AI-generated visual asset's provenance (asset path, prompt, model,
+  seed if supported, licence/terms, and human review status) in the
+  project asset log (`docs/ASSETS.md` or `docs/BUILD-STATE.md`).
 
 - **Inspect supplied material before layout (taste-skill merge).**
   Contact-sheet the actual assets uncropped, with filename and
@@ -85,11 +88,13 @@ with reasons and examples — read
 - [ ] Photo area budget
 - [ ] No photo-led adjacency
 - [ ] Proof near claims
+- [ ] Generated visual assets logged with prompt, model, seed, licence, and review status
 - [ ] Demo video: one job storyboarded, real product recorded clean, captions + transcript, owner approved publish
 
 ## Anti-patterns
 
 - Placeholder boxes shipped as design.
+- AI-generated images shipped with no provenance log (missing prompt, model, licence, or review record).
 - Photo wall with no readable argument.
 - Raw full-desktop recording with personal data, no captions, and
   minutes of dead time shipped as a "demo".
@@ -105,6 +110,8 @@ with reasons and examples — read
    personal/client data, captions present, poster frame chosen,
    export size/aspect matches its slot.
 
+5. Provenance pass: every AI-generated raster in assets has a matching log entry (prompt, model, seed, licence, review status).
+
 ## Source
 
 Gap-audit adoption 2026-12-20, inspired by Hallmark (MIT) — gap-audit inspiration, rewritten; no endorsement. Rules rewritten in
@@ -113,3 +120,4 @@ Leonxlnx `taste-skill` audit 2026-12-25 @bada7b7 (MIT, attributed; own words, no
 OpenScreen (getopenscreen/openscreen) owner-added 2026-12-26,
 verified live @8ac7801, MIT: product-demo-media reference merged
 above in own words; no text/code copied, nothing installed.
+Den Kravchu generated-asset provenance (`#14`, extracted 2026-12-30): prompt/model/seed/licence/review log rule.

@@ -97,10 +97,17 @@ script-gated `sads-feedback.mjs`. Reference: [references/do-and-dont.md](referen
    - `agent-feedback: off` in the project SADS block opts out. **Mandatory scan:**
      always report `SADS Feedback:` (`none found` | filed URL | duplicate URL |
      queued | opt-out); silence = FAIL. Flush ≤1 oldest queued item at session start.
+9. **Client handover artefact pack (`#5` Lesson 1).** When handing a finished
+   product or brand build over to a client/owner, deliver a single structured
+   handover pack covering: (a) brand/token summary (`docs/PROJECT.md` / `DESIGN.md`),
+   (b) editable source files & repo access, (c) plain-language setup/usage notes
+   and credential/env placeholders (never raw secrets), and (d) explicit
+   ownership/domain/billing transfer verification.
 
 ## Checklist
 
 - [ ] `INDEX`, `BUILD-STATE`, `LOG`, `DECISIONS`, `HANDOFF` separate and within hot-tier caps
+- [ ] Client handover pack checklist verified on final delivery (tokens, editable sources, usage notes, ownership transfer)
 - [ ] Session-start memory check done (`AGENTS.md` block, harness pointer, Do-Not-Repeat ≤10, update, queue)
 - [ ] Resumed via live git/file verification + chunk claimed before editing
 - [ ] Value changes propagated same chunk (old-value grep = 0 current, pasted in `LOG`)
@@ -121,10 +128,12 @@ script-gated `sads-feedback.mjs`. Reference: [references/do-and-dont.md](referen
 2. Memory safety test: `AGENTS.md` holds the single `<!-- SADS:START -->` block; other harness files hold at most the 1-line pointer; Do-Not-Repeat ≤10 bullets.
 3. Propagation & archive test: last value change greps 0 in current docs/code; closed logs sit verbatim in `docs/archive/`.
 4. Git & feedback test: end-of-session tree is clean or dirty files are parked/named; seeded secret in feedback draft exits `2` in `sads-feedback.mjs` and never reaches GitHub.
+5. Client delivery test: handover pack names token summary, editable repo/sources, usage guide, and confirmed ownership transfer with zero secrets stored in docs.
 
 ## Source
 
 Owner 2026-12-25 (log/handoff continuity); Owner 2026-12-26 (automated agent feedback);
-Owner 2026-12-27 (commit/push discipline); plannotator (inbox/chapters); Karpathy (MIT: cited wiki).
+Owner 2026-12-27 (commit/push discipline); plannotator (inbox/chapters); Karpathy (MIT: cited wiki);
+AyzZthedesinger client handover checklist (GitHub `#5` Lesson 1, 2026-12-30).
 [Enhancement] Hot/warm/cold archive caps and deterministic script enforcement.
 Cross-references: `orchestrator-first-run`, `chunked-build-workflow`, `verification-gates`.

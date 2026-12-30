@@ -151,6 +151,15 @@ rule 5 in SKILL.md applies).
 | BoardUI | https://www.boardui.com | React design system for dashboards: components, data charts, design tokens, templates (Tailwind CSS v4). Free tier + Pro. |
 | HorizonX | https://horizonx.so | Premium UI kits, templates, textures, shaders, mockups and Figma files for vibe coders; subscription with commercial licence. |
 
+**Verified additional free/open references (`#5` Lesson 6 check, 2026-12-30):**
+
+| Library | Link | Live Status & Scope |
+|---|---|---|
+| Smooothy | https://smooothy.vercel.app/ | HTTP 200; MIT open-source (`smooothy` on npm / GitHub `vallafederico/smooothy`) for smooth sliders/carousels. |
+| Details.so | https://www.details.so/inspo | HTTP 200; free web design inspiration browsing only (Vault/code/MCP tier is paid — do not assume free code copy). |
+
+Excluded on live check (`#5` Lesson 6): `annnimate.com` (paid-only licence) and `maxibestof.one` (HTTP 403 anti-bot challenge + paid Pro tier).
+
 **Do:** Match the library to the need (AI chat motion → OrbUI /
 affectUI; dashboard system → BoardUI; transition recipe →
 Transitions.dev; Webflow/GSAP effect → Osmo; React/RN animated

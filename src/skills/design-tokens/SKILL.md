@@ -32,6 +32,7 @@ with reasons and examples — read
 7. **Tint shadows with the background hue** at low opacity (around 8%) instead of pure black; mud disappears.
 8. **One light source.** Positive Y offset, zero X offset on every shadow in the app, so nothing looks lit by two suns.
 9. **Dark mode raises with surface, not shadow.** Shadows vanish on dark; elevation comes from a lighter surface and a 1px top border.
+10. **Alpha hairline borders (`#32` C10).** Use subtle alpha hairline borders (`rgb(0 0 0 / 0.12)` light, `rgb(255 255 255 / 0.12)` dark) so dividers and card strokes adapt naturally across tinted grounds (keeping WCAG 3:1 contrast on interactive input boundaries per `color-system`).
 
 - [Enhancement] Tokens ship as CSS custom properties (or platform equivalents) with semantic role names; primitives stay private.
 
@@ -73,6 +74,7 @@ with reasons and examples — read
 - [ ] Elevation scale with one token per level
 - [ ] Two-layer tinted shadows, single light direction
 - [ ] Dark mode elevation via lighter surface + top border
+- [ ] Structural hairlines use light/dark alpha borders (`rgb(0 0 0 / 0.12)` / `rgb(255 255 255 / 0.12)`) where adaptive blending helps
 
 ## Anti-patterns
 
@@ -92,3 +94,4 @@ with reasons and examples — read
 ## Source
 
 Two Design Motion reels merged as one skill under the owner's standing merge rule, extracted 2026-12-19 and rewritten in our own words; see `SOURCES.md` in the repo root. Five tokens (posted 2026-11-11) and shadow system (posted 2026-11-16).
+Charles Liu alpha hairline borders (`#32` C10, 2026-12-30).

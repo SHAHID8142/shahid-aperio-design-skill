@@ -33,6 +33,7 @@ with reasons and examples — read
 8. **Vulnerable users get more protection, not more pressure.** No targeting by distress signals; spending and streak mechanics have brakes.
 9. **Accessibility is compliance and ethics.** WCAG 2.2 AA treated as a floor, statement published, feedback route staffed (see `accessibility-audit`).
 10. **Dark-pattern audit is scheduled.** Signup, consent, pricing, cancel, and delete flows reviewed against this list every release (see `research-and-testing`).
+11. **Reject manipulative psychology mechanics (`#32` Owner rule).** Recognize and flag variable-reward addiction loops, artificial scarcity, loss-aversion guilt nags, and pre-checked dark-pattern defaults; never implement deceptive coercion, and escalate borderline retention mechanics to explicit owner decision.
 
 - [Enhancement] Publish a plain-language trust page: data, pricing, cancel, delete, accessibility, each one click from settings.
 - [Enhancement] Track complaint keywords (trap, trick, cancel, charged) as a trust metric beside conversion.
@@ -44,6 +45,7 @@ with reasons and examples — read
 - Pre-ticked consent boxes and privacy-invasive defaults with the opt-out buried.
 - Signup in one click, cancel only by phone call; a delete button that does not delete.
 - Trial conversion, renewal, and fees revealed only after commitment; distress signals used for targeting.
+- Variable-reward engagement traps, loss-aversion guilt prompts, or deceptive behavioural coercion shipped silently.
 
 ## Verify
 
@@ -52,10 +54,12 @@ with reasons and examples — read
 3. Trial end date, renewal price, and total shown before signup.
 4. No fake countdown, stock, or viewer numbers anywhere.
 5. Delete account path works end-to-end and states what is erased.
+6. Flow review flags zero variable-reward, artificial scarcity, or loss-aversion coercion mechanics (or logs explicit owner decision).
 
 ## Source
 
 Owner-curated gap research, 2026-12-24 (SADS gap analysis): no existing skill covered this ground. Rules written from web standards and production UI practice, cross-linked to existing SADS skills.
+Owner decision guardrail on manipulative psychology (`#32`, 2026-12-30).
 
 ## Checklist
 
@@ -63,3 +67,4 @@ Owner-curated gap research, 2026-12-24 (SADS gap analysis): no existing skill co
 2. No fake urgency, shaming, or growth defaults.
 3. Data use and deletion explainable and real.
 4. Audit scheduled, trust metrics watched.
+5. Manipulative psychology mechanics flagged/blocked; borderline retention tactics escalated to owner decision.

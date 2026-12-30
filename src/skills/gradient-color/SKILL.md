@@ -55,6 +55,7 @@ with reasons and examples — read
    design tool; never ship a huge live blur over scrolling content.
    [Enhancement] Keep it one deliberate surface, check text contrast at
    the lightest blob, and provide a flat fallback colour.
+9. **4-stop light-model gradient (`#43` C2).** For natural dimensional depth instead of flat or muddy 2-stop blends, structure tonal ramps as 4 stops within one consistent hue family: `light source -> hold -> falloff -> anchor`.
 
 - [Enhancement] Animated gradients respect `prefers-reduced-motion` (static end state).
 
@@ -71,6 +72,7 @@ with reasons and examples — read
 - [ ] Grain layer on large dark gradients to hide banding
 - [ ] Stops behind text close in lightness
 - [ ] Mesh/light gradient: light-to-dark shapes, clipped, flat fallback, no costly live blur
+- [ ] Tonal depth ramps use 4-stop light model (`light source -> hold -> falloff -> anchor`) in consistent hue family
 
 ## Anti-patterns
 
@@ -85,7 +87,7 @@ with reasons and examples — read
 1. Sample gradient midpoint: deliberate hue, not grey-brown mud; complementary pairs interpolate in OKLCH
 2. Text over gradient: contrast ≥4.5:1 at the lightest point under text, light and dark themes
 3. Fallback: sRGB declaration precedes OKLCH; large dark gradient shows grain, no banding stripes
-4. Mesh gradient: highlight/mid/base read as one light source at mobile crop, text contrast passes at lightest blob, scroll performance unaffected
+4. Mesh gradient: highlight/mid/base read as one light source at mobile crop, text contrast passes at lightest blob, scroll performance unaffected; tonal ramps inspect clean 4-stop light-to-anchor transition.
 
 ## Source
 
@@ -98,3 +100,4 @@ under the owner's standing enhanced-version rule.
 Vivid-gradient rules merged from a second Design Motion reel (posted 2026-11-12) under the owner's standing merge rule: middle stop, grain against banding, lightness discipline behind text.
 
 Light-source mesh-gradient rule merged from AyzZthedesinger reel (posted 2026-11-28) under the owner's standing merge rule; performance, contrast, and fallback guardrails are [Enhancement].
+Memorisely 4-stop light-model gradient (`#43` C2, 2026-12-30).

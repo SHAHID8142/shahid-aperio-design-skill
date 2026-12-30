@@ -33,6 +33,7 @@ with reasons and examples — read
 8. [Enhancement] Nav remains fully keyboard-operable; drawer variant traps focus and Escape closes returning focus to the menu button.
 
 9. **Sidebar anatomy: identity top, account bottom, middle scrolls.** Workspace/organisation switcher sits at the top where users look first; settings and account stay pinned at the bottom, outside the scrolling destination list, so they never scroll away. Only the middle destination list scrolls. Active item carries a filled background plus a ~2px accent bar (rule 2), never colour alone; collapsed-rail tooltips appear on keyboard focus as well as hover, with the 400–600ms delay from `menus-and-popovers`, and nav icons stay one size (16–20px) at one stroke width (see `icon-system`).
+10. **Zero pointer dead zones (`#31` C1).** Pad the interactive hit-box between adjacent nav/rail items rather than inserting non-interactive margin gaps where hover/pointer state drops while scrubbing across items.
 
 - [Enhancement] Public marketing header/footer follows `footer-and-site-chrome`.
 
@@ -49,6 +50,7 @@ with reasons and examples — read
 - [ ] Sidebar widths/persistence/tooltips as specified; switcher top, settings/account pinned bottom, only middle list scrolls; tooltips on focus too
 - [ ] Breadcrumbs ≥3 levels, current page not a link
 - [ ] Sticky header 56–64px; mobile drawer/bottom tabs 44px + safe area
+- [ ] Zero hover/pointer dead zones between adjacent nav items (padded hit-boxes)
 
 ## Anti-patterns
 
@@ -64,7 +66,7 @@ with reasons and examples — read
 2. Navigate: exactly one aria-current=page, visible without colour (greyscale check)
 3. Collapse sidebar, reload: state persisted, icons labelled by tooltip and accessible name
 4. 375px: drawer or ≤5 bottom tabs, 44px targets, safe-area clear, no horizontal scroll
-5. Long destination list: switcher stays top, settings/account stay pinned bottom while only the middle scrolls; collapsed rail tooltip shows on keyboard focus, not hover only
+5. Long destination list: switcher stays top, settings/account stay pinned bottom while only the middle scrolls; collapsed rail tooltip shows on keyboard focus, not hover only; pointer sweep across adjacent items triggers zero hover dead zones.
 
 ## Source
 
@@ -76,3 +78,4 @@ fill never colour alone, ≤7 top-level grouped, 240–280px/64px widths)
 were already owned by rules 2–4 and not duplicated — existing
 5–8 destinations and 240–260px expanded width kept, not tightened
 to the reel's numbers.
+Charles Liu zero pointer dead zones (`#31` C1, extracted 2026-12-30).

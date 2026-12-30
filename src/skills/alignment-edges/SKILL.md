@@ -44,16 +44,20 @@ with reasons and examples — read
    there by accident.
 6. **Optical alignment beats mathematical.** Icons, round shapes, and
    letterforms with curves or points (O, A, play triangles) often need a
-   small nudge past the measured edge to look aligned. Align what the eye
-   sees, then check the numbers. The same applies vertically: the visual
-   center sits above the measured one, so a lone centered block (empty
-   state, splash logo) lifts by roughly 5% of the container height, and a
-   dialog rests with its center near 45% from the top instead of 50%,
-   where it reads as sinking. A triangle balances about one third up
-   from its base, not halfway; framed art gets more margin below than
-   above. These are starting points to judge on screen, not laws —
-   [Enhancement] small viewports, keyboards, and scrollable dialogs
-   override the lift whenever space is tight.
+   small nudge past the measured edge to look aligned. Concrete
+   optical overshoot ratios (`#16`): round and pointed glyphs overshoot
+   cap-height/baseline by ~1–3% so they read level beside flat glyphs;
+   on a 24px icon grid, pair an ~18px square with an ~20px circle to
+   equalize visual mass (`icon-system`); triangles require a larger
+   bounding area than squares to match visual weight, and balance about
+   one third up from their base. Align what the eye sees, then check the
+   numbers. Vertically, visual center sits above the measured one, so a
+   lone centered block (empty state, splash logo) lifts by ~5% of
+   container height, and a dialog rests near 45% from top; framed art
+   gets more margin below than above. [Enhancement] Verify optical
+   balance in actual rendered screenshots at 1x/2x sizes, not raw
+   bounding-box math alone; small viewports, keyboards, and scrollable
+   dialogs override lift when space is tight.
 7. **Baselines for mixed text.** Text of different sizes on one line
    aligns on the baseline, not the top or center, so it reads as one
    line of type.
@@ -140,7 +144,5 @@ and weight-step guidance added.
 
 Sidebar-title alignment merged from a ReUI reel (posted 2026-12-16) under the owner's standing merge rule.
 
-Visual-center numbers merged from a Design Motion reel (posted
-2026-12-26) under the owner's standing merge rule; caption and full
-transcript read, on-screen text not separately read; the reel's plugin
-pitch not merged.
+Visual-center numbers and optical overshoot ratios merged from Design Motion reels (posted
+2026-12-26 and `#16` extracted 2026-12-30; promoted Figma plugin skipped).

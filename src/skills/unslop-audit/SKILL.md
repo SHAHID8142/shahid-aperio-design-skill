@@ -55,6 +55,11 @@ Ambiguous: ask one short question (look or function?).
    S3 = weak tell, fine alone, damning in a cluster (one em dash, one
    "seamless"): weight 1. One S3 is not a crime; six S3s on one page
    is the slop read. Report raw counts and the weighted score.
+   **AI-slop effect stacking cap (`#30` Card 2):** combining multiple trendy
+   tells simultaneously (e.g. glassmorphism + glow/mesh gradients + em-dash
+   filler + glowing pastel-icon bento cards) compounds into instant AI-slop
+   even where one element alone might pass — cap at ≤1 deliberately earned
+   surface signature and score stacked combinations as S2.
 4. **Direction preview: 2–3 directions, owner picks.** When the fix
    changes direction (palette, type, layout shape, material), present
    2–3 named directions before building: each with a material or
@@ -163,6 +168,7 @@ Detection: **G** = grep/code search, **V** = visual/screenshot,
 - [ ] Fixes follow owning skills; worst severity first
 - [ ] After table re-run; score dropped, S1 = 0, no new S1/S2
 - [ ] Before/after screenshots desktop + 375px; preservation diff clean
+- [ ] Effect stacking capped: ≤1 deliberate surface signature (no compounded glass+glow+em-dash+bento stack)
 
 ## Anti-patterns
 
@@ -179,7 +185,7 @@ Detection: **G** = grep/code search, **V** = visual/screenshot,
 2. Direction preview record exists (options, recommendation, owner's pick) whenever palette/type/layout shape changed.
 3. Preservation inventory diff shows only approved changes; nothing unnamed lost or unwired.
 4. Grep evidence re-run for code tells (emoji, filler words, gradient text, literals) with hit counts before vs after.
-5. Screenshots at desktop and 375px attached; no new identical-card/dead-band read.
+5. Screenshots at desktop and 375px attached; no new identical-card/dead-band read; stacked trendy-tell combinations absent.
 
 ## Source
 
@@ -195,5 +201,4 @@ credited in `SOURCES.md`); concrete tell instances (arrow on every
 button, sparkle AI button, coloured card edge, fake live-status dot,
 typewriter text, random italic word) from Braxton Bruzzy reel
 2026-12-26, most of whose 15 signs were already rows 1/4/5/6/9/11/19. Severity weights, direction-preview rule,
-and before/after gate are [Enhancement] additions; no external text
-copied.
+Charles Liu AI-slop effect stacking cap (`#30` Card 2, extracted 2026-12-30).

@@ -99,6 +99,12 @@ patterns (use `menus-and-popovers`); push strategy (use
     rotation restore the user's place: scroll position, draft text,
     selected tab, in-progress form. An app that resets to home after
     a phone call teaches users not to trust it.
+11. **Dedicated mobile bottom tab bar (`#54` C5, `#57` C5).** Keep
+    mobile bottom tab bars strictly for 3–5 top-level navigation
+    destinations: **no embedded action buttons** inside tab slots and
+    **no FAB overlapping or notching into the tab bar**. Place primary
+    create/submit actions cleanly above the bar or in contextual
+    headers with safe-area clearance (see `mobile-app-build`).
 - **Native idioms, translated never transplanted.** iOS: tab bar
   2-5 sections (never actions), large titles collapsing on scroll,
   semantic system colours/materials, grouped/inset settings lists,
@@ -117,7 +123,7 @@ patterns (use `menus-and-popovers`); push strategy (use
 
 ## Checklist
 
-- [ ] Tabs/stack/sheets follow platform; Android back + iOS swipe-back correct everywhere
+- [ ] Tabs/stack/sheets follow platform; Android back + iOS swipe-back correct everywhere; bottom tab bar free of embedded actions or overlapping/notched FABs
 - [ ] No hover-dependent action; targets ≥44pt/48dp; primary action thumb-reachable
 - [ ] Safe-area insets and keyboard keep field + submit visible; largest text tested
 - [ ] Sheets/gestures dismissible with non-gesture equivalent; destructive has undo/confirm
@@ -130,6 +136,7 @@ patterns (use `menus-and-popovers`); push strategy (use
 ## Anti-patterns
 
 - Website squeezed into an app: hover menus, desktop grid, tiny links.
+- Action buttons stuffed inside bottom tab slots or a FAB overlapping/notching the mobile tab bar.
 - Back button exits the app from a half-filled form, draft lost.
 - Content under the notch; submit button hidden behind the keyboard.
 - Green tick on an unsynced write; offline spinner with no queue.
@@ -139,7 +146,9 @@ patterns (use `menus-and-popovers`); push strategy (use
 ## Verify
 
 1. Walk every screen with Android back and iOS swipe-back: each does
-   the expected thing, drafts warn before loss.
+   the expected thing, drafts warn before loss; verify bottom tab bar
+   contains only navigation destinations with no embedded action
+   buttons or overlapping/notched FAB.
 2. Airplane mode: read cached data with staleness shown, queue a
    write, kill the app, reconnect — write lands once, state updates.
 3. Deny each permission once: fallback path completes the job.
@@ -156,3 +165,4 @@ agents forced web rules onto apps. Platform specifics (target sizes,
 safe areas, back behaviour) are standard iOS/Android guidance;
 offline/sync honesty rules marked [Enhancement] where they go beyond
 platform docs. Whole-app/store rules stay in `mobile-app-build`.
+Zander bottom tab bar discipline — no embedded actions or notched FABs (`#54` C5 + `#57` C5, 2026-12-30).
