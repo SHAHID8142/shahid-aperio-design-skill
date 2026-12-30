@@ -161,6 +161,15 @@ function main() {
       const post = runGate(["advance", "--project", tmp, "--to", "Preview"], tmp);
       assert.equal(post.status, 0, post.stderr);
 
+      const previewCard = runGate(["next", "--project", tmp], tmp);
+      assert.equal(previewCard.status, 0, previewCard.stderr);
+      const cardLines = previewCard.stdout.trim().split(/\r?\n/);
+      assert.ok(cardLines.length <= 20, `Preview next card exceeded 20 lines (${cardLines.length})`);
+      assert.ok(previewCard.stdout.includes("/_preview living foundations"), "missing living /_preview objective");
+      assert.ok(previewCard.stdout.includes("roadmap-scoped components"), "missing roadmap-scoped component constraint");
+      assert.ok(previewCard.stdout.includes("unobstructed full-page"), "missing unobstructed full-page evidence cue");
+      assert.ok(previewCard.stdout.includes("live URL"), "missing inspect live URL cue");
+
       // Commit Interview/ContractLock docs & .gitignore before entering Chunk build
       git(tmp, ["add", "docs/PROJECT.md", "docs/CONTRACT.md", ".gitignore"]);
       git(tmp, ["commit", "-m", "docs: project brief and locked contract"]);

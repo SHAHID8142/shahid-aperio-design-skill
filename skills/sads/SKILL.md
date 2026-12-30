@@ -83,9 +83,11 @@ full tests + earlier-chunk smoke in the same chunk. Existing projects require
 | `cli-or-automation` | Interview → Roadmap → Preview (`--help`/dry-run/idempotency) → Chunk → Gate → Ship | In command preview |
 | `print-docs` | Interview → Roadmap → **Contract Lock** (trim/bleed/CMYK/fonts/imposition) → PDF + preflight → Chunk → Gate → Ship | **Yes** (print spec) |
 
-**`/_preview` production guard:** dev-only `/_preview` routes must return 404 in
-production (`NODE_ENV` guard), carry `noindex`, expose zero real secrets/data,
-and never leak into built output (enforced by `sads-gate.mjs` at Ship).
+**`/_preview` & Inspect-Live gate:** web/webview `/_preview` renders a
+project-scoped living foundations + roadmap components + 1 composed real-density
+slice (`orchestrator-first-run`), verified with unobstructed full-page desktop/mobile
++ state captures (`comp-before-build`), live `127.0.0.1` URL inspection before
+approval (`chunked-build-workflow`), and prod 404 + `noindex` (checked by `sads-gate.mjs` at Ship).
 
 ### 4. Commands & Owner Phrase Triggers
 

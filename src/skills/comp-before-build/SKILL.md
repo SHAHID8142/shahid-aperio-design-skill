@@ -83,6 +83,17 @@ with reasons and examples — read
   screenshot cannot prove motion. If no render path exists in the
   harness, say so plainly and hand over the exact launch step —
   never fake the loop.
+- **Unobstructed, full-page & state captures (preview & visual chunks).**
+  - *Disable dev chrome:* turn off/hide framework dev toolbars or overlays
+    (e.g., Astro `astro-dev-toolbar`, Next.js dev indicator) before capturing
+    so overlays never obscure text, hex codes, or controls.
+  - *Full-page + interactive-state evidence:* never submit viewport-only
+    clipped screenshots for multi-section previews or pages. Capture: (1) full-
+    page desktop (`1440px` wide, full document height), (2) full-page mobile
+    (`390px` wide, full document height, verifying `scrollWidth <= innerWidth`
+    without masking overflow via `body`/`html { overflow-x: hidden }`), and
+    (3) key interactive states (opened mobile menu drawer, active tab/filter/
+    error state).
 ## Checklist
 
 - [ ] Two comps, one axis
@@ -90,8 +101,8 @@ with reasons and examples — read
 - [ ] `docs/TASTE.md` applied to comps/preview and Critic review (when present)
 - [ ] Exact-size reproduction
 - [ ] Name the divergence
-- [ ] Screenshot loop run: render → judge vs comp + negative refs → fix → re-screenshot, defects named and confirmed gone
-- [ ] Owner shown final screenshot/recording evidence, not code claims
+- [ ] Screenshot loop run: unobstructed (no dev toolbars) full-page 1440 + 390 + interactive-state captures judged vs comp + negative refs → fixed → re-screenshotted
+- [ ] Owner shown final full-page/state screenshots (overflow unmasked via CSS `overflow-x: hidden`), not code claims
 
 ## Anti-patterns
 
@@ -100,14 +111,14 @@ with reasons and examples — read
 - Build drifting from the approved comp unchecked.
 - Owner is the first to see the render; agent shipped from code
   alone and owner corrections become the QA loop.
+- Clipped viewport-only screenshots, framework dev toolbars covering rendered UI, or `body`/`html { overflow-x: hidden }` masking mobile horizontal overflow.
 
 ## Verify
 
 1. Side-by-side at same dimensions exists.
 2. Largest divergence named in handoff.
 3. Handoff names the measured result
-4. Final screenshot(s) at real viewport attached; defect list from
-   the loop shown with each item confirmed fixed or still open.
+4. Full-page 1440px desktop, full-page 390px mobile, and interactive-state screenshots attached with zero dev-toolbar overlap and `scrollWidth <= innerWidth` without `overflow-x: hidden` masking; defect loop items confirmed resolved.
 5. When `docs/TASTE.md` exists, verify comp and Critic check cite compliance with its Do/Avoid rules.
 
 ## Source

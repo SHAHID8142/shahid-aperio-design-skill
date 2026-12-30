@@ -67,14 +67,35 @@ via `agent-handoff-and-logs`); single fix/polish; end-user onboarding
      `web-site` locks only if accounts/records exist; `cli-or-automation` locks
      command/input contract in preview.
    - **Preview form by archetype:** framework web / `desktop-webview` uses a
-     dev-only `/_preview` route rendering real components (static HTML only for
-     static sites); `api-backend` = contract + sample requests/responses;
-     `cli-or-automation` = `--help` + dry-run/idempotency; `desktop-native-plugin`
-     = host mock; `mobile-app` = simulator/device screens; `print-docs` =
-     exported PDF + preflight.
-   - **`/_preview` production guard:** `/_preview` routes must return 404 in
-     production (`NODE_ENV` guard), carry `X-Robots-Tag: noindex`, contain zero
-     real user data/secrets, and never leak into built output.
+     dev-only `/_preview` route rendering a **Project-Scoped Living Style &
+     Component Sheet** (static HTML only for static sites); `api-backend` =
+     contract + sample requests/responses; `cli-or-automation` = `--help` +
+     dry-run/idempotency; `desktop-native-plugin` = host mock; `mobile-app` =
+     simulator/device screens; `print-docs` = exported PDF + preflight.
+     Web/webview `/_preview` requirements before approval:
+     1) *Full Foundations:* live typography & pairing sheet (exact font families,
+        loaded weights, every active text role — Display/H1, H2, H3, Body,
+        Secondary/Meta, Mono if used — rendered at realistic sentence lengths
+        with printed `px`/`rem`, weight, line-height, tracking); complete
+        colour/surface/ink/border/accent ladder (plus semantic states if
+        forms/apps); spacing/grid/radius tokens; loading skeleton +
+        motion/reduced-motion sample.
+     2) *Roadmap-Scoped Components (Zero Unused Extras):* render ONLY components
+        `docs/ROADMAP.md` requires (with real interactive states: default,
+        hover, focus, active, disabled/error where used, plus closed + open
+        mobile drawer/menu). Never invent unused generic SaaS cards, badges, or
+        modals contradicting `docs/TASTE.md`. Approved components lock for
+        verbatim reuse in Chunks 1–N; net-new components added later must be
+        previewed first.
+     3) *One Composed Real-Density Slice:* include one realistic mini
+        composition (e.g., Nav + Hero + 2 representative content/list entries)
+        so the owner judges foundations and components together at real density.
+   - **`/_preview` router & production guard `[Enhancement]`:** file-based
+     routers (e.g., Astro, Next.js App Router) often ignore `_`-prefixed
+     filenames (`_preview.astro`). Always verify BOTH dev `HTTP 200` on
+     `/_preview` AND production `404` / zero `_preview` built output plus
+     `<meta name="robots" content="noindex, nofollow">` (`X-Robots-Tag: noindex`,
+     zero real user data/secrets).
 8. **Pivot / Re-baseline.** Mid-build requirement, schema, role, or scope change
    triggers: auto-checkpoint first (`chunked-build-workflow`), stop coding,
    update `docs/PROJECT.md`, contract, `docs/ROADMAP.md`, and `docs/BUILD-STATE.md`
@@ -112,7 +133,7 @@ via `agent-handoff-and-logs`); single fix/polish; end-user onboarding
 - [ ] Detected new / old / recorded phase silently before asking; old code untouched
 - [ ] Interview asked 1 question at a time with defaults (≤8); `docs/PROJECT.md` owner-confirmed
 - [ ] `Archetype:` and `Track:` recorded in `docs/BUILD-STATE.md`; Contract Lock done where required
-- [ ] Preview form matches archetype; `/_preview` guarded (404 + `noindex`)
+- [ ] Preview is project-scoped (full foundations + roadmap components + 1 composed slice, zero unused extras); `/_preview` returns dev 200 and prod 404 + `noindex`
 - [ ] Only current phase's skills loaded (3–6, max 8; small-model 2–4, max 5)
 - [ ] Stack written pre-code; gap check, frontier & glossary enforced; destructive steps approved
 - [ ] Memory/git/feedback handled per `agent-handoff-and-logs`; gates verified per `verification-gates`
@@ -131,6 +152,7 @@ via `agent-handoff-and-logs`); single fix/polish; end-user onboarding
 2. Answering "don't know" to all questions still yields a complete `docs/PROJECT.md` with labelled defaults and zero invented facts.
 3. Old-project onboarding diff creates only missing `docs/` record files and edits zero source files.
 4. Attempting UI/endpoint code before `Contract Lock` (on required archetypes) or before `Preview` approval is blocked unless a risk-logged waiver exists.
+5. Preview check (web/webview): dev `/_preview` returns HTTP 200 with full foundations, roadmap-only components, and 1 composed slice; prod build returns 404 with `<meta name="robots" content="noindex, nofollow">` and zero leaked output.
 
 ## Source
 

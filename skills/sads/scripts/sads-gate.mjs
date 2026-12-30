@@ -1374,7 +1374,7 @@ function cmdNext(argv) {
       nextCmd: `node "<sads-skill-dir>/scripts/sads-gate.mjs" lock-contract --project . --file docs/CONTRACT.md`,
     },
     Preview: {
-      objective: "Build archetype preview (dev-only /_preview route or host/CLI/API mock) and obtain owner approval.",
+      objective: "Build /_preview living foundations + roadmap-scoped components + 1 composed slice; capture unobstructed full-page 1440/390 + state screenshots (no dev toolbar), pass Critic, and let owner inspect live URL before approve.",
       allowlist: "docs/**, *_preview* / *preview*, .gitignore",
       skills: "comp-before-build, design-tokens, container-discipline",
       nextCmd: `node "<sads-skill-dir>/scripts/sads-gate.mjs" approve --project . --scope Preview --owner-quote "<quote>"`,
