@@ -86,6 +86,10 @@ with reasons and examples — read
   (Compose `animate*AsState`/`AnimatedContent`, SwiftUI `withAnimation`,
   CSS transitions) over hand-rolled frame loops; hand-rolled loops
   are where uneven timing hides.
+- **3-layer motion attention hierarchy, `clip-path` reveals & shared containers (`#53` C1, `#50` C7, `#45` C12):**
+  - Layer motion into 3 priorities: (1) primary focal change moves cleanly, (2) secondary elements follow briefly, (3) ambient chrome stays still — never animate every element simultaneously (`#53` C1).
+  - Expand/reveal video and media cards with a `clip-path` or masked window rather than scaling the media element itself (`#50` C7, avoids distortion and reflow).
+  - Expand cards/tiles into detail views with shared-element / container-transform continuity (`#45` C12), using a simple fade/instant state under `prefers-reduced-motion`.
 ## Checklist
 
 - [ ] Only transform/opacity animated (clip/filter sparing)
@@ -97,6 +101,7 @@ with reasons and examples — read
 - [ ] Every animation specced before code (trigger/property/from-to/duration/easing/interrupt/reduced-motion/purpose)
 - [ ] Smoothness verified on throttled/real device: frame budget held, 5× trigger incl. mid-flight interrupt + reverse
 - [ ] Named effects (overshoot, morph, badge pop, stacking) fire on real state change only; no looping hue/decoration in utility UI
+- [ ] 3-layer motion hierarchy respected (primary focal first, ambient chrome still); media reveals via `clip-path`/mask; card->detail uses shared-element continuity (fade fallback on reduced-motion)
 
 ## Anti-patterns
 
@@ -118,6 +123,7 @@ with reasons and examples — read
    on throttled CPU or real device — no dropped frames or long tasks
    during it, interrupt + reverse clean, halfway state correct.
 7. Named-effect test: trigger each named effect; it fires only on its real state change, stays in duration bands, and reduced-motion replaces it with instant state
+8. Hierarchy & reveal test: primary focal motion leads while ambient chrome stays still; media cards reveal via `clip-path` without stretching; card-to-detail container transform degrades cleanly to fade under reduced motion.
 
 ## Source
 
@@ -126,3 +132,4 @@ Starred-repo audit merge 2026-12-25, own words: emil interrupt/layout-shift disc
 Audit merge 2026-12-25: Vercel `web-design-guidelines` (MIT, repo README), attributed in `SOURCES.md`; own words, nothing copied.
 Leonxlnx `taste-skill` audit 2026-12-25 @bada7b7 (MIT, attributed; own words, nothing copied): merged rule above.
 Charles Liu reel, posted 2026-12-28 (named motion vocabulary + `#31` Card 9 tactile `0.97` `:active` / `0.95–0.97` entrance scale, never `scale(0)`). Reel credits David Feldman and Jakub Antalik as inspiration.
+Batch 1B additions (2026-12-30): Memorisely shared-element container-transform (`#45` C12), Ania Kubow `clip-path` media card reveal (`#50` C7), Zander 3-layer motion attention hierarchy (`#53` C1).

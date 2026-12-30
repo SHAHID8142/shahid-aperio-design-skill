@@ -31,10 +31,12 @@ with reasons and examples — read
 6. **Autofill-optimised inputs.** Exact tokens (`shipping street-address`, `cc-number`, `cc-exp`, `cc-csc`), `inputmode="numeric"`, billing-same-as-shipping default checked, final button states total ("Pay $142.00"), fields preserved on decline (see `form-inputs`, `form-flows-and-validation`, `error-and-recovery-states`).
 7. **Concrete confirmation.** Order number, itemised totals, destination, delivery window, email notice, print/save receipt button (see `print-and-invoice-views`).
 8. [Enhancement] Cart persists across sessions/devices for signed-in users, with price-change notices on return.
+9. **Card input grouping preserving caret (`#23` C12).** Format payment card numbers into readable groups (`4-4-4-4`, brand-aware `4-6-5` for Amex `[Enhancement]`) while preserving the user's logical caret position during mid-string edits, deletions, and paste (see `form-inputs`).
 
 ## Checklist
 
 - [ ] Cart editable fast; Remove+Undo; live subtotal
+- [ ] Card number input formats by card brand while preserving caret on mid-string edits and paste
 - [ ] Guest checkout clear; no forced registration
 - [ ] Focused header; costs early; summary persistent
 - [ ] Promo disclosed, exact deduction, removable
@@ -47,6 +49,7 @@ with reasons and examples — read
 - Shipping cost revealed at final step.
 - Promo field baiting coupon hunts.
 - Declined card wiping the whole form.
+- Card input formatter jumping the cursor to the end after deleting or editing a middle digit.
 
 ## Verify
 
@@ -54,7 +57,9 @@ with reasons and examples — read
 2. Remove item: Undo restores quantity and totals
 3. Decline test payment: every field preserved, error inline
 4. 375px: summary accordion, quantity targets ≥44px, drawer Escape closes
+5. Card input edit/paste test: formatting groups cleanly without jumping caret during mid-string edits.
 
 ## Source
 
 Owner-curated (Web Standards: WAI-ARIA APG, WCAG 2.2 AA, CSS Paged Media, Production UI), added 2026-12-20. Not sourced from a reel or short; no creator credit applies. Additions beyond those standards are marked `[Enhancement]`.
+Design Motion Batch 3 card-input formatting + caret preservation (`#23` C12, 2026-12-30).

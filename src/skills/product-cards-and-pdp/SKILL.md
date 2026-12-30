@@ -33,10 +33,12 @@ with reasons and examples — read
 8. [Enhancement] Out-of-stock PDP keeps price/variants visible with notify capture instead of a dead page.
 
 - **Card composition steps.** Options in one line, price inside the button, one card; sparse-info images fill full width unboxed instead of sitting in an empty box; bigger heading, brighter button colour (merged from Zakaria Ourhou reel, 2026-11-17).
+9. **Honest star ratings (`#23` C13).** Separate interactive hover preview from the saved/persisted rating, display exact decimal averages alongside review counts, and render partial stars truthfully — never visually round e.g. `4.4` up to 5 full stars (see `honest-promotions`).
 
 ## Checklist
 
 - [ ] Uniform ratio; baselines aligned
+- [ ] Star ratings show exact decimal average + review count, honest partial fill (no rounding `4.4` to 5), and separate hover preview from saved rating
 - [ ] Metadata disciplined; ≤1 quick action, no badge stack
 - [ ] Variants labelled, 44px, unavailable explicit
 - [ ] Gallery eager, keyboard arrows, counter, zoom
@@ -49,6 +51,7 @@ with reasons and examples — read
 - Colour-only swatches, no names.
 - Unavailable size erroring only at Add to Cart.
 - Four badges covering the product.
+- Visually rounding `4.4` stars to 5 full stars or conflating hover preview with saved user rating.
 
 ## Verify
 
@@ -56,7 +59,9 @@ with reasons and examples — read
 2. Keyboard gallery: arrows switch, aria-current correct, counter updates
 3. Select unavailable variant: blocked before cart with notify option
 4. 375px: sticky bar appears after CTA scrolls off, safe-area respected, add announced
+5. Rating check: `4.4` renders fractional fill with exact `4.4` + review count; hovering does not overwrite saved rating until submitted.
 
 ## Source
 
 Owner-curated (Web Standards: WAI-ARIA APG, WCAG 2.2 AA, CSS Paged Media, Production UI), added 2026-12-20. Not sourced from a reel or short; no creator credit applies. Additions beyond those standards are marked `[Enhancement]`.
+Design Motion Batch 3 honest star ratings (`#23` C13, 2026-12-30).

@@ -56,6 +56,11 @@ with reasons and examples — read
 10. [Enhancement] **Photo failures fall back to initials** (rule 1),
     not a broken-image icon or silhouette; the slot never changes size
     when the photo loads (`media-and-file-upload`, zero CLS).
+11. **Grid-aligned avatar + 2-line metadata lockup (`#55` C5).** Align
+    avatar + 2-line metadata lockups on the 4px grid so total 2-line
+    text block height matches the avatar height cleanly (e.g., a
+    40–44px avatar paired symmetrically with balanced 2-line title +
+    subtitle line-heights).
 
 ## Checklist
 
@@ -65,6 +70,7 @@ with reasons and examples — read
 - [ ] Status dot = 1/4 avatar, bottom-right, 2px ring, labelled
 - [ ] Only 24/32/40/64px sizes; initials ~40% of diameter
 - [ ] Initials contrast passes on every palette pair
+- [ ] Avatar + 2-line metadata lockups match text height to avatar height on the 4px grid
 
 ## Anti-patterns
 
@@ -81,6 +87,7 @@ with reasons and examples — read
 2. Stack of 9: four faces + `+5`, ring visible, names reachable
 3. Measure: sizes only from the scale, dot = 25% width, initials ~40%
 4. Screen reader: avatar announces the person's name and status
+5. Metadata lockup check: 2-line title+subtitle block height aligns cleanly on the 4px grid beside the avatar with zero vertical wobble.
 
 ## Source
 
@@ -89,3 +96,4 @@ transcript) and rewritten in our own words; see `SOURCES.md` in the
 repo root. Contrast palette, real-name initials, labelled status,
 reachable `+N`, and photo-failure fallback added as enhancements under
 the owner's standing enhanced-version rule.
+Zander avatar + 2-line metadata grid lockup (`#55` C5, 2026-12-30).

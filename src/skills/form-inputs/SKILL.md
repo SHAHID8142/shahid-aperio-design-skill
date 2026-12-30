@@ -53,10 +53,12 @@ with reasons and examples — read
   zone between box and text; every input also carries a
   meaningful `name` (rule 6) so submission, autofill, and
   password managers can identify it.
+8. **Toggle switches vs checkboxes (`#35` C12).** Reserve toggle switches strictly for immediate-effect settings changes and checkboxes for save-gated or form-submitted selections (see `settings-admin-crud`).
 
 ## Checklist
 
 - [ ] Visible label outside every field
+- [ ] Switches used only for immediate-effect changes; checkboxes for save-gated forms
 - [ ] Height at least 44px, text at least 16px
 - [ ] Focus ring ~2px accent with offset, visible by keyboard
 - [ ] Resting border contrast at least 3:1
@@ -70,14 +72,16 @@ with reasons and examples — read
 - Focus shown only by a slightly darker border.
 - Red border and error while the user is still typing.
 - Email field with a plain text keyboard and no autofill.
+- Toggle switch placed inside a save-button form where flipping it does nothing until Save.
 
 ## Verify
 
 1. Tab through: 2px focus ring with offset on every field; labels visible outside fields
 2. Phone tap: no iOS zoom (text ≥16px), correct keyboard/autocomplete per field
-3. Submit invalid: errors after blur, under field, icon + fix text, linked via `aria-describedby`; 375px no overflow
+3. Submit invalid: errors after blur, under field, icon + fix text, linked via `aria-describedby`; 375px no overflow; switches vs checkboxes match immediate vs form-saved semantics.
 
 ## Source
 
 Design Motion reel, posted 2026-11-18, extracted 2026-12-19 and rewritten in our own words; see `SOURCES.md` in the repo root. Error-text, assistive-linking, and help-text guidance added as enhancements under the owner's standing enhanced-version rule.
 Audit merge 2026-12-25: Vercel `web-design-guidelines` (MIT, repo README), attributed in `SOURCES.md`; own words, nothing copied.
+ReUI toggle-switch vs checkbox semantics (`#35` C12, 2026-12-30).

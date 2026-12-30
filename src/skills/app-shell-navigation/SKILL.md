@@ -34,6 +34,7 @@ with reasons and examples — read
 
 9. **Sidebar anatomy: identity top, account bottom, middle scrolls.** Workspace/organisation switcher sits at the top where users look first; settings and account stay pinned at the bottom, outside the scrolling destination list, so they never scroll away. Only the middle destination list scrolls. Active item carries a filled background plus a ~2px accent bar (rule 2), never colour alone; collapsed-rail tooltips appear on keyboard focus as well as hover, with the 400–600ms delay from `menus-and-popovers`, and nav icons stay one size (16–20px) at one stroke width (see `icon-system`).
 10. **Zero pointer dead zones (`#31` C1).** Pad the interactive hit-box between adjacent nav/rail items rather than inserting non-interactive margin gaps where hover/pointer state drops while scrubbing across items.
+11. **Translucent sticky navbar contrast & solid fallback (`#49` C14).** Translucent or frosted sticky navbars must maintain text/icon contrast over busy scrolling content (sufficient surface tint + blur) AND declare a solid opaque background fallback inside `@supports not (backdrop-filter: blur(1px))` (see `color-system`).
 
 - [Enhancement] Public marketing header/footer follows `footer-and-site-chrome`.
 
@@ -51,6 +52,7 @@ with reasons and examples — read
 - [ ] Breadcrumbs ≥3 levels, current page not a link
 - [ ] Sticky header 56–64px; mobile drawer/bottom tabs 44px + safe area
 - [ ] Zero hover/pointer dead zones between adjacent nav items (padded hit-boxes)
+- [ ] Translucent sticky navbar passes contrast over scrolling content and keeps solid `@supports not (backdrop-filter)` fallback
 
 ## Anti-patterns
 
@@ -59,6 +61,7 @@ with reasons and examples — read
 - Icon rail with unlabelled icons and unpersisted collapse state.
 - Settings/account buried inside the scrolling destination list, or workspace switcher competing with destinations mid-list.
 - Breadcrumbs where the current page links to itself.
+- Frosted glass navbar turning unreadable over bright/noisy scrolling photos with no solid fallback.
 
 ## Verify
 
@@ -67,6 +70,7 @@ with reasons and examples — read
 3. Collapse sidebar, reload: state persisted, icons labelled by tooltip and accessible name
 4. 375px: drawer or ≤5 bottom tabs, 44px targets, safe-area clear, no horizontal scroll
 5. Long destination list: switcher stays top, settings/account stay pinned bottom while only the middle scrolls; collapsed rail tooltip shows on keyboard focus, not hover only; pointer sweep across adjacent items triggers zero hover dead zones.
+6. Scroll-over-busy-content & `@supports not (backdrop-filter)` test: sticky navbar stays readable over imagery and falls back cleanly to solid surface.
 
 ## Source
 
@@ -78,4 +82,4 @@ fill never colour alone, ≤7 top-level grouped, 240–280px/64px widths)
 were already owned by rules 2–4 and not duplicated — existing
 5–8 destinations and 240–260px expanded width kept, not tightened
 to the reel's numbers.
-Charles Liu zero pointer dead zones (`#31` C1, extracted 2026-12-30).
+Charles Liu zero pointer dead zones (`#31` C1) and Devpulseco translucent sticky navbar contrast/fallback (`#49` C14), 2026-12-30.

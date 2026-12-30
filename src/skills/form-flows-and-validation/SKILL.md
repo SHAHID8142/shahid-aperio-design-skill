@@ -31,6 +31,7 @@ with reasons and examples — read
 6. **No duplicates, no lost values.** Stable-width loading button `aria-busy="true"`; all typed values preserved on server/network error; blocking failures inline near submit, never auto-dismissing toast.
 7. **Dirty-state protection.** Edit/settings forms show Save/Discard bar (sticky bottom on long pages) when changes exist; warn before discarding on navigation/close.
 8. [Enhancement] Wizard step changes update URL/history so Back moves a step, not out of the flow.
+9. **Neutral form chrome & decision-first ordering (`#40` C12).** Keep complex multi-field forms visually neutral until the primary CTA (no decorative multi-colour accents per section) and order fields around the user's natural first decision rather than raw database column order.
 
 - **Reserve error space; the submit button never moves.** Inline errors appearing under fields must not push the submit button down (a 90px jump in the source example). Reserve message space under fields, pair with the top error summary linking to each broken field (merged from Design Motion form-mistakes reel, 2026-10-14).
 
@@ -47,6 +48,7 @@ with reasons and examples — read
 - [ ] Clear-on-fix; submit summary with jump links + focus move
 - [ ] Duplicate-submit prevented; values preserved on error
 - [ ] Save/Discard bar + unsaved-changes warning
+- [ ] Complex forms stay visually neutral until primary CTA and sequence fields by user decision order, not DB schema order
 
 ## Anti-patterns
 
@@ -54,6 +56,7 @@ with reasons and examples — read
 - Errors only as red borders; submit fails silently at page bottom.
 - Server error wiping every typed field.
 - Navigating away discarding edits without warning.
+- Rainbow/over-styled field chrome competing with the primary CTA or fields ordered by backend table columns.
 
 ## Verify
 
@@ -61,7 +64,9 @@ with reasons and examples — read
 2. Wizard: complete step, go back, values intact; refresh mid-flow preserves entries
 3. Double-submit on slow network: one submission, values preserved on forced error
 4. Edit settings, navigate away: unsaved warning; 375px pairs stack, Save/Discard reachable
+5. Visual hierarchy check: form fields sit neutral behind the single primary CTA in user-decision sequence.
 
 ## Source
 
 Owner-curated (Web Standards: WAI-ARIA APG, WCAG 2.2 AA, Production UI), added 2026-12-20. Not sourced from a reel or short; no creator credit applies. Rules grounded in the WAI-ARIA Authoring Practices Guide patterns, WCAG 2.2 AA criteria, and production frontend practice; additions beyond those standards are marked `[Enhancement]`.
+Memorisely neutral form hierarchy & decision-first ordering (`#40` C12, 2026-12-30).

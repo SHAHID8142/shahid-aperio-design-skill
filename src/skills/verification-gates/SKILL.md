@@ -25,11 +25,7 @@ reporting of unverified work, and running `sads-gate.mjs`. Reference: [reference
    docs or repo changelogs checked this session (URL + date) for any version,
    API signature, config key, limit, or pricing claim. Unreachable source → state
    `unverified` and risk; never dress a memory guess as fact.
-2. **Latest stable & dependency discipline.** Check release notes, breaking
-   changes, and runtime support before adopting/upgrading; upgrades are their own
-   chunk. Prefer stdlib/existing deps; zero unpinned (`latest`/`*`) versions;
-   commit lockfiles with manifests; run ecosystem audit (`npm audit`, `pip-audit`,
-   `cargo audit`) + outdated checks before adding/upgrading and at Ship.
+2. **Latest stable & pre-install dependency policy gate (`#50` C5).** Before installing any new package, enforce the pre-install gate: verify exact package name spelling (anti-typosquatting), licence compatibility, active maintenance/release notes, and runtime support; upgrades are their own chunk. Prefer stdlib/existing deps; zero unpinned (`latest`/`*`) versions; commit lockfiles with manifests; run ecosystem audit (`npm audit`, `pip-audit`, `cargo audit`) + outdated checks before adding/upgrading and at Ship.
 3. **Small files, clear names & why-comments.** Warn ~300 lines, split by
    responsibility before ~500 lines (exempt generated/data files labelled);
    extract >50-line or >3-level nested functions. Comments explain **why**
@@ -107,7 +103,7 @@ reporting of unverified work, and running `sads-gate.mjs`. Reference: [reference
 ## Checklist
 
 - [ ] Version/API/limit claims cite official docs checked today (or labelled `unverified`)
-- [ ] Dependencies pinned, audited, outdated-checked, lockfile committed
+- [ ] Pre-install gate passed (exact name/anti-typosquatting, licence, maintenance checked), pinned, audited, lockfile committed
 - [ ] Files <~500 lines; minimum surgical diff; own orphans removed; reuse ladder followed
 - [ ] Format/lint/typecheck/tests/build run with real output; bugfix fail→pass shown
 - [ ] No masked errors; untested surfaces honestly marked `UNVERIFIED` / `BLOCKED`
@@ -129,11 +125,13 @@ reporting of unverified work, and running `sads-gate.mjs`. Reference: [reference
 3. Gate script check: `sads-gate.mjs --project <dir> --trust-project` exits `0` on Gate/Ship, and fails on stale `Evidence commit:`, missing lockfile, or unguarded `/_preview` / Live Steer markers.
 4. Ledger check: editing a passed feature voids its ledger row until re-run; `sads` builder did not self-approve.
 5. Critic check: UI/feature chunk inspected in fresh read-only Critic context (diff + contract + screenshot) returning `CRITIC_PASS`, or honest `same-context fallback` declared when sub-agent tool is absent.
+6. Dependency gate check: any added package records exact registry spelling, licence, maintenance check, lockfile diff, and clean security audit.
 
 ## Source
 
 Owner 2026-12-25 (evidence before claims, thresholds, deterministic gates);
 unlazy & graphify 2026-12-25 (`HANDOFF REQUIRED`, acceptance ledger, `EXTRACTED`/`INFERRED`);
 multica-ai/andrej-karpathy-skills @2c60614 (MIT: surgical/goal);
-Addy Osmani (MIT: tiered constraints); Impeccable (Apache-2.0: detector triage); Ponytail (MIT: reuse ladder).
+Addy Osmani (MIT: tiered constraints); Impeccable (Apache-2.0: detector triage); Ponytail (MIT: reuse ladder);
+Ania Kubow pre-install dependency policy gate (`#50` C5, 2026-12-30).
 Cross-references: `chunked-build-workflow`, `agent-handoff-and-logs`, `ship-safely`.

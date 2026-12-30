@@ -47,7 +47,16 @@ with reasons and examples — read
 6. **Density changes spacing, not structure.** Columns, alignment,
    sticky headers, and row actions stay put across presets; only the
    coupled tokens move. Switching density must not lose scroll position,
-   selection, or the row being read.
+   selection, or the row being read. Use middle-truncation for long
+   filenames/IDs/hashes in table cells (see `typography-scale`).
+7. **Row details in a sticky-header side drawer (`#35` C2).** Open
+   table-row details in a sticky-header side drawer over the table so
+   scroll position, active filters, and pagination state stay intact on
+   close (see `modals-and-drawers`).
+8. **Pin both sticky header and leading column (`#35` C7).** Wide
+   horizontally scrollable data tables pin BOTH the sticky header row
+   and the sticky leading identity column, with subtle scroll-edge
+   separation cues while scrolling.
 
 - [Enhancement] Density presets are tokens (`--row-h`, `--cell-pad`, `--cell-font`); components never hard-code density values.
 
@@ -65,6 +74,7 @@ with reasons and examples — read
 - [ ] Default chosen by pointer type; touch targets stay usable
 - [ ] Text scaling / zoom still respected at densest preset
 - [ ] Switching density preserves scroll, selection, and structure
+- [ ] Row details open in sticky-header side drawer preserving filters/scroll/page; wide tables pin header + leading column with scroll cues
 
 ## Anti-patterns
 
@@ -73,12 +83,14 @@ with reasons and examples — read
 - One global density forced on every view and every user.
 - Dense preset shrinking tap targets below usable size.
 - Density setting that also cramps forms and dialogs.
+- Navigating away from a table to inspect a row and losing scroll/filter state; sticky column omitted on wide multi-column grids.
 
 ## Verify
 
 1. Switch comfortable/compact/dense: row height, padding, font size change together; scroll position and selection survive
 2. Coarse-pointer check: interactive row targets remain ≥44px in every preset, including dense
 3. 200% zoom in dense: no clipped text; reload: choice persists per user and per view
+4. Row detail & wide-scroll check: opening/closing row drawer restores scroll/filter/page state; horizontal + vertical scroll keeps header and leading column pinned with visible scroll-edge cues.
 
 ## Source
 
@@ -87,3 +99,4 @@ in our own words; see `SOURCES.md` in the repo root. Target-size and
 text-scaling floors, and density preserving scroll/selection/structure,
 were added as enhancements under the owner's standing enhanced-version
 rule.
+Design Motion `#22` C9 cross-ref (`typography-scale`) and ReUI sticky-header row drawer + dual sticky axes (`#35` C2 & C7, 2026-12-30).

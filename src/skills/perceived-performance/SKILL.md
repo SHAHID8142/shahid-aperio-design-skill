@@ -37,6 +37,10 @@ with reasons and examples — read
    real rows makes everything below jump when data lands (231px in the
    source example) — and users click the wrong thing. Test on a slow
    connection: content below must move 0px.
+10. **Milestone-truthful progress bars (`#49` C2).** Never fake determinate
+    progress or hold artificially at `99%`: bind determinate progress bars
+    strictly to real completed milestones, and use indeterminate loaders
+    whenever actual completion percentage is unknown.
 
 - [Enhancement] Loading regions use `aria-busy="true"` and skeletons are `aria-hidden`, so screen readers hear one loading state, not fake content.
 
@@ -72,6 +76,7 @@ with reasons and examples — read
 - [ ] Skeletons match final layout dimensions exactly
 - [ ] One skeleton row per real row; below-content moves 0px on load
 - [ ] Reduced-motion users get non-animated equivalents
+- [ ] Determinate progress binds strictly to real milestones (no fake percentages or `99%` stalls)
 
 ## Anti-patterns
 
@@ -80,12 +85,14 @@ with reasons and examples — read
 - Silent rollback: the like vanishes with no explanation.
 - Skeleton blocks a different size from the content, causing jump.
 - Shimmer running right to left, feeling broken.
+- Fake determinate bar racing to `99%` and stalling indefinitely.
 
 ## Verify
 
 1. Throttle network: tap responds in one frame; pending mark (~60% opacity) until confirm
 2. Force failure: rollback with explanatory toast, never silent; offline taps queue
 3. Skeleton rows equal real rows in count and height: content below moves 0px on load; reduced-motion disables shimmer/shake
+4. Progress test: determinate bars step only on real milestone completion; unknown waits render indeterminate spinners/pulses.
 
 ## Source
 
@@ -93,3 +100,4 @@ Two Design Motion reels merged as one skill under the owner's standing merge rul
 
 Skeleton-rows rule merged from a ReUI reel (posted 2026-12-15) under the owner's standing merge rule.
 Audit merge 2026-12-25: Vercel `vercel-react-best-practices` (MIT), attributed in `SOURCES.md`; own words, nothing copied.
+Devpulseco truthful milestone-bound progress (`#49` C2, 2026-12-30).

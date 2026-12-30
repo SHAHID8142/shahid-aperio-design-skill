@@ -55,6 +55,7 @@ with reasons and examples — read
 22. **Back and refresh are features.** Browser back returns to the previous state, refresh restores the current one, deep links land in context; test all three on every screen.
 23. **Race conditions are states too.** Double-tap submit, slow response overwriting newer data, out-of-order replies: disable or dedupe in-flight actions, ignore stale responses, last-write-wins only where harmless.
 24. **Announce state changes.** Screen readers hear loading finished, error appeared, item saved (`aria-live` politeness matched to urgency); visual-only state excludes people.
+25. **Explicit autosave state machine (`#22` C12).** Drive autosaving through explicit states (`Idle/Typing -> Saving -> Saved | Offline | Error`) showing visible status and last-saved timestamp, queuing offline edits safely, and handling multi-tab or stale-write version conflicts without silent overwrites (rule 9).
 
 - **React render discipline (Vercel `vercel-react-best-practices`
   audit, 2026-12-25; React projects only).** Derive state
@@ -90,6 +91,7 @@ with reasons and examples — read
 3. Kill the network mid-action: work is preserved, queued or rolled back visibly, and recovers on reconnect.
 4. Double-tap and slow-response tests produce one result, never duplicates or stale overwrites.
 5. Every fact has one source of truth; derived values match their inputs after edits.
+6. Autosave transitions visibly through `Idle/Typing -> Saving -> Saved | Offline | Error` with last-saved time and conflict notice on stale two-tab saves.
 
 ## Source
 
@@ -102,4 +104,6 @@ Owner request from Shahidul, 2026-12-24: a comprehensive, powerful state-managem
 3. Optimistic only where safe; pending visible per item; undo over confirm.
 4. Work survives refresh, crash, offline, and back navigation.
 5. Races handled; state changes announced to assistive technology.
+6. Autosave state machine tracks `Idle/Typing -> Saving -> Saved | Offline | Error` with multi-tab conflict protection.
 Audit merge 2026-12-25: Vercel `vercel-react-best-practices` (MIT), attributed in `SOURCES.md`; own words, nothing copied.
+Design Motion Batch 2 autosave state machine (`#22` C12, 2026-12-30).

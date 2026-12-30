@@ -103,6 +103,18 @@ backend skills).
    (real browser or a faithful emulation named as such), with the
    feature disabled as one test case. Console-clean in the newest
    Chrome proves nothing about the target.
+9. **Native CSS `scroll-snap` & `animation-timeline: view()` (`#50` C11).**
+   Prefer CSS `scroll-snap` and progressive `animation-timeline: view()`
+   (guarded with `@supports` and `@media (prefers-reduced-motion: no-preference)`)
+   over heavy JS scroll listeners for carousels and scroll reveals (see
+   `motion-and-microinteractions`).
+10. **`:where()` zero-specificity defaults vs `:is()` scoping (`#61` C7).**
+    Use `:where()` (0 specificity) for easily overridable base/component
+    defaults and `:is()` (highest argument specificity) only where elevated
+    selector specificity is intentional.
+11. **Bounded native CSS `&` nesting (`#61` C8).** Use native CSS `&`
+    nesting only within verified project browser support targets (rule 2)
+    and `[Enhancement]` cap selector nesting depth at `<= 3` levels.
 
 ## Checklist
 
@@ -115,6 +127,8 @@ backend skills).
 - [ ] Origin trial (if any) declared in `.mwgrc`-style gate with expiry + owner + exit plan
 - [ ] Polyfills feature-loaded, budgeted, removal-dated
 - [ ] Feature-on and feature-off both verified in oldest target browser
+- [ ] Carousels/scroll reveals prefer CSS scroll-snap / `@supports`-gated `animation-timeline: view()` over heavy JS scroll listeners
+- [ ] Base selector defaults use `:where()` cleanly; native CSS `&` nesting verified against browser target and capped at `<=3` levels
 
 ## Anti-patterns
 
@@ -147,6 +161,7 @@ backend skills).
    cloned-card in the diff uses the element map or names the
    unmet requirement; no indexed/no-JS content hides in
    `<template>`.
+7. Modern CSS pass: carousels/reveals rely on CSS scroll-snap or gated `animation-timeline: view()`; base overrides use `:where()`; `&` nesting depth `<= 3` within browser target.
 
 ## Source
 
@@ -164,3 +179,4 @@ Developers reel (posted 2026-12-25, caption + transcript read;
 dialog/details/search/picture/template), rewritten in own words;
 show-vs-showModal, template/SEO, and details-variance caveats are
 [Enhancement].
+Batch 1B additions (2026-12-30): Ania Kubow CSS `scroll-snap`/`animation-timeline: view()` (`#50` C11); Html Css Js `:where()`/`:is()` specificity & bounded native `&` nesting (`#61` C7, C8).

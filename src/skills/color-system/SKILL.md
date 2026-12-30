@@ -59,11 +59,15 @@ with reasons and examples — read
   values on the solid surface, and rechecked after any crop.
 9. **Equalize OKLCH lightness across shared-ink sets (`#32` C6).** When coloured badges, tags, or category cards share white (or uniform dark) ink, equalize perceptual OKLCH lightness (`L`) across hues so contrast and visual weight stay uniform across the set.
 10. **Separate red brand colour from danger semantics (`#44` C3).** When primary brand colour is red or crimson, separate semantic error/destructive tokens explicitly (shifted hue/lightness plus mandatory icon+label pairing) so errors never blend into primary CTAs.
+11. **Perceptual custom colour pickers (`#23` C6).** Build custom pickers in perceptual OKLCH/HSB space, surface ~5 recent swatches, and preview alpha/transparency over both light and dark checkerboards.
+12. **Accessible fallback for `background-clip: text` (`#39` C14).** Any deliberate gradient-text accent must declare a solid accessible `color` fallback before transparent fill / `@supports (background-clip: text)`.
+13. **Calibrate ramps in OKLCH/HSB (`#53` C13).** Build tint and shade scales in perceptual OKLCH/HSB space (adjusting hue/chroma across lightness steps) instead of arbitrary hex guessing or naive RGB brightness shifts.
 
 ## Checklist
 
 - [ ] Screen proportions near 60-30-10; accent on ~3 elements max
 - [ ] White-text badge/tag sets equalize OKLCH `L`; red brand palettes separate danger semantics cleanly
+- [ ] Custom pickers use OKLCH/HSB + ~5 recent swatches + light/dark alpha checkerboards; gradient text declares solid fallback; ramps calibrated in OKLCH/HSB
 - [ ] Greys tinted with the accent hue, solid per theme
 - [ ] Blur test shows three zones, not confetti
 - [ ] Body 4.5:1, large text/icons/borders 3:1, placeholders 4.5:1
@@ -84,9 +88,10 @@ with reasons and examples — read
 2. Blur screenshot: three zones ≈60-30-10; accent on ≤3 elements per screen
 3. Text on image checked at brightest point with scrim; greys solid, not black-at-opacity
 4. Coloured white-text badge sets match in OKLCH lightness; red brand UI clearly distinguishes error states from primary buttons.
+5. Custom pickers preview alpha over light/dark checkerboards; `background-clip: text` stays legible with `@supports` disabled; tint/shade ramps calibrate cleanly in OKLCH/HSB.
 
 ## Source
 
 Two Design Motion reels merged as one skill under the owner's standing merge rule, extracted 2026-12-19 and rewritten in our own words; see `SOURCES.md` in the repo root. Colour ratio (posted 2026-11-20) and contrast ratios (posted 2026-11-14); WCAG thresholds checked correct.
 Leonxlnx `taste-skill` audit 2026-12-25 @bada7b7 (MIT, attributed; own words, nothing copied): merged rule above.
-Charles Liu equal OKLCH lightness (`#32` C6) and Memorisely red-brand danger separation (`#44` C3), 2026-12-30.
+Charles Liu equal OKLCH lightness (`#32` C6), Memorisely red-brand danger separation (`#44` C3), Design Motion custom picker (`#23` C6), Html Css Js gradient-text fallback (`#39` C14), and Zander perceptual ramp calibration (`#53` C13), 2026-12-30.

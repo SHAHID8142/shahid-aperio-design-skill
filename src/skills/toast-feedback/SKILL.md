@@ -49,6 +49,11 @@ with reasons and examples — read
 8. **Respect motion and necessity.** Slide/fade in with reduced-motion
    alternatives honoured. Do not toast trivial confirmations the screen
    already shows; inline confirmation beats a toast for routine success.
+9. **Copy-to-clipboard confirmation (`#22` C2).** Flip the copy button/icon state
+   immediately on click with a ~2s reset (no toast spam), copy the exact raw
+   value without UI formatting noise, announce via `aria-live` (`role="status"`),
+   and `[Enhancement]` provide a manual select-and-copy fallback when
+   `navigator.clipboard` fails on insecure origins or denied permissions (see `form-inputs`).
 
 - [Enhancement] Non-urgent toasts use `role="status"` (polite); only destructive-action confirmations may use `role="alert"`.
 
@@ -64,6 +69,7 @@ with reasons and examples — read
 - [ ] `role="status"` live region, focus never stolen
 - [ ] Repeated messages update with a count instead of stacking
 - [ ] Reduced-motion honoured; no toasts for trivial inline-visible success
+- [ ] Copy-to-clipboard flips inline (~2s reset), copies raw value, announces `aria-live`, handles clipboard fallback
 
 ## Anti-patterns
 
@@ -80,6 +86,7 @@ with reasons and examples — read
 1. Trigger toast: visible ≥4s +1s per 10 words; hover and keyboard focus pause the timer
 2. Fire 5 events: stack caps at 3, duplicates dedupe with count; switch tab away/back: timer paused while hidden
 3. Undo inside toast works for 5–8s and is reachable by keyboard; reduced-motion removes slide animation
+4. Copy button test: swaps state immediately (~2s reset), clipboard receives raw value, screen reader hears `aria-live` notice, denied clipboard shows manual fallback.
 
 ## Source
 
@@ -88,3 +95,4 @@ in our own words; see `SOURCES.md` in the repo root. Pause on keyboard
 focus, Undo stability while interacting, reduced-motion, and
 no-toast-for-trivial-success guidance were added as owner-approved
 enhancements.
+Design Motion Batch 2 (`#22` C2 copy-to-clipboard confirmation + `[Enhancement]` clipboard fallback, 2026-12-30).

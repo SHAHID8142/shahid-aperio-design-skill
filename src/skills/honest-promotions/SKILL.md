@@ -28,9 +28,7 @@ with reasons and examples — read
    never actually sold at is fake. In the EU, the prior price shown must
    be the lowest price of the previous 30 days — design to that standard
    everywhere; verify current law for the market you sell in.
-2. **Countdowns must end.** A timer that resets on reload or never
-   reaches zero is banned in the EU and dishonest anywhere. Show a real
-   deadline with a date, or show no timer.
+2. **Countdowns must end (`#39` C4).** Compute countdowns from an absolute UTC/server deadline timestamp (never client `setInterval` decrement drift or reload-reset fake urgency; see `state-management`). A timer that resets on reload or never reaches zero is banned in the EU and dishonest anywhere. Show a real deadline with a date, or show no timer.
 3. **Promo codes expire when stated.** A code that "expires tonight" and
    returns tomorrow morning trains customers to distrust every deadline
    you publish.
@@ -56,7 +54,7 @@ with reasons and examples — read
 ## Checklist
 
 - [ ] Reference price is a price actually charged (EU: lowest in 30 days)
-- [ ] Countdown has a real deadline and reaches zero
+- [ ] Countdown derives from absolute UTC/server deadline timestamp, never resets on reload, and reaches zero
 - [ ] Promo expiry honoured; no identical code returning next day
 - [ ] Stock badges reflect real, moving inventory or are absent
 - [ ] Dates, scope, and guarantee terms stated beside the offer
@@ -72,7 +70,7 @@ with reasons and examples — read
 
 ## Verify
 
-1. Reload during countdown: timer does not reset; return after stated expiry: offer actually ended
+1. Reload during countdown and check background-tab drift: timer tracks the same absolute UTC/server deadline without resetting; after stated expiry, offer ends.
 2. Reference price matches lowest price in prior 30 days (EU rule) in price history
 3. Stock badge value changes with purchases or is absent; terms beside the offer, not behind hover
 
@@ -84,3 +82,4 @@ as in the source and must be re-verified against current law for the
 selling market before relying on them. Plain-terms and scrutiny-test
 guidance added as enhancements under the owner's standing
 enhanced-version rule.
+Html Css Js Developers UTC/server-timestamp countdowns (`#39` C4, 2026-12-30).
