@@ -28,6 +28,7 @@ with reasons and examples — read
 3. **Recording state is loud:** elapsed time, waveform/level, and how to cancel or lock hands-free.
 4. **Release sends only when intended:** short accidental taps do not send empty clips; minimum duration and undo/send-delay protect mistakes (see `toast-feedback`).
 5. **Accessible alternative exists:** tap-to-toggle recording for users who cannot hold-and-slide. (Source partial; rules beyond the gesture model are enhancements.)
+6. **Low-latency streaming voice pipeline (`#15` item 16).** Conversational voice pipelines stream STT + VAD endpointing directly into sentence-chunked TTS playback instead of waiting for full-utterance completion (see `perceived-performance`).
 
 - [Enhancement] Recording state announced (`aria-live`), elapsed time in text, haptics where available.
 
@@ -38,6 +39,7 @@ with reasons and examples — read
 - [ ] Time/level/cancel visible while recording
 - [ ] Accidental taps cannot send
 - [ ] Toggle alternative for accessibility
+- [ ] Conversational pipelines stream STT + VAD into sentence-chunked TTS playback
 
 ## Anti-patterns
 
@@ -50,7 +52,9 @@ with reasons and examples — read
 1. Hold: recording state loud (time, level, cancel hint) within 100ms; slide-to-cancel unmistakable
 2. Accidental tap (<300ms) sends nothing; release after slide-cancel discards
 3. Tap-to-toggle alternative works without hold/slide; permission denial state explained
+4. Conversational pipeline check: TTS audio begins on first complete sentence chunk while STT/generation continues.
 
 ## Source
 
 Design Motion reel, posted 2026-10-14, extracted 2026-12-19/20 from on-screen text in the browser (no transcript exists); see `SOURCES.md`. Source partial: gesture model read cleanly; enhancements labelled.
+The Faction Group LLC Batch 3 streaming STT+VAD+chunked TTS (`#15` item 16, 2026-12-30).

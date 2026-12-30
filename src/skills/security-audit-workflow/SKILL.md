@@ -130,6 +130,22 @@ lawyer/auditor — say so).
     lower-trust input to affected code. Sending package names to
     an advisory service needs owner approval; never send private
     registry packages.
+15. **Ban safeguard-stripped models (`#12` item 22).** Ban
+    abliterated or safeguard-stripped LLM weights in production and
+    agent toolchains.
+16. **Untrusted repo opening = arbitrary code execution (`#13` item 2).**
+    Treat opening/running untrusted repositories (`.vscode/tasks.json`,
+    workspace trust, package lifecycle scripts, devcontainers) as
+    arbitrary code execution; inspect in a disposable sandbox before
+    trusting.
+17. **Audit instruction files & persistent tool grants (`#13` items 9–10).**
+    Audit repo instruction files (`AGENTS.md`, `CLAUDE.md`,
+    `.cursor/rules`) and persistent `"always-allow"` tool permission
+    grants for hidden exfiltration or privilege escalation.
+18. **Containment-first incident response (`#26` C1).** During an
+    active incident, contain first (isolate and revoke compromised
+    tokens, endpoints, or blast radius), preserve forensic logs, and
+    only then root-cause and remediate.
 
 ## Checklist
 
@@ -141,6 +157,7 @@ lawyer/auditor — say so).
 - [ ] Scanner leads triaged; false positives reasoned; accepted risks owner-signed with expiry
 - [ ] Fixes retested by verifier; regressions keep original ID
 - [ ] Report leads with baseline diff and scope limits; no secret values
+- [ ] Safeguard-stripped models banned; untrusted repos sandboxed; instruction files/`always-allow` grants audited; containment-first IR enforced
 
 ## Anti-patterns
 
@@ -167,6 +184,7 @@ lawyer/auditor — say so).
    (grep secret shapes = 0 values).
 5. Regression test: one previously fixed finding retested this
    run, result recorded under its original ID.
+6. Toolchain & IR test: confirm no safeguard-stripped models, no untrusted workspace tasks auto-executed, instruction/permission grants audited, and IR playbook leads with containment + forensic preservation.
 
 ## Source
 
@@ -179,3 +197,4 @@ Necessity Test: distinct trigger (repeatable audit), distinct
 verification (baseline diff + disproof + ID stability), distinct
 domain (audit process) — attack and control-building skills do
 not cover it.
+Batch 2 additions (2026-12-30): The Faction Group LLC `#12` item 22 (ban abliterated models), `#13` items 2 & 9-10 (untrusted repo exec risk, instruction/`always-allow` audits); Harun R. Rayhan `#26` C1 (containment-first incident response).

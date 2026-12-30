@@ -68,6 +68,8 @@ with reasons and examples — read
   config/hooks must not execute or widen permissions before a trust
   decision. Generated code runs sandboxed; context sent to
   providers is field-allowlisted with retention stated. [Enhancement]
+13. **Pin hosted models & eval before upgrades (`#12` item 3).** Pin production LLM model versions/snapshots explicitly and pass regression/drift evals before unpinning or upgrading (`testing-qa-automation`).
+14. **Isolate read-only research from privileged action (`#12` item 19).** Separate read-only ingestion/research agents from privileged write/action agents whenever processing untrusted external data (`app-security-hardening`).
 
 ## Anti-patterns
 
@@ -85,12 +87,14 @@ with reasons and examples — read
 4. Streaming can be stopped; partial output marked partial.
 5. Scope and permissions visible, revocable, and honoured.
 6. Harness test: propose an out-of-scope mass action in staging; the policy gate blocks it before any tool runs, the block is logged, and a failed verification retries only up to the cap then escalates.
+7. Model & trust split test: model ID is pinned to an immutable snapshot, upgrades pass drift evals, and external ingestion runs in a read-only pass isolated from write tools.
 
 ## Source
 
 Owner-curated gap research, 2026-12-24 (SADS gap analysis): no existing skill covered this ground. Rules written from web standards and production UI practice, cross-linked to existing SADS skills.
 
 Merge 2026-12-26: The SeniorDev Diaries reel (posted 2026-12-21, https://www.facebook.com/reel/1179811611577332/) — harness engineering loop (context builder, model proposes, policy gate, tools, verify, observability) merged as rule 12; retry/cost cap and trace logging [Enhancement]. Caption+full transcript read via connector; on-screen text not separately read. Interview-kit/comment offer not merged.
+The Faction Group LLC Batch 1 (`#12` items 3 & 19: pinned model snapshots + drift evals; read-only vs privileged agent separation, 2026-12-30).
 
 ## Checklist
 
@@ -99,3 +103,4 @@ Merge 2026-12-26: The SeniorDev Diaries reel (posted 2026-12-21, https://www.fac
 3. Streaming honest, errors admit limits.
 4. Generated content labelled, feedback has effect.
 5. Harness loop present: context → propose → policy gate → tool → verify, bounded retry, per-stage trace.
+6. Model snapshots pinned with pre-upgrade evals; untrusted ingestion isolated in read-only agents.

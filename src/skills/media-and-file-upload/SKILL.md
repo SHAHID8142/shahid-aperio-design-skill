@@ -31,6 +31,7 @@ with reasons and examples — read
 6. **Broken media falls back cleanly.** Neutral fallback, never the browser broken-image icon; avatars fall back to high-contrast initials (see `avatar-system`), never a grey silhouette.
 7. **Loading priorities deliberate.** Below-fold `loading="lazy"`; hero/LCP eager with `fetchpriority="high"`; purposeful alt (`alt=""` decorative, concise description informative).
 8. [Enhancement] Upload progress and completion announced politely (`aria-live`) without stealing focus.
+9. **Pre-signed direct-to-object-storage uploads (`#26` C14).** Use short-lived pre-signed direct-to-storage URLs with server-enforced size and MIME constraints rather than proxying large file uploads through app servers (see `rest-api-design`).
 
 - [Enhancement] Product gallery/card image ratios follow `product-cards-and-pdp`.
 
@@ -53,6 +54,7 @@ with reasons and examples — read
 - [ ] Failures visible with Retry; successes preserved
 - [ ] Aspect-ratio reserved, CLS-safe; broken-media fallback
 - [ ] Lazy below fold, LCP eager, alt purposeful
+- [ ] Large binary uploads use short-lived pre-signed direct-to-storage URLs with enforced size/MIME limits
 
 ## Anti-patterns
 
@@ -67,7 +69,9 @@ with reasons and examples — read
 2. Upload oversize/wrong-type file: immediate specific rejection, no network call
 3. Break an image URL: neutral fallback, layout unchanged; DevTools CLS < 0.1
 4. 375px: queue controls ≥44px, filenames truncate keeping extension, progress readable
+5. Direct-upload check: signed URL expires quickly, enforces exact size/MIME ceiling, and streams straight to object storage without buffering through app workers.
 
 ## Source
 
 Owner-curated (Web Standards: WAI-ARIA APG, WCAG 2.2 AA, Core Web Vitals, Production UI), added 2026-12-20. Not sourced from a reel or short; no creator credit applies. Rules grounded in the WAI-ARIA Authoring Practices Guide, WCAG 2.2 AA, Core Web Vitals, and production frontend practice; additions beyond those standards are marked `[Enhancement]`.
+Harun R. Rayhan Batch 2 pre-signed direct uploads (`#26` C14, 2026-12-30).

@@ -158,11 +158,8 @@ Also use pre-commit on one in-progress diff (rule 11).
    marked as such. For a picked candidate, design it twice:
    2–3 radically different interfaces under different
    constraints (minimise entry points / maximise flexibility /
-   optimise the common caller), compared on depth, locality
-   and seam placement, ending in one recommendation or hybrid —
-   not a menu. Naming uses the project glossary; a new domain
-   term is added to it when the module is named. Detail:
-   reference.
+   optimise the common caller), compared on depth, locality and seam placement, ending in one recommendation or hybrid — not a menu. Naming uses the project glossary; a new domain term is added to it when named. Detail: reference.
+15. **Audit graders for reward hacking & test gaming (`#12` item 12).** Periodically audit automated PR graders, LLM judges, and benchmark suites against real failure fixtures so reviewers/agents cannot game synthetic rubric checks while real bugs ship.
 
 ## Checklist
 
@@ -178,6 +175,7 @@ Also use pre-commit on one in-progress diff (rule 11).
 - Five-axis order, change size, guard-the-bar diff scan, dependency-upgrade discipline checked
 - [ ] Expected load stated; every finding has a concrete case; lean tags + Not checked line present
 - [ ] Architecture candidates: depth/deletion test applied, dependency category named, one-adapter seams refused, strength + top pick, no interface before owner picks
+- [ ] Automated PR graders audited against real failure cases for reward hacking or test gaming
 
 ## Anti-patterns
 
@@ -216,6 +214,7 @@ Also use pre-commit on one in-progress diff (rule 11).
    and a boundary bug at a limit; review states assumed load,
    does not flag scale the load never reaches, and proves the
    boundary bug with just-below/just-above cases.
+9. Grader integrity test: run automated reviewer/grader against known-buggy fixtures to confirm honest failure instead of synthetic rubric gaming.
 
 ## Source
 
@@ -237,3 +236,4 @@ mattpocock/skills audit 2026-12-25 @688f28b (MIT, Matt Pocock;
 attributed, own words, nothing copied): rule 14 deep-module
 architecture (codebase-design/improve-codebase-architecture);
 its HTML-report/Tailwind-CDN machinery not adopted.
+The Faction Group LLC Batch 1 (`#12` item 12: audit graders for reward hacking/test gaming, 2026-12-30).

@@ -142,6 +142,11 @@ budget); project money/billing screens (use `billing-page`,
    skill are sanitised (no client/personal data, no secrets),
    and a skill edit is versioned and re-tested on one past
    example before it governs live work.
+13. **Serverless steady-load break-even audit (`#27` C13).** Audit
+    high-frequency or steady-load serverless endpoints for runaway
+    per-invocation/duration billing and evaluate pooled or
+    containerized workers whenever sustained load crosses the
+    compute break-even point (see `ship-safely`).
 
 ## Checklist
 
@@ -158,6 +163,7 @@ budget); project money/billing screens (use `billing-page`,
 
 - Repeated job = one skill (done-definition, interview, examples); errors fixed in the skill, not only chat
 - Context packed selectively (section/error line, not whole dump); compaction before limit; conflicts surfaced
+- High-frequency/steady-load serverless endpoints audited against pooled/container break-even cost
 
 ## Anti-patterns
 
@@ -201,6 +207,7 @@ budget); project money/billing screens (use `billing-page`,
 9. Skill-per-job test: a repeated-job fixture produces one skill
    with a checkable done-definition and sanitised examples; a
    seeded error is fixed in the skill and the re-run passes.
+10. Serverless break-even check: sustained-traffic endpoint cost compared against containerized worker baseline using real billing telemetry.
 
 ## Source
 
@@ -228,3 +235,4 @@ merged 2026-12-26: skill-per-job authoring (rule 12). The reel's
 claim about Anthropic engineers' internal workflow is secondhand
 and unverified here — the method stands on its own, the claim is
 not copied as fact; comment-bait prompt offer not merged.
+Harun R. Rayhan Batch 3 serverless steady-load break-even audit (`#27` C13, 2026-12-30; story numbers excluded).

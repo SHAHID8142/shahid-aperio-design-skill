@@ -104,13 +104,7 @@ queries (`database-indexing-and-query-performance`).
     source maps uploaded, new-vs-regressed distinguished.
     Every alertable error has an owner and a next action;
     an error inbox nobody triages is decoration.
-12. **Metrics answer user questions first.** Track the golden
-    signals per service — latency, traffic, errors, saturation
-    — plus product journeys that matter (sign-up, checkout,
-    core action success). [Enhancement] Set a simple SLO for
-    the core journey (for example 99.5% success over 30 days)
-    and let the error budget decide release pace; skip SLO
-    theatre for internal tools nobody depends on.
+12. **Metrics, per-endpoint SLO error budgets & burn-rate alerts (`#19` 12).** Track latency, traffic, errors, saturation plus core product journeys. Set per-endpoint / per-journey SLO error budgets and fast/slow burn-rate alerts rather than relying only on global average uptime (skip SLO theatre for internal tools) `[Enhancement]`.
 13. **Traces connect the story.** [Enhancement] Where more
     than one service/database/queue is involved, distributed
     tracing (OpenTelemetry or platform equivalent) with the
@@ -169,7 +163,8 @@ queries (`database-indexing-and-query-performance`).
     that machinery to copy this shape (rule 7 wins).
 - **Workflow trust boundary.** Untrusted code (fork PR/issue comment) never runs with protected secrets/write tokens; workflow expressions never reach a shell unquoted; cache/artifact/workspace never mix trust levels; private names must not resolve publicly; build inputs pinned; test/sign/publish bind one immutable digest; update metadata binds version/channel/expiry/rollback; install enforces the lockfile.
 21. **Telemetry that can reconstruct one request (Addy Osmani audit).** Correlation ID at the boundary, attached to every log/span/outbound call; name shared entry points. Metric labels only from small fixed sets (route template, status class, provider) — never user IDs, raw URLs, error text (cardinality explosion). Define "working" before instrumenting; signal by question (log = what, metric = how much, trace = where time went). Alerts link a minimum runbook, updated after incidents. Verify telemetry: fire a known staging event, find it end-to-end.
-22. **Queue vs event log by consumption shape, not brand.** One job done once by any worker (email, invoice, background task) = task queue: competing consumers, ack removes the message, work splits across workers. One fact needed independently by several services, now or later (order placed → restaurant, delivery, SMS) = event log: each consumer group tracks its own offset, events retained for a set period, new consumers replay retained history. Flagged simplification: brokers overlap (queue brokers can fan out, log consumer groups split partitions) — choose semantics, not the product name. [Enhancement] Ordering is scoped (per partition/key), consumers are idempotent in both shapes, retention is not an archive, event schema is versioned, consumer lag alerts; a small product starts with the database outbox queue (rule 19), never a log platform for fashion.
+22. **Queue vs event log by consumption shape, not brand.** Task queue (competing consumers, ack removes) = one job done once; event log (consumer-group offsets, retained replay) = one fact needed independently by several consumers. Brokers overlap (choose semantics, not brand); ordering stays per-key/partition, consumers idempotent, schemas versioned, lag alerted; small apps start with outbox queues (rule 19) `[Enhancement]`.
+23. **Circuit breakers on unreliable dependencies (`#25` C7).** Wrap slow or unreliable downstream dependencies in circuit breakers with fast fallbacks, timeout caps, and half-open recovery probes so one flaky dependency never exhausts worker pools.
 
 ## Checklist
 
@@ -184,7 +179,8 @@ queries (`database-indexing-and-query-performance`).
 - [ ] Lockfile, dependency audit, pinned actions, secret scan
 - [ ] Structured logs with correlation ID, no secrets/PII
 - [ ] Error tracking front+back, release version, triaged
-- [ ] Golden signals + core-journey success measured
+- [ ] Golden signals + per-endpoint SLO error budgets & burn-rate alerts configured
+- [ ] Downstream dependencies wrapped in circuit breakers with fast fallbacks and half-open recovery probes
 - [ ] Traces across services where more than one is involved
 - [ ] Alerts actionable, runbook-linked, test-fired
 - [ ] Deploy markers + release version on all telemetry
@@ -231,6 +227,7 @@ queries (`database-indexing-and-query-performance`).
 7. Pipeline test: red required check blocks merge; staging/production run the same signed artifact; canary halt threshold predeclared.
 6. Job test: kill worker mid-job, crash between save and enqueue — job runs exactly once in effect, poison job reaches DLQ with alert.
 8. Shape test: one job reaches exactly one worker; one event reaches every consumer group; new group replays retained events, existing offsets undisturbed.
+9. SLO & circuit-breaker check: fast error-budget burn fires alert per endpoint; forced downstream stall opens breaker cleanly to fallback and recovers via half-open probe.
 
 ## Source
 
@@ -247,3 +244,4 @@ Merge 2026-12-25: KodeKloud background jobs reel (caption + media summary, no tr
 
 
 Merge 2026-12-26: Cookthecode Kafka vs RabbitMQ reel (caption+full transcript; on-screen text not separately read) — rule 22. Flagged simplification (fan-out queues, partition-split groups); semantics-not-brand, ordering/retention/schema/lag [Enhancement].
+Batch 2 merges (2026-12-30): `#19` item 12 (per-endpoint SLO error budgets + burn-rate alerts) and `#25` C7 (circuit breakers + half-open recovery probes).

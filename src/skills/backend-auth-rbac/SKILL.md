@@ -41,129 +41,21 @@ dialog promises); endpoint naming/response shape
 
 ## Rules
 
-1. **Deny by default, allow by explicit permission.** Every
-   endpoint/action starts forbidden; access exists only where a
-   named permission grants it. A new endpoint with no permission
-   decision is unreachable, not public. [Enhancement] Keep a
-   permission matrix (role × action × resource) as a reviewed
-   document/table — if it is not in the matrix, it is not allowed.
-2. **Authorise on the server, on every request, for the specific
-   resource.** Hiding a button, disabling a route in the client,
-   or checking once at login is decoration. Each request re-checks:
-   who is this, may they do this action, on this record, in this
-   tenant. [Enhancement] Scope data queries by owner/tenant id in
-   the query itself, so another customer's record returns
-   "not found" rather than leaking that it exists (IDOR guard).
-3. **Roles are bundles of permissions, least privilege first.**
-   Grant the smallest role that does the job; separate everyday
-   roles from destructive ones (delete, refund, manage roles,
-   view all tenants). Nobody — including the first admin account
-   used daily — runs with standing god-mode. [Enhancement] Role
-   changes are themselves a permission, and nobody can grant a
-   role higher than their own or edit their own role.
-4. **Never roll your own password or token cryptography.** Use the
-   framework/platform's vetted auth library or an identity
-   provider; passwords hashed with a modern password hash
-   (Argon2id/bcrypt class) via that library, never stored or
-   logged in plain text, never emailed. The stored value is a
-   one-way, deliberately slow password hash with a unique random
-   salt per account (the library generates and stores it), so two
-   users with the same password store different values and a leaked
-   database cannot be cracked against precomputed tables; login
-   re-hashes the attempt through the library's verify function —
-   never decrypts, never compares plain text. Fast general hashes
-   (SHA/MD5 class) are not password storage, however strong they
-   sound. [Enhancement] Check the library/provider's current
-   official docs at build time — auth APIs, parameters, and
-   defaults change, and memory is not a source (see
-   `verification-gates`); when parameters or algorithm are
-   upgraded, re-hash transparently on next successful login, and
-   tune the work factor against measured login latency (pair with
-   `login-bot-defence`, which owns the cost-under-attack side).
-5. **Sessions: boring, revocable, cookie-safe.** Prefer
-   server-side sessions or equivalent revocable tokens for web
-   apps. Cookies: `HttpOnly`, `Secure`, `SameSite` set
-   deliberately; session id regenerated on login and on privilege
-   change; idle + absolute expiry both set. Logout actually
-   invalidates server-side — clearing a cookie alone is not
-   logout if the token still works.
-6. **Tokens (JWT/API) with eyes open.** Short-lived access tokens
-   (minutes, e.g. ~15, not days); refresh tokens rotated on use
-   with reuse detection (a replayed old refresh token revokes the
-   family and ends the session — treat reuse as theft). Validate
-   signature, issuer, audience, and expiry on every request; pin
-   the algorithm — never accept `none` or let the token choose.
-   [Enhancement] A JWT cannot be un-issued before expiry, so
-   anything needing instant revocation (ban, role removal,
-   password change) needs a server-side check or very short
-   lifetimes — state which, in the design, before building.
-   [Enhancement] Session-vs-JWT is a measured decision, not a
-   fashion: server-side sessions cost a lookup per request but
-   revoke instantly and stay simple — right default for one app;
-   signed JWTs let each service verify locally with the public
-   key and no central lookup — worth it when many services or
-   measured lookup load demand it, at the price of revocation
-   lag, key rotation, and clock-skew handling. Never adopt JWT
-   (or split services) for scale the app does not have; record
-   the choice and its revocation story in the design.
-7. **API keys and service accounts are identities too.** Keys are
-   shown once, stored hashed, scoped to named permissions and
-   tenant, expirable and revocable, and labelled with owner +
-   purpose. One shared all-powerful key pasted into every service
-   is banned; a leaked key must be killable without breaking
-   everything else.
-8. **OAuth/OIDC: use the provider flow, verify the claims.**
-   Authorization-code flow with PKCE for public clients; validate
-   state/nonce, issuer, audience, expiry; map the provider
-   identity to a local account explicitly — never trust an email
-   claim alone to merge accounts. [Enhancement] Account linking
-   (same person, second provider) is an explicit signed-in action,
-   not a silent merge.
-9. **Sensitive actions re-prove identity.** Changing email/
-   password, managing roles, payouts, deleting the account, or
-   disabling MFA requires recent re-authentication (password,
-   passkey, or MFA) even inside a live session. [Enhancement]
-   Offer/require MFA or passkeys for admin/owner roles at
-   minimum; recovery codes are single-use and stored hashed.
-10. **Errors reveal nothing useful to an attacker.** Login failure
-    is one generic message whether the account exists or not;
-    password-reset responses are identical for known/unknown
-    emails; forbidden vs not-found does not confirm another
-    tenant's record exists. Rate-limit and lock out sensibly
-    (pair with `login-bot-defence`), without locking the real
-    owner out permanently — recovery path stated.
-11. **CSRF and CORS are not authorisation.** State-changing
-    cookie-authenticated requests carry CSRF protection
-    (SameSite plus token where needed); CORS allowlists name
-    exact origins, never `*` with credentials. Neither replaces
-    the per-request permission check in rule 2.
-12. **Audit log for every auth-relevant event.** Login success/
-    failure, role grant/removal, permission-denied on sensitive
-    actions, API-key creation/revocation, impersonation start/end,
-    password/email change — recorded with actor, target, time,
-    and result, append-only, secrets never logged. [Enhancement]
-    Support impersonation, if it exists, is time-boxed, visibly
-    bannered, read-only by default, and impossible to hide from
-    the audit log.
-13. **Protect the owner from lockout and from silent takeover.**
-    At least one recovery path that does not depend on the broken
-    thing (second admin, recovery codes, provider recovery);
-    email/password/role changes notify the account holder through
-    the old channel where possible; the last owner/admin cannot
-    be removed or demoted by accident — the system refuses and
-    explains in plain words.
-14. **Prove it with an allow/deny test matrix.** Automated tests
-    cover, per role: allowed action succeeds, forbidden action is
-    denied, other-tenant record is invisible, expired/revoked
-    credential fails, privilege-escalation attempts (self-promote,
-    grant-above-own-role) fail. Report to the owner in plain
-    language: who can do what, what was tested, what remains
-    unproven.
-
-15. **Password-reset tokens are single-use secrets.** Cryptographically
-    random, short expiry, bound to one account, stored hashed,
-    invalidated on use and on password change; requesting a new one
-    kills the old. Reset responses stay enumeration-safe (rule 10).
+1. **Deny by default, allow by explicit permission.** Every endpoint/action starts forbidden; access exists only where a named permission grants it. Keep a reviewed permission matrix (`role x action x resource`) `[Enhancement]`.
+2. **Authorise on the server, on every request, for the specific resource.** UI hiding is decoration. Re-check identity, action, record, and tenant on each call; scope data queries by owner/tenant id in the query itself so foreign records return not-found (IDOR guard) `[Enhancement]`.
+3. **Roles are least-privilege permission bundles.** Grant minimum permissions; separate everyday roles from destructive/admin actions (no daily standing god-mode); role grants require permission and nobody can grant above or edit their own role `[Enhancement]`.
+4. **Never roll your own password/token crypto.** Use the framework's vetted auth library/IdP with Argon2id/bcrypt class slow per-user salted hashing (two accounts with the same password store distinct values; fast SHA/MD5 banned); login verifies via the library (never decrypts/compares plain text). Re-verify current official docs at build time (`verification-gates`); rehash transparently on algorithm/param upgrades and tune work factor against measured login latency (`login-bot-defence`) `[Enhancement]`.
+5. **Stateless workers; boring revocable cookie sessions (`#18` 1, `#27` C1).** Keep app workers stateless — store sessions in a shared external store (or signed revocable tokens), never in-process memory (`#27` C1). Never store auth/session/refresh tokens in `localStorage`. Cookies: `HttpOnly`, `Secure`, `SameSite` deliberate; regenerate session ID on login and privilege change (anti-session-fixation); set idle + absolute expiry; logout invalidates server-side (`#18` 1).
+6. **Tokens (JWT/API) with eyes open.** Short-lived access tokens (~15 min); rotate refresh tokens with reuse-as-theft family revocation. Validate signature, issuer, audience, expiry; pin algorithm (never `none`). Server sessions suit single apps (instant revocation); local-verify JWTs suit multi-service/measured lookup load (explicit revocation lag/rotation/skew design) — never split/JWT prematurely `[Enhancement]`.
+7. **API keys and service accounts are identities too.** Shown once, stored hashed, scoped to named permissions/tenant, expirable/revocable, labelled with owner + purpose; no shared god-key.
+8. **OAuth/OIDC & connected-app grant hygiene (`#15` 19, `#18` 1).** Require Authorization Code flow with PKCE + `state` validation (plus `nonce`/issuer/audience/expiry); bind local accounts explicitly (never auto-merge by email alone; linking requires signed-in ownership + step-up `[Enhancement]`). Audit third-party OAuth connected-app grants: enforce least-privilege scopes, support instant revocation, and periodically clean stale grants (`#15` 19).
+9. **Sensitive actions re-prove identity.** Email/password/role/payout/delete/MFA changes require recent step-up auth inside live sessions; enforce MFA/passkeys for admins/owners with hashed single-use recovery codes `[Enhancement]`.
+10. **Errors reveal nothing useful to an attacker.** Generic identical login/reset/403-vs-404 responses; pair rate-limiting (`login-bot-defence`) with safe owner recovery.
+11. **CSRF and CORS are not authorisation.** Cookie-auth mutations carry CSRF tokens + `SameSite`; CORS allowlists explicit origins only (never `*` with credentials) — neither replaces rule 2.
+12. **Audit log for auth events.** Append-only log (actor, target, time, result; zero secrets) for logins, failures, role changes, denied actions, key ops, impersonation (time-boxed, visibly bannered, read-only default `[Enhancement]`).
+13. **Owner lockout/takeover guards.** Non-dependent recovery path (second admin/recovery codes), notify old channel on credential/role changes, block accidental removal/demotion of last owner.
+14. **Prove with an allow/deny test matrix.** Automated tests per role verify allowed, forbidden, cross-tenant invisible, expired/revoked fails, and escalation fails; plain-language summary.
+15. **Single-use short-TTL reset & magic-link tokens (`#18` 1).** Cryptographically random, short expiry, single-use, bound to one account, stored hashed, killed on use/password change/re-request; responses stay enumeration-safe (rule 10).
 
 16. **Scoped keys, default-deny, non-REST fence (OpenWA merge).** API keys carry explicit scopes (resource + action, e.g. `orders:read`) and deny everything outside them by default — a key is never "full access unless restricted". Scope is fenced per transport: a key granted for REST does not silently work over websocket, GraphQL, CLI, webhook-admin, or any non-REST surface; each surface re-checks the same scope server-side before acting.
 - **Credential lifecycle.** MFA enroll/replace/disable requires prior
@@ -205,10 +97,10 @@ dialog promises); endpoint naming/response shape
 - [ ] Least-privilege roles; no self-promotion or grant-above-own
 - [ ] Vetted auth library/provider; slow salted password hashing
       (Argon2id/bcrypt class), no plain text anywhere
-- [ ] Cookies HttpOnly/Secure/SameSite; session regenerated, expirable
+- [ ] Cookies HttpOnly/Secure/SameSite; stateless workers via shared session store; no `localStorage` tokens; session regenerated on auth/privilege change; single-use short-TTL reset/magic links
 - [ ] Tokens short-lived, validated fully; revocation story stated
 - [ ] API keys hashed, scoped, expirable, revocable, owned
-- [ ] OAuth/OIDC claims validated; no silent account merge
+- [ ] OAuth PKCE + `state`/claims validated; connected-app grants least-privilege + periodically revoked; no silent account merge
 - [ ] Sensitive actions re-authenticate; MFA/passkey for admins
 - [ ] Generic auth errors; rate limits with a real recovery path
 - [ ] CSRF protection and exact-origin CORS where cookies are used
@@ -251,3 +143,4 @@ values, fast hashes banned) merged from a KodeKloud reel,
 2026-12-25; caption read, no transcript returned; rehash-on-login
 and work-factor tuning marked [Enhancement] in rule 4.
 Starred-repo audit merge 2026-12-25, own words: OpenWA scoped keys, default-deny, non-REST fence as rule 16. Licence not stated in audit brief; no text/code copied. Rule 17: supabase/agent-skills (MIT, © 2026 Supabase), attributed, own words.
+Batch 2 merges (2026-12-30): `#15` item 19 (OAuth connected-app grant audits), `#18` item 1 (single-use magic/reset links, PKCE+`state`, session regeneration, no `localStorage`), `#27` C1 (stateless workers / shared session store).
