@@ -20,5 +20,14 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: '3.13'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
       - name: Validate skills
         run: python3 scripts/check-skills.py --strict
+      - name: Run hard-rail tests
+        run: node scripts/test-hard-rails.mjs
+      - name: Run slop-check tests
+        run: node scripts/test-slop-check.mjs
+      - name: Run routing evals
+        run: node scripts/test-routing-evals.mjs

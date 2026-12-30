@@ -280,9 +280,9 @@ def main():
         if f"`{name}`" not in routing:
             err("SYNC", "skills/sads/references/routing.md",
                 f"{name} not reachable in routing.md pools/bundles/tier lists")
-    for name in sorted(set(rows) - names):
+    for name in sorted(set(rows) - sub):
         err("SYNC", "skills/sads/references/catalog.md",
-            f"catalog lists non-existent skill {name}")
+            f"catalog lists non-existent or non-sub-skill {name}")
 
     # Wrong-tier placement: routing.md tier lists must match catalog.
     if "skills/sads/references/catalog.md" not in docs["README.md"]:
@@ -348,19 +348,32 @@ def main():
         if not re.search(pattern, text):
             err("SYNC", loc, f"count line stale: expected /{pattern}/")
 
-    # Pool reachability in routing.md: every sub-skill in >=1 Step 0 pool,
-    # the Always-Eligible line, or the pool-exempt/explicit-feature list.
+    # Pool & catalog reachability in routing.md: every sub-skill must be
+    # reachable via Step 0 pools / always-eligible lines, zero orphan/typo
+    # slugs anywhere in Priority Skill Pool, Default Skip List, or lists,
+    # and no slug duplicated or placed in both Pool and Skip on one row.
     pool_slugs = set()
+    skip_slugs = set()
     for m in re.finditer(
             r"^\| (?:Marketing Site|SaaS App|E-Commerce|Printable / Docs|"
-            r"Development / Backend & Process) \| (.*?) \| .* \|$",
+            r"Development / Backend & Process) \| (.*?) \| (.*?) \|$",
             routing, re.M):
-        slugs = re.findall(r"`([a-z0-9-]+)`", m.group(1))
-        dupes = [s for s, c in Counter(slugs).items() if c > 1]
-        for s in dupes:
+        p_slugs = re.findall(r"`([a-z0-9-]+)`", m.group(1))
+        s_slugs = re.findall(r"`([a-z0-9-]+)`", m.group(2))
+        for s, c in Counter(p_slugs).items():
+            if c > 1:
+                err("SYNC", "skills/sads/references/routing.md",
+                    f"{s} listed {c}x in one Step 0 Priority Skill Pool")
+        for s, c in Counter(s_slugs).items():
+            if c > 1:
+                err("SYNC", "skills/sads/references/routing.md",
+                    f"{s} listed {c}x in one Step 0 Default Skip List")
+        overlap_row = sorted(set(p_slugs) & set(s_slugs))
+        if overlap_row:
             err("SYNC", "skills/sads/references/routing.md",
-                f"{s} listed {slugs.count(s)}x in one Step 0 pool")
-        pool_slugs.update(slugs)
+                f"Step 0 row lists {overlap_row} in both Pool and Skip")
+        pool_slugs.update(p_slugs)
+        skip_slugs.update(s_slugs)
     for m in re.finditer(
             r"^- \*\*(?:Always-Eligible|Pool-exempt|Explicit-feature)[^\n]*$",
             routing, re.M):
@@ -368,6 +381,9 @@ def main():
     for name in sorted(sub - pool_slugs):
         err("SYNC", "skills/sads/references/routing.md",
             f"{name} in no Step 0 pool and no always-eligible/explicit list")
+    for unknown in sorted((pool_slugs | skip_slugs) - sub):
+        err("SYNC", "skills/sads/references/routing.md",
+            f"Step 0 pool/skip/always-eligible lists unknown or orphan slug {unknown!r}")
 
     # Bundle size: starter bundles in routing.md must fit the max-8 budget.
     if "## Quick-Route Task Bundles" not in routing or "## Tier Index" not in routing:
@@ -500,6 +516,25 @@ def main():
                 err("SYNC", str(path.relative_to(ROOT)),
                     "extra file in generated umbrella pack; run "
                     "python3 scripts/build-umbrellas.py")
+            # Explicit pack index & reference parity for every canonical sub-skill.
+            for pack_name, member_slugs in sorted(packs.items()):
+                pack_skill = (SKILLS / pack_name / "SKILL.md").read_text(encoding="utf-8") \
+                    if (SKILLS / pack_name / "SKILL.md").exists() else ""
+                all_links = set(re.findall(r"\]\(references/([a-z0-9-]+)\.md\)", pack_skill))
+                indexed = {s for s in all_links if not s.endswith("do-and-dont")}
+                dnd_links = {s[:-len("-do-and-dont")] for s in all_links if s.endswith("-do-and-dont")}
+                missing_idx = sorted(set(member_slugs) - indexed)
+                extra_idx = sorted((indexed | dnd_links) - set(member_slugs))
+                if missing_idx:
+                    err("SYNC", f"skills/{pack_name}/SKILL.md",
+                        f"missing pack index link(s): {missing_idx}")
+                if extra_idx:
+                    err("SYNC", f"skills/{pack_name}/SKILL.md",
+                        f"orphan/unknown pack index link(s): {extra_idx}")
+                for mslug in member_slugs:
+                    if not (SKILLS / pack_name / "references" / f"{mslug}.md").exists():
+                        err("SYNC", f"skills/{pack_name}/references/{mslug}.md",
+                            "member sub-skill missing from umbrella references/")
         except Exception as exc:  # generator/catalog broken: report, not crash
             err("SYNC", "scripts/build-umbrellas.py",
                 f"umbrella sync check failed to run: {exc}")

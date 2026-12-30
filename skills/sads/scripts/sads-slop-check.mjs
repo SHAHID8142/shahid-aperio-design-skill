@@ -19,6 +19,7 @@ const RULES = [
   { id: "fake-stat", grade: "WARN", re: /\b(10k\+|1000\+|99%|24\/7 support|trusted by \d)/i, msg: "possible invented stat/proof" },
   { id: "eyebrow-caps", grade: "NOTE", re: /letter-spacing\s*:\s*0\.[2-9]em|tracking-\[0\.[2-9]em\]/, msg: "wide-tracked label (eyebrow check)" },
   { id: "glow-shadow", grade: "NOTE", re: /box-shadow\s*:[^;]*\b(0 0 \d{2,}px)/, msg: "glow-style shadow" },
+  { id: "cliche-demo-copy", grade: "WARN", re: /\b(?:Monograph System|Monolith Design System|Architectural(?: Typographic)? Grid|quiet precision)\b/i, msg: "AI-cliché placeholder/demo copy" },
 ];
 
 function collect(path, out) {
@@ -31,6 +32,47 @@ function collect(path, out) {
   } else if (EXTS.has(extname(path))) out.push(path);
 }
 
+function checkWaiver(line, ruleId, defaultGrade, file, lineIdx, waiverReasons) {
+  const waiver = line.match(/sads-waive:\s*([\w-]+)\s+(.+)/);
+  if (!waiver || waiver[1] !== ruleId) return defaultGrade;
+  const reason = waiver[2].trim();
+  const boilerplate = /^(ok|fine|needed|design|owner said so|intentional)\.?$/i.test(reason);
+  const reused = waiverReasons.has(reason) && waiverReasons.get(reason) !== `${file}:${lineIdx}`;
+  waiverReasons.set(reason, `${file}:${lineIdx}`);
+  return (reason.length >= 24 && !boilerplate && !reused) ? "WAIVED" : "FAIL";
+}
+
+function detectRootOverflowMasks(content, lines, file, waiverReasons, findings) {
+  // Catch CSS blocks where selector directly targets html or body with overflow-x: hidden|clip
+  const blockRe = /([^{}]+)\{([^{}]*)\}/gs;
+  const seenLines = new Set();
+  for (const m of content.matchAll(blockRe)) {
+    const selectors = m[1].split(",").map((s) => s.trim());
+    const targetsRoot = selectors.some((s) => /(?:^|[\s>+~])(?:html|body)(?:$|[\s.:#\[>+~])/i.test(s) && !/[.#][\w-]*(?:html|body)/i.test(s));
+    if (!targetsRoot) continue;
+    const body = m[2];
+    const declRe = /overflow-x\s*:\s*(?:hidden|clip)\b/gi;
+    for (const d of body.matchAll(declRe)) {
+      const absIdx = m.index + m[1].length + 1 + d.index;
+      const lineNo = content.slice(0, absIdx).split("\n").length;
+      if (seenLines.has(lineNo)) continue;
+      seenLines.add(lineNo);
+      const grade = checkWaiver(lines[lineNo - 1] || "", "root-overflow-mask", "WARN", file, lineNo, waiverReasons);
+      findings.push({ file, line: lineNo, rule: "root-overflow-mask", grade, msg: "overflow-x hidden/clip on html/body masks mobile horizontal overflow" });
+    }
+  }
+  // Catch inline Tailwind/utility class on <html> or <body>
+  lines.forEach((line, i) => {
+    const lineNo = i + 1;
+    if (seenLines.has(lineNo)) return;
+    if (/<(?:html|body)\b[^>]*\boverflow-x-(?:hidden|clip)\b/i.test(line)) {
+      seenLines.add(lineNo);
+      const grade = checkWaiver(line, "root-overflow-mask", "WARN", file, lineNo, waiverReasons);
+      findings.push({ file, line: lineNo, rule: "root-overflow-mask", grade, msg: "overflow-x hidden/clip on html/body masks mobile horizontal overflow" });
+    }
+  });
+}
+
 const args = process.argv.slice(2);
 const json = args.includes("--json");
 const targets = args.filter((a) => a !== "--json");
@@ -41,23 +83,16 @@ for (const t of targets) collect(t, files);
 const findings = [];
 const waiverReasons = new Map();
 for (const file of files) {
-  const lines = readFileSync(file, "utf8").split("\n");
+  const content = readFileSync(file, "utf8");
+  const lines = content.split("\n");
   lines.forEach((line, i) => {
-    const waiver = line.match(/sads-waive:\s*([\w-]+)\s+(.+)/);
     for (const rule of RULES) {
       if (!rule.re.test(line)) continue;
-      let grade = rule.grade;
-      if (waiver && waiver[1] === rule.id) {
-        const reason = waiver[2].trim();
-        const boilerplate = /^(ok|fine|needed|design|owner said so|intentional)\.?$/i.test(reason);
-        const reused = waiverReasons.has(reason) && waiverReasons.get(reason) !== file + i;
-        if (reason.length >= 24 && !boilerplate && !reused) grade = "WAIVED";
-        else grade = "FAIL";
-        waiverReasons.set(reason, file + i);
-      }
+      const grade = checkWaiver(line, rule.id, rule.grade, file, i + 1, waiverReasons);
       findings.push({ file, line: i + 1, rule: rule.id, grade, msg: rule.msg });
     }
   });
+  detectRootOverflowMasks(content, lines, file, waiverReasons, findings);
 }
 const counts = {};
 for (const f of findings) counts[f.grade] = (counts[f.grade] || 0) + 1;

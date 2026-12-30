@@ -82,54 +82,11 @@ Ambiguous: ask one short question (look or function?).
    inventory diff clean. Same count with different colours is a
    re-skin, not an unslop — say so and iterate or escalate to the
    owner. Show both tables in the handoff.
-7. **Real material beats decoration.** The fastest escape from most
-   tells is supplying the real thing: real brand colours/fonts, real
-   product captures, real numbers with sources, real photography.
-   Missing fact/asset = exact-size blank slot or labelled placeholder,
-   never invented proof (see `honest-promotions`,
-   `imagery-and-proof-slots`, `brand-truth-verification`).
-8. [Enhancement] **Screenshot proof at two widths.** Before/after
-   captures at desktop and 375px accompany the tables; grep counts
-   alone miss visual tells (identical cards, dead bands), screenshots
-   alone miss copy/code tells. Both, or the audit is partial and
-   labelled partial.
-- **Direction five lines, then passes in order.** Before editing,
-  write Product / Character (2-3 concrete words; clean, modern,
-  sleek, minimal, premium banned as character) / World / Moments
-  (1-2 rich places) / Signature (one detail, consistently), and
-  stop on it. Fix passes run spacing, colour, icons, copy, type,
-  layout, details, visuals, motion — copy before type/layout because
-  headline length decides size, visuals last because they must fit a
-  working screen; finish a pass across the whole screen before the
-  next; render at most 3 times per run. No-slop verdict means say
-  so, at most 3 refinements, never change a good screen to differ.
-  Severity order decides what is in scope; pass order decides the
-  sequence of fixing it.
-- **Critique method integrity.** Record design judgment before
-  seeing detector findings so the scanner never anchors taste; keep
-  assessments isolated until synthesis. A single-context run declares
-  itself degraded on line one. An empty scan reports what was
-  scanned (files/URLs/viewports), never "clean". Every defect is its
-  own numbered finding so the next run marks fixed/partly/still-open
-  without altering old scores. Inapplicable heuristics are n/a with
-  reason and the denominator renormalises. Persona walk (power user,
-  first-timer, accessibility-dependent, stress tester, distracted
-  mobile) through the primary action, exact failing elements named.
-- **Fresh-context visual review and pre-emit critique.** Hero is
-  reviewed before sections below exist, by a reviewer given only
-  screenshots, direction lines, and material rows; first-word
-  verdict recapture / rebuild / fix / ship, findings worst-first,
-  builder scores fixes resolved/partial/unresolved on recapture.
-  Pre-emit: score Philosophy/Hierarchy/Execution/Specificity/
-  Restraint/Variety 1-5; below 3 forces revision, weakest axis and
-  fix named, straight 5s name what was cut. Mirror test: would a
-  neighbouring prompt get this exact combination?
-
-Run the deterministic static tier first:
-`node "<sads-skill-dir>/scripts/sads-slop-check.mjs" <path>` —
-FAIL/WARN/NOTE grades stay separate, waivers need a concrete
-`sads-waive: <rule> <reason>` line (boilerplate/reused rejected).
-Manual counting still covers visual tells the script cannot see.
+7. **Real material beats decoration; no AI-cliché demo copy.** Supply real brand colours/fonts, captures, sourced numbers, and photos. Missing fact/asset = exact-size blank slot or plainly domain-grounded label tagged `[DEMO]` or `[OWNER COPY]` (`honest-promotions`, `imagery-and-proof-slots`, `brand-truth-verification`). **Ban AI-cliché placeholder titles** even inside `[DEMO]`/preview slots (e.g., *Monograph System*, *Monolith*, *Architectural Grid*, *"quiet precision"*).
+8. [Enhancement] **Screenshot proof at two widths.** Desktop and 375px captures accompany the tell tables (`G` + `V`), or label partial.
+- **Direction five lines, then passes in order.** Before editing, write Product / Character (2-3 concrete words; clean/modern/sleek/minimal/premium banned) / World / Moments / Signature. Run fix passes in order: spacing, colour, icons, copy, type, layout, details, visuals, motion (copy before type/layout; visuals last; render <=3x). No-slop verdict = at most 3 refinements.
+- **Critique method & pre-emit scoring.** Record judgment before running detectors; single-context runs declare degraded upfront; empty scans state scope; numbered findings keep stable IDs across rounds. Fresh-context review evaluates hero screenshots/direction first; pre-emit scores Philosophy/Hierarchy/Execution/Specificity/Restraint/Variety (1–5; any `<3` forces revision). Static tier first:
+`node "<sads-skill-dir>/scripts/sads-slop-check.mjs" <path>` (waivers need specific `sads-waive: <rule> <reason>`).
 
 ## The tell checklist
 
@@ -146,7 +103,7 @@ Detection: **G** = grep/code search, **V** = visual/screenshot,
 | 6 | Identical generic cards: same shadow/radius/padding, pastel icon tiles, coloured edge/accent bar on every card, 4-up feature grid | S2 | V: squint test; G: repeated card markup | Vary mass/composition; concrete content (`landing-hero-and-conversion`, `container-discipline`) |
 | 7 | Card under card under card (nested containers) | S2 | V + DOM depth; padding math at 375px | Flatten: spacing, dividers, type (`container-discipline`) |
 | 8 | Emoji/unicode glyphs as icons, sparkle glyph on every AI button; emoji + bold + vague feature rows | S2 | G: emoji range in markup | One real icon set, `currentColor` (`icon-system`) |
-| 9 | Filler copy: unlock/elevate/seamless, era openers, "not just X, it's Y", adjective triplets | S2 | G: word list from `content-design` rule 11 | Concrete claim, sourced number, or delete (`content-design`) |
+| 9 | Filler/cliché copy: unlock/elevate/seamless, "not just X, it's Y", triplets, or AI-cliché demo titles (*Monograph System*, *Monolith*, *Architectural Grid*, *"quiet precision"*) | S2 | G: filler list + cliché demo titles (`content-design`) | Plain domain-grounded copy tagged `[DEMO]`/`[OWNER COPY]` (`content-design`) |
 | 10 | Same generic CTA everywhere ("Get Started" × N) | S2 | G: count identical CTA labels | Verb + noun per action (`ux-microcopy-and-labels`) |
 | 11 | Template hero: inert eyebrow pill, tiny uppercase label above every heading, fake "new"/"beta" badge, big-number block, numbered markers without sequence, dead first-screen band | S2 | V: first-screen capture, word count | Fact-carrying label or none; real subject (`landing-hero-and-conversion`) |
 | 12 | Drawn browser chrome, device frame with fake UI, baked text/logos in hero image | S2 | V: inspect captures | Real capture, one frame max, no baked text (`imagery-and-proof-slots`) |
@@ -169,6 +126,7 @@ Detection: **G** = grep/code search, **V** = visual/screenshot,
 - [ ] After table re-run; score dropped, S1 = 0, no new S1/S2
 - [ ] Before/after screenshots desktop + 375px; preservation diff clean
 - [ ] Effect stacking capped: ≤1 deliberate surface signature (no compounded glass+glow+em-dash+bento stack)
+- [ ] Zero AI-cliché demo/placeholder copy (*Monograph System*, *Monolith*, *Architectural Grid*, *"quiet precision"*); all placeholders tagged `[DEMO]`/`[OWNER COPY]`
 
 ## Anti-patterns
 
@@ -202,3 +160,4 @@ button, sparkle AI button, coloured card edge, fake live-status dot,
 typewriter text, random italic word) from Braxton Bruzzy reel
 2026-12-26, most of whose 15 signs were already rows 1/4/5/6/9/11/19. Severity weights, direction-preview rule,
 Charles Liu AI-slop effect stacking cap (`#30` Card 2, extracted 2026-12-30).
+Field-test promotion (2026-12-30): ban AI-cliché placeholder copy even in `[DEMO]` slots; tag placeholders `[DEMO]`/`[OWNER COPY]`.

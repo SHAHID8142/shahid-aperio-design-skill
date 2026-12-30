@@ -87,13 +87,19 @@ with reasons and examples — read
   - *Disable dev chrome:* turn off/hide framework dev toolbars or overlays
     (e.g., Astro `astro-dev-toolbar`, Next.js dev indicator) before capturing
     so overlays never obscure text, hex codes, or controls.
-  - *Full-page + interactive-state evidence:* never submit viewport-only
-    clipped screenshots for multi-section previews or pages. Capture: (1) full-
-    page desktop (`1440px` wide, full document height), (2) full-page mobile
-    (`390px` wide, full document height, verifying `scrollWidth <= innerWidth`
-    without masking overflow via `body`/`html { overflow-x: hidden }`), and
-    (3) key interactive states (opened mobile menu drawer, active tab/filter/
-    error state).
+  - *Full-page + `1:1` viewport crops + state evidence:* never submit
+    viewport-only clipped screenshots for multi-section previews or pages, and
+    never rely solely on compressed full-page strips where typography or muted
+    contrast cannot be read. Capture: (1) full-page desktop (`1440px` wide,
+    full document height), (2) **1–2 readable `1:1` viewport crops** (e.g.,
+    `1440×900` hero/slice and component band) verifying typography, focus rings,
+    and WCAG `>= 4.5:1` contrast on muted/secondary descriptions, (3) full-page
+    mobile (`390px` wide, verifying `scrollWidth <= innerWidth` without masking
+    via `body`/`html { overflow-x: hidden }`), and (4) key interactive states
+    (opened mobile menu drawer, active tab/filter/error state).
+  - *Stale-evidence hygiene:* overwrite/clear superseded screenshots (or version
+    filenames cleanly) before handing paths to the Critic or owner so old
+    captures never mix into a review.
 ## Checklist
 
 - [ ] Two comps, one axis
@@ -101,8 +107,8 @@ with reasons and examples — read
 - [ ] `docs/TASTE.md` applied to comps/preview and Critic review (when present)
 - [ ] Exact-size reproduction
 - [ ] Name the divergence
-- [ ] Screenshot loop run: unobstructed (no dev toolbars) full-page 1440 + 390 + interactive-state captures judged vs comp + negative refs → fixed → re-screenshotted
-- [ ] Owner shown final full-page/state screenshots (overflow unmasked via CSS `overflow-x: hidden`), not code claims
+- [ ] Screenshot loop run: unobstructed full-page 1440/390 + 1–2 readable `1:1` viewport crops + interactive-state captures judged (no stale files mixed in) → fixed → re-screenshotted
+- [ ] Owner shown final fresh full-page, `1:1` crop, and state screenshots (overflow unmasked), not code claims
 
 ## Anti-patterns
 
@@ -118,7 +124,7 @@ with reasons and examples — read
 1. Side-by-side at same dimensions exists.
 2. Largest divergence named in handoff.
 3. Handoff names the measured result
-4. Full-page 1440px desktop, full-page 390px mobile, and interactive-state screenshots attached with zero dev-toolbar overlap and `scrollWidth <= innerWidth` without `overflow-x: hidden` masking; defect loop items confirmed resolved.
+4. Fresh unobstructed full-page 1440px desktop, `1:1` readable viewport crops (verifying type/focus/muted `>=4.5:1` contrast), 390px mobile, and interactive-state screenshots attached (zero stale captures, zero `overflow-x: hidden` masking); defect loop items confirmed resolved.
 5. When `docs/TASTE.md` exists, verify comp and Critic check cite compliance with its Do/Avoid rules.
 
 ## Source

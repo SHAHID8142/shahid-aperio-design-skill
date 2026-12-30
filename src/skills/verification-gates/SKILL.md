@@ -96,8 +96,11 @@ reporting of unverified work, and running `sads-gate.mjs`. Reference: [reference
       (a) any section/specimen is clipped below the fold in supplied
       screenshots, (b) any framework dev toolbar/overlay covers rendered content,
       (c) a claimed interactive state (such as open mobile menu) lacks visual
-      proof, or (d) `overflow-x: hidden` on `body`/`html` masks mobile
-      horizontal overflow instead of fixing layout containment. Otherwise
+      proof, (d) `overflow-x: hidden` on `body`/`html` masks mobile
+      horizontal overflow instead of fixing layout containment, (e) a tall
+      full-page capture omits a readable `1:1` viewport crop where type/muted
+      contrast (`>= 4.5:1`) needs inspection, or (f) stale/superseded
+      screenshots remain mixed into the supplied evidence list. Otherwise
       returns `CRITIC_PASS` (or `CRITIC_FAIL` with concrete file/visual defects).
     - **On `CRITIC_FAIL`:** builder fixes and re-verifies (max 3 rounds total
       per chunk) before presenting to the owner.
@@ -129,7 +132,7 @@ reporting of unverified work, and running `sads-gate.mjs`. Reference: [reference
 2. Evidence check: gate report pastes real command output and names any `UNVERIFIED` runtime surfaces.
 3. Gate script check: `sads-gate.mjs --project <dir> --trust-project` exits `0` on Gate/Ship, and fails on stale `Evidence commit:`, missing lockfile, or unguarded `/_preview` / Live Steer markers.
 4. Ledger check: editing a passed feature voids its ledger row until re-run; `sads` builder did not self-approve.
-5. Critic check: UI/feature chunk inspected in fresh read-only Critic context (diff + contract + full-page/state screenshots) enforcing all Auto-`CRITIC_FAIL` triggers (`CRITIC_PASS`, or honest `same-context fallback` declared if sub-agent tool is absent).
+5. Critic check: UI/feature chunk inspected in fresh read-only Critic context (diff + contract + fresh full-page, `1:1` crop, and state screenshots) enforcing all Auto-`CRITIC_FAIL` triggers (`CRITIC_PASS`, or honest `same-context fallback` declared if sub-agent tool is absent).
 6. Dependency gate check: any added package records exact registry spelling, licence, maintenance check, lockfile diff, and clean security audit.
 
 ## Source

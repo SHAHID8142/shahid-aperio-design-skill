@@ -79,7 +79,10 @@ via `agent-handoff-and-logs`); single fix/polish; end-user onboarding
         with printed `px`/`rem`, weight, line-height, tracking); complete
         colour/surface/ink/border/accent ladder (plus semantic states if
         forms/apps); spacing/grid/radius tokens; loading skeleton +
-        motion/reduced-motion sample.
+        motion/reduced-motion sample; and whenever media/work tiles exist,
+        **3 synthetic `[DEMO]` visual stress-test plates** (Dark, Light/Off-White,
+        and Busy/Saturated) to test border, margin, and caption tension without
+        external/stolen images.
      2) *Roadmap-Scoped Components (Zero Unused Extras):* render ONLY components
         `docs/ROADMAP.md` requires (with real interactive states: default,
         hover, focus, active, disabled/error where used, plus closed + open
@@ -92,10 +95,10 @@ via `agent-handoff-and-logs`); single fix/polish; end-user onboarding
         so the owner judges foundations and components together at real density.
    - **`/_preview` router & production guard `[Enhancement]`:** file-based
      routers (e.g., Astro, Next.js App Router) often ignore `_`-prefixed
-     filenames (`_preview.astro`). Always verify BOTH dev `HTTP 200` on
-     `/_preview` AND production `404` / zero `_preview` built output plus
-     `<meta name="robots" content="noindex, nofollow">` (`X-Robots-Tag: noindex`,
-     zero real user data/secrets).
+     filenames (`_preview.astro`), so keep a real route slug/conditional handler
+     returning dev `HTTP 200` on `/_preview` and production `404` / zero
+     `_preview` built output plus `<meta name="robots" content="noindex, nofollow">`
+     (`X-Robots-Tag: noindex`, zero real user data/secrets).
 8. **Pivot / Re-baseline.** Mid-build requirement, schema, role, or scope change
    triggers: auto-checkpoint first (`chunked-build-workflow`), stop coding,
    update `docs/PROJECT.md`, contract, `docs/ROADMAP.md`, and `docs/BUILD-STATE.md`

@@ -36,9 +36,9 @@ A non-coder owner cannot catch any of it by reading diffs.
 | Failure | SADS control |
 | --- | --- |
 | Wrong skills, bloated context | Project-type routing (`routing.md`), 3–6 sub-skill references per task (max 8; small-model: 2–4, max 5), loaded on need |
-| Building the wrong thing | Interview → roadmap → SHA-256 `Contract Lock` before UI/endpoint code |
-| AI-slop design | Tell-count audit, direction previews you pick, before/after proof + Isolated Critic review |
-| Theatre compliance | Deterministic `sads-gate.mjs` state machine + fail-closed `PreToolUse` hook (`sads-hook.mjs`), git/lockfile/mtime checks |
+| Building the wrong thing | Interview → roadmap → `docs/TASTE.md` calibration → SHA-256 `Contract Lock` → Living `/_preview` sheet + `1:1` crops |
+| AI-slop design | Tell-count + cliché placeholder check, direction previews you pick, before/after proof + Isolated Critic review |
+| Theatre compliance | Deterministic `sads-gate.mjs` state machine + global/project fail-closed `PreToolUse` hook (`sads-hook.mjs`), git/lockfile/mtime checks |
 | Irreversible mistakes | Auto-checkpoint per chunk; "rollback" restores the last verified state |
 | Jargon approvals | Plain sign-off: you see/do · data saved · why · what could break |
 | "That button, no, the other one" | Live Steer: click the exact element, instruct in Bangla or plain words |
@@ -86,8 +86,9 @@ law, data safety.
 | **Ceremony tracks** | Fast (fix/polish) · Standard (build/redesign) · Full (start/ship) — small fixes stay small |
 | **Live Steer** | `/SADS live`: point-and-instruct overlay on your dev app, queue in `.sads/steer.jsonl`, dev/localhost only |
 | **Non-Coder Protocol** | 5-Line Director Card (`Summary`, `Scope & Skills`, `Verification`, `Try It`, `Git & Next`) + 3–5 step click-test, never raw diffs |
-| **Deterministic gates & hard rails** | Zero-dependency Node scripts (`sads-gate.mjs`, `sads-hook.mjs`): hook-capable harnesses (Antigravity, Claude Code) get fail-closed `PreToolUse` blocking via `.agents/hooks.json`; other harnesses enforce the same state machine via `sads-gate.mjs` (`next`, `lock-contract`, `start-chunk`, `verify-chunk`, `approve`) |
-| **Isolated Critic (`Generator != Verifier`)** | Before owner sign-off, a fresh read-only Critic sub-agent inspects contract, `git diff`, and screenshots (`CRITIC_PASS`/`CRITIC_FAIL`, or honest same-context fallback when no sub-agent tool exists) |
+| **Deterministic gates & hard rails** | Zero-dependency Node scripts (`sads-gate.mjs`, `sads-hook.mjs`): hook-capable harnesses (Antigravity, Claude Code) get global or project `.agents/hooks.json` fail-closed `PreToolUse` blocking; other harnesses enforce the same state machine via `sads-gate.mjs` (`next`, `lock-contract`, `start-chunk`, `verify-chunk`, `approve`) |
+| **Taste calibration & Living `/_preview`** | Love-vs-Pass reference calibration into `docs/TASTE.md` (with opt-in Accent Scarcity / No-Name-Echo editorial postures), plus a dev-only `/_preview` Living Style & Component Sheet (`1:1` crops + unobstructed full-page captures) |
+| **Isolated Critic (`Generator != Verifier`)** | Before owner sign-off, a fresh read-only Critic sub-agent inspects contract, `git diff`, and fresh screenshots (`CRITIC_PASS`/`CRITIC_FAIL` with auto-fail triggers for clipped frames, dev toolbars, missing state proof, or `overflow-x: hidden` masking, or honest same-context fallback) |
 | **Memory that persists** | Canonical `AGENTS.md` SADS block, one-line pointers for other harnesses, session-start memory check every session, max 10 Do-Not-Repeat rules |
 | **Self-update** | Daily check, summary of what changed, your permission first — never auto, never mid-task |
 | **Agent feedback** | Rule conflict/stale/gap found in the field → one GitHub issue filed automatically through `sads-feedback.mjs` only (schema allowlist, secret/PII/path regex blocking, dedupe, max 1/session, fail-closed); queue in `~/.sads/` outside any project when offline; end-of-task scan, always-present feedback line, no silent skip |
@@ -158,7 +159,7 @@ skills/            ONLY the 8 installable skills:
 src/skills/        131 canonical source sub-skills, tiers 0–4, each
                    with rules, checklist, anti-patterns, verify,
                    reference — generated into packs, never installed
-scripts/           repo checker + umbrella builder + test-hard-rails.mjs
+scripts/           repo checker + umbrella builder + CI test suites (hard-rails, slop-check, routing-evals)
 templates/         project AGENTS.md dispatcher template
 docs/internal/     HANDOFF + PENDING inbox (maintainer docs)
 ```
@@ -193,7 +194,8 @@ Docs: [docs/internal/HANDOFF.md](docs/internal/HANDOFF.md) ·
 [docs/internal/PENDING.md](docs/internal/PENDING.md) ·
 [CREATORS.md](CREATORS.md) · [CHANGELOG.md](CHANGELOG.md) · [AGENTS.md](AGENTS.md).
 Validate: `python3 scripts/check-skills.py --strict` → 0 errors, 0 warnings ·
-`node scripts/test-hard-rails.mjs` → 12/12 passing.
+`node scripts/test-hard-rails.mjs` · `node scripts/test-slop-check.mjs` ·
+`node scripts/test-routing-evals.mjs` (all passing in GitHub Actions CI).
 
 ## Licence
 

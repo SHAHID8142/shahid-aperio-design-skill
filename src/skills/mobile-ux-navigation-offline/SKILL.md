@@ -105,6 +105,12 @@ patterns (use `menus-and-popovers`); push strategy (use
     **no FAB overlapping or notching into the tab bar**. Place primary
     create/submit actions cleanly above the bar or in contextual
     headers with safe-area clearance (see `mobile-app-build`).
+12. **Opaque full-viewport mobile nav drawer (`[Enhancement]`).**
+    Mobile navigation drawers must use an opaque full-viewport sheet
+    (`min-height: 100dvh`, `position: fixed; inset: 0`), a visible
+    `Close` control (`>=44pt`), and an `Escape` key handler so
+    underlying page content never peeks underneath (see
+    `app-shell-navigation`).
 - **Native idioms, translated never transplanted.** iOS: tab bar
   2-5 sections (never actions), large titles collapsing on scroll,
   semantic system colours/materials, grouped/inset settings lists,
@@ -123,7 +129,7 @@ patterns (use `menus-and-popovers`); push strategy (use
 
 ## Checklist
 
-- [ ] Tabs/stack/sheets follow platform; Android back + iOS swipe-back correct everywhere; bottom tab bar free of embedded actions or overlapping/notched FABs
+- [ ] Tabs/stack/sheets follow platform; Android back + iOS swipe-back correct everywhere; bottom tab bar free of embedded actions or overlapping/notched FABs; mobile nav drawer uses opaque full-viewport sheet + Close + Escape
 - [ ] No hover-dependent action; targets ≥44pt/48dp; primary action thumb-reachable
 - [ ] Safe-area insets and keyboard keep field + submit visible; largest text tested
 - [ ] Sheets/gestures dismissible with non-gesture equivalent; destructive has undo/confirm
@@ -137,6 +143,7 @@ patterns (use `menus-and-popovers`); push strategy (use
 
 - Website squeezed into an app: hover menus, desktop grid, tiny links.
 - Action buttons stuffed inside bottom tab slots or a FAB overlapping/notching the mobile tab bar.
+- Transparent/semi-height mobile nav drawer letting underlying page text bleed through.
 - Back button exits the app from a half-filled form, draft lost.
 - Content under the notch; submit button hidden behind the keyboard.
 - Green tick on an unsynced write; offline spinner with no queue.
@@ -148,7 +155,7 @@ patterns (use `menus-and-popovers`); push strategy (use
 1. Walk every screen with Android back and iOS swipe-back: each does
    the expected thing, drafts warn before loss; verify bottom tab bar
    contains only navigation destinations with no embedded action
-   buttons or overlapping/notched FAB.
+   buttons or overlapping/notched FAB; open mobile nav drawer sits opaque full-viewport (`100dvh`) with Close + Escape exit.
 2. Airplane mode: read cached data with staleness shown, queue a
    write, kill the app, reconnect — write lands once, state updates.
 3. Deny each permission once: fallback path completes the job.
@@ -166,3 +173,4 @@ safe areas, back behaviour) are standard iOS/Android guidance;
 offline/sync honesty rules marked [Enhancement] where they go beyond
 platform docs. Whole-app/store rules stay in `mobile-app-build`.
 Zander bottom tab bar discipline — no embedded actions or notched FABs (`#54` C5 + `#57` C5, 2026-12-30).
+Field-test promotion (2026-12-30): opaque full-viewport (`100dvh`) mobile nav drawer with Close + Escape (`[Enhancement]`).
