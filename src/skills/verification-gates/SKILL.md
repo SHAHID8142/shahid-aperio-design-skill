@@ -78,6 +78,10 @@ reporting of unverified work, and running `sads-gate.mjs`. Reference: [reference
    - archetype `Preview evidence:` artifact existence on disk
    - Ship production guards against unguarded `/_preview` routes/built leaks and
      Live Steer overlay leaks / un-gitignored `.sads/`.
+   For hard-rail enforcement in Antigravity/Claude Code, install `sads-hook.mjs`
+   via `sads-gate.mjs init --install-hooks` (or `init-hooks`) and drive state
+   with `next`, `lock-contract`, `start-chunk`, `verify-chunk` (git file-scope +
+   fresh screenshot mtime), and `approve`.
    [Enhancement] For cross-chunk regression, UI click-tests, and checkpoint tags
    see `chunked-build-workflow`; for atomic commits/push and `LOG.md` see
    `agent-handoff-and-logs`.

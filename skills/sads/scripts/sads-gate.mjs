@@ -89,37 +89,92 @@
  */
 
 import { spawnSync } from "node:child_process";
+import crypto from "node:crypto";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 
-const PHASES = ["Interview", "Roadmap", "Preview", "Chunk", "Gate", "Ship"];
+const PHASES = [
+  "Interview",
+  "Roadmap",
+  "ContractLock",
+  "Preview",
+  "Chunk",
+  "AwaitingApproval",
+  "Gate",
+  "Ship",
+];
 const ALIASES = {
   interview: "Interview",
   roadmap: "Roadmap",
+  contractlock: "ContractLock",
+  "contract lock": "ContractLock",
+  "contract-lock": "ContractLock",
   preview: "Preview",
   "component preview": "Preview",
   chunk: "Chunk",
   "chunk build": "Chunk",
+  awaitingapproval: "AwaitingApproval",
+  "awaiting approval": "AwaitingApproval",
+  "awaiting-approval": "AwaitingApproval",
   gate: "Gate",
   ship: "Ship",
   deploy: "Ship",
   launch: "Ship",
+  pivot: "Pivot",
 };
+const VALID_ARCHETYPES = [
+  "web-site",
+  "full-stack-app",
+  "api-backend",
+  "desktop-webview",
+  "desktop-native-plugin",
+  "mobile-app",
+  "cli-or-automation",
+  "print-docs",
+];
+const CONTRACT_FREE_ARCHETYPES = new Set(["web-site", "cli-or-automation"]);
+const SUBCOMMANDS = new Set([
+  "init",
+  "init-hooks",
+  "next",
+  "advance",
+  "lock-contract",
+  "start-chunk",
+  "verify-chunk",
+  "approve",
+]);
 const EMPTY = new Set(["", "none", "n/a", "na", "pending", "tbd", "unknown", "-"]);
 const FAIL_WORDS = /\b(fail|failed|blocked|blocker|not run|unverified)\b/i;
 const PASS_WORDS = /\b(pass|passed|approved|verified|done|complete|ok)\b/i;
 
 const USAGE =
-  'Usage: node sads-gate.mjs [--project <dir>] [--state <path>] [--expect-phase <phase>] [--check-cmd "<cmd>"]... [--allow-cmd "<cmd>"]... [--check-timeout <seconds>] [--json]';
+  'Usage: node sads-gate.mjs [<subcommand> [options]] | [--project <dir>] [--state <path>] [--expect-phase <phase>] [--check-cmd "<cmd>"]... [--allow-cmd "<cmd>"]... [--check-timeout <seconds>] [--json]';
 
 const HELP = `${USAGE}
 
-Deterministic SADS phase gate: BUILD-STATE evidence checks (all phases)
-plus fact checks at Gate/Ship (git HEAD/dirty tree, lockfiles, and the
-declared check command actually run).
+Deterministic SADS phase gate & hard-rail state machine.
 
-Options:
+Subcommands:
+  init --project <dir> --archetype <type> [--install-hooks]
+      Initialize .sads/state.json (Interview), .gitignore, and optional hooks.
+  init-hooks --project <dir>
+      Install/merge .agents/hooks.json pointing PreToolUse to sads-hook.mjs.
+  next --project <dir> [--json]
+      Print a compact 10-15 line Just-In-Time Phase Card for the current phase.
+  advance --project <dir> --to <phase>
+      Enforce legal transition & disk prerequisites to move to <phase>.
+  lock-contract --project <dir> [--file docs/CONTRACT.md] [--by owner]
+      Hash-lock the contract file (sha256) in .sads/state.json and audit log.
+  start-chunk --project <dir> --id <id> --files <p1,p2,...> [--ui]
+      Open a scoped chunk after preview approval & valid contract lock.
+  verify-chunk --project <dir> [--check-cmd "<cmd>"]... [--allow-cmd "<cmd>"]... [--trust-project] [--evidence <path>]...
+      Enforce chunk file scope, run checks, require fresh evidence, move to AwaitingApproval.
+  approve --project <dir> --scope <Preview|chunk-id|Gate|Ship> --owner-quote "<text>" [--checkpoint]
+      Record owner approval in audit log, unlock next step, optional git tag.
+
+Legacy / Gate-Ship Options:
   --project <dir>        Project root (default: current directory)
   --state <path>         BUILD-STATE path, relative to project unless
                          absolute (default: docs/BUILD-STATE.md)
@@ -1013,6 +1068,851 @@ function indent(text) {
     .join("\n");
 }
 
+// --------------------------------------------------------- subcommands
+
+function subFail(message, jsonMode = false, code = 1) {
+  if (jsonMode) console.log(JSON.stringify({ ok: false, error: message }, null, 2));
+  else console.error(`FAIL: ${message}`);
+  return code;
+}
+
+function parseSubArgs(argv, spec) {
+  const opts = {
+    project: ".",
+    json: false,
+    checkCmds: [],
+    allowCmds: [],
+    evidence: [],
+    checkTimeoutSec: 600,
+    trustProject: false,
+    installHooks: false,
+    ui: false,
+    checkpoint: false,
+    force: false,
+  };
+  for (let i = 0; i < argv.length; i++) {
+    let flag = argv[i];
+    let inline = null;
+    const eq = flag.indexOf("=");
+    if (flag.startsWith("--") && eq > 2) {
+      inline = flag.slice(eq + 1);
+      flag = flag.slice(0, eq);
+    }
+    if (flag === "-h" || flag === "--help") {
+      console.log(HELP);
+      process.exit(0);
+    }
+    if (!spec.flags.has(flag)) usageError(`unknown argument: ${argv[i]}`);
+    const kind = spec.flags.get(flag);
+    if (kind === "bool") {
+      if (inline !== null) usageError(`${flag} takes no value`);
+      if (flag === "--json") opts.json = true;
+      else if (flag === "--install-hooks") opts.installHooks = true;
+      else if (flag === "--ui") opts.ui = true;
+      else if (flag === "--checkpoint") opts.checkpoint = true;
+      else if (flag === "--trust-project") opts.trustProject = true;
+      else if (flag === "--force") opts.force = true;
+      continue;
+    }
+    const val = inline !== null ? inline : argv[++i];
+    if (val === undefined) usageError(`${flag} requires a value`);
+    if (kind === "repeat") {
+      if (flag === "--check-cmd") opts.checkCmds.push(val);
+      else if (flag === "--allow-cmd") opts.allowCmds.push(val.trim());
+      else if (flag === "--evidence") opts.evidence.push(val);
+    } else if (flag === "--check-timeout") {
+      const n = Number(val);
+      if (!Number.isFinite(n) || n <= 0) usageError(`invalid --check-timeout: ${val}`);
+      opts.checkTimeoutSec = n;
+    } else {
+      const key = flag.slice(2).replace(/-([a-z])/g, (_, c) => c.toUpperCase());
+      opts[key] = val;
+    }
+  }
+  return opts;
+}
+
+function sadsDir(project) {
+  return path.join(project, ".sads");
+}
+
+function stateJsonPath(project) {
+  return path.join(sadsDir(project), "state.json");
+}
+
+function readStateJson(project) {
+  const p = stateJsonPath(project);
+  if (!isFile(p)) {
+    throw new Error(`missing ${p} — run 'sads-gate.mjs init --project <dir> --archetype <type>' first`);
+  }
+  const parsed = JSON.parse(readText(p));
+  if (!parsed || typeof parsed !== "object" || !parsed.phase) {
+    throw new Error(`invalid state file ${p}: missing phase`);
+  }
+  return parsed;
+}
+
+function writeStateJson(project, state) {
+  state.updatedAt = new Date().toISOString();
+  fs.mkdirSync(sadsDir(project), { recursive: true });
+  fs.writeFileSync(stateJsonPath(project), JSON.stringify(state, null, 2) + "\n", "utf8");
+}
+
+function appendAudit(project, entry) {
+  fs.mkdirSync(sadsDir(project), { recursive: true });
+  const record = { ts: new Date().toISOString(), ...entry };
+  fs.appendFileSync(
+    path.join(sadsDir(project), "audit.jsonl"),
+    JSON.stringify(record) + "\n",
+    "utf8",
+  );
+}
+
+function sha256File(filePath) {
+  return crypto.createHash("sha256").update(fs.readFileSync(filePath)).digest("hex");
+}
+
+function normalizeRel(project, inputPath) {
+  const trimmed = String(inputPath || "").trim();
+  if (!trimmed) throw new Error("empty path");
+  const trailingSlash = trimmed.endsWith("/") || trimmed.endsWith(path.sep);
+  const resolved = path.isAbsolute(trimmed)
+    ? path.resolve(trimmed)
+    : path.resolve(project, trimmed);
+  const rel = path.relative(project, resolved).split(path.sep).join("/");
+  if (!rel || rel === "." || rel.startsWith("../") || rel === "..") {
+    throw new Error(`path escapes project root: ${inputPath}`);
+  }
+  return trailingSlash && !rel.endsWith("/") ? rel + "/" : rel;
+}
+
+function ensureGitignoreSads(project) {
+  const giPath = path.join(project, ".gitignore");
+  const existing = isFile(giPath) ? readText(giPath) : "";
+  const lines = existing.split(/\r?\n/).map((l) => l.trim());
+  if (lines.some((l) => [".sads", ".sads/", "/.sads", "/.sads/"].includes(l))) {
+    return false;
+  }
+  const prefix = existing && !existing.endsWith("\n") ? "\n" : "";
+  fs.writeFileSync(giPath, existing + prefix + ".sads/\n", "utf8");
+  return true;
+}
+
+function installHooksFile(project) {
+  const scriptDir = path.dirname(fileURLToPath(import.meta.url));
+  const hookScript = path.join(scriptDir, "sads-hook.mjs");
+  if (!isFile(hookScript)) {
+    throw new Error(`sads-hook.mjs not found at ${hookScript}`);
+  }
+  const agentsDir = path.join(project, ".agents");
+  const hooksPath = path.join(agentsDir, "hooks.json");
+  let hooksObj = {};
+  if (fs.existsSync(hooksPath)) {
+    hooksObj = JSON.parse(readText(hooksPath));
+    if (!hooksObj || typeof hooksObj !== "object" || Array.isArray(hooksObj)) {
+      throw new Error(`.agents/hooks.json must be a JSON object`);
+    }
+  }
+  hooksObj["sads-hard-rails"] = {
+    PreToolUse: [
+      {
+        matcher:
+          "write_file|edit_file|write_to_file|replace_file_content|multi_replace_file_content|create_file|delete_file|run_command|Write|Edit|MultiEdit|NotebookEdit|Bash",
+        hooks: [
+          {
+            type: "command",
+            command: `node "${hookScript}"`,
+            timeout: 10,
+          },
+        ],
+      },
+    ],
+  };
+  fs.mkdirSync(agentsDir, { recursive: true });
+  fs.writeFileSync(hooksPath, JSON.stringify(hooksObj, null, 2) + "\n", "utf8");
+  return hooksPath;
+}
+
+function verifyContractIntegrity(project, state) {
+  if (!state.contractRequired && !state.contract) return { ok: true };
+  if (state.contractRequired && (!state.contract || !state.contract.sha256)) {
+    return {
+      ok: false,
+      reason: `contract is required for archetype '${state.archetype}' but not locked — run 'sads-gate.mjs lock-contract --project .'`,
+    };
+  }
+  if (state.contract && state.contract.sha256) {
+    const abs = path.join(project, state.contract.file);
+    if (!isFile(abs)) {
+      return { ok: false, reason: `locked contract file missing on disk: ${state.contract.file}` };
+    }
+    const actual = sha256File(abs);
+    if (actual !== state.contract.sha256) {
+      return {
+        ok: false,
+        reason: `locked contract modified on disk (${state.contract.file}: expected ${state.contract.sha256.slice(0, 12)}, got ${actual.slice(0, 12)}) — enter Pivot or re-lock`,
+      };
+    }
+  }
+  return { ok: true };
+}
+
+function cmdInit(argv) {
+  const opts = parseSubArgs(argv, {
+    flags: new Map([
+      ["--project", "val"],
+      ["--archetype", "val"],
+      ["--install-hooks", "bool"],
+      ["--force", "bool"],
+      ["--json", "bool"],
+    ]),
+  });
+  const project = realpathOrResolve(expandHome(opts.project));
+  if (!opts.archetype) {
+    return subFail("--archetype is required (" + VALID_ARCHETYPES.join("|") + ")", opts.json, 2);
+  }
+  const archetype = opts.archetype.trim().toLowerCase();
+  if (!VALID_ARCHETYPES.includes(archetype)) {
+    return subFail(
+      `invalid archetype '${opts.archetype}'; expected one of: ${VALID_ARCHETYPES.join(", ")}`,
+      opts.json,
+      2,
+    );
+  }
+  if (isFile(stateJsonPath(project)) && !opts.force) {
+    return subFail(
+      `.sads/state.json already exists in ${project} (pass --force to reinitialize)`,
+      opts.json,
+    );
+  }
+  const contractRequired = !CONTRACT_FREE_ARCHETYPES.has(archetype);
+  const state = {
+    schemaVersion: 2,
+    phase: "Interview",
+    archetype,
+    contractRequired,
+    contract: null,
+    previewApproved: false,
+    previewFiles: [],
+    activeChunk: null,
+    completedChunks: [],
+    strictOwnerApprove: false,
+    updatedAt: new Date().toISOString(),
+  };
+  writeStateJson(project, state);
+  const gitignoreAdded = ensureGitignoreSads(project);
+  let hooksPath = null;
+  if (opts.installHooks) hooksPath = installHooksFile(project);
+  appendAudit(project, {
+    action: "init",
+    archetype,
+    contractRequired,
+    installHooks: Boolean(opts.installHooks),
+  });
+  if (opts.json) {
+    console.log(JSON.stringify({ ok: true, state, gitignoreAdded, hooksPath }, null, 2));
+  } else {
+    console.log(`PASS: initialized SADS state (${archetype}, phase=Interview, contractRequired=${contractRequired})`);
+    if (gitignoreAdded) console.log("PASS: added .sads/ to .gitignore");
+    if (hooksPath) console.log(`PASS: installed PreToolUse hook -> ${hooksPath}`);
+  }
+  return 0;
+}
+
+function cmdInitHooks(argv) {
+  const opts = parseSubArgs(argv, {
+    flags: new Map([
+      ["--project", "val"],
+      ["--json", "bool"],
+    ]),
+  });
+  const project = realpathOrResolve(expandHome(opts.project));
+  const hooksPath = installHooksFile(project);
+  if (fs.existsSync(sadsDir(project))) {
+    appendAudit(project, { action: "init-hooks", hooksPath });
+  }
+  if (opts.json) console.log(JSON.stringify({ ok: true, hooksPath }, null, 2));
+  else console.log(`PASS: installed PreToolUse hook -> ${hooksPath}`);
+  return 0;
+}
+
+function cmdNext(argv) {
+  const opts = parseSubArgs(argv, {
+    flags: new Map([
+      ["--project", "val"],
+      ["--json", "bool"],
+    ]),
+  });
+  const project = realpathOrResolve(expandHome(opts.project));
+  let state;
+  try {
+    state = readStateJson(project);
+  } catch (err) {
+    return subFail(err.message, opts.json);
+  }
+  const phase = state.phase;
+  const arch = state.archetype || "unknown";
+  const cards = {
+    Interview: {
+      objective: "Capture product scope in docs/PROJECT.md (1 question at a time, defaults for unknowns).",
+      allowlist: "docs/**, .gitignore",
+      skills: "orchestrator-first-run, devils-advocate",
+      nextCmd: `node "<sads-skill-dir>/scripts/sads-gate.mjs" advance --project . --to Roadmap`,
+    },
+    Roadmap: {
+      objective: "Write ordered build chunks and Not-Doing list in docs/ROADMAP.md.",
+      allowlist: "docs/**, .gitignore",
+      skills: "chunked-build-workflow, information-architecture",
+      nextCmd: state.contractRequired
+        ? `node "<sads-skill-dir>/scripts/sads-gate.mjs" advance --project . --to ContractLock`
+        : `node "<sads-skill-dir>/scripts/sads-gate.mjs" advance --project . --to Preview`,
+    },
+    ContractLock: {
+      objective: "Write & owner-approve schema/RBAC/API/IPC/host/print contract in docs/CONTRACT.md, then lock hash.",
+      allowlist: "docs/**, .gitignore",
+      skills: "fullstack-data-auth-contracts, orchestrator-first-run",
+      nextCmd: `node "<sads-skill-dir>/scripts/sads-gate.mjs" lock-contract --project . --file docs/CONTRACT.md`,
+    },
+    Preview: {
+      objective: "Build archetype preview (dev-only /_preview route or host/CLI/API mock) and obtain owner approval.",
+      allowlist: "docs/**, *_preview* / *preview*, .gitignore",
+      skills: "comp-before-build, design-tokens, container-discipline",
+      nextCmd: `node "<sads-skill-dir>/scripts/sads-gate.mjs" approve --project . --scope Preview --owner-quote "<quote>"`,
+    },
+    Chunk: {
+      objective: state.activeChunk
+        ? `Finish chunk '${state.activeChunk.id}' (all states, checks, fresh evidence), then verify-chunk.`
+        : "Start next micro-chunk with explicit --files allowlist.",
+      allowlist: state.activeChunk
+        ? `${state.activeChunk.files.join(", ")}, docs/BUILD-STATE.md, .sads/evidence/**`
+        : "NONE until start-chunk",
+      skills: "chunked-build-workflow, verification-gates",
+      nextCmd: state.activeChunk
+        ? `node "<sads-skill-dir>/scripts/sads-gate.mjs" verify-chunk --project . --trust-project`
+        : `node "<sads-skill-dir>/scripts/sads-gate.mjs" start-chunk --project . --id chunk-N --files <p1,p2>`,
+    },
+    AwaitingApproval: {
+      objective: "STOP coding. Present the 5-Line Director Card + click-test and wait for owner approval.",
+      allowlist: "NONE — STOP (docs/BUILD-STATE.md only)",
+      skills: "chunked-build-workflow",
+      nextCmd: `node "<sads-skill-dir>/scripts/sads-gate.mjs" approve --project . --scope ${state.activeChunk ? state.activeChunk.id : "<chunk-id>"} --owner-quote "<quote>" --checkpoint`,
+    },
+    Gate: {
+      objective: "Run full verification gate, security/a11y review, and confirm release readiness.",
+      allowlist: "docs/**",
+      skills: "verification-gates, red-team, accessibility-audit",
+      nextCmd: `node "<sads-skill-dir>/scripts/sads-gate.mjs" advance --project . --to Ship`,
+    },
+    Ship: {
+      objective: "Verify production guards (/_preview 404, no steer leaks), live deploy, and rollback.",
+      allowlist: "docs/**",
+      skills: "ship-safely, verification-gates",
+      nextCmd: `node "<sads-skill-dir>/scripts/sads-gate.mjs" --project . --expect-phase Ship --trust-project`,
+    },
+    Pivot: {
+      objective: "Re-baseline docs/PROJECT.md, contract, and roadmap with owner approval before resuming.",
+      allowlist: state.contract ? `docs/**, ${state.contract.file}` : "docs/**",
+      skills: "orchestrator-first-run, chunked-build-workflow",
+      nextCmd: `node "<sads-skill-dir>/scripts/sads-gate.mjs" advance --project . --to Roadmap`,
+    },
+  };
+  const info = cards[phase] || {
+    objective: "Inspect .sads/state.json and repair recorded phase.",
+    allowlist: "NONE",
+    skills: "orchestrator-first-run",
+    nextCmd: `node "<sads-skill-dir>/scripts/sads-gate.mjs" --project .`,
+  };
+  if (opts.json) {
+    console.log(JSON.stringify({ ok: true, phase, archetype: arch, ...info }, null, 2));
+  } else {
+    console.log(`SADS Phase Card — ${phase} (${arch})`);
+    console.log(`Objective: ${info.objective}`);
+    console.log(`Editable files now: ${info.allowlist}`);
+    console.log(`Read sub-skills (max 3): ${info.skills}`);
+    console.log(`Contract locked: ${state.contract ? state.contract.file + " (" + state.contract.sha256.slice(0, 12) + ")" : state.contractRequired ? "NO (required)" : "n/a"}`);
+    console.log(`Preview approved: ${Boolean(state.previewApproved)}`);
+    console.log(`Next gate command: ${info.nextCmd}`);
+  }
+  return 0;
+}
+
+function cmdAdvance(argv) {
+  const opts = parseSubArgs(argv, {
+    flags: new Map([
+      ["--project", "val"],
+      ["--to", "val"],
+      ["--json", "bool"],
+    ]),
+  });
+  const project = realpathOrResolve(expandHome(opts.project));
+  if (!opts.to) return subFail("--to <phase> is required", opts.json, 2);
+  const target = normalisePhase(opts.to);
+  if (!target) {
+    return subFail(`invalid target phase '${opts.to}'`, opts.json, 2);
+  }
+  let state;
+  try {
+    state = readStateJson(project);
+  } catch (err) {
+    return subFail(err.message, opts.json);
+  }
+  const from = state.phase;
+  if (from === target) {
+    if (opts.json) console.log(JSON.stringify({ ok: true, phase: target, unchanged: true }, null, 2));
+    else console.log(`PASS: already in phase ${target}`);
+    return 0;
+  }
+
+  if (target !== "Pivot") {
+    const allowedNext = {
+      Interview: ["Roadmap"],
+      Roadmap: state.contractRequired ? ["ContractLock"] : ["ContractLock", "Preview"],
+      ContractLock: ["Preview"],
+      Preview: ["Chunk"],
+      Chunk: ["Gate"],
+      AwaitingApproval: [],
+      Gate: ["Ship", "Chunk"],
+      Ship: [],
+      Pivot: ["Roadmap", "ContractLock", "Preview", "Chunk"],
+    };
+    const legal = allowedNext[from] || [];
+    if (!legal.includes(target)) {
+      return subFail(
+        `illegal phase transition ${from} -> ${target} (allowed from ${from}: ${legal.join(", ") || "none; approve or Pivot"})`,
+        opts.json,
+      );
+    }
+  }
+
+  // Disk prerequisites
+  const targetIdx = ["Interview", "Roadmap", "ContractLock", "Preview", "Chunk", "Gate", "Ship"].indexOf(target);
+  if (targetIdx >= 1) {
+    const projDoc = path.join(project, "docs", "PROJECT.md");
+    if (!isFile(projDoc) || !readText(projDoc).trim()) {
+      return subFail(`cannot advance to ${target}: docs/PROJECT.md is missing or empty`, opts.json);
+    }
+  }
+  if (targetIdx >= 3) {
+    const cCheck = verifyContractIntegrity(project, state);
+    if (!cCheck.ok) return subFail(`cannot advance to ${target}: ${cCheck.reason}`, opts.json);
+  }
+  if (target === "Chunk") {
+    const exemptPreview = new Set(["web-site", "cli-or-automation", "api-backend"]);
+    let okPreview = Boolean(state.previewApproved);
+    if (!okPreview && exemptPreview.has(state.archetype)) {
+      const bs = path.join(project, "docs", "BUILD-STATE.md");
+      if (isFile(bs)) {
+        const fields = parseFields(readText(bs));
+        const dec = approvalDecision(fields["owner approval"] || fields.approval, fields);
+        if (dec.ok && meaningful(fields["preview evidence"])) okPreview = true;
+      }
+    }
+    if (!okPreview) {
+      return subFail(
+        `cannot advance to Chunk: Preview is not approved (run 'sads-gate.mjs approve --project . --scope Preview --owner-quote "..."')`,
+        opts.json,
+      );
+    }
+  }
+  if (target === "Gate" && state.activeChunk) {
+    return subFail(
+      `cannot advance to Gate: activeChunk '${state.activeChunk.id}' (${state.activeChunk.status}) is still open`,
+      opts.json,
+    );
+  }
+
+  state.phase = target;
+  if (target === "Pivot") state.pivotedFrom = from;
+  writeStateJson(project, state);
+  appendAudit(project, { action: "advance", from, to: target });
+  if (opts.json) console.log(JSON.stringify({ ok: true, from, to: target }, null, 2));
+  else console.log(`PASS: advanced phase ${from} -> ${target}`);
+  return 0;
+}
+
+function cmdLockContract(argv) {
+  const opts = parseSubArgs(argv, {
+    flags: new Map([
+      ["--project", "val"],
+      ["--file", "val"],
+      ["--by", "val"],
+      ["--json", "bool"],
+    ]),
+  });
+  const project = realpathOrResolve(expandHome(opts.project));
+  const relFile = opts.file || "docs/CONTRACT.md";
+  const approvedBy = (opts.by || "owner").trim();
+  let state;
+  try {
+    state = readStateJson(project);
+  } catch (err) {
+    return subFail(err.message, opts.json);
+  }
+  let norm;
+  try {
+    norm = normalizeRel(project, relFile);
+  } catch (err) {
+    return subFail(err.message, opts.json, 2);
+  }
+  const abs = path.join(project, norm);
+  if (!isFile(abs) || !readText(abs).trim()) {
+    return subFail(`contract file missing or empty: ${norm}`, opts.json);
+  }
+  const sha256 = sha256File(abs);
+  state.contract = {
+    file: norm,
+    sha256,
+    lockedAt: new Date().toISOString(),
+    approvedBy,
+  };
+  if (state.phase === "Interview" || state.phase === "Roadmap") {
+    state.phase = "ContractLock";
+  }
+  writeStateJson(project, state);
+  appendAudit(project, { action: "lock-contract", file: norm, sha256, approvedBy });
+  if (opts.json) console.log(JSON.stringify({ ok: true, contract: state.contract }, null, 2));
+  else console.log(`PASS: locked contract ${norm} (sha256: ${sha256.slice(0, 12)}, by: ${approvedBy})`);
+  return 0;
+}
+
+function cmdStartChunk(argv) {
+  const opts = parseSubArgs(argv, {
+    flags: new Map([
+      ["--project", "val"],
+      ["--id", "val"],
+      ["--files", "val"],
+      ["--ui", "bool"],
+      ["--json", "bool"],
+    ]),
+  });
+  const project = realpathOrResolve(expandHome(opts.project));
+  if (!opts.id || !opts.id.trim()) return subFail("--id <chunk-id> is required", opts.json, 2);
+  if (!opts.files || !opts.files.trim()) return subFail("--files <p1,p2,...> is required", opts.json, 2);
+  let state;
+  try {
+    state = readStateJson(project);
+  } catch (err) {
+    return subFail(err.message, opts.json);
+  }
+  if (state.phase === "AwaitingApproval") {
+    return subFail("cannot start chunk: current chunk is AwaitingApproval — owner must approve first", opts.json);
+  }
+  if (state.activeChunk) {
+    return subFail(`cannot start chunk: activeChunk '${state.activeChunk.id}' (${state.activeChunk.status}) is still open`, opts.json);
+  }
+  if (["Interview", "Roadmap", "ContractLock"].includes(state.phase)) {
+    return subFail(`cannot start chunk in phase '${state.phase}' — advance past ContractLock & Preview first`, opts.json);
+  }
+  const cCheck = verifyContractIntegrity(project, state);
+  if (!cCheck.ok) return subFail(cCheck.reason, opts.json);
+  if (!state.previewApproved && !["web-site", "cli-or-automation", "api-backend"].includes(state.archetype)) {
+    return subFail("cannot start chunk: previewApproved is false", opts.json);
+  }
+  let files;
+  try {
+    files = opts.files
+      .split(",")
+      .map((f) => f.trim())
+      .filter(Boolean)
+      .map((f) => normalizeRel(project, f));
+  } catch (err) {
+    return subFail(err.message, opts.json, 2);
+  }
+  if (!files.length) return subFail("--files must list at least one file", opts.json, 2);
+
+  state.activeChunk = {
+    id: opts.id.trim(),
+    files: [...new Set(files)],
+    isUi: Boolean(opts.ui),
+    startedAt: new Date().toISOString(),
+    status: "in_progress",
+  };
+  state.phase = "Chunk";
+  writeStateJson(project, state);
+  appendAudit(project, { action: "start-chunk", chunk: state.activeChunk });
+  if (opts.json) console.log(JSON.stringify({ ok: true, activeChunk: state.activeChunk }, null, 2));
+  else console.log(`PASS: started chunk '${state.activeChunk.id}' (files: ${state.activeChunk.files.join(", ")})`);
+  return 0;
+}
+
+function pathMatchesAllowlist(rel, allowlist) {
+  for (const entry of allowlist) {
+    if (entry.endsWith("/")) {
+      if (rel.startsWith(entry)) return true;
+    } else if (rel === entry) {
+      return true;
+    }
+  }
+  return false;
+}
+
+function cmdVerifyChunk(argv) {
+  const opts = parseSubArgs(argv, {
+    flags: new Map([
+      ["--project", "val"],
+      ["--check-cmd", "repeat"],
+      ["--allow-cmd", "repeat"],
+      ["--evidence", "repeat"],
+      ["--trust-project", "bool"],
+      ["--check-timeout", "val"],
+      ["--json", "bool"],
+    ]),
+  });
+  const project = realpathOrResolve(expandHome(opts.project));
+  let state;
+  try {
+    state = readStateJson(project);
+  } catch (err) {
+    return subFail(err.message, opts.json);
+  }
+  if (!state.activeChunk) {
+    return subFail("no activeChunk in .sads/state.json — run start-chunk first", opts.json);
+  }
+  const cCheck = verifyContractIntegrity(project, state);
+  if (!cCheck.ok) return subFail(cCheck.reason, opts.json);
+
+  let evidenceRels = [];
+  try {
+    evidenceRels = opts.evidence.map((e) => normalizeRel(project, e));
+  } catch (err) {
+    return subFail(err.message, opts.json, 2);
+  }
+
+  const out = { passes: [], warnings: [], notes: [], failures: [] };
+  const dirtySourceRels = [];
+  const inside = spawnSync("git", ["rev-parse", "--is-inside-work-tree"], {
+    cwd: project,
+    encoding: "utf8",
+  });
+  let headSha = null;
+  if (inside.status === 0 && inside.stdout.trim() === "true") {
+    const h = spawnSync("git", ["rev-parse", "HEAD"], { cwd: project, encoding: "utf8" });
+    if (h.status === 0) headSha = h.stdout.trim();
+    const st = spawnSync("git", ["status", "--porcelain=v1", "--untracked-files=all"], {
+      cwd: project,
+      encoding: "utf8",
+    });
+    if (st.status === 0) {
+      const ignored = (rel) =>
+        rel === "docs/BUILD-STATE.md" ||
+        rel === ".sads" ||
+        rel.startsWith(".sads/") ||
+        rel === ".agents/hooks.json";
+      const outOfScope = [];
+      for (const line of st.stdout.split(/\r?\n/)) {
+        if (!line) continue;
+        let file = line.slice(3);
+        const arrow = file.indexOf(" -> ");
+        if (arrow !== -1) file = file.slice(arrow + 4);
+        if (file.startsWith('"') && file.endsWith('"')) {
+          try {
+            file = JSON.parse(file);
+          } catch {
+            file = file.slice(1, -1);
+          }
+        }
+        const rel = file.split(path.sep).join("/");
+        if (ignored(rel) || evidenceRels.includes(rel)) continue;
+        dirtySourceRels.push(rel);
+        if (!pathMatchesAllowlist(rel, state.activeChunk.files)) {
+          outOfScope.push(rel);
+        }
+      }
+      if (outOfScope.length) {
+        out.failures.push(
+          `out-of-scope file changes for chunk '${state.activeChunk.id}': ${outOfScope.join(", ")} (allowed: ${state.activeChunk.files.join(", ")})`,
+        );
+      } else {
+        out.passes.push(`git file scope verified against chunk '${state.activeChunk.id}'`);
+      }
+    }
+  }
+
+  // Run declared check commands
+  if (opts.checkCmds.length > 0) {
+    const cmds = [...new Set(opts.checkCmds)].map((command) => ({ command, source: "cli" }));
+    runCheckCommands(cmds, project, opts.checkTimeoutSec, opts.allowCmds, out, opts.trustProject);
+  }
+
+  // Fresh visual/evidence check
+  if (state.activeChunk.isUi && evidenceRels.length === 0) {
+    out.failures.push(
+      `UI chunk '${state.activeChunk.id}' requires --evidence <screenshot-path>`,
+    );
+  }
+  if (evidenceRels.length > 0) {
+    const sourceCandidates = [...new Set([...state.activeChunk.files, ...dirtySourceRels])].filter(
+      (r) => !evidenceRels.includes(r),
+    );
+    let newestSourceMtime = 0;
+    let newestSourceFile = null;
+    for (const rel of sourceCandidates) {
+      const full = path.join(project, rel);
+      try {
+        const st = fs.statSync(full);
+        if (st.isFile() && st.mtimeMs > newestSourceMtime) {
+          newestSourceMtime = st.mtimeMs;
+          newestSourceFile = rel;
+        }
+      } catch {
+        // ignore deleted or prefix entries
+      }
+    }
+    for (const evRel of evidenceRels) {
+      const evFull = path.join(project, evRel);
+      if (!isFile(evFull)) {
+        out.failures.push(`evidence file missing on disk: ${evRel}`);
+        continue;
+      }
+      const evMtime = fs.statSync(evFull).mtimeMs;
+      if (newestSourceMtime > 0 && evMtime < newestSourceMtime) {
+        out.failures.push(
+          `stale evidence '${evRel}' (mtime ${new Date(evMtime).toISOString()}) is older than modified source '${newestSourceFile}' (${new Date(newestSourceMtime).toISOString()})`,
+        );
+      } else {
+        out.passes.push(`fresh evidence verified: ${evRel}`);
+      }
+    }
+  }
+
+  if (out.failures.length > 0) {
+    if (opts.json) {
+      console.log(JSON.stringify({ ok: false, ...out }, null, 2));
+    } else {
+      for (const p of out.passes) console.log(`PASS: ${p}`);
+      for (const f of out.failures) console.error(`FAIL: ${f}`);
+    }
+    return 1;
+  }
+
+  state.phase = "AwaitingApproval";
+  state.activeChunk.status = "awaiting_approval";
+  state.activeChunk.verifiedAt = new Date().toISOString();
+  state.activeChunk.verifiedCommit = headSha;
+  state.activeChunk.evidence = evidenceRels;
+  writeStateJson(project, state);
+  appendAudit(project, {
+    action: "verify-chunk",
+    chunkId: state.activeChunk.id,
+    verifiedCommit: headSha,
+    evidence: evidenceRels,
+  });
+
+  if (opts.json) {
+    console.log(JSON.stringify({ ok: true, phase: state.phase, activeChunk: state.activeChunk, ...out }, null, 2));
+  } else {
+    for (const p of out.passes) console.log(`PASS: ${p}`);
+    console.log(
+      `PASS: chunk '${state.activeChunk.id}' verified -> phase is now AwaitingApproval. STOP editing and present the 5-Line Director Card.`,
+    );
+  }
+  return 0;
+}
+
+function formatTagStamp(date = new Date()) {
+  const pad = (n) => String(n).padStart(2, "0");
+  return (
+    `${date.getUTCFullYear()}${pad(date.getUTCMonth() + 1)}${pad(date.getUTCDate())}-` +
+    `${pad(date.getUTCHours())}${pad(date.getUTCMinutes())}`
+  );
+}
+
+function cmdApprove(argv) {
+  const opts = parseSubArgs(argv, {
+    flags: new Map([
+      ["--project", "val"],
+      ["--scope", "val"],
+      ["--owner-quote", "val"],
+      ["--checkpoint", "bool"],
+      ["--json", "bool"],
+    ]),
+  });
+  const project = realpathOrResolve(expandHome(opts.project));
+  if (!opts.scope || !opts.scope.trim()) return subFail("--scope <target> is required", opts.json, 2);
+  if (!opts.ownerQuote || !opts.ownerQuote.trim()) {
+    return subFail("--owner-quote \"<text>\" is required and must be non-empty", opts.json, 2);
+  }
+  const scope = opts.scope.trim();
+  const ownerQuote = opts.ownerQuote.trim();
+  let state;
+  try {
+    state = readStateJson(project);
+  } catch (err) {
+    return subFail(err.message, opts.json);
+  }
+
+  let approvedKind = null;
+  if (scope.toLowerCase() === "preview") {
+    state.previewApproved = true;
+    approvedKind = "preview";
+  } else if (state.activeChunk && state.activeChunk.id === scope) {
+    if (state.activeChunk.status !== "awaiting_approval") {
+      return subFail(
+        `chunk '${scope}' is '${state.activeChunk.status}', not 'awaiting_approval' — run verify-chunk first`,
+        opts.json,
+      );
+    }
+    const doneChunk = {
+      ...state.activeChunk,
+      status: "approved",
+      approvedAt: new Date().toISOString(),
+      ownerQuote,
+    };
+    state.completedChunks = Array.isArray(state.completedChunks) ? state.completedChunks : [];
+    state.completedChunks.push(doneChunk);
+    state.activeChunk = null;
+    state.phase = "Chunk";
+    approvedKind = "chunk";
+  } else if (["gate", "ship"].includes(scope.toLowerCase())) {
+    approvedKind = scope.toLowerCase();
+  } else {
+    return subFail(
+      `approval scope '${scope}' does not match Preview, Gate, Ship, or activeChunk '${state.activeChunk ? state.activeChunk.id : "none"}'`,
+      opts.json,
+    );
+  }
+
+  let checkpointTag = null;
+  if (opts.checkpoint) {
+    const inside = spawnSync("git", ["rev-parse", "--verify", "HEAD"], {
+      cwd: project,
+      encoding: "utf8",
+    });
+    if (inside.status === 0) {
+      const safeScope = scope.toLowerCase().replace(/[^a-z0-9_-]+/g, "-");
+      let tag = `sads-checkpoint-${safeScope}-${formatTagStamp()}`;
+      const exists = spawnSync("git", ["rev-parse", "--verify", `refs/tags/${tag}`], {
+        cwd: project,
+        encoding: "utf8",
+      });
+      if (exists.status === 0) {
+        tag = `${tag}-${String(new Date().getUTCSeconds()).padStart(2, "0")}`;
+      }
+      const mk = spawnSync("git", ["tag", tag], { cwd: project, encoding: "utf8" });
+      if (mk.status !== 0) {
+        return subFail(`failed to create checkpoint tag '${tag}': ${tail(mk.stderr)}`, opts.json);
+      }
+      checkpointTag = tag;
+    }
+  }
+
+  writeStateJson(project, state);
+  appendAudit(project, {
+    action: "approve",
+    scope,
+    kind: approvedKind,
+    ownerQuote,
+    checkpointTag,
+  });
+  if (opts.json) {
+    console.log(JSON.stringify({ ok: true, scope, kind: approvedKind, phase: state.phase, checkpointTag }, null, 2));
+  } else {
+    console.log(`PASS: recorded owner approval for '${scope}' (phase=${state.phase})`);
+    if (checkpointTag) console.log(`PASS: created git checkpoint tag ${checkpointTag}`);
+  }
+  return 0;
+}
+
 // ------------------------------------------------------------------- main
 
 function main() {
@@ -1342,4 +2242,30 @@ function main() {
   return out.failures.length === 0 ? 0 : 1;
 }
 
-process.exit(main());
+function dispatch() {
+  const first = process.argv[2];
+  if (first && SUBCOMMANDS.has(first)) {
+    const rest = process.argv.slice(3);
+    switch (first) {
+      case "init":
+        return cmdInit(rest);
+      case "init-hooks":
+        return cmdInitHooks(rest);
+      case "next":
+        return cmdNext(rest);
+      case "advance":
+        return cmdAdvance(rest);
+      case "lock-contract":
+        return cmdLockContract(rest);
+      case "start-chunk":
+        return cmdStartChunk(rest);
+      case "verify-chunk":
+        return cmdVerifyChunk(rest);
+      case "approve":
+        return cmdApprove(rest);
+    }
+  }
+  return main();
+}
+
+process.exit(dispatch());

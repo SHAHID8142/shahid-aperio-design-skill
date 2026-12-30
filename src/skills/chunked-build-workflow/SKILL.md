@@ -61,7 +61,10 @@ one standalone component (`button-rules`), or initial project interview/scan
    Director Card** (`Summary`, `Scope & Skills`, `Verification`, `Try It` [exact
    local URL/launch step + 3–5 bullet click-test for UI, or sample command/output
    for non-UI], `Git & Next`). **Stop and wait** — never advance without explicit
-   owner approval recorded in `docs/BUILD-STATE.md`.
+   owner approval recorded in `docs/BUILD-STATE.md`. Hard-rail projects also run
+   `sads-gate.mjs start-chunk` → `verify-chunk` → `approve --checkpoint` (with
+   `next` for phase guidance and `sads-hook.mjs` blocking out-of-scope edits and
+   edits during `AwaitingApproval`).
 8. **Correction loop & max 3 remediation attempts.** Corrections stay inside the
    active chunk, update affected components/uses, and propagate across docs/records
    in the same chunk (`agent-handoff-and-logs`). **Max 3 remediation attempts per

@@ -533,8 +533,8 @@ def main():
                         "remove it (value not shown)")
     # Deterministic scripts ship inside the router skill so `npx skills add`
     # installs them; root copies would not reach other projects.
-    for script in ("sads-gate.mjs", "sads-update-check.mjs", "sads-steer.mjs",
-                   "sads-slop-check.mjs", "sads-feedback.mjs"):
+    for script in ("sads-gate.mjs", "sads-hook.mjs", "sads-update-check.mjs",
+                   "sads-steer.mjs", "sads-slop-check.mjs", "sads-feedback.mjs"):
         if not (SKILLS / "sads" / "scripts" / script).exists():
             err("HYGIENE", f"skills/sads/scripts/{script}",
                 "deterministic script missing from router skill (packaging)")

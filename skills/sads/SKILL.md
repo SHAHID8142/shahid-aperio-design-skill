@@ -129,10 +129,12 @@ placeholder):
 node -e "const fs=require('fs'),os=require('os'),path=require('path');const c=['.agents/skills/sads',path.join(os.homedir(),'.agents/skills/sads'),path.join(os.homedir(),'.claude/skills/sads'),'skills/sads'];const d=c.find(x=>fs.existsSync(path.join(x,'scripts/sads-gate.mjs')));if(!d){console.error('sads skill dir not found');process.exit(1)}console.log(path.resolve(d))"
 ```
 
-Scripts: `sads-gate.mjs` (phase/fact/preview/steer gate), `sads-steer.mjs` (Live
-Steer server), `sads-slop-check.mjs` (AI-slop check), `sads-update-check.mjs`
-(daily update check — ask permission before updating), `sads-feedback.mjs`
-(sanitised GitHub issue / local queue; never raw `gh`).
+Scripts: `sads-gate.mjs` (phase/fact/preview/steer gate + hard-rail subcommands
+`init`, `init-hooks`, `next`, `advance`, `lock-contract`, `start-chunk`,
+`verify-chunk`, `approve`), `sads-hook.mjs` (fail-closed `PreToolUse` rail via
+`.agents/hooks.json`), `sads-steer.mjs` (Live Steer server), `sads-slop-check.mjs`
+(AI-slop check), `sads-update-check.mjs` (daily update check — ask permission
+before updating), `sads-feedback.mjs` (sanitised GitHub issue / local queue; never raw `gh`).
 
 ### 6. Conflict resolution hierarchy
 
