@@ -27,13 +27,19 @@ import os from "node:os";
 import path from "node:path";
 
 const REPO = "SHAHID8142/shahid-aperio-design-skill";
-const TYPES = new Set(["conflict", "stale", "gap"]);
+const LABEL = "source:agent-feedback";
+const TYPES = new Set([
+  "missing-skill", "missing-rule", "conflicting-rules", "stale-fact", "hook-or-script-bug",
+  "conflict", "stale", "gap",
+]);
 // Allowlist: any other field is rejected, not stripped. Stripping silently
 // would let an agent believe a leaked field was filed; rejection forces a
 // clean redraft.
 const FIELDS = {
+  catalog_searched: { required: true, type: "boolean", mustBeTrue: true },
+  reusable_gap: { required: true, type: "boolean", mustBeTrue: true },
   skill: { required: true, max: 64, pattern: /^[a-z0-9]+(?:-[a-z0-9]+)*$/ },
-  type: { required: true, max: 16 },
+  type: { required: true, max: 32 },
   summary: { required: true, max: 120 },
   rule: { required: true, max: 500 },
   evidence_url: { required: true, max: 300 },
@@ -92,6 +98,14 @@ function validate(draft) {
   }
   for (const [key, spec] of Object.entries(FIELDS)) {
     const v = draft[key];
+    if (spec.type === "boolean") {
+      if (v !== true && v !== false) {
+        errors.push(`missing or non-boolean required pre-check: ${key}`);
+      } else if (spec.mustBeTrue && v !== true) {
+        errors.push(`${key} must be true before filing`);
+      }
+      continue;
+    }
     if (v === undefined || v === null || v === "") {
       if (spec.required) errors.push(`missing required field: ${key}`);
       continue;
@@ -108,7 +122,7 @@ function validate(draft) {
     }
   }
   if (draft.type && !TYPES.has(draft.type)) {
-    errors.push("type must be conflict|stale|gap");
+    errors.push(`type must be one of ${[...TYPES].join("|")}`);
   }
   if (typeof draft.evidence_url === "string" && draft.evidence_url) {
     let u;
@@ -153,6 +167,7 @@ function body(draft, fp) {
     "",
     `- **Skill:** \`${draft.skill}\``,
     `- **Type:** ${draft.type}`,
+    `- **Pre-check:** catalog.md searched (${draft.catalog_searched}), reusable SADS gap (${draft.reusable_gap})`,
     draft.sads_version ? `- **SADS version:** ${draft.sads_version}` : null,
     draft.stack ? `- **Stack (generic):** ${draft.stack}` : null,
     "",
@@ -248,7 +263,7 @@ if (cmd === "queue") {
 
 // file
 if (args.dryRun) {
-  console.log(`dry-run, would file to ${REPO}:`);
+  console.log(`dry-run, would file to ${REPO} (label: ${LABEL}):`);
   console.log(`title: ${title(draft)}\n\n${body(draft, fp)}`);
   process.exit(0);
 }
@@ -285,7 +300,7 @@ const tmp = path.join(os.tmpdir(), `sads-feedback-${fp}.md`);
 fs.writeFileSync(tmp, body(draft, fp), { mode: 0o600 });
 try {
   const create = gh(["issue", "create", "--repo", REPO,
-    "--title", title(draft), "--body-file", tmp]);
+    "--label", LABEL, "--title", title(draft), "--body-file", tmp]);
   if (create.status !== 0) {
     queue(draft, fp, "gh issue create failed");
     process.exit(3);

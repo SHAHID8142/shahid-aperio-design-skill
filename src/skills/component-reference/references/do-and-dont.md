@@ -130,35 +130,36 @@ answer is missing, the component was built blind — redo the study.
 
 ## Owner's animation reference libraries (show on request)
 
-Owner rule (2026-12-25): the owner does not memorise these links.
-When he asks for references, animation libraries, or "reference
-dekhao / link dao" in a UI/animation context, present this list
-(name + link + what it is for) instead of asking him to recall it.
-Labels below are from each homepage, checked 2026-12-25; re-verify
-live before recommending a specific component, and check the
-licence/plan before copying anything (several are paid/Pro;
-rule 5 in SKILL.md applies).
+Owner rule (2026-12-25, tier-tagged 2026-12-31): the owner does not
+memorise these links. When he asks for references, animation libraries,
+or "reference dekhao / link dao" in a UI/animation context, present these
+already-vetted links grouped by cost/licence tier — re-verify live before
+use, and **never** copy paid code or suggest paid subscriptions/paid MCPs.
 
-| Library | Link | Use it for (homepage checked 2026-12-25) |
+### `[Free / OSS Code]`
+
+| Library | Link | Scope & Licence |
 |---|---|---|
-| Osmo | https://www.osmo.supply | Webflow & HTML creative resources: GSAP scroll/hover/page-transition effects, easings, icons. Membership vault; free demo resources. |
-| OrbUI | https://orbui.dev | React motion components for AI interfaces: chat, streaming text, agent/thinking states, voice orbs, live backgrounds (Tailwind CSS v4 + Motion). Some free, rest Pro. |
-| Originkit | https://www.originkit.dev | Free animated component gallery for modern websites: visual effects, buttons, galleries, cursor/particle pieces. |
-| beUI | https://beui.dev | Animated copy-paste components for React, Next.js and React Native (Framer Motion + Tailwind), installed via shadcn CLI; MCP/agent support; Pro blocks/templates. |
-| Transitions.dev | https://transitions.dev | Crafted UI transition recipes (modal, toast, tabs, dropdown, skeleton, success states) for drop-in use; motion scoring for codebases; some Pro. |
-| Bencho | https://bencho.dev | Interactive React micro-interactions as live blocks (charts, drag, hover, press, loaders); play, tune, copy source. |
-| affectUI | https://www.affectui.com | Agent-ready React UI for AI products and SaaS: components, screens, blocks, motion effects as single .tsx files, no Tailwind/dependencies. Free MIT items + Pro. |
-| BoardUI | https://www.boardui.com | React design system for dashboards: components, data charts, design tokens, templates (Tailwind CSS v4). Free tier + Pro. |
-| HorizonX | https://horizonx.so | Premium UI kits, templates, textures, shaders, mockups and Figma files for vibe coders; subscription with commercial licence. |
+| Originkit | https://www.originkit.dev | Free animated component gallery (buttons, galleries, visual effects). |
+| Bencho | https://bencho.dev | Interactive React micro-interactions as copy-source blocks. |
+| Smooothy | https://smooothy.vercel.app/ | HTTP 200; MIT open-source (`smooothy`, `vallafederico/smooothy`) smooth sliders/carousels (`#5` L6). |
 
-**Verified additional free/open references (`#5` Lesson 6 check, 2026-12-30):**
+### `[Visual Reference Only — Paid / Freemium]`
 
-| Library | Link | Live Status & Scope |
+*(Use strictly for visual inspection and taste calibration — never copy paywalled source or recommend paid subscriptions.)*
+
+| Library | Link | Scope & Paid/Freemium Note |
 |---|---|---|
-| Smooothy | https://smooothy.vercel.app/ | HTTP 200; MIT open-source (`smooothy` on npm / GitHub `vallafederico/smooothy`) for smooth sliders/carousels. |
-| Details.so | https://www.details.so/inspo | HTTP 200; free web design inspiration browsing only (Vault/code/MCP tier is paid — do not assume free code copy). |
+| Osmo | https://www.osmo.supply | Webflow/HTML creative GSAP resources; paid membership vault (+ free demos). |
+| HorizonX | https://horizonx.so | Premium UI kits/shaders/Figma files; paid commercial subscription. |
+| OrbUI | https://orbui.dev | React AI motion components (Tailwind v4 + Motion); freemium (free + Pro). |
+| beUI | https://beui.dev | Animated React/RN components via shadcn CLI; freemium (Pro blocks). |
+| Transitions.dev | https://transitions.dev | Drop-in UI transition recipes & scoring; freemium (some Pro). |
+| affectUI | https://www.affectui.com | Single-file React AI/SaaS components; freemium (MIT freebies + Pro). |
+| BoardUI | https://www.boardui.com | React dashboard system (Tailwind v4); freemium (free tier + Pro). |
+| Details.so | https://www.details.so/inspo | HTTP 200; free inspiration browsing only — Vault/code/MCP tier is paid (`#5` L6). |
 
-Excluded on live check (`#5` Lesson 6): `annnimate.com` (paid-only licence) and `maxibestof.one` (HTTP 403 anti-bot challenge + paid Pro tier).
+Excluded on live check (`#5` L6): `annnimate.com` (paid-only) and `maxibestof.one` (HTTP 403 + Pro).
 
 **Do:** Match the library to the need (AI chat motion → OrbUI /
 affectUI; dashboard system → BoardUI; transition recipe →

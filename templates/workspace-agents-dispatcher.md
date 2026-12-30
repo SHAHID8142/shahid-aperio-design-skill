@@ -2,15 +2,12 @@
 
 Route work to installed domain skills by task phase. Keep all domain rules inside their own skills; never duplicate checklists here.
 
-> **Placeholder note (2026-12-25):** `<backend-skill>`, `<seo-skill>`, and
-> `<cloudflare-security-audit>` below are placeholders for the *project's*
-> installed domain-skill slugs — fill them with the exact folder names
-> installed in that project, never guess. If the project uses SADS for
-> these phases instead, the SADS equivalents are `backend-auth-rbac` /
-> `rest-api-design` / `database-schema-migrations` (backend), `seo-build`
-> (SEO), and `app-security-hardening` + `ship-safely` (security/pre-deploy);
-> SADS itself is invoked as `sads` for the UI phase. Unfilled placeholders
-> mean "not chosen yet", not "skip the phase".
+> **Phase defaults (2026-12-31):** All phases default to built-in SADS skills
+> (`backend-auth-rbac` / `rest-api-design` / `database-schema-migrations` for backend,
+> `seo-build` for SEO, `app-security-hardening` + `ship-safely` for security/deploy,
+> `sads` for UI) so this dispatcher works out of the box with zero unfilled
+> placeholders. If the owner installs external project-specific skills and wants to
+> override a row, replace that slug with an exact verified installed slug.
 
 ## Project Context (Edit Per Repo)
 - **Stack:** `<framework, runtime, database>`
@@ -20,10 +17,12 @@ Route work to installed domain skills by task phase. Keep all domain rules insid
 
 ## SADS Core Behaviour — Always On (write into project memory)
 On SADS install / first use in this project, the agent **must append
-these three core directions into canonical `AGENTS.md`** (create it
-if absent) inside a `<!-- SADS:START -->` … `<!-- SADS:END -->`
-block if not already present: show the owner the exact block, ask
-first, append only, **never overwrite** existing memory content.
+these core lock rules into canonical `AGENTS.md`** (create it
+if absent) inside `<!-- SADS:START -->` … `<!-- SADS:END -->`
+carrying **`sads-locked: true`** if not already present: show the owner
+the exact block, ask `"Ok?"`, append only, **never overwrite** existing
+memory content. Once `sads-locked: true` and `.sads/state.json` exist,
+all future prompts in this project follow SADS automatically without typing `/SADS`.
 Other existing harness files (`CLAUDE.md`, `GEMINI.md`,
 `.cursor/rules/`) get, with permission, **one pointer line only** —
 "Follow the SADS rules in AGENTS.md (canonical
@@ -126,10 +125,10 @@ found` is valid, silence is not.
 ## Phase Routing
 | Phase / Touchpoint | Skill to Load | Trigger Scope |
 |---|---|---|
-| 1. Backend, APIs & Data | `<backend-skill>` | Routes, schemas, queries, workers, queues, env config, server actions |
+| 1. Backend, APIs & Data | `backend-auth-rbac`, `rest-api-design`, `database-schema-migrations` | Routes, schemas, queries, workers, queues, env config, server actions |
 | 2. UI, Layout & Components | `sads` | Screens, flows, responsive layouts, tokens, accessibility, print views |
-| 3. Public Pages & Indexing | `<seo-skill>` | Titles, meta/OG/canonical tags, JSON-LD, sitemaps, headings, Core Web Vitals |
-| 4. Security & Pre-Deploy | `<cloudflare-security-audit>` | Auth/authz, input validation, headers, CORS, secrets, rate limits, deploy |
+| 3. Public Pages & Indexing | `seo-build` | Titles, meta/OG/canonical tags, JSON-LD, sitemaps, headings, Core Web Vitals |
+| 4. Security & Pre-Deploy | `app-security-hardening`, `ship-safely` | Auth/authz, input validation, headers, CORS, secrets, rate limits, deploy |
 
 ## Execution Rules
 - **Load on demand:** Activate only the skill matching the current phase (max 2 domain skills active at once). Do not preload all four for a single-file edit.
@@ -142,9 +141,9 @@ found` is valid, silence is not.
 3. Query at most one external component MCP only for bespoke visual sections not covered by steps 1 and 2, then strip unused packages and sanitize through `sads`.
 
 ## Cross-Domain Conflict Priority
-1. **Security & Data Safety** (`<cloudflare-security-audit>`, `<backend-skill>`) overrides everything.
+1. **Security & Data Safety** (`app-security-hardening`, `backend-auth-rbac`) overrides everything.
 2. **Accessibility & Usability** (`sads`) overrides decorative flair and tight density.
-3. **Crawlability & Semantic HTML** (`<seo-skill>`) overrides decorative markup on public pages.
+3. **Crawlability & Semantic HTML** (`seo-build`) overrides decorative markup on public pages.
 4. **Visual Polish** (`sads`) resolves remaining styling ties.
 
 ## Required Phase Header

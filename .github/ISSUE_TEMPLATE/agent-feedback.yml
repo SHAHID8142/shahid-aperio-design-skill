@@ -3,7 +3,9 @@ description: >-
   Automated field feedback from an agent using SADS: a rule conflict,
   stale rule, or missing rule. Sanitised fields only — no project,
   client, or personal data.
-title: "[agent-feedback][conflict] <skill-slug>: <short generic summary>"
+labels:
+  - "source:agent-feedback"
+title: "[agent-feedback][missing-rule] <skill-slug>: <short generic summary>"
 body:
   - type: markdown
     attributes:
@@ -19,6 +21,11 @@ body:
     attributes:
       label: Type
       options:
+        - missing-skill
+        - missing-rule
+        - conflicting-rules
+        - stale-fact
+        - hook-or-script-bug
         - conflict
         - stale
         - gap
@@ -81,8 +88,16 @@ body:
   - type: checkboxes
     id: guardrails
     attributes:
-      label: Guardrails attested
+      label: Pre-check & Guardrails attested
       options:
+        - label: >-
+            Catalog searched first: checked skills/sads/references/catalog.md
+            and the 7 umbrella packs before filing (`catalog_searched: true`)
+          required: true
+        - label: >-
+            Reusable SADS-wide gap: confirmed SADS rule/hook/script issue, NOT
+            a one-off project preference or question (`reusable_gap: true`)
+          required: true
         - label: >-
             No personal/client/project data, code, paths, private
             URLs, logs, or secrets in this issue

@@ -85,7 +85,16 @@ function main() {
     assert.ok(line && line.includes("**Yes**"), `Contract Lock must stay mandatory for ${reqArch}`);
   }
   assert.ok(router.includes("**Small-model mode**") && router.includes("2–4 refs\n  (max 5)"), "missing small-model mode budget");
-  console.log("PASS: 3. Negative-trigger boundaries, Contract Lock archetypes, and small-model cap verified");
+
+  const bugBundle = bundleRows.find((r) => r[1] === "Bug Triage / Debugging");
+  assert.ok(bugBundle, "missing Bug Triage / Debugging starter bundle in routing.md");
+  const bugSlugs = [...bugBundle[2].matchAll(/`([a-z0-9-]+)`/g)].map((x) => x[1]);
+  assert.ok(bugSlugs.includes("autopsy") && bugSlugs.includes("testing-qa-automation") && bugSlugs.includes("verification-gates"));
+  assert.ok(bugBundle[2].includes("MUST NOT trigger `unslop-audit`"));
+  const debugCmdLine = cmdSection.split("\n").find((l) => l.includes("`debug`"));
+  assert.ok(debugCmdLine && debugCmdLine.includes("`autopsy`") && debugCmdLine.includes("never `unslop-audit`"));
+
+  console.log("PASS: 3. Negative-trigger boundaries, Bug Triage alias, Contract Lock archetypes, and small-model cap verified");
 
   // 4. sads-gate.mjs next emits <= 20 lines across ALL phases
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "sads-routing-test-"));

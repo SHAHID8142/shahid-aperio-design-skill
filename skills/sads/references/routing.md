@@ -54,6 +54,7 @@ Starter bundles, adjust to prompt:
 | **AI Feature** | `ai-ux-patterns`, `ai-composer`, `perceived-performance`, `error-and-recovery-states` |
 | **Mobile Form** | `mobile-keyboard-inputs`, `form-inputs`, `form-flows-and-validation` |
 | **Chunked Build Workflow** | `chunked-build-workflow`, `devils-advocate`, `red-team`, `design-tokens`, `layout-grid-system` (+ current section's owning skills per chunk) |
+| **Bug Triage / Debugging** | `autopsy`, `testing-qa-automation`, `verification-gates` (live bug, stack-trace, or root-cause triage routes to `autopsy` Rule 13 — MUST NOT trigger `unslop-audit`) |
 | **CMS Build** | `cms-build`, `media-and-file-upload`, `app-security-hardening`, `state-management`, `chunked-build-workflow` |
 | **Agent Handoff & Logs** | `agent-handoff-and-logs`, `chunked-build-workflow`, `devils-advocate`, `autopsy` |
 | **Orchestrator Start / First Run** | `orchestrator-first-run`, `devils-advocate`, `agent-handoff-and-logs`, `chunked-build-workflow` |

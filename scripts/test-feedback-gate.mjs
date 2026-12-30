@@ -30,8 +30,10 @@ function writeDraft(dir, name, obj) {
 
 function baseDraft() {
   return {
+    catalog_searched: true,
+    reusable_gap: true,
     skill: "button-rules",
-    type: "gap",
+    type: "missing-rule",
     summary: "Clarify contrast floor for neumorphic shadow buttons",
     rule: "Interactive controls must expose visible boundary contrast and focus styling beyond soft shadows.",
     evidence_url: "https://developer.mozilla.org/en-US/docs/Web/CSS/outline",
@@ -59,9 +61,20 @@ try {
   const dryRes = runFeedback(["file", "--file", validFile, "--dry-run"], env);
   assert.equal(dryRes.status, 0, `dry-run should pass: ${dryRes.stderr}`);
   assert.match(dryRes.stdout, /dry-run, would file to/);
+  assert.match(dryRes.stdout, /label: source:agent-feedback/);
+  assert.ok(dryRes.stdout.includes("catalog.md searched (true)"));
   assert.ok(dryRes.stdout.includes(`sads-feedback-fingerprint: ${fp}`));
 
-  console.log("PASS: 1. Clean payload passes validate and dry-run with deterministic fingerprint");
+  // Also confirm legacy `gap` type and all new semantic types are accepted, and `--label source:agent-feedback` is passed to gh
+  const feedbackSrc = fs.readFileSync(FEEDBACK, "utf8");
+  assert.ok(feedbackSrc.includes('"--label", LABEL') && feedbackSrc.includes('const LABEL = "source:agent-feedback"'));
+  for (const t of ["gap", "conflict", "stale", "missing-skill", "missing-rule", "conflicting-rules", "stale-fact", "hook-or-script-bug"]) {
+    const tf = writeDraft(tmpDir, `type-${t}.json`, { ...baseDraft(), type: t });
+    const tr = runFeedback(["validate", "--file", tf], env);
+    assert.equal(tr.status, 0, `type ${t} must validate: ${tr.stderr}`);
+  }
+
+  console.log("PASS: 1. Clean payload passes validate, dry-run (with source:agent-feedback label), and all supported types");
 
   // 2. Secret, token, PII, local-path, and disallowed URL shapes are blocked (exit 2)
   const blockedCases = [
@@ -91,6 +104,10 @@ try {
   const badSchemas = [
     ["unknown extra field", { ...baseDraft(), secret_note: "should fail" }],
     ["missing required rule", (() => { const d = baseDraft(); delete d.rule; return d; })()],
+    ["missing catalog_searched", (() => { const d = baseDraft(); delete d.catalog_searched; return d; })()],
+    ["false catalog_searched", { ...baseDraft(), catalog_searched: false }],
+    ["missing reusable_gap", (() => { const d = baseDraft(); delete d.reusable_gap; return d; })()],
+    ["false reusable_gap", { ...baseDraft(), reusable_gap: false }],
     ["invalid type", { ...baseDraft(), type: "feature-request" }],
     ["bad skill slug", { ...baseDraft(), skill: "Button_Rules" }],
     ["future evidence_date", { ...baseDraft(), evidence_date: "2099-01-01" }],

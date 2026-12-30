@@ -92,7 +92,9 @@ approval (`chunked-build-workflow`), and prod 404 + `noindex` (checked by `sads-
 ### 4. Commands & Owner Phrase Triggers
 
 Grammar: `/SADS [command] [target]` (unknown command = normal routing, say so).
-After first SADS use in a project, plain phrases route automatically:
+Once first run locks a project (`sads-locked: true` in `AGENTS.md` + `.sads/state.json`
+via `sads-gate.mjs init`), every future prompt in that workspace obeys SADS routing,
+gates, and Option A 24h update checks automatically without re-typing `/SADS`:
 
 | Command / Plain Trigger | Mode & Starter Skills (still cap at max 8) |
 |---|---|
@@ -100,6 +102,7 @@ After first SADS use in a project, plain phrases route automatically:
 | `workflow` | `chunked-build-workflow` + current chunk's pool skills (1 section per gate) |
 | `build` / "add a feature" / "নতুন ফিচার যোগ করো" | Step 0 pool + bundle + `component-reference` (reuse existing tokens) |
 | `fix` / "fix করো" | Owning skill + ≤1 neighbour; smallest change + proof |
+| `debug` / "bug" / "broken" / "stack trace" | Bug triage via `autopsy` (Rule 13), `testing-qa-automation`, `verification-gates` (never `unslop-audit`) |
 | `polish` | Target + `design-tokens`, `whitespace-proximity`, `alignment-edges`, `elevation-shadow-system`, `motion-and-microinteractions` |
 | `audit` / `check` | Read-only diagnosis/verification (`ux-laws`, `accessibility-audit`, `container-discipline`); **no edits** |
 | `redesign` / `unslop` / visual "slop"/"ভালো না" | `unslop-audit` + `redesign-preservation` (logic/perf "ভালো না" routes to `fix`/`audit`, never `unslop`) |
