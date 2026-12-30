@@ -31,13 +31,14 @@ with reasons and examples — read
 6. **Safe shortcuts (2.1.4).** Never override browser/OS shortcuts; single-character shortcuts suppressed in input/textarea/select/contenteditable; cheat sheet + disable option provided.
 7. **Zero traps.** Tab/Shift+Tab/Enter/Space/arrows/Escape reach, operate, and exit every control.
 8. [Enhancement] Focus indicator tokenised (`--focus-ring`) so every component inherits identical treatment (see `design-tokens`).
+9. **Protect focus visibility inside `clip-path` containers (`#67` C5).** Shaped buttons, avatars, and cards using `clip-path` must never slice off `:focus-visible` outlines, labels, or accessible hit regions — apply the focus ring on an unclipped parent wrapper or use an inset indicator verified at all corners (see `modern-web-platform`).
 
 **External audit additions (2026-12-20):**
 - [U31/U57] Focus ring appears instantly, never fades, at ≥3:1 against both element and page; shortcuts rendered as keycaps.
 
 ## Checklist
 
-- [ ] Focus-visible 2px/2px offset/3:1 everywhere
+- [ ] Focus-visible 2px/2px offset/3:1 everywhere (never clipped by `clip-path` or `overflow: hidden` shapes)
 - [ ] Native elements; DOM order = visual order; no positive tabindex
 - [ ] Scroll padding clears sticky chrome
 - [ ] Roving tabindex in composites
@@ -53,7 +54,7 @@ with reasons and examples — read
 
 ## Verify
 
-1. Keyboard-only full pass: every control reachable, visible, operable, exitable
+1. Keyboard-only full pass: every control reachable, visible, operable, exitable (including `clip-path` shaped items)
 2. Tab through sticky-header page: focus never obscured
 3. Delete list item: focus lands sensibly; route change focuses main + title updates
 4. Type in inputs: no single-key shortcuts fire
@@ -61,3 +62,4 @@ with reasons and examples — read
 ## Source
 
 Owner-curated (Web Standards: WAI-ARIA APG, WCAG 2.2 AA, Production UI), added 2026-12-20. Not sourced from a reel or short; no creator credit applies. Additions beyond those standards are marked `[Enhancement]`.
+Html Css Js Developers held follow-up B2 (`#67` C5, 2026-12-30): `clip-path` focus-outline preservation.

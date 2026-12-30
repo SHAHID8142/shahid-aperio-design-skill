@@ -54,6 +54,7 @@ with reasons and examples — read
   meaningful `name` (rule 6) so submission, autofill, and
   password managers can identify it.
 8. **Toggle switches vs checkboxes (`#35` C12).** Reserve toggle switches strictly for immediate-effect settings changes and checkboxes for save-gated or form-submitted selections (see `settings-admin-crud`).
+9. **Native `accent-color` as progressive branding (`#67` C6).** Use CSS `accent-color` as a lightweight progressive branding hint on native `<input type="checkbox">`, `radio`, `range`, and `<progress>` controls (checked Dec 2026: broad modern engine support, NOT MDN Baseline; Safari contrast/appearance quirks vary). Never promise pixel-identical cross-browser styling from `accent-color` or skip checkmark/focus contrast checks.
 
 ## Checklist
 
@@ -63,7 +64,7 @@ with reasons and examples — read
 - [ ] Focus ring ~2px accent with offset, visible by keyboard
 - [ ] Resting border contrast at least 3:1
 - [ ] Errors after blur, under field, with icon and fix text
-- [ ] Correct type, inputmode, and autocomplete attributes
+- [ ] Correct type, inputmode, autocomplete attributes, and verified native control contrast when using `accent-color`
 
 ## Anti-patterns
 
@@ -84,4 +85,4 @@ with reasons and examples — read
 
 Design Motion reel, posted 2026-11-18, extracted 2026-12-19 and rewritten in our own words; see `SOURCES.md` in the repo root. Error-text, assistive-linking, and help-text guidance added as enhancements under the owner's standing enhanced-version rule.
 Audit merge 2026-12-25: Vercel `web-design-guidelines` (MIT, repo README), attributed in `SOURCES.md`; own words, nothing copied.
-ReUI toggle-switch vs checkbox semantics (`#35` C12, 2026-12-30).
+ReUI toggle-switch vs checkbox semantics (`#35` C12, 2026-12-30); Html Css Js Developers held follow-up B2 (`#67` C6, live MDN check 2026-12-30: `accent-color` non-Baseline progressive hint).

@@ -33,6 +33,7 @@ with reasons and examples — read
 8. **Search analytics close the loop.** Top queries, zero-result queries, and click position reviewed on a schedule; content gaps become work items (see `research-and-testing`).
 9. **Speed is part of relevance.** Suggestions under 100ms feel instant; slower needs a pending state, never frozen input (see `perceived-performance`).
 10. **Scope is always visible.** Searching everything versus this section is stated and switchable without losing the query (see `search-bar-obvious`).
+11. **Map search results pair with a synced list view (`#73` C11).** Map-based search views displaying location/price pins must provide a synced keyboard- and screen-reader-accessible list/card alternative, cluster or de-overlap dense pins, and sync active selection/hover states cleanly between pin and card (see `booking-calendar`).
 
 - [Enhancement] Publish a zero-result query report weekly to content and product owners.
 - [Enhancement] Test search with real user vocabulary from support tickets, not internal names.
@@ -52,10 +53,12 @@ with reasons and examples — read
 3. Synonyms and common typos return correct results.
 4. Facet counts honest, filters visible, state in URL.
 5. Search analytics reviewed with named owner and cadence.
+6. Map search includes synced accessible list/card view, clustered dense pins, and unified selection state.
 
 ## Source
 
 Owner-curated gap research, 2026-12-24 (SADS gap analysis): no existing skill covered this ground. Rules written from web standards and production UI practice, cross-linked to existing SADS skills.
+Zander Batch 10 (`#73` C11, 2026-12-30): synced non-map list view & pin clustering for map search.
 
 ## Checklist
 

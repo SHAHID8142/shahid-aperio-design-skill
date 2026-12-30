@@ -38,7 +38,7 @@ with reasons and examples — read
 - **Premium micro-motion set:** Pulse to confirm success; expand the same element instead of swapping; cross-fade icons; rubber-band scroll edges; stage focus by dimming surroundings; drop animation budget as frequency of use rises (`Heyyali`, 2026-12-18).
 - **Pull-to-refresh (`Design Motion`, 2026-08-13):** Weighted resistance until threshold, continuous handoff into loader, threshold haptic, live scrolling during refresh, and `[Enhancement]` non-gesture refresh path + error state + reduced-motion non-overshoot + duplicate-pull lock (`gesture-and-drag-controls`).
 - **Signature confirmations (`Motion Ui Interface`, 2026-11-04):** Rare moments only (cart arc, pill->spinner->tick via `transform`/`clip-path` never `width`, swipe tilt, badge bump/tick on confirmed success only, reduced-motion instant state). Pick at most one per surface.
-- **Named motion vocabulary (`Charles Liu`, 2026-12-28):** Use names to ask/apply effects cleanly: velocity-lean drag, flipping chevron, morphing icon, overshoot toggle, stacking banners, diagonal badge pop, ease-out resize, reasoning scroll, dot-reveal loading. `[Enhancement]` No looping rainbow hue-rotation in utility UI; contrast and reduced-motion hold everywhere; stacking banners stay reachable/dismissible (`toast-feedback`).
+- **Named motion vocabulary (`Charles Liu`, 2026-12-28):** Use names to ask/apply effects cleanly: velocity-lean drag, flipping chevron, morphing icon, overshoot toggle, stacking banners, diagonal badge pop, ease-out resize, reasoning scroll, dot-reveal loading. `[Enhancement]` No looping rainbow hue-rotation in utility UI; contrast and reduced-motion hold everywhere; animated button fills (hover/press sweeps or expanding fills, `#69` C12) must preserve readable label contrast across intermediate frames, not only rest and end states; stacking banners stay reachable/dismissible (`toast-feedback`).
 
 - **Scroll choreography implementation.** Never on body text; no
   element carries both entrance and scroll pattern; static end-state
@@ -122,7 +122,7 @@ with reasons and examples — read
 6. Spec test: every animation has its one-line spec; profile/record
    on throttled CPU or real device — no dropped frames or long tasks
    during it, interrupt + reverse clean, halfway state correct.
-7. Named-effect test: trigger each named effect; it fires only on its real state change, stays in duration bands, and reduced-motion replaces it with instant state
+7. Named-effect test: trigger each named effect; it fires only on its real state change, stays in duration bands, label contrast holds through intermediate fill frames, and reduced-motion replaces it with instant state
 8. Hierarchy & reveal test: primary focal motion leads while ambient chrome stays still; media cards reveal via `clip-path` without stretching; card-to-detail container transform degrades cleanly to fade under reduced motion.
 
 ## Source
@@ -132,4 +132,4 @@ Starred-repo audit merge 2026-12-25, own words: emil interrupt/layout-shift disc
 Audit merge 2026-12-25: Vercel `web-design-guidelines` (MIT, repo README), attributed in `SOURCES.md`; own words, nothing copied.
 Leonxlnx `taste-skill` audit 2026-12-25 @bada7b7 (MIT, attributed; own words, nothing copied): merged rule above.
 Charles Liu reel, posted 2026-12-28 (named motion vocabulary + `#31` Card 9 tactile `0.97` `:active` / `0.95–0.97` entrance scale, never `scale(0)`). Reel credits David Feldman and Jakub Antalik as inspiration.
-Batch 1B additions (2026-12-30): Memorisely shared-element container-transform (`#45` C12), Ania Kubow `clip-path` media card reveal (`#50` C7), Zander 3-layer motion attention hierarchy (`#53` C1).
+Batch 1B additions (2026-12-30): Memorisely shared-element container-transform (`#45` C12), Ania Kubow `clip-path` media card reveal (`#50` C7), Zander 3-layer motion attention hierarchy (`#53` C1) & animated fill mid-frame contrast check (`#69` C12).

@@ -111,6 +111,15 @@ patterns (use `menus-and-popovers`); push strategy (use
     `Close` control (`>=44pt`), and an `Escape` key handler so
     underlying page content never peeks underneath (see
     `app-shell-navigation`).
+13. **Expanding FAB action stacks (`#69` C10).** If an expanding FAB
+    speed-dial stack is used, expose `aria-expanded` on the trigger,
+    trap/manage focus cleanly inside the opened stack with an `Escape`
+    and scrim dismiss path, return focus to the FAB on close, and keep
+    all stack targets clear of bottom tab bars and safe-area insets.
+14. **Contextual mobile app bars keep back affordance (`#73` C3).** On
+    deep navigation stacks using contextual headers (search, filter,
+    or multi-select mode), preserve a reachable back/exit affordance
+    without colliding with OS edge-swipe back gestures.
 - **Native idioms, translated never transplanted.** iOS: tab bar
   2-5 sections (never actions), large titles collapsing on scroll,
   semantic system colours/materials, grouped/inset settings lists,
@@ -129,7 +138,7 @@ patterns (use `menus-and-popovers`); push strategy (use
 
 ## Checklist
 
-- [ ] Tabs/stack/sheets follow platform; Android back + iOS swipe-back correct everywhere; bottom tab bar free of embedded actions or overlapping/notched FABs; mobile nav drawer uses opaque full-viewport sheet + Close + Escape
+- [ ] Tabs/stack/sheets follow platform; Android back + iOS swipe-back correct everywhere; bottom tab bar free of embedded actions or overlapping/notched FABs; expanding FAB stacks return focus on Esc/scrim close; contextual app bars retain reachable back/exit; mobile nav drawer uses opaque full-viewport sheet + Close + Escape
 - [ ] No hover-dependent action; targets ≥44pt/48dp; primary action thumb-reachable
 - [ ] Safe-area insets and keyboard keep field + submit visible; largest text tested
 - [ ] Sheets/gestures dismissible with non-gesture equivalent; destructive has undo/confirm
@@ -155,7 +164,7 @@ patterns (use `menus-and-popovers`); push strategy (use
 1. Walk every screen with Android back and iOS swipe-back: each does
    the expected thing, drafts warn before loss; verify bottom tab bar
    contains only navigation destinations with no embedded action
-   buttons or overlapping/notched FAB; open mobile nav drawer sits opaque full-viewport (`100dvh`) with Close + Escape exit.
+   buttons or overlapping/notched FAB; expanding FAB stacks manage focus/Esc/scrim and contextual headers preserve back/exit; open mobile nav drawer sits opaque full-viewport (`100dvh`) with Close + Escape exit.
 2. Airplane mode: read cached data with staleness shown, queue a
    write, kill the app, reconnect — write lands once, state updates.
 3. Deny each permission once: fallback path completes the job.
@@ -174,3 +183,4 @@ offline/sync honesty rules marked [Enhancement] where they go beyond
 platform docs. Whole-app/store rules stay in `mobile-app-build`.
 Zander bottom tab bar discipline — no embedded actions or notched FABs (`#54` C5 + `#57` C5, 2026-12-30).
 Field-test promotion (2026-12-30): opaque full-viewport (`100dvh`) mobile nav drawer with Close + Escape (`[Enhancement]`).
+Zander Batch 9 & 10 deltas (`#69` C10 expanding FAB focus/dismiss stack, `#73` C3 contextual app bar back affordance, 2026-12-30).

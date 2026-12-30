@@ -195,7 +195,8 @@ Docs: [docs/internal/HANDOFF.md](docs/internal/HANDOFF.md) ·
 [CREATORS.md](CREATORS.md) · [CHANGELOG.md](CHANGELOG.md) · [AGENTS.md](AGENTS.md).
 Validate: `python3 scripts/check-skills.py --strict` → 0 errors, 0 warnings ·
 `node scripts/test-hard-rails.mjs` · `node scripts/test-slop-check.mjs` ·
-`node scripts/test-routing-evals.mjs` (all passing in GitHub Actions CI).
+`node scripts/test-routing-evals.mjs` · `node scripts/test-feedback-gate.mjs` ·
+`node scripts/test-steer-security.mjs` (all passing in GitHub Actions CI).
 
 ## Licence
 

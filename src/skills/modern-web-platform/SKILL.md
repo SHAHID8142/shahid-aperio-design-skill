@@ -103,11 +103,14 @@ backend skills).
    (real browser or a faithful emulation named as such), with the
    feature disabled as one test case. Console-clean in the newest
    Chrome proves nothing about the target.
-9. **Native CSS `scroll-snap` & `animation-timeline: view()` (`#50` C11).**
-   Prefer CSS `scroll-snap` and progressive `animation-timeline: view()`
-   (guarded with `@supports` and `@media (prefers-reduced-motion: no-preference)`)
-   over heavy JS scroll listeners for carousels and scroll reveals (see
-   `motion-and-microinteractions`).
+9. **Native CSS `scroll-snap` & `animation-timeline: view()` (`#50` C11, `#67` C8).**
+   Prefer CSS `scroll-snap` (`Baseline: Widely Available`) and progressive
+   `animation-timeline: view()` (guarded with `@supports` and
+   `@media (prefers-reduced-motion: no-preference)`) over heavy JS scroll
+   listeners for carousels and scroll reveals (see `motion-and-microinteractions`).
+   Prefer `scroll-snap-type: ... proximity` over `mandatory` `[Enhancement]`
+   when snapping variable-height sections or `200%+` text-zoom views could
+   trap keyboard/scroll users mid-item; preserve native scrollbar access.
 10. **`:where()` zero-specificity defaults vs `:is()` scoping (`#61` C7).**
     Use `:where()` (0 specificity) for easily overridable base/component
     defaults and `:is()` (highest argument specificity) only where elevated
@@ -143,7 +146,7 @@ backend skills).
 - [ ] Origin trial (if any) declared in `.mwgrc`-style gate with expiry + owner + exit plan
 - [ ] Polyfills feature-loaded, budgeted, removal-dated
 - [ ] Feature-on and feature-off both verified in oldest target browser
-- [ ] Carousels/scroll reveals prefer CSS scroll-snap / `@supports`-gated `animation-timeline: view()` over heavy JS scroll listeners
+- [ ] Carousels/scroll reveals prefer CSS scroll-snap (`proximity` over `mandatory` where zoom/variable height risks trapping) / `@supports`-gated `animation-timeline: view()` over heavy JS scroll listeners
 - [ ] Base selector defaults use `:where()` cleanly; native CSS `&` nesting verified against browser target and capped at `<=3` levels
 - [ ] Anchor positioning gated with fallback; `subgrid` aligns nested card rows; `color-scheme`/`light-dark()` paired with semantic tokens; `:has()` narrowly scoped
 
@@ -178,7 +181,7 @@ backend skills).
    cloned-card in the diff uses the element map or names the
    unmet requirement; no indexed/no-JS content hides in
    `<template>`.
-7. Modern CSS pass: carousels/reveals rely on CSS scroll-snap or gated `animation-timeline: view()`; base overrides use `:where()`; `&` nesting depth `<= 3` within browser target.
+7. Modern CSS pass: carousels/reveals rely on CSS scroll-snap (`proximity` where trapping is a risk) or gated `animation-timeline: view()`; base overrides use `:where()`; `&` nesting depth `<= 3` within browser target.
 8. `#62` baseline pass: `anchor-name` gated with `@supports`/fallback; `subgrid` rows align across sibling cards; `light-dark()` backs native/simple pairs inside semantic palette; `:has()` selectors avoid `:root` scope.
 
 ## Source
@@ -198,4 +201,4 @@ dialog/details/search/picture/template), rewritten in own words;
 show-vs-showModal, template/SEO, and details-variance caveats are
 [Enhancement].
 Batch 1B additions (2026-12-30): Ania Kubow CSS `scroll-snap`/`animation-timeline: view()` (`#50` C11); Html Css Js `:where()`/`:is()` specificity & bounded native `&` nesting (`#61` C7, C8).
-Batch 3 additions (2026-12-30, live MDN/Baseline verified): `#62` C5/6/8/9 (CSS Anchor Positioning, `subgrid`, `color-scheme`/`light-dark()`, narrowly scoped `:has()`).
+Batch 3 additions (2026-12-30, live MDN/Baseline verified): `#62` C5/6/8/9 (CSS Anchor Positioning, `subgrid`, `color-scheme`/`light-dark()`, narrowly scoped `:has()`); `#67` C8 (`scroll-snap-type` Baseline Widely Available, `proximity` trap guard).

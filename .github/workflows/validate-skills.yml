@@ -31,3 +31,7 @@ jobs:
         run: node scripts/test-slop-check.mjs
       - name: Run routing evals
         run: node scripts/test-routing-evals.mjs
+      - name: Run feedback-gate tests
+        run: node scripts/test-feedback-gate.mjs
+      - name: Run steer-security tests
+        run: node scripts/test-steer-security.mjs
