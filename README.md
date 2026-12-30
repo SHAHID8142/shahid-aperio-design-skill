@@ -35,10 +35,10 @@ A non-coder owner cannot catch any of it by reading diffs.
 
 | Failure | SADS control |
 | --- | --- |
-| Wrong skills, bloated context | Project-type routing, 3–6 sub-skill references per task (max 8), loaded on need |
-| Building the wrong thing | Interview → roadmap → Contract Lock before UI/endpoint code |
-| AI-slop design | Tell-count audit, direction previews you pick, before/after gate |
-| Theatre compliance | Deterministic gate script: git, lockfile, real checks, evidence |
+| Wrong skills, bloated context | Project-type routing (`routing.md`), 3–6 sub-skill references per task (max 8; small-model: 2–4, max 5), loaded on need |
+| Building the wrong thing | Interview → roadmap → SHA-256 `Contract Lock` before UI/endpoint code |
+| AI-slop design | Tell-count audit, direction previews you pick, before/after proof + Isolated Critic review |
+| Theatre compliance | Deterministic `sads-gate.mjs` state machine + fail-closed `PreToolUse` hook (`sads-hook.mjs`), git/lockfile/mtime checks |
 | Irreversible mistakes | Auto-checkpoint per chunk; "rollback" restores the last verified state |
 | Jargon approvals | Plain sign-off: you see/do · data saved · why · what could break |
 | "That button, no, the other one" | Live Steer: click the exact element, instruct in Bangla or plain words |
@@ -85,8 +85,9 @@ law, data safety.
 | **8 archetypes** | `web-site` · `full-stack-app` · `api-backend` · `desktop-webview` · `desktop-native-plugin` · `mobile-app` · `cli-or-automation` · `print-docs` |
 | **Ceremony tracks** | Fast (fix/polish) · Standard (build/redesign) · Full (start/ship) — small fixes stay small |
 | **Live Steer** | `/SADS live`: point-and-instruct overlay on your dev app, queue in `.sads/steer.jsonl`, dev/localhost only |
-| **Non-Coder Protocol** | Approval on plain summary + visual proof + 3–5 step click-test, never on a raw diff |
-| **Deterministic gates** | Zero-dependency Node scripts; exit codes are the contract, not the agent's opinion |
+| **Non-Coder Protocol** | 5-Line Director Card (`Summary`, `Scope & Skills`, `Verification`, `Try It`, `Git & Next`) + 3–5 step click-test, never raw diffs |
+| **Deterministic gates & hard rails** | Zero-dependency Node scripts (`sads-gate.mjs`, `sads-hook.mjs`): hook-capable harnesses (Antigravity, Claude Code) get fail-closed `PreToolUse` blocking via `.agents/hooks.json`; other harnesses enforce the same state machine via `sads-gate.mjs` (`next`, `lock-contract`, `start-chunk`, `verify-chunk`, `approve`) |
+| **Isolated Critic (`Generator != Verifier`)** | Before owner sign-off, a fresh read-only Critic sub-agent inspects contract, `git diff`, and screenshots (`CRITIC_PASS`/`CRITIC_FAIL`, or honest same-context fallback when no sub-agent tool exists) |
 | **Memory that persists** | Canonical `AGENTS.md` SADS block, one-line pointers for other harnesses, session-start memory check every session, max 10 Do-Not-Repeat rules |
 | **Self-update** | Daily check, summary of what changed, your permission first — never auto, never mid-task |
 | **Agent feedback** | Rule conflict/stale/gap found in the field → one GitHub issue filed automatically through `sads-feedback.mjs` only (schema allowlist, secret/PII/path regex blocking, dedupe, max 1/session, fail-closed); queue in `~/.sads/` outside any project when offline; end-of-task scan, always-present feedback line, no silent skip |
@@ -152,12 +153,12 @@ repo's `src/skills/` sources into an install alongside the packs.
 
 ```text
 skills/            ONLY the 8 installable skills:
-  sads/              router: routing, commands, modes, scripts, catalog
+  sads/              lean router, commands, modes, scripts, references/ (routing.md, catalog.md)
   sads-*/            7 generated umbrella packs (do not hand-edit)
 src/skills/        131 canonical source sub-skills, tiers 0–4, each
                    with rules, checklist, anti-patterns, verify,
                    reference — generated into packs, never installed
-scripts/           repo checker + umbrella builder (hash parity)
+scripts/           repo checker + umbrella builder + test-hard-rails.mjs
 templates/         project AGENTS.md dispatcher template
 docs/internal/     HANDOFF + PENDING inbox (maintainer docs)
 ```
@@ -166,22 +167,33 @@ Tiers: Process 12 · Foundations 37 · Components & Interactions 26 ·
 Screens, States & Flows 37 · Whole-Builds & Backend Systems 19.
 UI/UX depth is web-first; non-web archetypes get process, gates,
 backend/ship, and dedicated platform skills. Loading is progressive:
-router first, sub-skills and references only on need, never bulk.
+router first (`SKILL.md`), static pools/bundles in `routing.md`,
+trigger/skip boundaries in `catalog.md`, sub-skills and references only
+on need, never bulk.
 
-Scripts ship inside the router skill (`sads-gate.mjs`,
+Scripts ship inside the router skill (`sads-gate.mjs`, `sads-hook.mjs`,
 `sads-steer.mjs`, `sads-update-check.mjs`, `sads-slop-check.mjs`,
-`sads-feedback.mjs`) —
-zero-dependency Node, fact checks over agent-written claims, strict
-approval parsing, commit-bound evidence, preview and Live Steer
-overlay leak failure at Ship. Live Steer binds 127.0.0.1 only, checks
-session token + Origin + Host, and auto-adds `.sads/` to the target
-project's `.gitignore`.
+`sads-feedback.mjs`) — zero-dependency Node:
+- **Hard pre-edit rails (`sads-hook.mjs` + `sads-gate.mjs`):** on
+  hook-capable harnesses (Antigravity, Claude Code), `init --install-hooks`
+  (or `init-hooks`) wires `.agents/hooks.json` so `PreToolUse` fails closed
+  against out-of-phase source edits, locked contract mutations, out-of-scope
+  chunk edits, edits during `AwaitingApproval`, state/hook tampering, and
+  `git commit --no-verify`. Harnesses without `PreToolUse` hooks use
+  `sads-gate.mjs` (`next` phase card, `lock-contract`, `start-chunk`,
+  `verify-chunk`, `approve`) as deterministic CLI gates.
+- **Fact & leak checks:** git HEAD/dirty tree, lockfile presence, real
+  check-command execution, strict approval parsing, commit-bound evidence,
+  fresh screenshot `mtime` checks, and Ship production guards (`/_preview`
+  404 + noindex, zero Live Steer leaks). Live Steer binds `127.0.0.1` only,
+  checks session token + Origin + Host, and auto-adds `.sads/` to `.gitignore`.
 
 Docs: [docs/internal/HANDOFF.md](docs/internal/HANDOFF.md) ·
 [SOURCES.md](SOURCES.md) ·
 [docs/internal/PENDING.md](docs/internal/PENDING.md) ·
 [CREATORS.md](CREATORS.md) · [CHANGELOG.md](CHANGELOG.md) · [AGENTS.md](AGENTS.md).
-Validate: `python3 scripts/check-skills.py --strict` → 0 errors, 0 warnings.
+Validate: `python3 scripts/check-skills.py --strict` → 0 errors, 0 warnings ·
+`node scripts/test-hard-rails.mjs` → 12/12 passing.
 
 ## Licence
 

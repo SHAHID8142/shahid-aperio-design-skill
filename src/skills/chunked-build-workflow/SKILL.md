@@ -55,16 +55,18 @@ one standalone component (`button-rules`), or initial project interview/scan
    the target checkpoint and what changes in plain words, restore, re-run checks,
    and report. Git restores code, not live data — migrations/data changes require
    their own backup + restore path named before execution.
-7. **Director 5-Line Sign-Off, Click-Test & Approval Gate.** Before asking
-   approval, run/render the deliverable yourself (zero build/console errors),
-   verify via `verification-gates` (`sads-gate.mjs`), and present the **5-Line
-   Director Card** (`Summary`, `Scope & Skills`, `Verification`, `Try It` [exact
-   local URL/launch step + 3–5 bullet click-test for UI, or sample command/output
-   for non-UI], `Git & Next`). **Stop and wait** — never advance without explicit
-   owner approval recorded in `docs/BUILD-STATE.md`. Hard-rail projects also run
-   `sads-gate.mjs start-chunk` → `verify-chunk` → `approve --checkpoint` (with
-   `next` for phase guidance and `sads-hook.mjs` blocking out-of-scope edits and
-   edits during `AwaitingApproval`).
+7. **Director 5-Line Sign-Off, Click-Test & Approval Gate.** Follow the loop
+   `start-chunk` → build → `verify-chunk` → **Isolated Critic pass** →
+   5-Line Director Card + hard stop. Before asking approval, run/render the
+   deliverable yourself (zero build/console errors), pass `verification-gates`
+   (`sads-gate.mjs verify-chunk` + fresh-context Isolated Critic returning
+   `CRITIC_PASS`, or honest `same-context fallback` where no sub-agent exists),
+   and present the **5-Line Director Card** (`Summary`, `Scope & Skills`,
+   `Verification`, `Try It` [exact local URL/launch step + 3–5 bullet click-test
+   for UI, or sample command/output for non-UI], `Git & Next`). **Stop and wait**
+   — never advance without explicit owner approval via `sads-gate.mjs approve`
+   (recorded in `docs/BUILD-STATE.md` / `.sads/state.json`), with `sads-hook.mjs`
+   blocking out-of-scope edits and edits during `AwaitingApproval`.
 8. **Correction loop & max 3 remediation attempts.** Corrections stay inside the
    active chunk, update affected components/uses, and propagate across docs/records
    in the same chunk (`agent-handoff-and-logs`). **Max 3 remediation attempts per
@@ -89,7 +91,7 @@ one standalone component (`button-rules`), or initial project interview/scan
 - [ ] Exactly one micro-chunk built (complete states/responsive/wiring); nothing built ahead
 - [ ] Shared-piece changes ran full tests + earlier-chunk smoke in the same chunk
 - [ ] `sads-checkpoint-<phase>-<YYYYMMDD-HHMM>` tagged before chunk/refactor/Pivot
-- [ ] App run with zero console/build errors; 5-Line Director Card + 3–5 click-test presented
+- [ ] App run with zero console/build errors; Isolated Critic `CRITIC_PASS` (or honest fallback); 5-Line Director Card + 3–5 click-test presented
 - [ ] Corrections kept in-chunk (max 3 remediation rounds); gate stopped for owner approval
 - [ ] Git commits/tree & persistence delegated per `agent-handoff-and-logs`; evidence per `verification-gates`
 

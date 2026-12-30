@@ -113,9 +113,13 @@ full mechanics instead of guessing:
 - **Setup, Interview, Roadmap, Contract Lock, Archetype Phases:** `orchestrator-first-run`.
 - **Chunk Loop, Component Reuse, Cross-Chunk Regression, Auto-Checkpoint & Panic Undo:**
   `chunked-build-workflow` (`sads-checkpoint-<phase>-<YYYYMMDD-HHMM>`).
-- **Evidence, No Self-Approval, Ship Readiness & `sads-gate.mjs`:** `verification-gates`
-  and `ship-safely`. Always run `sads-gate.mjs` at Gate/Ship (`--trust-project` on
-  own projects only; omit on untrusted repos; never edit `BUILD-STATE.md` to fake a pass).
+- **Evidence, No Self-Approval, Isolated Critic, Ship Readiness & `sads-gate.mjs`:**
+  `verification-gates` and `ship-safely`. Always run `sads-gate.mjs` at Gate/Ship
+  (`--trust-project` on own projects only; omit on untrusted repos; never edit
+  `BUILD-STATE.md` to fake a pass). Before owner sign-off, run an **Isolated Critic
+  sub-agent** (`Generator != Verifier`: fresh read-only review of contract, diff,
+  and screenshots returning `CRITIC_PASS`/`CRITIC_FAIL`, or honest same-context
+  fallback if the harness lacks sub-agents).
 - **State Files, Safe Memory Write, Commit/Push Discipline & Feedback:**
   `agent-handoff-and-logs` (`AGENTS.md` `<!-- SADS:START -->` block + 1-line pointer
   in `GEMINI.md`/`CLAUDE.md`/`.cursor/rules/`, Do-Not-Repeat ≤10, commit per chunk/fix,
@@ -148,7 +152,7 @@ Usability > 3) Interaction Clarity & Honest UX > 4) Visual Polish & Compact Dens
 End every SADS response with these 5 concise lines:
 1. **Summary:** `<plain words: what you see/do · data saved · why · what could break>`
 2. **Scope & Skills:** `<command | phase | archetype/track | touched files | applied/skipped sub-skills (max 8)>`
-3. **Verification:** `<real command/gate PASS-FAIL + visual/evidence proof + conflicts + Memory/SADS Feedback (`none` if clean, never omit)>`
+3. **Verification:** `<real command/gate PASS-FAIL + Isolated Critic verdict + visual/evidence proof + conflicts + Memory/SADS Feedback (`none` if clean, never omit)>`
 4. **Try It:** `<exact URL/launch step + 3–5 click-test bullets for UI, or sample check + checkpoint tag>`
 5. **Git & Next:** `<commit SHA / push or unpushed / clean or parked dirty tree + explicit approval ask before next chunk>`
 
