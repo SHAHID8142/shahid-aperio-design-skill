@@ -107,6 +107,31 @@ reporting of unverified work, and running `sads-gate.mjs`. Reference: [reference
     - **Honest harness fallback:** if the active harness has no sub-agent tool,
       state `Critic: same-context fallback (no sub-agent tool)` transparently in
       the 5-Line Director Card — never pretend an isolated review happened.
+11. **Component Polish Protocol (Open Polish vs. Micro-Tweak).** Distinguish
+    explicit surgical requests from open refinement requests for any UI element
+    or section (e.g., navigation bar, card, form field, action button, or sheet):
+    - **Micro-tweak** (explicit single-property instruction, e.g., *"bump gap
+      by 4px"*): stays `Fast` — minimal surgical edit + quick build/visual check.
+    - **Open Component Polish** (quality complaint or open polish ask, e.g.,
+      *"not good / polish this / try better"*): never exit after a superficial
+      CSS tweak. Verify and report all **6 points** before claiming done
+      (marking any genuinely N/A point for static non-interactive items explicitly):
+      1. **Placement & Hierarchy (`ux-laws`, `alignment-edges`, `whitespace-proximity`):**
+         position, grouping, and primary focus/action dominance match user flow.
+      2. **Complete State Matrix (`state-management` + owning component skill):**
+         every applicable state wired (`default`, `hover`, `focus-visible`,
+         `active`/pressed, `disabled`, `loading`/`error`/`empty`).
+      3. **Interaction & Motion (`motion-and-microinteractions`):** responsive
+         feedback, compositor-only properties (`transform`/`opacity`), and
+         `prefers-reduced-motion` support.
+      4. **Usability & Accessibility Floor (`accessibility-audit`, `keyboard-and-focus-system`):**
+         `>= 44×44px` hit target on interactive controls, `>= 4.5:1` text / `>= 3:1`
+         UI boundary contrast, keyboard reachability, visible focus ring.
+      5. **Microcopy & Clarity (`ux-microcopy-and-labels`):** concise,
+         unambiguous action/field labels with zero vague filler.
+      6. **Before → After Visual Proof (`comp-before-build`):** readable `1:1`
+         viewport crop of the polished target before and after edits (never
+         claim "polished" from code alone).
 
 ## Checklist
 
@@ -118,6 +143,7 @@ reporting of unverified work, and running `sads-gate.mjs`. Reference: [reference
 - [ ] Acceptance ledger reverified after final edit; `EXTRACTED`/`INFERRED` labelled
 - [ ] `sads-gate.mjs` exited `0`; evidence commit-bound; owner approved (not self-approved)
 - [ ] Isolated Critic sub-agent returned `CRITIC_PASS` (or honest same-context fallback noted)
+- [ ] Open `/SADS polish` requests verified against the 6-Point Component Polish Protocol (with before/after `1:1` visual proof; micro-tweak vs open-polish separated)
 
 ## Anti-patterns
 
@@ -134,6 +160,7 @@ reporting of unverified work, and running `sads-gate.mjs`. Reference: [reference
 4. Ledger check: editing a passed feature voids its ledger row until re-run; `sads` builder did not self-approve.
 5. Critic check: UI/feature chunk inspected in fresh read-only Critic context (diff + contract + fresh full-page, `1:1` crop, and state screenshots) enforcing all Auto-`CRITIC_FAIL` triggers (`CRITIC_PASS`, or honest `same-context fallback` declared if sub-agent tool is absent).
 6. Dependency gate check: any added package records exact registry spelling, licence, maintenance check, lockfile diff, and clean security audit.
+7. Component polish check: explicit micro-tweaks stay minimal, while open polish complaints report all 6 protocol points (marking static N/A items explicitly) with before/after `1:1` viewport captures.
 
 ## Source
 

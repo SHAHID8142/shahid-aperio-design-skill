@@ -94,7 +94,15 @@ function main() {
   const debugCmdLine = cmdSection.split("\n").find((l) => l.includes("`debug`"));
   assert.ok(debugCmdLine && debugCmdLine.includes("`autopsy`") && debugCmdLine.includes("never `unslop-audit`"));
 
-  console.log("PASS: 3. Negative-trigger boundaries, Bug Triage alias, Contract Lock archetypes, and small-model cap verified");
+  const polishBundle = bundleRows.find((r) => r[1].startsWith("Component Polish"));
+  assert.ok(polishBundle, "missing Component Polish bundle in routing.md");
+  const polishSlugs = [...polishBundle[2].matchAll(/`([a-z0-9-]+)`/g)].map((x) => x[1]);
+  assert.ok(polishSlugs.includes("verification-gates") && polishSlugs.includes("ux-laws") && polishSlugs.includes("motion-and-microinteractions") && polishSlugs.includes("keyboard-and-focus-system"));
+  assert.ok(polishBundle[1].includes("6-Point") && polishBundle[2].includes("micro-tweak stays Fast"));
+  const polishCmdLine = cmdSection.split("\n").find((l) => l.includes("`polish`"));
+  assert.ok(polishCmdLine && polishCmdLine.includes("`verification-gates`") && polishCmdLine.includes("6-Point Component Polish Protocol") && polishCmdLine.includes("Micro-tweak"));
+
+  console.log("PASS: 3. Negative-trigger boundaries, Bug Triage & 6-Point Polish routes, Contract Lock archetypes, and small-model cap verified");
 
   // 4. sads-gate.mjs next emits <= 20 lines across ALL phases
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "sads-routing-test-"));

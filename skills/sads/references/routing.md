@@ -87,6 +87,7 @@ Starter bundles, adjust to prompt:
 | **Diagram / Flowchart** | `diagram-design`, `information-architecture`, `content-design` (+ `honest-charts` if quantitative) |
 | **Security Audit** | `security-audit-workflow`, `red-team`, `app-security-hardening`, `backend-auth-rbac` |
 | **Agent Cost / Token Budget** | `agent-cost-control`, `chunked-build-workflow`, `verification-gates` |
+| **Component Polish (6-Point Open Polish vs Micro-Tweak)** | `verification-gates`, `ux-laws`, `state-management`, `motion-and-microinteractions`, `keyboard-and-focus-system`, `ux-microcopy-and-labels`, `comp-before-build` (+ target component skill, max 8; explicit single-property micro-tweak stays Fast) |
 | **Design Improvement / Design MCP** | `component-reference`, `comp-before-build`, `design-tokens`, `unslop-audit` (+ `mobile-app-build`/`mobile-ux-navigation-offline` for apps) |
 | **Live Steer (point-and-instruct)** | `live-steer`, `chunked-build-workflow`, `verification-gates` (+ owning skill of clicked element) |
 

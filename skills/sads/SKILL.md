@@ -103,7 +103,7 @@ gates, and Option A 24h update checks automatically without re-typing `/SADS`:
 | `build` / "add a feature" / "নতুন ফিচার যোগ করো" | Step 0 pool + bundle + `component-reference` (reuse existing tokens) |
 | `fix` / "fix করো" | Owning skill + ≤1 neighbour; smallest change + proof |
 | `debug` / "bug" / "broken" / "stack trace" | Bug triage via `autopsy` (Rule 13), `testing-qa-automation`, `verification-gates` (never `unslop-audit`) |
-| `polish` | Target + `design-tokens`, `whitespace-proximity`, `alignment-edges`, `elevation-shadow-system`, `motion-and-microinteractions` |
+| `polish` | Micro-tweak (`Fast`): target + surgical proof; Open component polish: `verification-gates` (6-Point Component Polish Protocol) + target component skill + `ux-laws`, `motion-and-microinteractions`, `keyboard-and-focus-system` |
 | `audit` / `check` | Read-only diagnosis/verification (`ux-laws`, `accessibility-audit`, `container-discipline`); **no edits** |
 | `redesign` / `unslop` / visual "slop"/"ভালো না" | `unslop-audit` + `redesign-preservation` (logic/perf "ভালো না" routes to `fix`/`audit`, never `unslop`) |
 | `live` / "এই জায়গাটা" / "নাম জানি না" | `live-steer` (start dev+steer server, `.sads/steer.jsonl`, dev/localhost only) |
